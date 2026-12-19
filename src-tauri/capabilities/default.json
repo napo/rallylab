@@ -1,0 +1,10 @@
+{
+  "identifier": "main",
+  "description": "Core window only; no shell or arbitrary filesystem access.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default"
+  ]
+}

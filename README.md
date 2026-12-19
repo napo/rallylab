@@ -1,143 +1,70 @@
-# RallyLab · da video a replay 3D
+# RallyLab 0.5.0 · video, Rust e ONNX
 
-Progetto Python + Three.js per Ubuntu, senza Conda. Versione 0.3 sperimentale.
+Questa versione esegue **rilevamenti reali dal video** con YOLOv8 ONNX tramite tract (Rust, CPU) e associazioni provvisorie IoU. Il modello generico è incluso. Non è un sistema completo di scouting automatico: mancano tracking affidabile delle dodici atlete, riconoscimento di maglie e azioni, analisi audio, palla specifica per volley e ricostruzione 3D automatica.
 
-**L’obiettivo è partire dal solo video. Questo pacchetto contiene una prima pipeline automatizzata e il visualizzatore, ma NON è un sistema completo di ricostruzione automatica già validato.** Non riconosce in modo affidabile numeri di maglia o vincitore del punto e non recupera pose 3D biomeccaniche. Non include pesi addestrati per il campo o per la palla. Nessun risultato automatico sulla partita completa è stato verificato.
+## Prova immediata, senza compilare Rust
 
-La demo inclusa conserva la breve ricostruzione manuale della conversazione. I replay prodotti dal comando `run` usano esclusivamente i dati calcolati dal video: nessuna traiettoria o posizione della demo viene copiata nei risultati automatici.
+Installa Node 24, estrai il progetto e apri un terminale nella sua directory:
 
-## Etichette v4
-
-Il pulsante “Etichette: sì/no”, accanto alle camere, attiva/disattiva gli ID e le linee nel 3D e gli ID nella pianta. La scelta è salvata nel browser e non viene annullata da “Inquadra tutte”. Il comando è sincronizzato con la casella “Mostra etichette delle atlete” nei livelli.
-
-## Correzione visibilità v3
-
-La demo si apre sul campo 3D ingrandito con la camera “Tutte le atlete”. Il campo e la zona di battuta sono inclusi nell’inquadratura. Gli ID restano leggibili a dimensione costante anche in Affiancato; una pianta mostra tutte le posizioni disponibili e il comando “Inquadra tutte” ripristina la vista d’insieme. I test verificano le proiezioni delle dodici atlete a cinque proporzioni dello schermo. La verifica browser ha confermato dodici simboli nella pianta; il rendering WebGL resta non verificato visivamente nel browser remoto.
-
-## Evidenze e DataVolley v5
-
-La sezione “Tocchi ed evidenze” implementa una revisione conservativa dei contatti collegata al video e al replay stimato, riepiloghi dei soli confermati e tre controlli a 0.5x. Le chiamate preliminari partono da rivedere. CSV e JSON conservano anche i dubbi. L’esportazione DVW usa il serializzatore reale di OpenVolleyScout, verificato con il suo parser; richiede i contatti confermati, il lato Casa e il numero reale del set. Maglie ignote: `$$`. Nessuna azione precedente o implicita viene aggiunta. Non è stato collaudato con DataVolley desktop. Vedi **README-DVW.md**.
-
-Con Node disponibile, il comando di analisi scrive anche CSV/JSON delle evidenze preliminari; dopo la revisione si può usare `rallylab review-export session.json --review revisione.json --dvw --home near --set 1`. Il numero del set e la squadra Casa devono essere quelli reali, non sono predefiniti. Le revisioni non ricalibrano automaticamente il 3D.
-
-Il codice del progetto e dei componenti derivati OVS è GNU AGPL v3 or later (AGPL-3.0-or-later); Three.js conserva la licenza MIT.
-
-## Avvio immediato della demo
-
-Python 3 è sufficiente; non occorrono npm, server esterni, chiavi API o dipendenze Python:
-
-```bash
-cd rallylab-source
-python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+```sh
+npm ci
+npm run dev
 ```
 
-Apri http://localhost:8000. Il browser deve supportare WebGL. I segmenti video 02:12–28:14 sono inclusi; la demo 3D ricostruisce solo 02:12–02:20.5. Le pose e le coordinate sono stimate. La sovrapposizione fra N4 e N6 è stata rimossa: il test controlla sei atlete per squadra in ogni fotogramma del tratto demo. La battitrice può trovarsi dietro la linea di fondo; in soggettiva il corpo dell’atleta che presta gli occhi alla camera è nascosto.
+Apri http://127.0.0.1:1420/tracking.html e clicca **Apri esempio calcolato: 02:12–02:14**. La clip e i risultati sono inclusi; non scarica o elabora nulla a questo punto. Sono risultati realmente prodotti dal motore su compresso.mp4, non le coordinate della vecchia demo.
 
-## Installazione della pipeline
+Scorri i sei fotogrammi. Clicca una riga per assegnare squadra/maglia, escludere pubblico e arbitri, cambiare un ID nel singolo fotogramma, ridisegnare un riquadro, aggiungere una persona mancante o rimuovere un falso rilevamento. Esporta i risultati e reimportali per riprendere. I dati originali restano in `raw_frames`, le modifiche in `frames` e lo storico in `corrections`. Non viene propagata automaticamente una correzione di riquadro agli altri fotogrammi. Non c'è ancora annullamento: puoi reimportare il file originale. Le modifiche non esportate si perdono chiudendo la pagina.
 
-Servono Python 3.10+, FFmpeg e FFprobe. Per l’inferenza su GPU installa nel tuo ambiente una versione di PyTorch compatibile con la GPU e i driver, seguendo https://pytorch.org/get-started/locally/ . La pipeline permette anche `--device cpu`, più lento. Non viene installato alcun toolkit CUDA da questo progetto.
+**Risultato della prova:** 6 fotogrammi a 3 fps dal secondo 132 al 134; rispettivamente 9, 10, 10, 7, 5, 6 rilevamenti di persona. Sono inclusi possibili arbitri/pubblico; non rappresentano dodici atlete confermate. Non è stata misurata l'accuratezza su annotazioni indipendenti. Il file sorgente non ha audio.
 
-```bash
-sudo apt install python3-venv ffmpeg
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[vision]'
+## Elabora un tuo video da terminale, senza Tauri
+
+Servono Rust 1.100.1 (rustup usa rust-toolchain.toml) e FFmpeg/FFprobe nel PATH. Non servono Python, Torch o ONNX Runtime separato; tract esegue il modello in Rust. La decodifica usa l'eseguibile esterno FFmpeg, non un decoder Rust puro. Su Ubuntu puoi installare FFmpeg con `sudo apt install ffmpeg`.
+
+```sh
+cargo test --locked --manifest-path engine/Cargo.toml
+cargo run --locked --manifest-path engine/Cargo.toml -- /percorso/video.mp4 models/yolov8n.onnx 132 134 3 risultato.json
 ```
 
-Le dipendenze hanno intervalli di compatibilità; l’ambiente ML non è stato risolto né congelato su questa macchina. Dopo una validazione locale puoi salvare le versioni con `pip freeze > requirements-lock.txt`.
+Gli ultimi quattro argomenti sono inizio, fine, fotogrammi/s e file JSON di destinazione. Il file di destinazione deve essere nuovo. L'intervallo massimo è 120 secondi e il framerate 1–30 fps. Inizia con due secondi a 3 fps; per aumentare le prestazioni usa `cargo run --release` (la prima compilazione sarà più lunga). L'elaborazione è CPU, non usa CUDA. Interrompi la CLI con Ctrl+C. La prima compilazione scarica dipendenze Cargo; le elaborazioni successive usano solo file locali.
 
-## Analisi automatica
+Poi nella vista Tracking apri il video originale e importa `risultato.json`. Nome e dimensione devono corrispondere. I tempi sono secondi assoluti nel video originale. Il browser non esegue Rust nativo: sul web si possono rivedere e correggere risultati, l'inferenza richiede CLI o desktop.
 
-Con pesi già disponibili localmente:
+## App desktop Tauri
 
-```bash
-rallylab run /percorso/compresso.mp4 \
-  --start 02:12 --end 28:14 \
-  --weights /percorso/modello-persona-pose.pt \
-  --ball-weights /percorso/modello-pallavolo.pt \
-  --court-weights /percorso/modello-campo.pt \
-  --device 0 --fps 15 --output runs/partita
+Installa i prerequisiti Tauri 2: https://v2.tauri.app/start/prerequisites/ . Su Ubuntu: libwebkit2gtk-4.1-dev, build-essential, libxdo-dev, libssl-dev, libayatana-appindicator3-dev, librsvg2-dev e patchelf. FFmpeg va installato separatamente. Poi:
+
+```sh
+npm ci
+npm run desktop:dev
 ```
 
-**Questi percorsi sono esempi, non nomi di modelli forniti dal pacchetto.** Il modello persona può essere un checkpoint Ultralytics detection o pose con classe `person`, `player` o `athlete`. Il checkpoint palla deve avere una classe `ball`, `sports ball` o `volleyball`. Senza di esso viene usata una baseline gialla + movimento, adatta solo come esperimento su una ripresa fissa: può perdere la palla o seguire falsi positivi.
+Apri **Tracking sul video**, seleziona il video per visualizzarlo e scegli l'intervallo. Premi **Analizza con Rust** e seleziona nuovamente lo stesso video nel dialogo nativo. Il modello è una risorsa del pacchetto. Il progresso si aggiorna per fotogramma; Annulla prende effetto dopo l'operazione corrente (la compilazione del modello o una singola inferenza non è interrompibile a metà). Risultati e correzioni si salvano con dialogo nativo. Il salvataggio può sostituire un file se confermato nel dialogo del sistema.
 
-Per calibrare automaticamente, il checkpoint campo deve essere specificamente addestrato sui sei/otto punti descritti più sotto. **Non è fornito e non può essere sostituito da un normale modello di pose umane.** Questo è uno dei blocchi ancora da risolvere per una soluzione realmente pronta all’uso “solo video”. Senza modello campo o calibrazione, `run` produce rilevamenti 2D e un report esplicito, senza fabbricare un campo metrico o una traiettoria 3D.
+`npm run desktop:build` crea i pacchetti. Qui il motore CLI è stato compilato e provato; la shell Tauri **non è stata compilata** perché nell'ambiente mancano GLib/WebKitGTK. Verificare in CI la shell, la gestione dei dialoghi e i codec della WebView. Non sono inclusi installer già costruiti o firmati.
 
-Come alternativa per sviluppo e verifica, si può fornire una calibrazione con `--calibration camera.json`. Questa modalità richiede punti annotati, quindi NON costituisce il flusso completamente automatico desiderato.
+## Calibrazione e formazioni
 
-Il programma non scarica modelli di nascosto. L’utente deve scegliere checkpoint, provenienza e licenza. Ultralytics ha condizioni di licenza proprie, consultabili nella documentazione ufficiale.
+La pagina iniziale permette di segnare quattro angoli del campo, assegnare le sei titolari e il libero per set, salvare e riaprire un progetto JSON. In Tracking puoi importare quel progetto per vedere una stima del punto a terra alla base dei riquadri. È una proiezione planare, non la posizione 3D: un riquadro non equivale a un piede osservato e l'altezza della palla non si ricava così. Camera in movimento, zoom e distorsione richiedono ulteriore calibrazione.
 
-## Cosa calcola il codice
+Le formazioni sono metadati manuali: non vincolano ancora il tracker e non vengono associate automaticamente alle tracce. Il libero non diventa una settima atleta. Mancano gestione degli ingressi, sostituzioni e libero già in campo.
 
-| Modulo | Funzione | Limite attuale |
-|---|---|---|
-| `vision.py` | Decodifica, YOLO, ByteTrack, eventuali pose 2D, candidati palla | Richiede pesi; inferenza ML non collaudata su questa partita |
-| `geometry.py` | Omografia normalizzata, camera prospettica, verifica riproiezione | Punti campo necessari; distorsione ottica non stimata |
-| `tracking.py` | Associazione temporale a sei slot per metà campo | Slot provvisori; scambi di identità e sostituzioni da verificare |
-| `physics.py` | Fit balistico 3D con gravità, scarto di fit incoerenti e intervalli mancanti | Altezze e velocità stimate, non misure certificate |
-| `audio.py` | Candidati transienti sonori, se esiste una traccia | Applausi, scarpe e fischi possono generare falsi positivi |
-| `export.py` | Replay video/3D generato dai risultati | Pose corporee procedurali; nessuna decisione automatica del punto |
-| `web/` | Three.js, camere, timeline, confronto, esportazione JSON | Demo manuale di soli 8.5 s |
+## Modello e limiti
 
-Il file compresso fornito nella conversazione non ha audio: il modulo restituisce `no_audio_stream`, non inventa contatti acustici.
+`models/manifest.json` registra hash SHA-256, sorgente, licenza e contratto del modello incluso: YOLOv8n COCO esportato da unileon-robotics, AGPL-3.0. Non è una rete addestrata da RallyLab. Input RGB float32 NCHW 1×3×480×640, output 1×84×N. L'adattatore rifiuta output incompatibili: modelli pose, segmentazione, NMS incorporata o altre dimensioni richiedono codice diverso. Il ridimensionamento mantiene le proporzioni con padding centrato 114; si applica NMS per classe. Sono mantenute le classi persona e sports ball. La seconda non è un rilevatore di pallavolo validato.
 
-L’analisi predefinita è a 15 fps. Per studiare i contatti puoi scegliere 30/60 fps, con costo di elaborazione maggiore. I video di consultazione sono generati a 30 fps. Il file originale a 60 fps può essere aperto nel visualizzatore.
+Le tracce usano sovrapposizione IoU e una breve memoria, senza riconoscimento dell'aspetto: le identità possono cambiare dopo incroci e occlusioni. Non vengono create dodici persone per forza né inventati numeri o azioni. Nessuna interpolazione dei riquadri a tempi lontani dai campioni. I modelli devono provenire da fonti fidate; questa versione carica il modello incluso, non scarica reti durante l'analisi.
 
-## Output
+Il controllo audio rileva solo la presenza della traccia, non analizza suoni o contatti. L'esportazione DVW resta nella demo di revisione separata, non converte automaticamente questi riquadri in tocchi. La demo 3D precedente è ancora manuale e non rappresenta l'output del nuovo motore.
 
-- `detections.jsonl`: rilevamenti per fotogramma, tracker ID, eventuali articolazioni 2D e candidati palla.
-- `detection-settings.json`: parametri per verificare la riutilizzabilità della cache.
-- `calibration.json`: camera/omografia quando disponibili, con avvisi ed errori di riproiezione.
-- `assignments.json`: associazioni agli slot, inclusi conteggi inferiori a 6 quando mancano rilevamenti.
-- `audio.json`: transienti candidati, non contatti confermati.
-- `session.json`: dati per il replay, copertura e provenienza.
-- `report.json`: copertura 6 contro 6, fit disponibili, mancanze e avvertenze; vincitore lasciato sconosciuto.
-- `replay/`: applicazione autonoma locale, costruita solo dai risultati automatici.
+## Riproducibilità e GitHub
 
-Avvio del replay generato:
+Sono inclusi package-lock.json, engine/Cargo.lock, src-tauri/Cargo.lock e rust-toolchain.toml. Le build usano `--locked`. Il modello è incluso e testato contro il suo hash, con provenienza nel manifest. Il video completo non è incluso: la clip di verifica copre solo due secondi.
 
-```bash
-python3 -m http.server 8000 --bind 127.0.0.1 --directory runs/partita/replay
-```
+Carica la directory in un tuo repository, includendo models/yolov8n.onnx e web/examples. Le eccezioni .gitignore consentono di aggiungerli. Actions → Web and desktop prepara web e installer; il job engine-smoke ripete un'inferenza sulla clip inclusa. Nessuna pubblicazione automatica; gli installer sono artifact non firmati. Il workflow non è stato eseguito qui. Immagini CI, Actions e FFmpeg possono variare: non si garantiscono build identiche byte per byte.
 
-`--reuse-detections` evita l’inferenza solo se la cache è completa e i parametri coincidono. `--no-preview` evita la ricodifica video; nel replay si dovrà aprire l’originale completo dal computer. I dati non vengono inviati a servizi cloud.
+## Controlli
 
-## Convenzione dei punti campo
+`npm test` verifica progetti, correzioni, dati originali, esportazioni delle evidenze e DVW; `cargo test --locked --manifest-path engine/Cargo.toml` verifica NMS, identità provvisorie, geometria di letterbox, contratti del modello e intervalli. La prova reale non costituisce una misura dell'accuratezza. La vista web è stata controllata nel browser, inclusi caricamento della clip, scorrimento e correzione ID.
 
-Mondo: X lungo la rete, Y verso l’alto, Z verso la metà vicina. Metri. Ordine dei sei punti, obbligatorio per `--court-weights` e `--calibration`:
-
-| Indice | Punto | XYZ |
-|---|---|---|
-| 0 | Fondo lontano, lato X negativo | -4.5, 0, -9 |
-| 1 | Fondo lontano, lato X positivo | 4.5, 0, -9 |
-| 2 | Fondo vicino, lato X positivo | 4.5, 0, 9 |
-| 3 | Fondo vicino, lato X negativo | -4.5, 0, 9 |
-| 4 | Linea centrale, lato X negativo | -4.5, 0, 0 |
-| 5 | Linea centrale, lato X positivo | 4.5, 0, 0 |
-| 6, opzionale | Sommità rete, lato X negativo | -4.5, 2.24, 0 |
-| 7, opzionale | Sommità rete, lato X positivo | 4.5, 2.24, 0 |
-
-Formato calibrazione: `{"pixels": [[u0,v0], ..., [u5,v5]], "K": [[fx,0,cx],[0,fy,cy],[0,0,1]]}`. `K` è opzionale: quando non è identificabile, vengono esportate solo posizioni sul piano. I due punti rete, se presenti, aiutano la verifica metrica. Il filmato sembra avere una distorsione grandangolare: il modello pinhole può essere insufficiente e questo pacchetto non risolve la calibrazione fisheye.
-
-## Verifiche eseguite
-
-```bash
-python -m unittest discover -s tests -v
-node checks-demo.mjs
-```
-
-Nove test numerici su geometria, fit balistico sintetico, gestione dei vuoti, sei slot per metà campo, audio assente, parser dei tempi ed esportazione senza dati manuali. Il test JavaScript della demo controlla anche la presenza delle dodici atlete e la sovrapposizione corretta. Metadati del video originale verificati. **Inferenza YOLO/ByteTrack e resa 3D WebGL non verificate end-to-end in questo ambiente.** Non confondere i test sintetici con una validazione di accuratezza sul filmato.
-
-## Per completare davvero “video → tutto”
-
-Restano necessari un detector campo robusto/addestrato e una correzione della distorsione, un detector palla affidabile sulla palestra specifica, re-identificazione delle atlete con numeri di maglia, valutazione delle sostituzioni, ricostruzione delle pose 3D, riconoscimento e validazione degli eventi, lettura del punteggio e assegnazione del punto. Il codice attuale non nasconde queste mancanze dietro animazioni predefinite.
-
-## Riferimenti e componenti
-
-- Three.js r160, incluso localmente, licenza MIT: `web/vendor/THREE-LICENSE.txt`.
-- Ultralytics API tracking: https://docs.ultralytics.com/modes/track/
-- OpenCV geometria: https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html
-- SciPy least squares: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html
-- Riferimenti geometrici del campo: https://www.fivb.com/volleyball/the-game/official-volleyball-rules/
-
-Il video incluso è materiale dell’utente. Il pacchetto è destinato all’uso privato del progetto.
+Licenza del codice AGPL-3.0-or-later; modello incluso AGPL-3.0, Three.js MIT. Serializer/parser DVW da napo/openvolleyscout; consulta README-DVW.md e le licenze vendorizzate.

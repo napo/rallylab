@@ -54,7 +54,7 @@ impl Drop for RunningGuard {fn drop(&mut self){self.0.store(false,Ordering::SeqC
 #[tauri::command]
 fn cancel_analysis(state: tauri::State<JobState>) { state.cancel.store(true,Ordering::SeqCst); }
 #[tauri::command]
-async fn analyze_clip(start:f64,end:f64,fps:f64,app:tauri::AppHandle,state:tauri::State<'_,JobState>) -> Result<Option<rallylab_engine::Analysis>,String> {
+async fn analyze_clip(start:f64,end:f64,fps:f64,use_custom_model:Option<bool>,app:tauri::AppHandle,state:tauri::State<'_,JobState>) -> Result<Option<rallylab_engine::Analysis>,String> {
  if state.running.compare_exchange(false,true,Ordering::SeqCst,Ordering::SeqCst).is_err(){return Err("Analysis already running".into());}
  let guard=RunningGuard(state.running.clone());let cancel=state.cancel.clone();cancel.store(false,Ordering::SeqCst);
  tauri::async_runtime::spawn_blocking(move || {
@@ -63,6 +63,9 @@ async fn analyze_clip(start:f64,end:f64,fps:f64,app:tauri::AppHandle,state:tauri
   let model=app.path().resolve("models/yolov8n.onnx",tauri::path::BaseDirectory::Resource).map_err(|e|e.to_string())?;
   #[cfg(debug_assertions)]
   let model=if model.is_file(){model}else{std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../models/yolov8n.onnx")};
+  let model=if use_custom_model.unwrap_or(false) {
+   let Some(selected)=rfd::FileDialog::new().add_filter("ONNX (manifest.json nella stessa cartella)", &["onnx"]).pick_file() else {return Ok(None)};selected
+  }else{model};
   let req=rallylab_engine::Request{video,model,start,end,fps,confidence:0.3};
   rallylab_engine::run(&req,&cancel,|p| {let _=app.emit("analysis-progress",p);}).map(Some).map_err(|e|format!("{e:#}"))
  }).await.map_err(|e|e.to_string())?

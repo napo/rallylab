@@ -1,5 +1,6 @@
 [package]
 name = "rallylab-engine"
+default-run = "rallylab-engine"
 version = "0.5.0"
 edition = "2021"
 license = "AGPL-3.0-or-later"

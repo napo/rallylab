@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {initializeReview,correctId,nearestFrame} from '../web/tracking.mjs';
+function sample(){return{schema:'rallylab-detections/1',video_name:'test.mp4',video_size:100,start:0,end:1,fps:5,frames:[{t:0,detections:[{track_id:1,bbox:[0,0,.2,.3],confidence:.8,class_id:0},{track_id:2,bbox:[.5,.5,.9,.9],confidence:.9,class_id:0}]},{t:.2,detections:[]}]};}
+test('corrections preserve original detections through export/reimport',()=>{const a=initializeReview(sample());correctId(a,0,1,7);assert.equal(a.raw_frames[0].detections[0].track_id,1);const round=initializeReview(JSON.parse(JSON.stringify(a)));assert.equal(round.frames[0].detections[0].track_id,7);assert.equal(round.raw_frames[0].detections[0].track_id,1);});
+test('ID correction cannot duplicate another person in same frame',()=>{const a=initializeReview(sample());assert.throws(()=>correctId(a,0,1,2));assert.throws(()=>correctId(a,0,1,-1));});
+test('no stale boxes outside sampled timestamps',()=>{const a=sample();assert.equal(nearestFrame(a,.19),1);assert.equal(nearestFrame(a,.9),-1);});
+
+test('bundled model checksum matches documented provenance',async()=>{const {readFile}=await import('node:fs/promises');const {createHash}=await import('node:crypto');const root=new URL('../',import.meta.url),manifest=JSON.parse(await readFile(new URL('models/manifest.json',root)));const model=await readFile(new URL('models/yolov8n.onnx',root));assert.equal(createHash('sha256').update(model).digest('hex'),manifest.models[0].sha256);});

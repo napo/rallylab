@@ -1,0 +1,26 @@
+{
+  "schema": "rallylab-model-manifest/1",
+  "models": [
+    {
+      "file": "yolov8n.onnx",
+      "sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+      "source": "https://huggingface.co/unileon-robotics/YOLO8-ONNX/resolve/main/yolov8n.onnx",
+      "model_card": "https://huggingface.co/unileon-robotics/YOLO8-ONNX",
+      "upstream": "Ultralytics/YOLOv8",
+      "license": "AGPL-3.0",
+      "opset": 12,
+      "input": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "output": "[1,84,6300]",
+      "preprocess": "RGB, NCHW float32 /255, resize preserving aspect with integer rounding, centered 114/255 padding",
+      "postprocess": "COCO classes 0 and 32 only; confidence >0.3; classwise NMS IoU 0.45",
+      "validation": "Smoke test on 6 source frames at 132\u2013134 s. Accuracy not quantified; not volleyball-trained."
+    }
+  ],
+  "runtime": "tract-onnx 0.23.12, Rust CPU",
+  "status": "Experimental object detection and IoU tracks; no actions, no 3D."
+}

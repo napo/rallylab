@@ -1,0 +1,87 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+use serde::Serialize;
+use std::process::Command;
+use std::sync::{Arc,atomic::{AtomicBool, Ordering}};
+use tauri::{Emitter, Manager};
+#[derive(Serialize)]
+struct EngineStatus {
+    version: &'static str,
+    ffmpeg_available: bool,
+    ffprobe_available: bool,
+    onnx_inference_implemented: bool,
+    trained_models_bundled: bool,
+    automatic_analysis_ready: bool,
+    explanation: &'static str,
+}
+fn available(name: &str) -> bool {
+    Command::new(name).arg("-version").output().map(|o| o.status.success()).unwrap_or(false)
+}
+#[tauri::command]
+fn engine_status() -> EngineStatus {
+    EngineStatus {
+        version: env!("CARGO_PKG_VERSION"),
+        ffmpeg_available: available("ffmpeg"),
+        ffprobe_available: available("ffprobe"),
+        onnx_inference_implemented: true,
+        trained_models_bundled: true,
+        automatic_analysis_ready: false,
+        explanation: "Experimental COCO YOLOv8 CPU detection and IoU tracks available. Full volleyball analysis is not ready.",
+    }
+}
+#[tauri::command]
+async fn save_project(json: String) -> Result<bool, String> {
+    let value: serde_json::Value = serde_json::from_str(&json).map_err(|e| e.to_string())?;
+    let schema=value.get("schema").and_then(|v| v.as_str());
+    if !matches!(schema, Some("rallylab-project/1") | Some("rallylab-detections/1")) {
+        return Err("Unsupported project schema".into());
+    }
+    let name=if schema==Some("rallylab-detections/1"){ "rallylab-detections-reviewed.json" }else{ "rallylab-project.json" };
+    tauri::async_runtime::spawn_blocking(move || {
+    let destination = rfd::FileDialog::new()
+            .add_filter("RallyLab project", &["json"])
+            .set_file_name(name)
+            .save_file();
+        match destination {
+            Some(path) => std::fs::write(path, json).map(|_| true).map_err(|e| e.to_string()),
+            None => Ok(false),
+        }
+    }).await.map_err(|e| e.to_string())?
+}
+#[derive(Default)]
+struct JobState { running: Arc<AtomicBool>, cancel: Arc<AtomicBool> }
+struct RunningGuard(Arc<AtomicBool>);
+impl Drop for RunningGuard {fn drop(&mut self){self.0.store(false,Ordering::SeqCst);}}
+#[tauri::command]
+fn cancel_analysis(state: tauri::State<JobState>) { state.cancel.store(true,Ordering::SeqCst); }
+#[tauri::command]
+async fn analyze_clip(start:f64,end:f64,fps:f64,app:tauri::AppHandle,state:tauri::State<'_,JobState>) -> Result<Option<rallylab_engine::Analysis>,String> {
+ if state.running.compare_exchange(false,true,Ordering::SeqCst,Ordering::SeqCst).is_err(){return Err("Analysis already running".into());}
+ let guard=RunningGuard(state.running.clone());let cancel=state.cancel.clone();cancel.store(false,Ordering::SeqCst);
+ tauri::async_runtime::spawn_blocking(move || {
+  let _guard=guard;
+  let Some(video)=rfd::FileDialog::new().add_filter("Video", &["mp4","mkv","mov","webm","avi"]).pick_file() else {return Ok(None)};
+  let model=app.path().resolve("models/yolov8n.onnx",tauri::path::BaseDirectory::Resource).map_err(|e|e.to_string())?;
+  #[cfg(debug_assertions)]
+  let model=if model.is_file(){model}else{std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../models/yolov8n.onnx")};
+  let req=rallylab_engine::Request{video,model,start,end,fps,confidence:0.3};
+  rallylab_engine::run(&req,&cancel,|p| {let _=app.emit("analysis-progress",p);}).map(Some).map_err(|e|format!("{e:#}"))
+ }).await.map_err(|e|e.to_string())?
+}
+fn main() {
+    tauri::Builder::default()
+        .manage(JobState::default())
+        .invoke_handler(tauri::generate_handler![engine_status, save_project, analyze_clip, cancel_analysis])
+        .run(tauri::generate_context!())
+        .expect("Cannot start RallyLab");
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn no_false_readiness() {
+        let s = engine_status();
+        assert!(!s.automatic_analysis_ready);
+        assert!(s.trained_models_bundled);
+        assert!(s.onnx_inference_implemented);
+    }
+}

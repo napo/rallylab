@@ -28,7 +28,7 @@ export async function checkPages(root='dist'){
    if(p.endsWith('.html')){assert.match(type,/^text\/html/);for(const m of text.matchAll(/\b(?:src|href)=["']([^"']+)["']/g))enqueue(m[1],url);}
    if(/\.(mjs|js)$/.test(p)){
     modules++;assert.match(type,/^(text|application)\/javascript/);
-    for(const m of text.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)["']([^"']+)["']/g))enqueue(m[1],url);
+    for(const m of text.matchAll(/(?:\bfrom\s+|\bimport\s+|\bimport\(\s*)["']([^"']+)["']/g))enqueue(m[1],url);
     for(const m of text.matchAll(/\bfetch\(\s*["']([^"']+)["']/g))enqueue(m[1],base);
     for(const m of text.matchAll(/["']((?:examples|media)\/[^"']+\.(?:mp4|json))["']/g))enqueue(m[1],base);
    }

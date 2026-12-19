@@ -1,0 +1,14 @@
+{
+  "schema": "rallylab-training/1",
+  "experiment": "athletes-yolov8-baseline-1",
+  "architecture": "YOLOv8 detect",
+  "epochs": 80,
+  "imgsz": 960,
+  "batch": 4,
+  "seed": 42,
+  "workers": 2,
+  "device": "0",
+  "deterministic": true,
+  "patience": 20,
+  "note": "Template only. Decide whether to fine-tune after comparing generic models on complete held-out references. Batch/resolution depend on available GPU memory."
+}

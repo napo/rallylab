@@ -1,0 +1,38 @@
+{
+  "schema": "rallylab-dataset/1",
+  "version": "reference-1",
+  "description": "Partial draft; complete and independently review before evaluation.",
+  "separation": "Whole recording/session groups only, never individual adjacent frames.",
+  "groups": [
+    {
+      "id": "compresso-recording",
+      "recording_id": "compresso",
+      "capture_session": "compresso-match-camera",
+      "split": "evaluation",
+      "source_video": "../clip-132-134.mp4",
+      "source_sha256": "d6119f0032e27a548c89d69bb7d8c1ceabec5efdeac785ff7b3207f5e5d1f835",
+      "source_offset": 132,
+      "analysis": "sample.json",
+      "frames": [
+        {
+          "frame": 0,
+          "t": 132,
+          "image": "frame-01.png",
+          "sha256": "98c1230a5fe7282962325506bbcffe04872d6966258561144b5c449fbe5efb7a"
+        },
+        {
+          "frame": 3,
+          "t": 133,
+          "image": "frame-02.png",
+          "sha256": "9db3af439d9973bcf11bcfccff6291579b93204510590ace92834e3b534eeb09"
+        },
+        {
+          "frame": 5,
+          "t": 133.66666666666666,
+          "image": "frame-03.png",
+          "sha256": "7fb70d40cae4154b9630b3c2b23db1033a602282d70a7c77156878a83a2d862b"
+        }
+      ]
+    }
+  ]
+}

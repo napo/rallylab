@@ -1,0 +1,4 @@
+**
+!training/
+!training/Dockerfile
+!training/requirements.lock

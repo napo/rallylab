@@ -11,7 +11,13 @@
     "tauri": "tauri",
     "desktop:dev": "tauri dev",
     "desktop:build": "tauri build",
-    "engine:test": "cargo test --locked --manifest-path engine/Cargo.toml"
+    "engine:test": "cargo test --locked --manifest-path engine/Cargo.toml",
+    "reference:prepare": "node scripts/prepare-reference.mjs",
+    "dataset:check": "node scripts/dataset.mjs check",
+    "dataset:export": "node scripts/dataset.mjs export",
+    "evaluate": "node scripts/evaluate.mjs",
+    "benchmark": "node scripts/benchmark-model.mjs",
+    "check:pages": "node scripts/check-pages.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "2.13.1"

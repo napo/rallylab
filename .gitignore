@@ -7,3 +7,12 @@ src-tauri/target/
 !models/yolov8n.onnx
 !web/examples/*.mp4
 engine/target/
+
+# Local experiments and generated development caches
+__pycache__/
+*.pyc
+*.pt
+*.f32
+training/runs/
+training/artifacts/
+src-tauri/gen/

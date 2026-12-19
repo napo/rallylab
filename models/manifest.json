@@ -18,7 +18,12 @@
       "output": "[1,84,6300]",
       "preprocess": "RGB, NCHW float32 /255, resize preserving aspect with integer rounding, centered 114/255 padding",
       "postprocess": "COCO classes 0 and 32 only; confidence >0.3; classwise NMS IoU 0.45",
-      "validation": "Smoke test on 6 source frames at 132\u2013134 s. Accuracy not quantified; not volleyball-trained."
+      "validation": "Smoke test on 6 source frames at 132\u2013134 s. Accuracy not quantified; not volleyball-trained.",
+      "id": "yolov8n-coco-unileon",
+      "version": "bundled-0.5.0",
+      "class_count": 80,
+      "person_class": 0,
+      "ball_class": 32
     }
   ],
   "runtime": "tract-onnx 0.23.12, Rust CPU",

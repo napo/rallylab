@@ -1,0 +1,9 @@
+# Remote-only environment. Not an application dependency.
+ultralytics==8.3.40
+torch==2.5.1
+torchvision==0.20.1
+numpy==1.26.4
+onnx==1.17.0
+onnxruntime==1.20.1
+opencv-python==4.10.0.84
+PyYAML==6.0.2

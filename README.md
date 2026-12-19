@@ -1,70 +1,179 @@
-# RallyLab 0.5.0 · video, Rust e ONNX
+# RallyLab · video, revisione e tracking sperimentale
 
-Questa versione esegue **rilevamenti reali dal video** con YOLOv8 ONNX tramite tract (Rust, CPU) e associazioni provvisorie IoU. Il modello generico è incluso. Non è un sistema completo di scouting automatico: mancano tracking affidabile delle dodici atlete, riconoscimento di maglie e azioni, analisi audio, palla specifica per volley e ricostruzione 3D automatica.
+Applicazione desktop Tauri + Rust con interfaccia web condivisa. Il motore usa
+ONNX con tract su CPU, decodificando tramite FFmpeg esterno. L’app distribuita
+non richiede Python o addestramento sul computer dell’utente. Il modello generico
+COCO incluso perde atlete e può rilevare arbitri/pubblico: non è un sistema
+validato di tracking delle dodici atlete o di scouting automatico.
 
-## Prova immediata, senza compilare Rust
+## Avvio locale e demo web
 
-Installa Node 24, estrai il progetto e apri un terminale nella sua directory:
+Node 24:
 
 ```sh
 npm ci
+npm test
 npm run dev
 ```
 
-Apri http://127.0.0.1:1420/tracking.html e clicca **Apri esempio calcolato: 02:12–02:14**. La clip e i risultati sono inclusi; non scarica o elabora nulla a questo punto. Sono risultati realmente prodotti dal motore su compresso.mp4, non le coordinate della vecchia demo.
+Aprire http://127.0.0.1:1420/ . Le tre viste rimangono separate:
 
-Scorri i sei fotogrammi. Clicca una riga per assegnare squadra/maglia, escludere pubblico e arbitri, cambiare un ID nel singolo fotogramma, ridisegnare un riquadro, aggiungere una persona mancante o rimuovere un falso rilevamento. Esporta i risultati e reimportali per riprendere. I dati originali restano in `raw_frames`, le modifiche in `frames` e lo storico in `corrections`. Non viene propagata automaticamente una correzione di riquadro agli altri fotogrammi. Non c'è ancora annullamento: puoi reimportare il file originale. Le modifiche non esportate si perdono chiudendo la pagina.
+- `index.html`: preparazione progetto, calibrazione e formazioni;
+- `tracking.html`: risultati reali già calcolati, campione annotabile e correzioni;
+- `replay.html`: demo 3D ricostruita manualmente per 8,5 secondi, indipendente dal motore.
 
-**Risultato della prova:** 6 fotogrammi a 3 fps dal secondo 132 al 134; rispettivamente 9, 10, 10, 7, 5, 6 rilevamenti di persona. Sono inclusi possibili arbitri/pubblico; non rappresentano dodici atlete confermate. Non è stata misurata l'accuratezza su annotazioni indipendenti. Il file sorgente non ha audio.
+In Tracking, **Apri esempio calcolato: 02:12–02:14** carica clip e sei risultati
+storici già inclusi, senza inferenza. **Apri campione annotato parziale** aggiunge
+tre riferimenti con una bozza manuale per una sola atleta: le altre undici identità
+sono da revisionare. Non sono disponibili riferimenti completi o misure globali
+di accuratezza. [Procedura di annotazione e valutazione](docs/EVALUATION.md).
 
-## Elabora un tuo video da terminale, senza Tauri
+L’interfaccia consente di inizializzare sei identità per squadra, aggiungere
+persone mancate, correggere riquadri/ID, assegnare la formazione, associare
+osservazioni alle atlete e proporre continuità IoU. Le proposte richiedono
+conferma; le posizioni perse restano sconosciute. Le maglie illeggibili restano
+vuote. Il libero già in campo occupa una delle sei posizioni, con la titolare
+sostituita registrata separatamente. Sostituzioni e successivi scambi del libero
+non sono ancora gestiti.
 
-Servono Rust 1.100.1 (rustup usa rust-toolchain.toml) e FFmpeg/FFprobe nel PATH. Non servono Python, Torch o ONNX Runtime separato; tract esegue il modello in Rust. La decodifica usa l'eseguibile esterno FFmpeg, non un decoder Rust puro. Su Ubuntu puoi installare FFmpeg con `sudo apt install ffmpeg`.
+Esportare il JSON per salvare identità, riferimenti, calibrazione, associazioni
+e storico. `raw_frames` conserva i rilevamenti originali e `frames` le correzioni.
+Non c’è autosalvataggio o annullamento. Per riaprire una revisione dell’esempio,
+caricare prima l’esempio incluso e poi il JSON esportato. Per altri video aprire
+l’originale e importare i risultati corrispondenti. Il browser prepara e rivede;
+**non esegue inferenza Rust/ONNX**.
+
+## GitHub Pages
+
+Indirizzo previsto: https://napo.github.io/rallylab/ . Il workflow separato
+[pages.yml](.github/workflows/pages.yml) parte su push a `main` o `workflow_dispatch`,
+esegue Node 24, `npm ci`, test, build e controllo HTTP sotto `/rallylab/`, poi
+carica `dist` con `upload-pages-artifact` e pubblica con `deploy-pages`.
+Il deploy dipende soltanto dal job web dello stesso workflow. Le build desktop
+del workflow `build.yml` non lo bloccano.
+
+Il repository deve avere **Settings → Pages → Source: GitHub Actions**; questa
+impostazione è stata verificata sul repository remoto. Il nuovo workflow è pronto
+localmente: finché non viene incluso in un commit su `main` e completato da Actions,
+non considerare verificata la pubblicazione di queste modifiche.
+
+```sh
+npm run build
+npm run check:pages
+```
+
+Il controllo serve davvero `dist` sotto `/rallylab/` e verifica pagine, collegamenti,
+grafo degli import JavaScript, esempi JSON, immagini e sette video con richieste
+HTTP Range. Non prova WebGL, codec e riproduzione nel browser reale.
+Per una prova manuale con lo stesso prefisso:
+
+```sh
+WEB_ROOT=dist BASE_PATH=/rallylab/ npm run dev
+```
+
+Aprire http://127.0.0.1:1420/rallylab/ . Gli URL delle risorse sono relativi;
+non serve un dominio dedicato o un cambio della base di build.
+
+## Inferenza dal terminale
+
+Verificati localmente Rust 1.98.1, Node 24.19.0 e FFmpeg 8.1.2. Non è presente
+`rust-toolchain.toml`: installare esplicitamente la toolchain desiderata; la CI
+seleziona 1.98.1 tramite `RUSTUP_TOOLCHAIN`. Cargo.lock e package-lock.json sono inclusi.
+Servono `ffmpeg` e `ffprobe` nel PATH; Python, CUDA e ONNX Runtime non servono all’app.
 
 ```sh
 cargo test --locked --manifest-path engine/Cargo.toml
-cargo run --locked --manifest-path engine/Cargo.toml -- /percorso/video.mp4 models/yolov8n.onnx 132 134 3 risultato.json
+cargo run --locked --manifest-path engine/Cargo.toml -- web/examples/clip-132-134.mp4 models/yolov8n.onnx 0 2 3 risultato.json
 ```
 
-Gli ultimi quattro argomenti sono inizio, fine, fotogrammi/s e file JSON di destinazione. Il file di destinazione deve essere nuovo. L'intervallo massimo è 120 secondi e il framerate 1–30 fps. Inizia con due secondi a 3 fps; per aumentare le prestazioni usa `cargo run --release` (la prima compilazione sarà più lunga). L'elaborazione è CPU, non usa CUDA. Interrompi la CLI con Ctrl+C. La prima compilazione scarica dipendenze Cargo; le elaborazioni successive usano solo file locali.
+Gli ultimi quattro argomenti sono inizio, fine, fps e destinazione nuova. Massimo
+120 secondi e 1–30 fps. Iniziare con pochi secondi; `--release` migliora le prestazioni
+ma richiede una prima compilazione più lunga. Interrompere la CLI con Ctrl+C.
+Aprire poi la clip corrispondente e importare il JSON in Tracking. Tempi riferiti
+al file effettivamente elaborato; gli esempi storici usano invece i tempi assoluti
+dell’originale, a partire da 132 s.
 
-Poi nella vista Tracking apri il video originale e importa `risultato.json`. Nome e dimensione devono corrispondere. I tempi sono secondi assoluti nel video originale. Il browser non esegue Rust nativo: sul web si possono rivedere e correggere risultati, l'inferenza richiede CLI o desktop.
+Una nuova prova locale sulla clip ridimensionata produce 9,9,9,7,5,7 persone.
+La prova storica sul video originale produceva 9,10,10,7,5,6. Sono input diversi e
+conteggi di proposte, non una misura dell’accuratezza né dodici atlete confermate.
+Il video completo originale non è incluso. La clip inclusa non ha audio.
 
-## App desktop Tauri
+## Desktop Tauri
 
-Installa i prerequisiti Tauri 2: https://v2.tauri.app/start/prerequisites/ . Su Ubuntu: libwebkit2gtk-4.1-dev, build-essential, libxdo-dev, libssl-dev, libayatana-appindicator3-dev, librsvg2-dev e patchelf. FFmpeg va installato separatamente. Poi:
+Installare i [prerequisiti Tauri 2](https://v2.tauri.app/start/prerequisites/),
+FFmpeg/FFprobe e le dipendenze npm:
 
 ```sh
 npm ci
 npm run desktop:dev
 ```
 
-Apri **Tracking sul video**, seleziona il video per visualizzarlo e scegli l'intervallo. Premi **Analizza con Rust** e seleziona nuovamente lo stesso video nel dialogo nativo. Il modello è una risorsa del pacchetto. Il progresso si aggiorna per fotogramma; Annulla prende effetto dopo l'operazione corrente (la compilazione del modello o una singola inferenza non è interrompibile a metà). Risultati e correzioni si salvano con dialogo nativo. Il salvataggio può sostituire un file se confermato nel dialogo del sistema.
+Aprire Tracking, selezionare il video e l’intervallo, poi **Analizza con Rust**.
+Il dialogo nativo richiede lo stesso video. Per un modello separato selezionare
+**Scegli modello ONNX esterno con manifest.json**: il manifest deve essere nella
+cartella del modello. Senza questa opzione si usa il modello generico incluso.
+Il progresso è per fotogramma; Annulla agisce dopo l’operazione corrente.
+Il salvataggio desktop usa il dialogo nativo e può sostituire un file se confermato.
 
-`npm run desktop:build` crea i pacchetti. Qui il motore CLI è stato compilato e provato; la shell Tauri **non è stata compilata** perché nell'ambiente mancano GLib/WebKitGTK. Verificare in CI la shell, la gestione dei dialoghi e i codec della WebView. Non sono inclusi installer già costruiti o firmati.
+`cargo test --locked --manifest-path src-tauri/Cargo.toml` ha compilato la shell
+Linux ed eseguito il test diagnostico. Avvio della WebView, dialoghi, codec,
+installer (`npm run desktop:build`) e build Windows/macOS restano da verificare.
+Non sono inclusi installer firmati. La CI è configurata, non eseguita da questa sessione.
 
-## Calibrazione e formazioni
+## Modelli e addestramento remoto
 
-La pagina iniziale permette di segnare quattro angoli del campo, assegnare le sei titolari e il libero per set, salvare e riaprire un progetto JSON. In Tracking puoi importare quel progetto per vedere una stima del punto a terra alla base dei riquadri. È una proiezione planare, non la posizione 3D: un riquadro non equivale a un piede osservato e l'altezza della palla non si ricava così. Camera in movimento, zoom e distorsione richiedono ulteriore calibrazione.
+Il modello storico YOLOv8n COCO è incluso per compatibilità; i nuovi modelli
+viaggiano come artifact separati: ONNX + manifest versionato con provenienza,
+licenza, SHA-256, dimensioni statiche e mapping delle classi. L’inferenza verifica
+il checksum e registra versione e hash del sorgente del motore, modello e parametri.
+Le analisi storiche prive di tali metadati restano identificate come legacy.
 
-Le formazioni sono metadati manuali: non vincolano ancora il tracker e non vengono associate automaticamente alle tracce. Il libero non diventa una settima atleta. Mancano gestione degli ingressi, sostituzioni e libero già in campo.
+L’adattatore Rust accetta input RGB float32 NCHW `[1,3,H,W]`, H/W multipli di 32
+fino a 1920, e YOLO detect `[1,4+C,N]`, 1–80 classi, senza NMS incorporata.
+Letterbox centrato con padding 114, NMS per classe a IoU 0.45; mapping in persona
+(classe normalizzata 0) e opzionalmente sports ball (32). Il modello incluso resta
+480×640, 80 classi. Cambiarne soltanto il manifest non ne cambia la risoluzione.
+Modelli pose, segmentazione, end-to-end o contratti diversi non sono supportati.
 
-## Modello e limiti
+[Training remoto, checkpoint ed esportazione ONNX](training/README.md) descrive
+l’ambiente Python separato, con versioni e checksum fissati. La configurazione,
+la separazione dei dati e gli helper sono testati; immagine Docker, training GPU,
+ripresa ed export di nuovi pesi non sono ancora eseguiti. Nessuna GPU remota è
+presunta disponibile, nessuna risorsa a pagamento è avviata e nessun video viene
+caricato automaticamente. Prima completare riferimenti e confronto con modelli
+generici/risoluzioni diverse; un nuovo addestramento non è stato deciso.
 
-`models/manifest.json` registra hash SHA-256, sorgente, licenza e contratto del modello incluso: YOLOv8n COCO esportato da unileon-robotics, AGPL-3.0. Non è una rete addestrata da RallyLab. Input RGB float32 NCHW 1×3×480×640, output 1×84×N. L'adattatore rifiuta output incompatibili: modelli pose, segmentazione, NMS incorporata o altre dimensioni richiedono codice diverso. Il ridimensionamento mantiene le proporzioni con padding centrato 114; si applica NMS per classe. Sono mantenute le classi persona e sports ball. La seconda non è un rilevatore di pallavolo validato.
+## Verifiche e limiti
 
-Le tracce usano sovrapposizione IoU e una breve memoria, senza riconoscimento dell'aspetto: le identità possono cambiare dopo incroci e occlusioni. Non vengono create dodici persone per forza né inventati numeri o azioni. Nessuna interpolazione dei riquadri a tempi lontani dai campioni. I modelli devono provenire da fonti fidate; questa versione carica il modello incluso, non scarica reti durante l'analisi.
+```sh
+npm test
+npm run build
+npm run check:pages
+npm run dataset:check -- web/examples/reference/dataset.json
+cargo test --locked --manifest-path engine/Cargo.toml
+cargo test --locked --manifest-path src-tauri/Cargo.toml
+python3 -m unittest discover -s training -p 'test_*.py'
+```
 
-Il controllo audio rileva solo la presenza della traccia, non analizza suoni o contatti. L'esportazione DVW resta nella demo di revisione separata, non converte automaticamente questi riquadri in tocchi. La demo 3D precedente è ancora manuale e non rappresenta l'output del nuovo motore.
+I test coprono geometria, progetti, correzioni, dati originali, identità, perdite,
+metriche, separazione train/validation/evaluation ed esportazioni evidenze/DVW.
+Un test DOM simula apertura, annotazione, tracking, aggiunta, export e reimport;
+non sostituisce un controllo visivo nel browser. Il server di test HTTP richiede
+il permesso di aprire una porta locale negli ambienti con sandbox restrittivo.
 
-## Riproducibilità e GitHub
+È stato verificato anche l’accordo numerico di tract con ONNX Runtime sul modello
+incluso, su un tensore deterministico (atol=rtol=0.001). Non prova l’accuratezza né
+la parità PyTorch di un nuovo export. Il comando Rust `--bin verify-model` serve
+per la futura verifica dei tensori di riferimento esportati.
 
-Sono inclusi package-lock.json, engine/Cargo.lock, src-tauri/Cargo.lock e rust-toolchain.toml. Le build usano `--locked`. Il modello è incluso e testato contro il suo hash, con provenienza nel manifest. Il video completo non è incluso: la clip di verifica copre solo due secondi.
+Mancano tracking affidabile dopo incroci/occlusioni lunghe, riconoscimento di
+maglie/azioni, palla specifica per volley, analisi audio e ricostruzione 3D automatica.
+La calibrazione fornisce solo una stima planare al fondo del riquadro; non è un
+piede osservato o una coordinata 3D. Le formazioni non vincolano il tracker.
+L’audio è controllato solo per la presenza della traccia, non per confermare tocchi.
+DVW appartiene alla demo di revisione delle evidenze: non converte riquadri in azioni.
+Il vecchio codice Python e la demo 3D sono conservati come componenti storici,
+non sono dipendenze del nuovo motore.
 
-Carica la directory in un tuo repository, includendo models/yolov8n.onnx e web/examples. Le eccezioni .gitignore consentono di aggiungerli. Actions → Web and desktop prepara web e installer; il job engine-smoke ripete un'inferenza sulla clip inclusa. Nessuna pubblicazione automatica; gli installer sono artifact non firmati. Il workflow non è stato eseguito qui. Immagini CI, Actions e FFmpeg possono variare: non si garantiscono build identiche byte per byte.
-
-## Controlli
-
-`npm test` verifica progetti, correzioni, dati originali, esportazioni delle evidenze e DVW; `cargo test --locked --manifest-path engine/Cargo.toml` verifica NMS, identità provvisorie, geometria di letterbox, contratti del modello e intervalli. La prova reale non costituisce una misura dell'accuratezza. La vista web è stata controllata nel browser, inclusi caricamento della clip, scorrimento e correzione ID.
-
-Licenza del codice AGPL-3.0-or-later; modello incluso AGPL-3.0, Three.js MIT. Serializer/parser DVW da napo/openvolleyscout; consulta README-DVW.md e le licenze vendorizzate.
+Codice AGPL-3.0-or-later; modello incluso AGPL-3.0, Three.js MIT. Serializer/parser
+DVW da napo/openvolleyscout: [README-DVW.md](README-DVW.md) e licenze vendorizzate.

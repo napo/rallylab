@@ -1,75 +1,174 @@
-### Obiettivo del progetto
+# RallyLab · handoff locale · 20 dicembre 2026
 
-Applicazione autonoma e riproducibile che, partendo da un video di pallavolo, permetta di analizzare le azioni, correggere le incertezze ed esportare i dati, fino a generare un replay 3D collegato alle osservazioni.
+## Obiettivo e vincoli concordati
 
-Scelte concordate:
+App autonoma e riproducibile, utilizzabile e sviluppabile senza questa chat.
+Desktop Tauri + Rust, inferenza ONNX in Rust CPU, interfaccia web condivisa per
+preparazione, revisione e correzione; Three.js soltanto per il replay separato.
+L’app distribuita non richiede Python o addestramento locale.
 
-- Tauri e Rust per il desktop; interfaccia condivisa con il web.
-- Inferenza in Rust con modelli ONNX, senza dipendenza operativa da Python.
-- Three.js per la visualizzazione 3D.
-- Build e verifiche ripetibili tramite GitHub Actions.
-- Esportazione CSV, JSON e DataVolley `.dvw`, prendendo come riferimento `https://github.com/napo/openvolleyscout`.
+Training separato in Python, su eventuale GPU remota già disponibile, con codice,
+configurazione, dati e modelli allineati tramite commit, snapshot e checksum.
+GitHub conserva codice, configurazioni, test e workflow. Nuovi modelli distribuiti
+separatamente con versione, provenienza, licenza, checksum e contratto tensoriale.
+Ogni nuova analisi registra versione/hash sorgente del motore, modello e parametri.
 
-Il browser può inizialmente preparare e rivedere le sessioni; non dare per disponibile l’inferenza nel browser.
+Non acquistare servizi cloud, non avviare risorse a pagamento e non trasferire
+video fuori dal computer senza autorizzazione esplicita per dati e destinazione.
+Non presumere disponibile una GPU remota. È stato autorizzato preparare la demo
+web pubblicabile su https://napo.github.io/rallylab/ con i contenuti demo inclusi.
+L’ultima richiesta chiede anche di mostrare le modifiche locali pronte da pubblicare.
 
-### Stato e limiti conosciuti
+Priorità: rilevare e mantenere le dodici identità, con correzione umana e perdite
+esplicite. Non creare dodici rilevamenti artificiali. Non iniziare nuove funzioni
+3D prima di completare e validare questo percorso.
 
-Nella precedente sessione remota è stato eseguito il motore Rust sul video originale `compresso.mp4`, intervallo 132–134 secondi, a 3 fps. Ha prodotto sei fotogrammi con rispettivamente **9, 10, 10, 7, 5 e 6 rilevamenti di persona**.
+## Stato effettivamente controllato
 
-Questi conteggi **non corrispondono alle atlete presenti**: in campo sono sei per squadra. Il modello generico perde atlete e può includere arbitri o pubblico. Non è stata misurata l’accuratezza mediante annotazioni indipendenti.
+Repository locale `main`, origin `git@github.com:napo/rallylab.git`. All’avvio erano
+presenti un HANDOFF non tracciato, `.openai/` e cache Python: non rimossi. Sono
+state apportate modifiche nel working tree; non assumere un commit/push/deploy
+eseguito senza verificarlo con Git e GitHub Actions.
 
-La versione remota usava:
+Struttura presente: `engine/` Rust tract-onnx 0.23.12, `src-tauri/` Tauri 2,
+`web/` statico, `models/` modello generico incluso, test Node, vecchio package
+Python 0.3.0 e replay manuale. Package desktop/engine rimangono 0.5.0; l’hash del
+sorgente Rust distingue questo incremento locale. Non è presente rust-toolchain.toml:
+README e CI sono corretti; CI seleziona esplicitamente Rust 1.98.1.
 
-- modello generico YOLOv8n COCO ONNX, non addestrato da noi;
-- inferenza CPU tramite `tract-onnx`;
-- decodifica tramite FFmpeg esterno;
-- associazione provvisoria delle identità tramite IoU;
-- interfaccia per correggere riquadri e ID, assegnare squadra e maglia ed escludere tracce;
-- esportazione delle correzioni conservando rilevazioni originali e storico.
+Ambiente osservato: Node 24.19.0, npm 11.16.0, Rust/Cargo 1.98.1, FFmpeg 8.1.2,
+GLib 2.90.0, WebKitGTK 2.52.6. Contrariamente alla vecchia sessione remota, le
+librerie grafiche Linux locali sono presenti e la shell Tauri ha compilato.
 
-Verifica che questi componenti siano effettivamente presenti nella copia locale. La compilazione della shell Tauri non era stata completata nell’ambiente remoto per mancanza delle librerie grafiche.
+## Implementazione aggiunta e verifiche già eseguite
 
-Il vecchio replay 3D rappresenta **8,5 secondi ricostruiti manualmente**. Non è l’output del nuovo motore. Non collegarlo ai nuovi video come se fosse stato generato automaticamente.
+- `web/athletes.mjs`: registro di dodici identità distinto dalle tracce correnti;
+  formazione iniziale, libero già in campo, riferimenti manuali con visibilità;
+  associazioni umane e proposte conservative IoU, posizione sconosciuta dopo perdita;
+  calibrazione opzionale per respingere salti incompatibili col campo.
+- `web/athletes-ui.mjs` e Tracking: campione parziale, campo 4–3–2 / 5–6–1 per lato,
+  modifica dei riferimenti separati dai rilevamenti, aggiunta persone mancate,
+  associazioni/correzioni e salvataggio nel JSON esistente con raw_frames e storico.
+- Metriche su riferimenti completi: mancate, falsi positivi, precisione/richiamo e
+  cambi dell’ID traccia abbinato all’atleta. Abbinamento IoU≥0.5 a cardinalità
+  massima. Non è COCO AP, IDF1 o MOTA. Nessun riferimento completo → metriche null.
+- `scripts/dataset.mjs`: verifica hash e separazione per registrazione/sessione;
+  export YOLO della classe atleta solo da train/validation completamente annotati.
+  Gli esempi evaluation non entrano nel training export, salvo metadati/hash.
+- CLI `evaluate`, `benchmark`, `reference:prepare`, `dataset:check/export`.
+  Benchmark conserva risultati effettivi sulla clip e offset esplicito rispetto
+  ai riferimenti, senza rinominarli come analisi dell’originale.
+- Rust: caricamento del contratto da manifest.json adiacente all’ONNX, checksum,
+  dimensioni statiche e mapping 1–80 classi, provenienza delle nuove analisi;
+  binario `verify-model` per confrontare tensori di riferimento nel vero tract.
+- Desktop: opzione modello ONNX esterno; richiede manifest nella stessa cartella.
+- Diagnostica browser obsoleta corretta: il browser non esegue inferenza nativa,
+  ma il motore Rust è realmente implementato e usabile via CLI/desktop.
 
-Il file originale analizzato non conteneva una traccia audio. Per altri video, verificare la presenza dell’audio; un suono isolato non conferma un contatto.
+Sono passati: test Node esistenti e nuovi per identità/metriche/dataset; test DOM
+apertura campione→associazione→tracking→visibilità→aggiunta→export/reimport;
+7 test Rust del motore; compilazione Tauri Linux e 1 test diagnostico nativo;
+3 test Python della configurazione e degli helper remoti. La build web statica è
+riuscita. Il controllo HTTP sotto /rallylab/ ha verificato le tre viste e le risorse.
+Ripetere i comandi finali dopo le ultime modifiche e aggiornare questo elenco se
+emergono errori: non confondere compilazione con prova visiva.
 
-### Prossimo obiettivo prioritario
+Inferenza locale realmente eseguita sulla clip inclusa 960×540, 0–2 s, 3 fps:
+**9,9,9,7,5,7** rilevamenti persona. Risultato storico sul video originale1280×720,
+132–134 s: **9,10,10,7,5,6**. Input diversi (clip ridimensionata/ricodificata), non
+una prova di miglioramento o una misura dell’accuratezza. Originale non incluso.
 
-Realizzare un percorso verificabile per **inizializzare e mantenere le dodici identità delle atlete**, con correzione umana e segnalazione delle perdite.
+Confronto numerico reale del modello incluso: tract Rust contro ONNX Runtime
+1.26.0, input deterministico [1,3,480,640], output [1,84,6300], tolleranza
+atol=rtol=0.001 superata; massimo errore assoluto circa 0.00125122 (la soglia
+include il termine relativo). Non è accuratezza, né parità di un nuovo export
+PyTorch. Script opzionale `scripts/check-bundled-parity.py`, seguito dal comando
+Rust stampato, ricrea la prova senza cambiare il modello distribuito.
 
-Procedi in questo ordine:
+## Campione e dati: limite importante
 
-1. Controlla struttura, versioni, dipendenze e test. Correggi documentazione e diagnostica obsolete, incluso il riferimento a `rust-toolchain.toml` se assente. Non eliminare componenti utili senza verificarne l’uso.
-2. Prepara alcuni fotogrammi di riferimento del breve scambio e consenti di annotare manualmente tutte le atlete visibili, distinguendo quelle nascoste o fuori immagine.
-3. Confronta i rilevamenti con queste annotazioni: atlete mancate, falsi positivi e scambi di identità. Il semplice conteggio dei riquadri non misura l’accuratezza.
-4. Introduci un’inizializzazione assistita: l’utente seleziona le sei atlete per lato e associa le identità alla formazione. Deve poter aggiungere una persona mancata dal rilevatore.
-5. Usa calibrazione del campo, continuità temporale e formazione per assistere il tracking. Le posizioni di rotazione non sono coordinate fisse durante il gioco.
-6. Mantieni separati identità dell’atleta e rilevamento corrente. Se un’atleta scompare, conserva l’identità ma marca la posizione come sconosciuta o stimata, con provenienza esplicita.
-7. Salva e riapri inizializzazione, associazioni e correzioni, senza perdere i dati originali.
+`web/examples/reference/`: PNG esatti ai tempi originali 132,133,133.666667,
+`sample.json`, `dataset.json`, README. Solo **una atleta** ha tre riquadri manuali
+in bozza. `near-1` è temporaneo, non una rotazione o maglia riconosciuta; le altre
+undici sono **non revisionate**, non supposte nascoste. Zero riferimenti completi.
+Non pubblicare precisione/richiamo o classifiche dei modelli su questa bozza.
 
-Non creare dodici riquadri artificiali per ottenere il conteggio atteso. Valuta modello, risoluzione e tracker sulla base degli errori osservati.
+Tutta la registrazione è evaluation. Non sono inclusi train/validation reali.
+`capture_session` deve riunire anche clip ricodificate o quasi uguali della stessa
+ripresa; gli hash da soli non rilevano quasi duplicati rinominati. La revisione
+umana deve garantire questo raggruppamento e la coerenza delle identità.
 
-### Formazioni e libero
+## Training remoto: preparato, non eseguito
 
-All’inizio di ogni set, mostra un campo dall’alto per assegnare le maglie alle sei posizioni. Visto dalla propria linea di fondo verso la rete: prima linea **4–3–2**, seconda linea **5–6–1**.
+`training/`: Dockerfile, requirements diretti e lock transitivo con checksum per
+Python3.11 Linuxx86_64, config, trainer, exporter ONNX, helper e test standardlib.
+Il lock è stato risolto, non è stata installata qui l’intera toolchain di training.
+Il container base/apt non è bloccato a digest: conservare l’immagine costruita e
+registrarne l’ID per ripetere l’ambiente. `.dockerignore` esclude video e altri
+contenuti dal contesto della build dell’immagine.
 
-Distingui:
+Il trainer verifica dataset/checkpoint, registra commit/config/snapshot/ambiente,
+richiede CUDA e conserva best.pt/last.pt/metriche. L’export crea ONNX/manifest/fixture,
+controlla ONNX e parità PyTorch/ONNX, poi richiede verifica Rust e valutazione video.
+Il nuovo workflow training-checks esegue solo controlli standardlib, senza GPU.
 
-- sei posizioni nell’ordine di rotazione;
-- identità delle titolari;
-- atlete effettivamente presenti in campo.
+**Non verificati:** build dell’immagine, training GPU, ripresa, esportazione di
+un nuovo checkpoint, sua parità in Rust, utilità di un modello addestrato per volley.
+Nessuna GPU remota disponibile/confermata, nessun training o upload avviato.
+I nuovi script completi esistono ma non costituiscono una pipeline GPU validata.
+I riferimenti API Ultralytics sono in training/README.md; conservare le versioni
+fissate, non sostituirle implicitamente con quelle delle pagine documentali correnti.
 
-Il libero sostituisce una delle sei atlete: non è una settima persona. Gestisci esplicitamente anche il caso in cui sia già in campo all’inizializzazione. In seguito, proponi ingressi e uscite rilevati e chiedi conferma quando ambigui. Le sostituzioni ordinarie e gli scambi del libero devono essere eventi distinti.
+## GitHub Pages
 
-### Scouting ed esportazioni successive
+Nuovo `.github/workflows/pages.yml`: push main e workflow_dispatch, Node24,
+`npm ci`, `npm test`, `npm run build`, `npm run check:pages`, configure-pages@v5,
+upload-pages-artifact@v4 `path: dist`, deploy-pages@v4 nel job separato con
+`needs: build` ed environment github-pages. Permessi contents:read/pages:write/
+id-token:write. Non dipende da desktop o dal workflow build.yml.
 
-Non assegnare maglie illeggibili né trasformare gesti o suoni in tocchi confermati. Per ciascun evento conserva timestamp, squadra, atleta se nota, azione, esito, evidenza e stato di conferma.
+GitHub API ha confermato `build_type: workflow` e l’URL
+https://napo.github.io/rallylab/ . Il workflow è pronto localmente; verificare
+commit, push ed esito del run prima di dichiarare la nuova versione online.
 
-Le esportazioni DVW devono usare solo informazioni supportate e revisionate, lasciando sconosciuti i campi ignoti. Non inventare battute precedenti se il filmato inizia a scambio avviato.
+`scripts/check-pages.mjs` monta web/dist sotto /rallylab/ con HTTP reale e verifica
+pagine, import JavaScript, fetch JSON, immagini e sette MP4 con Range 206.
+`scripts/serve.mjs` supporta WEB_ROOT e BASE_PATH e serve i video in streaming.
+`index.html`, `tracking.html`, `replay.html` rimangono accessibili con URL relativi.
 
-### Criterio di completamento del prossimo incremento
+## Ancora da verificare o implementare
 
-L’utente deve poter aprire uno scambio, inizializzare le dodici identità, avviare il tracking, vedere dove fallisce, correggerlo e riaprire la sessione salvata. Riporta separatamente ciò che è stato verificato in esecuzione e ciò che è soltanto presente nel codice.
+- Controllo nel browser reale di UI, decodifica/video e WebGL; il controllo CUA
+  non era disponibile. Il test DOM e i test HTTP non sostituiscono questo controllo.
+- Avvio desktop e dialoghi nativi (anche modello esterno), installer e codec WebView;
+  build Windows/macOS e run dei workflow GitHub non eseguiti localmente.
+- Annotazione completa e revisione indipendente dei riferimenti; soltanto dopo,
+  confronto attuale/alternative/risoluzioni e misurazione degli errori.
+- Tracking robusto: niente appearance/re-identification, recupero di occlusioni
+  lunghe o vincolo tattico della formazione. Le posizioni di rotazione sono ordine,
+  non coordinate fisse. Le proposte automatiche restano da confermare.
+- Sostituzioni ordinarie e scambi successivi del libero come eventi distinti.
+- Nessun riconoscimento verificato di maglie, azioni, palla specifica o contatti audio;
+  l’audio viene controllato solo come presenza della traccia.
+- Nessuna ricostruzione 3D automatica. Replay precedente: 8,5 secondi manuali.
+  DVW rimane legato alle evidenze revisionate, non ai riquadri del rilevatore.
 
-Non iniziare nuove funzioni 3D prima di avere questo percorso funzionante.
+## Prossimo obiettivo concreto
 
+1. Completare il controllo della pubblicazione Pages e la prova visuale delle tre viste.
+2. Aprire il campione, correggere l’associazione provvisoria di near-1 alla formazione
+   e annotare tutte le dodici identità nei tre riferimenti, senza inventare visibilità.
+3. Far revisionare i riferimenti indipendentemente; esportare il JSON e usarne una
+   copia nel proprio manifest evaluation. Misurare il modello incluso con benchmark.
+4. Procurare separatamente checkpoint generici fidati per confrontare YOLOv8n alle
+   risoluzioni 640²/960² e YOLOv8s a parità di protocollo. Confronto **non eseguito**;
+   non decidere un training in assenza dei risultati.
+5. Se gli errori lo giustificano, preparare registrazioni train/validation distinte
+   e soltanto su GPU autorizzata eseguire il percorso training/README.md.
+
+Criterio dell’incremento originale: aprire scambio, inizializzare le identità,
+proporre tracking, mostrare perdite, correggere, salvare e riaprire. Il percorso è
+coperto nel modello dati e nei test DOM, ma resta da validare visivamente e su
+annotazioni complete. Non presentarlo come tracking affidabile delle dodici atlete.
+
+Comandi e procedura autonoma: README.md, docs/EVALUATION.md, training/README.md.

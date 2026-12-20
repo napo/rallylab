@@ -53,18 +53,23 @@ Il deploy dipende soltanto dal job web dello stesso workflow. Le build desktop
 del workflow `build.yml` non lo bloccano.
 
 Il repository deve avere **Settings → Pages → Source: GitHub Actions**; questa
-impostazione è stata verificata sul repository remoto. Il nuovo workflow è pronto
-localmente: finché non viene incluso in un commit su `main` e completato da Actions,
-non considerare verificata la pubblicazione di queste modifiche.
+impostazione è stata verificata sul repository remoto. Il workflow del commit `24f18da` ha completato con successo entrambi i job
+[build e deploy](https://github.com/napo/rallylab/actions/runs/50555287291).
+La demo è pubblicata: verificati via HTTP tutti i 39 file online, con hash
+corrispondenti alla build locale per testi/JSON/immagini e richieste Range riuscite
+per i sette video. Riproduzione nel browser e WebGL restano da verificare visivamente.
 
 ```sh
 npm run build
 npm run check:pages
 ```
 
+La verifica locale è passata con 32 test e 35 risorse (16 moduli, 7 video, 3 JSON).
 Il controllo serve davvero `dist` sotto `/rallylab/` e verifica pagine, collegamenti,
 grafo degli import JavaScript, esempi JSON, immagini e sette video con richieste
 HTTP Range. Non prova WebGL, codec e riproduzione nel browser reale.
+La [checklist browser](docs/BROWSER-VALIDATION.md) raccoglie la prova manuale ancora
+da completare e gli ultimi controlli locali rieseguiti.
 Per una prova manuale con lo stesso prefisso:
 
 ```sh
@@ -118,7 +123,8 @@ Il salvataggio desktop usa il dialogo nativo e può sostituire un file se confer
 `cargo test --locked --manifest-path src-tauri/Cargo.toml` ha compilato la shell
 Linux ed eseguito il test diagnostico. Avvio della WebView, dialoghi, codec,
 installer (`npm run desktop:build`) e build Windows/macOS restano da verificare.
-Non sono inclusi installer firmati. La CI è configurata, non eseguita da questa sessione.
+Non sono inclusi installer firmati. L’esito remoto delle build desktop non è stato
+verificato; il deploy Pages è invece riuscito indipendentemente da esse.
 
 ## Modelli e addestramento remoto
 

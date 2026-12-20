@@ -20,14 +20,17 @@ test('tracking page opens sample, annotates, binds, tracks and exports/reimports
  const nativeFetch=prior.fetch;globalThis.fetch=async url=>typeof url==='string'&&url.startsWith('examples/')?new Response(await readFile(new URL('../web/'+url,import.meta.url))):nativeFetch(url);
  try{
   await import('../web/tracking-ui.mjs?handler-integration');const $=id=>elements.get(id);
-  await $('openSample').onclick();assert.match($('status').textContent,/Bozza parziale/);assert.equal($('athleteStates').children.length,12);assert.equal($('roster').children.length,2);
-  $('evaluate').onclick();assert.equal(JSON.parse($('metrics').textContent).reviewed_frames,0);
-  $('rows').children[0].onclick();$('bindAthlete').onclick();assert.match($('status').textContent,/Associazione confermata/);
+  assert.equal($('run').disabled,true);assert.match($('analysisMode').textContent,/versione web/);assert.equal($('add').disabled,true);assert.equal($('export').disabled,true);
+  await $('openSample').onclick();assert.match($('status').textContent,/Bozza parziale/);assert.equal($('add').disabled,false);assert.equal($('export').disabled,false);assert.equal($('previous').disabled,true);assert.equal($('bindAthlete').disabled,true);assert.equal($('athleteStates').children.length,12);assert.equal($('roster').children.length,2);
+  $('video').currentTime=2;$('video').ontimeupdate();assert.equal($('add').disabled,true);assert.equal($('next').disabled,false);assert.equal($('timeline').disabled,false);$('next').onclick();assert.equal($('video').currentTime,0);
+  $('evaluate').onclick();assert.equal(JSON.parse($('metrics').textContent).reviewed_frames,0);assert.match($('metricsSummary').textContent,/Non ci sono ancora immagini controllate/);
+  $('rows').children[0].onclick();assert.equal($('bindAthlete').disabled,false);$('bindAthlete').onclick();assert.match($('status').textContent,/Collegamento confermato/);
   $('trackAthletes').onclick();$('next').onclick();assert.match($('frameInfo').textContent,/2\/6/);
   $('visibility').value='occluded';$('saveVisibility').onclick();
   $('add').onclick();$('overlay').onpointerdown({clientX:200,clientY:200,pointerId:1});$('overlay').onpointerup({clientX:250,clientY:350});
   $('export').onclick();assert.ok(exported?.startsWith('blob:'));const saved=await (await nativeFetch(exported)).json();assert.equal(saved.athletes.players.length,12);assert.equal(saved.athletes.references.find(r=>r.frame===1).labels.find(l=>l.athlete_id==='near-1').visibility,'occluded');assert.equal(saved.frames[1].detections.length,saved.raw_frames[1].detections.length+1);
   $('import').files=[{text:async()=>JSON.stringify(saved)}];await $('import').onchange();assert.match($('status').textContent,/Risultati caricati/);assert.equal($('video').currentTime,0);
   $('next').onclick();$('export').onclick();const reopened=await (await nativeFetch(exported)).json();assert.deepEqual(reopened.athletes,saved.athletes);assert.deepEqual(reopened.raw_frames,saved.raw_frames);
+  globalThis.window.__TAURI__={};await import('../web/tracking-ui.mjs?desktop-guidance');assert.equal($('run').disabled,false);assert.match($('analysisMode').textContent,/app desktop/);assert.equal($('run').textContent,'Analizza lo scambio');
  }finally{Object.assign(globalThis,prior);}
 });

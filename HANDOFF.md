@@ -26,9 +26,10 @@ esplicite. Non creare dodici rilevamenti artificiali. Non iniziare nuove funzion
 ## Stato effettivamente controllato
 
 Repository locale `main`, origin `git@github.com:napo/rallylab.git`. All’avvio erano
-presenti un HANDOFF non tracciato, `.openai/` e cache Python: non rimossi. Sono
-state apportate modifiche nel working tree; non assumere un commit/push/deploy
-eseguito senza verificarlo con Git e GitHub Actions.
+presenti un HANDOFF non tracciato, `.openai/` e cache Python: non rimossi. Durante il lavoro sono comparsi i commit `e0aee10` e `24f18da` su main,
+comprendenti implementazione e workflow Pages. Il deploy Pages di `24f18da` è stato
+verificato riuscito tramite GitHub API. README/HANDOFF hanno ulteriori aggiornamenti
+locali: controllare Git prima di committare per non includere cambiamenti altrui.
 
 Struttura presente: `engine/` Rust tract-onnx 0.23.12, `src-tauri/` Tauri 2,
 `web/` statico, `models/` modello generico incluso, test Node, vecchio package
@@ -65,13 +66,15 @@ librerie grafiche Linux locali sono presenti e la shell Tauri ha compilato.
 - Diagnostica browser obsoleta corretta: il browser non esegue inferenza nativa,
   ma il motore Rust è realmente implementato e usabile via CLI/desktop.
 
-Sono passati: test Node esistenti e nuovi per identità/metriche/dataset; test DOM
+Sono passati: 32 test Node, inclusi quelli esistenti e i nuovi per identità/metriche/dataset/Pages; test DOM
 apertura campione→associazione→tracking→visibilità→aggiunta→export/reimport;
 7 test Rust del motore; compilazione Tauri Linux e 1 test diagnostico nativo;
 3 test Python della configurazione e degli helper remoti. La build web statica è
 riuscita. Il controllo HTTP sotto /rallylab/ ha verificato le tre viste e le risorse.
-Ripetere i comandi finali dopo le ultime modifiche e aggiornare questo elenco se
-emergono errori: non confondere compilazione con prova visiva.
+L’ultima sequenza `npm ci`, `npm test`, `npm run build`, `npm run check:pages`
+è passata. Verificati 35 URL sotto prefisso, 16 moduli, 7 MP4 e 3 JSON.
+FFprobe legge tutti i sette MP4 come H.264 960×540. Non confondere questi
+controlli con riproduzione effettiva nella WebView/browser.
 
 Inferenza locale realmente eseguita sulla clip inclusa 960×540, 0–2 s, 3 fps:
 **9,9,9,7,5,7** rilevamenti persona. Risultato storico sul video originale1280×720,
@@ -128,8 +131,13 @@ upload-pages-artifact@v4 `path: dist`, deploy-pages@v4 nel job separato con
 id-token:write. Non dipende da desktop o dal workflow build.yml.
 
 GitHub API ha confermato `build_type: workflow` e l’URL
-https://napo.github.io/rallylab/ . Il workflow è pronto localmente; verificare
-commit, push ed esito del run prima di dichiarare la nuova versione online.
+https://napo.github.io/rallylab/ . Il workflow di `24f18da1914d35021afa00ea7971ebf813ebfa1d` è terminato con
+**build success / deploy success**: https://github.com/napo/rallylab/actions/runs/50555287291 .
+Il primo run di e0aee10 era fallito per un falso positivo nel controllo degli import;
+il controllo è stato corretto e l’intera pipeline successiva è passata.
+Controllo HTTP del sito pubblico completato: 39 file accessibili, hash di
+testi/JSON/immagini uguali alla build locale, sette video con Range 206 e
+dimensione dichiarata corrispondente. Non è una verifica visuale di playback/WebGL.
 
 `scripts/check-pages.mjs` monta web/dist sotto /rallylab/ con HTTP reale e verifica
 pagine, import JavaScript, fetch JSON, immagini e sette MP4 con Range 206.
@@ -141,7 +149,8 @@ pagine, import JavaScript, fetch JSON, immagini e sette MP4 con Range 206.
 - Controllo nel browser reale di UI, decodifica/video e WebGL; il controllo CUA
   non era disponibile. Il test DOM e i test HTTP non sostituiscono questo controllo.
 - Avvio desktop e dialoghi nativi (anche modello esterno), installer e codec WebView;
-  build Windows/macOS e run dei workflow GitHub non eseguiti localmente.
+  build Windows/macOS ed esito remoto del workflow desktop non verificati.
+  Il workflow Pages remoto è invece verificato riuscito.
 - Annotazione completa e revisione indipendente dei riferimenti; soltanto dopo,
   confronto attuale/alternative/risoluzioni e misurazione degli errori.
 - Tracking robusto: niente appearance/re-identification, recupero di occlusioni
@@ -155,7 +164,15 @@ pagine, import JavaScript, fetch JSON, immagini e sette MP4 con Range 206.
 
 ## Prossimo obiettivo concreto
 
-1. Completare il controllo della pubblicazione Pages e la prova visuale delle tre viste.
+Tentativo successivo del 20 dicembre: accesso CUA al browser non disponibile
+(`The browser access host is unavailable`, inventario browser vuoto). Prova visiva
+ancora bloccata. Rieseguiti con successo 32 test Node, build web, check Pages
+(35 risorse/16 moduli/7 video/3 JSON) e verifica dataset (3 riferimenti, 0 completi).
+Il test HTTP ha richiesto il permesso di aprire una porta locale dopo EPERM nella
+sandbox. Procedura manuale ed esiti separati in `docs/BROWSER-VALIDATION.md`.
+
+1. Completare la prova visuale nel browser delle tre viste Pages; build e deploy
+   automatici sono verificati riusciti.
 2. Aprire il campione, correggere l’associazione provvisoria di near-1 alla formazione
    e annotare tutte le dodici identità nei tre riferimenti, senza inventare visibilità.
 3. Far revisionare i riferimenti indipendentemente; esportare il JSON e usarne una

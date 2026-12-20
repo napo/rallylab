@@ -1,7 +1,7 @@
 # Campione, identità e valutazione
 
 Il percorso locale parte da `npm ci`, `npm run dev`, poi
-http://127.0.0.1:1420/tracking.html → **Apri campione annotato parziale**.
+http://127.0.0.1:1420/tracking.html → **Prova con il video di esempio**.
 Non richiede questa chat, Python o una GPU.
 
 ## Stato dei dati
@@ -52,7 +52,8 @@ del libero. Gli slot di rotazione non sono coordinate fisse.
 
 ## Protocollo delle metriche
 
-Il pulsante Valuta usa **raw_frames**, preservati separatamente dalle correzioni.
+Il pulsante **Mostra gli errori del riconoscimento**, nell’approfondimento del
+passaggio 3, usa **raw_frames**, preservati separatamente dalle correzioni.
 Solo riferimenti dichiarati completi contano. Si abbinano persone e atlete visibili
 con IoU ≥0.5, assegnazione bipartita a cardinalità massima, visitando prima gli
 archi con IoU maggiore. Non è il protocollo COCO AP. Si riportano:

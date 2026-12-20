@@ -162,6 +162,21 @@ pagine, import JavaScript, fetch JSON, immagini e sette MP4 con Range 206.
 - Nessuna ricostruzione 3D automatica. Replay precedente: 8,5 secondi manuali.
   DVW rimane legato alle evidenze revisionate, non ai riquadri del rilevatore.
 
+## Interfaccia guidata — incremento successivo del 20 dicembre
+
+Su richiesta dell’utente, preparazione e revisione sono state organizzate in
+quattro passaggi con linguaggio generalista: “Prepara il video” e “Rivedi le
+atlete”. Esempio come ingresso principale, istruzioni contestuali, operazioni
+facoltative e dettagli tecnici in sezioni espandibili. Modalità web/desktop
+esplicita: analisi disattivata nel browser, revisione abilitata quando ci sono dati.
+Etichette delle atlete e visibilità tradotte, riepilogo delle metriche leggibile;
+JSON tecnico e dati interoperabili conservati. La selezione dei quattro angoli e
+il disegno dei riquadri riportano al video. Nessuna nuova inferenza o annotazione.
+Il test DOM è stato aggiornato per coprire disponibilità dei comandi e messaggi,
+modalità web/desktop e ritorno alle immagini analizzate dopo la riproduzione,
+oltre al percorso di correzione/export/reimport. Checklist e README usano i nuovi
+nomi. Accesso browser ritentato, ancora indisponibile: prova visiva non eseguita.
+
 ## Prossimo obiettivo concreto
 
 Tentativo successivo del 20 dicembre: accesso CUA al browser non disponibile

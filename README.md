@@ -22,8 +22,14 @@ Aprire http://127.0.0.1:1420/ . Le tre viste rimangono separate:
 - `tracking.html`: risultati reali già calcolati, campione annotabile e correzioni;
 - `replay.html`: demo 3D ricostruita manualmente per 8,5 secondi, indipendente dal motore.
 
-In Tracking, **Apri esempio calcolato: 02:12–02:14** carica clip e sei risultati
-storici già inclusi, senza inferenza. **Apri campione annotato parziale** aggiunge
+La preparazione e la revisione seguono quattro passaggi con istruzioni contestuali.
+Le schermate si chiamano **Prepara il video** e **Rivedi le atlete**. Il pulsante
+per l’analisi è disponibile nell’app desktop; nel browser si parte dall’esempio
+o dai risultati salvati. Formazioni, valutazione e opzioni tecniche sono raccolte
+in sezioni facoltative. Le modifiche richiedono un salvataggio esplicito.
+
+In **Rivedi le atlete**, sotto “Un altro esempio disponibile”, **Apri solo i risultati automatici: 02:12–02:14** carica clip e sei risultati
+storici già inclusi, senza inferenza. **Prova con il video di esempio** aggiunge
 tre riferimenti con una bozza manuale per una sola atleta: le altre undici identità
 sono da revisionare. Non sono disponibili riferimenti completi o misure globali
 di accuratezza. [Procedura di annotazione e valutazione](docs/EVALUATION.md).
@@ -113,9 +119,10 @@ npm ci
 npm run desktop:dev
 ```
 
-Aprire Tracking, selezionare il video e l’intervallo, poi **Analizza con Rust**.
-Il dialogo nativo richiede lo stesso video. Per un modello separato selezionare
-**Scegli modello ONNX esterno con manifest.json**: il manifest deve essere nella
+Aprire **Rivedi le atlete → Voglio usare un mio video o riprendere un lavoro**,
+selezionare il video e l’intervallo, poi **Analizza lo scambio**.
+Il dialogo nativo richiede lo stesso video. Per un modello separato, nelle opzioni avanzate selezionare
+**Usa un modello di riconoscimento diverso (ONNX con manifest.json)**: il manifest deve essere nella
 cartella del modello. Senza questa opzione si usa il modello generico incluso.
 Il progresso è per fotogramma; Annulla agisce dopo l’operazione corrente.
 Il salvataggio desktop usa il dialogo nativo e può sostituire un file se confermato.

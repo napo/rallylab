@@ -36,6 +36,11 @@ validati. Non confermare riferimenti completi durante questa prova.
 Annotare browser/versione, sistema, dimensioni della finestra, esito di ciascun
 controllo ed eventuali errori della console. Tutte le caselle sotto sono da eseguire.
 
+La nuova interfaccia presenta quattro passaggi e distingue automaticamente web e
+desktop. Nel browser il pulsante di analisi è disattivato con una spiegazione;
+i comandi di revisione si attivano dopo aver aperto i risultati. La checklist usa
+le nuove etichette; la prova visiva resta da completare.
+
 ## Progetto — index.html
 
 - [ ] Aprire la clip locale: primo fotogramma visibile, play/pausa e ricerca
@@ -47,16 +52,21 @@ controllo ed eventuali errori della console. Tutte le caselle sotto sono da eseg
   prova nella formazione. Esportare il progetto JSON, ricaricare la pagina,
   importarlo e selezionare di nuovo la stessa clip: intervallo, formazione e
   calibrazione devono essere conservati.
-- [ ] “Controlla strumenti desktop” mostra la diagnostica browser e le indicazioni
+- [ ] Nella sezione “Informazioni sull’app e assistenza tecnica”,
+  “Verifica gli strumenti di analisi” mostra la diagnostica browser e le indicazioni
   per usare il motore nativo.
 
 ## Tracking — tracking.html
 
-- [ ] “Apri esempio calcolato: 02:12–02:14” mostra clip, tabella e riquadri.
+- [ ] Sotto “Un altro esempio disponibile”,
+  “Apri solo i risultati automatici: 02:12–02:14” mostra clip, tabella e riquadri.
   Controllare play/pausa e avanzamento sui sei campioni; i tempi dell'analisi
   partono da 132 s, quelli della clip da 0 s.
-- [ ] “Apri campione annotato parziale” mostra dodici identità e la bozza per
-  una sola atleta. “Valuta rilevamenti originali sui riferimenti completi” deve
+- [ ] Prima di aprire dati, i comandi di revisione e salvataggio sono disattivati;
+  il messaggio “Il prossimo passo” spiega come iniziare.
+- [ ] “Prova con il video di esempio” mostra dodici identità e la bozza per
+  una sola atleta. Nell’approfondimento del passaggio 3,
+  “Mostra gli errori del riconoscimento” deve
   riportare zero riferimenti revisionati e accuratezza non disponibile.
 - [ ] Selezionare una riga di rilevamento e un'atleta; associare e controllare
   che la tabella delle identità riporti l'associazione confermata.
@@ -66,7 +76,8 @@ controllo ed eventuali errori della console. Tutte le caselle sotto sono da eseg
   il rettangolo corrisponda al trascinamento, anche dopo aver ridimensionato la
   finestra. Attivare/disattivare proposte, riferimenti ed etichette.
 - [ ] Esportare risultati e correzioni. Ricaricare la pagina, riaprire prima il
-  campione incluso, poi importare il JSON: associazioni, correzioni e tempi
+  campione incluso, poi importare il JSON dal passaggio 1, sotto
+  “Voglio usare un mio video o riprendere un lavoro”: associazioni, correzioni e tempi
   devono corrispondere. Il test DOM verifica separatamente la conservazione di
   `raw_frames` e identità.
 - [ ] Provare con finestra stretta: pulsanti utilizzabili, tabelle scorribili,

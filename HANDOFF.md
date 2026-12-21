@@ -1,5 +1,38 @@
 # RallyLab · handoff · 21 dicembre 2026
 
+## Patch ChatGPT CPU-EXPERIMENT-01 — verifica locale sul branch
+
+Istruzioni lette da `/tmp/1/ISTRUZIONI.md`; contributo in
+`/tmp/1/rallylab-cpu-experiment-01.patch`, preparato sulla base `956c8dd`.
+Applicato sul branch `review/cpu-experiment-01`, creato da `main` a `fcbe423`;
+working tree inizialmente pulito. Il controllo della patch originale segnala
+sovrapposizioni soltanto in HANDOFF e nel test dataset: preservata la correzione
+Windows già pubblicata, adattata questa sezione e applicati gli altri quattro
+file dopo `git apply --check` riuscito con esclusione dei due file sovrapposti.
+
+Il benchmark CLI può conservare inferenze e ricalcolare le metriche dai riferimenti
+attuali. Cache non integrata nella UI web/Tauri. Nessun peso, annotazione o sorgente
+Rust modificato. Protocollo e limiti: `docs/CPU-EXPERIMENT-01.md`.
+
+Verifiche della patch: 34 test Node e 3 test Python training passati; build web,
+check Pages (35 risorse, 16 moduli, 7 video, 3 JSON) e controllo dataset passati.
+Due benchmark reali sul modello e sulla clip inclusi, con cache inizialmente nuova
+e output distinti: miss poi hit, codice 2 in entrambi i casi, nessun errore tecnico.
+I riferimenti restano 3 / 0 completi: precisione e richiamo null, nessuna classifica.
+Controllata una sola chiamata Cargo complessiva tramite wrapper che inoltra al
+vero `/usr/bin/cargo`; la seconda richiesta non avvia Cargo né la rete del modello.
+Confrontati i `raw_frames` tramite `initializeReview`: 6 fotogrammi identici,
+conteggi persone **9,9,9,7,5,7**. Il JSON Rust della prima richiesta contiene
+`frames`; la hit salva anche i campi di revisione inizializzati: confrontare i
+fotogrammi normalizzati, non l'identità byte per byte dei due file JSON.
+Tempi richieste: circa 5,491 s / 0,159 s; inferenza conservata circa 5,271 s,
+inclusi avvio Cargo e caricamento. Non sono una misura di prestazioni release.
+
+Artefatti locali esclusi da Git: `/tmp/rallylab-cpu-01-276bf9ja/`, con `run-1/`,
+`run-2/`, `cache/`, log chiamate Cargo e `verification.json`. Nessun training,
+risorsa cloud o trasferimento di video avviato. Restano aperti riferimenti completi,
+confronti di modelli e misura release; non sono oggetto di questa verifica.
+
 ## Correzione del test Windows — 21 dicembre 2026
 
 Verificati su GitHub i workflow del commit `956c8dd`: Pages, controlli training,

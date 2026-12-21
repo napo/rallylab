@@ -1,4 +1,48 @@
-# RallyLab · handoff locale · 20 dicembre 2026
+# RallyLab · handoff · 21 dicembre 2026
+
+## Stato corrente e pubblicazione — 21 dicembre 2026
+
+Verifica iniziale: working tree pulito, nessuna modifica locale non pubblicata e
+nessun commit in anticipo o in ritardo rispetto a `origin/main`, dopo `git fetch
+origin`. HEAD e origin/main coincidevano con
+`ca215ea66267cf119a4f641855ca699568cdf85f`
+(interfaccia guidata e documentazione già pubblicate).
+Questo aggiornamento dell'handoff è l'unica modifica della sessione da pubblicare
+su `main`; il suo hash sarà quello del commit che contiene questa sezione.
+
+Cache e artefatti locali (`node_modules/`, `dist/`, target Rust, cache Python e
+`src-tauri/gen/`) restano ignorati ed esclusi dal commit. Non vengono aggiunte
+credenziali, configurazioni locali o video personali. I sette MP4 già tracciati
+sono esclusivamente i segmenti demo e la clip di esempio documentati; nessun
+nuovo video viene pubblicato.
+
+Controlli rieseguiti con esito positivo:
+
+- `npm test`: 32 test passati, compreso il percorso DOM di revisione/export/reimport.
+- `npm run build`: build statica riuscita.
+- `npm run check:pages`: 35 risorse, 16 moduli, 7 video e 3 JSON sotto `/rallylab/`,
+  con risposte Range 206 per i video; non verifica playback o WebGL.
+- `npm run dataset:check -- web/examples/reference/dataset.json`: hash validi,
+  3 riferimenti evaluation, 0 completi, nessun dato train/validation.
+- `cargo test --locked --offline --manifest-path engine/Cargo.toml`: 7 test passati.
+- `cargo test --locked --offline --manifest-path src-tauri/Cargo.toml`: 1 test passato.
+- `python3 -m unittest discover -s training -p 'test_*.py'`: 3 test passati.
+
+Il primo test HTTP nella sandbox ha restituito `listen EPERM`; suite Node e
+controllo Pages sono poi passati con autorizzazione alla porta HTTP locale.
+Le restrizioni della sandbox hanno richiesto anche l'autorizzazione al fetch Git.
+
+Problemi e limiti ancora aperti: prova visiva delle tre viste, playback/WebGL e
+dialoghi desktop non verificati in questa sessione; riferimenti incompleti e
+accuratezza del tracking non validata; pipeline GPU e nuovi modelli non validati.
+Deploy e workflow remoti del nuovo commit non sono attestati dai controlli locali.
+Le sezioni successive conservano dettagli e risultati storici del 20 dicembre.
+
+**Vincolo per la prossima sessione:** nessun nuovo sviluppo sul motore, sul
+modello o sui dati in questa sessione. Non sono stati avviati training, benchmark,
+nuove inferenze o annotazioni. Il prossimo esperimento viene preparato nella
+sessione ChatGPT; la sequenza tecnica storica in fondo non è un'autorizzazione
+a eseguirlo autonomamente.
 
 ## Obiettivo e vincoli concordati
 
@@ -17,13 +61,14 @@ Non acquistare servizi cloud, non avviare risorse a pagamento e non trasferire
 video fuori dal computer senza autorizzazione esplicita per dati e destinazione.
 Non presumere disponibile una GPU remota. È stato autorizzato preparare la demo
 web pubblicabile su https://napo.github.io/rallylab/ con i contenuti demo inclusi.
-L’ultima richiesta chiede anche di mostrare le modifiche locali pronte da pubblicare.
+L’ultima richiesta autorizza verifica, aggiornamento dell'handoff, commit e push
+delle sole modifiche del progetto, escludendo credenziali, cache e video personali.
 
 Priorità: rilevare e mantenere le dodici identità, con correzione umana e perdite
 esplicite. Non creare dodici rilevamenti artificiali. Non iniziare nuove funzioni
 3D prima di completare e validare questo percorso.
 
-## Stato effettivamente controllato
+## Stato storico controllato il 20 dicembre
 
 Repository locale `main`, origin `git@github.com:napo/rallylab.git`. All’avvio erano
 presenti un HANDOFF non tracciato, `.openai/` e cache Python: non rimossi. Durante il lavoro sono comparsi i commit `e0aee10` e `24f18da` su main,
@@ -177,7 +222,7 @@ modalità web/desktop e ritorno alle immagini analizzate dopo la riproduzione,
 oltre al percorso di correzione/export/reimport. Checklist e README usano i nuovi
 nomi. Accesso browser ritentato, ancora indisponibile: prova visiva non eseguita.
 
-## Prossimo obiettivo concreto
+## Sequenza tecnica storica proposta il 20 dicembre — da rivalutare in ChatGPT
 
 Tentativo successivo del 20 dicembre: accesso CUA al browser non disponibile
 (`The browser access host is unavailable`, inventario browser vuoto). Prova visiva

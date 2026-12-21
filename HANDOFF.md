@@ -1,5 +1,24 @@
 # RallyLab · handoff · 21 dicembre 2026
 
+## Correzione del test Windows — 21 dicembre 2026
+
+Verificati su GitHub i workflow del commit `956c8dd`: Pages, controlli training,
+web, desktop Linux e smoke test del motore riusciti. Il job Windows fallisce in
+`npm test` con 31 test passati e 1 fallito, prima di compilare Rust o l'installer:
+https://github.com/napo/rallylab/actions/runs/50760332691/job/156637902616 .
+Lo stesso passaggio falliva sul precedente commit `ca215ea`.
+
+Causa: `tests/dataset.test.mjs` usava `URL.pathname` come percorso locale,
+producendo su Windows `D:\D:\a\...\dataset.json` e l'errore `ENOENT`.
+Il test usa ora `fileURLToPath()` di Node per ottenere il percorso nativo.
+La correzione riguarda solo il test; motore, modello e dati restano invariati.
+
+Verifiche locali della correzione: 32 test Node passati, build web riuscita,
+controllo Pages riuscito (35 risorse, 16 moduli, 7 video, 3 JSON) e verifica
+dataset riuscita (3 riferimenti evaluation, 0 completi). Il push della correzione
+attiva nuovamente la matrice desktop: l'esito Windows completo richiede il
+nuovo job remoto, non è dimostrato dai test Linux locali.
+
 ## Stato corrente e pubblicazione — 21 dicembre 2026
 
 Verifica iniziale: working tree pulito, nessuna modifica locale non pubblicata e

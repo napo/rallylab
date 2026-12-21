@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdtemp,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {inspectDataset,exportTraining} from '../scripts/dataset.mjs';
 import {initializeReview} from '../web/tracking.mjs';
 import {ensureAthletes,annotate,completeReference} from '../web/athletes.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
-test('bundled evaluation sample hashes are correct and cannot be exported as training data',async()=>{const p=new URL('../web/examples/reference/dataset.json',import.meta.url).pathname,d=await inspectDataset(p);assert.equal(d.records.length,3);assert.equal(d.records.filter(r=>r.complete).length,0);await assert.rejects(exportTraining(p,path.join(tmpdir(),'must-not-create-rallylab')),/distinct train and validation/);});
+test('bundled evaluation sample hashes are correct and cannot be exported as training data',async()=>{const p=fileURLToPath(new URL('../web/examples/reference/dataset.json',import.meta.url)),d=await inspectDataset(p);assert.equal(d.records.length,3);assert.equal(d.records.filter(r=>r.complete).length,0);await assert.rejects(exportTraining(p,path.join(tmpdir(),'must-not-create-rallylab')),/distinct train and validation/);});
 test('dataset guards against cross-split source leakage and exports only reviewed training groups',async()=>{
  const dir=await mkdtemp(path.join(tmpdir(),'rallylab-dataset-')),groups=[];
  for(const [j,split] of ['train','validation','evaluation'].entries()){

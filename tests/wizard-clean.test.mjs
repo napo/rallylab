@@ -93,3 +93,25 @@ test('desktop video: original first, FFmpeg stills on demand, no whole copy',asy
  assert.match(conf,/frame-cache/);
  assert.doesNotMatch(conf,/video-cache/);
 });
+
+test('court proposal loads chosen still first and never finishes on black',async()=>{
+ const ui=await read('tracking-workflow-ui.mjs');
+ assert.match(ui,/async function ensureChosenStill\(frame\)/);
+ assert.match(ui,/await ensureChosenStill\(f\);\s+if\(courtCancelRequested\)/);
+ assert.match(ui,/carico lo still reale con FFmpeg prima della proposta campo/);
+ assert.match(ui,/fotogrammi reali insufficienti per il fondo mediano/);
+ assert.match(ui,/Nessuna proposta campo su fotogramma nero/);
+ assert.match(ui,/Fotogramma scelto non caricato/);
+ assert.match(ui,/if\(sourceLooksBlack\(\)\)disabled=true/);
+});
+
+test('desktop frame suggestions use FFmpeg stills with detailed failure',async()=>{
+ const ui=await read('tracking-workflow-ui.mjs');
+ assert.match(ui,/loadNativeScanImages/);
+ assert.match(ui,/window\.__TAURI__&&\(nativeFrame\|\|pendingNative\)/);
+ assert.match(ui,/one bad timestamp must/);
+ assert.match(ui,/still FFmpeg insufficienti/);
+ assert.match(ui,/Ricerca fotogrammi ottimali non riuscita/);
+ assert.match(ui,/miniature leggibili su/);
+ assert.match(ui,/frameScanFor=null;const detail=/);
+});

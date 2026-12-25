@@ -14,7 +14,7 @@ export async function workflowDOM(storage=new Map()){
   focus(){}
   setPointerCapture(){}
   getBoundingClientRect(){return {left:0,top:0,width:960,height:540};}
-  getContext(){return new Proxy({drawImage:(...args)=>this.drawCalls.push(args),measureText:text=>({width:String(text).length*7})},{get:(target,key)=>target[key]??((...args)=>this.paintCalls.push({method:key,args}))});}
+  getContext(){return new Proxy({drawImage:(...args)=>this.drawCalls.push(args),measureText:text=>({width:String(text).length*7}),getImageData:(x,y,width=this.width,height=this.height)=>({width,height,data:Uint8ClampedArray.from({length:width*height*4},(_,i)=>[70,140,200,255][i%4])})},{get:(target,key)=>target[key]??((...args)=>this.paintCalls.push({method:key,args}))});}
   click(){if(this.tagName==='a')exported=this.href;else if(!this.disabled)return this.onclick?.();}
  }
  const html=await readFile(new URL('../../web/tracking.html',import.meta.url),'utf8');for(const m of html.matchAll(/<([\w]+)[^>]*\bid="([^"]+)"[^>]*>/g)){const el=new Element(m[1],m[2]);for(const prop of ['width','height']){const value=m[0].match(new RegExp(prop+'="(\\d+)"'));if(value)el[prop]=Number(value[1]);}elements.set(m[2],el);}

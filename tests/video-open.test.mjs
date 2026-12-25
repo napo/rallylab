@@ -36,7 +36,22 @@ test('unknown file still gets an honest message', () => {
   assert.equal(fileExtension('senza-estensione'), '');
 });
 
-import {verifiedDecodeFailure, createProxyAttemptTracker} from '../web/video-open.mjs';
+import {verifiedDecodeFailure, createProxyAttemptTracker, isBlankImageData} from '../web/video-open.mjs';
+
+test('uniform black image is blank, real court-like image is not', () => {
+  const black = {data: new Uint8ClampedArray(160 * 90 * 4)};
+  const court = {data: new Uint8ClampedArray(160 * 90 * 4)};
+  for (let i = 0; i < court.data.length; i += 4) {
+    const p = i / 4;
+    court.data[i] = p % 160 < 80 ? 70 : 180;
+    court.data[i + 1] = p % 160 < 80 ? 140 : 190;
+    court.data[i + 2] = 200;
+    court.data[i + 3] = 255;
+  }
+  assert.equal(isBlankImageData(black), true);
+  assert.equal(isBlankImageData(court), false);
+  assert.equal(isBlankImageData(null), true);
+});
 
 test('playable original: zero conversions; single black frame is not proof', () => {
   const tracker = createProxyAttemptTracker();

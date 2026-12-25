@@ -61,6 +61,24 @@ export function describeVideoError({ file, errorCode, canPlay = '', desktop = fa
 // transiently paint black. Conversion is justified only by a verified
 // MediaError decode/format failure, or by black samples at several
 // distinct times.
+// A decoded-looking surface can still be uniformly black (WebKitGTK
+// does this for some valid H.264 files). Court detection must never run
+// on such an image or report a finished proposal over it.
+export function isBlankImageData(image) {
+  const data = image?.data;
+  if (!data?.length) return true;
+  let sum = 0, sumSq = 0, count = 0;
+  const step = Math.max(4, Math.floor(data.length / 4096 / 4) * 4);
+  for (let i = 0; i + 2 < data.length; i += step) {
+    const y = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+    sum += y; sumSq += y * y; count++;
+  }
+  if (!count) return true;
+  const mean = sum / count;
+  const variance = Math.max(0, sumSq / count - mean * mean);
+  return mean < 12 && Math.sqrt(variance) < 8;
+}
+
 export function verifiedDecodeFailure({errorCode, blackSampleTimes = []} = {}) {
   if (errorCode === 3 || errorCode === 4) return true;
   const distinct = new Set(blackSampleTimes.filter(t => Number.isFinite(t)).map(t => Math.round(t * 10) / 10));

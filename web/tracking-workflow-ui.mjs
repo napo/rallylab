@@ -9,7 +9,7 @@ import {proposeCourt,netPosts,courtLines,netGeometry,detectNet,clipSegment,netDr
 import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments,ballProgress,ballResumePlan} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
 import {makeTimeReference} from './time-reference.mjs';
-import {describeVideoError,verifiedDecodeFailure,createProxyAttemptTracker} from './video-open.mjs';
+import {describeVideoError,verifiedDecodeFailure,createProxyAttemptTracker,isBlankImageData} from './video-open.mjs';
 import {createJobIsolation,createJobUiState} from './job-isolation.mjs';
 import {createJobFeedback,modelFeedback,jobFeedback,courtFeedback,createEtaTracker,MODEL_NAMES} from './job-feedback.mjs';
 import {frameSampleTimes,grayscaleFromImage,isBlankSample,rankFrameSuggestions,frameScanFeedback,formatFrameTime,FRAME_SCAN_SECONDS} from './frame-suggestions.mjs';
@@ -172,13 +172,63 @@ function videoLooksBlack(){
   return isBlankSample({t:0,...grayscaleFromImage(ctx.getImageData(0,0,c.width,c.height))});
  }catch{return false;}
 }
+function sourceLooksBlack(source=mediaSource()){
+ try{
+  const width=source?.naturalWidth||source?.videoWidth||mediaWidth(),height=source?.naturalHeight||source?.videoHeight||mediaHeight();
+  if(!source||!width||!height)return true;
+  const c=document.createElement('canvas');c.width=160;c.height=Math.max(54,Math.round(160*height/width));
+  const ctx=c.getContext('2d');ctx.drawImage(source,0,0,c.width,c.height);
+  return isBlankImageData(ctx.getImageData(0,0,c.width,c.height));
+ }catch{return true;}
+}
+async function ensureChosenStill(frame){
+ const target=Math.max(0,frame.t-media.offset);
+ if(nativeFrame){
+  if(!nativeFrame.image||nativeFrame.loading||Math.abs(nativeFrame.time-target)>.075)await loadNativeFrame(target);
+  if(!nativeFrame?.image||nativeFrame.loading||Math.abs(nativeFrame.time-target)>.075||sourceLooksBlack(nativeFrame.image))throw Error(`fotogramma scelto a ${target.toFixed(1)} s non caricato dall’anteprima FFmpeg`);
+  return true;
+ }
+ if(!nativeFrame&&Math.abs(video.currentTime-target)>.075)await seekOnce(target);
+ if(sourceLooksBlack(video)){
+  if(window.__TAURI__&&pendingNative&&enableNativeFrames('Il fotogramma scelto è nero nella WebView: carico lo still reale con FFmpeg prima della proposta campo.')){
+   await loadNativeFrame(target);
+   if(nativeFrame?.image&&!sourceLooksBlack(nativeFrame.image))return true;
+  }
+  throw Error(`fotogramma scelto a ${target.toFixed(1)} s nero o non caricato`);
+ }
+ return true;
+}
 async function extractNativeFrames(times,width){
  const frames=await window.__TAURI__.core.invoke('extract_video_frames',{times,width,videoName:file?.name||null,videoSize:file?.size||null});
  const last=frames.at(-1);
  if(last)frameCacheStatus={bytes:last.cache_bytes,files:last.cache_files,limit_bytes:last.cache_limit_bytes,legacy_proxy_bytes:frameCacheStatus?.legacy_proxy_bytes??0};
  renderFrameCache();return frames;
 }
-function loadImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Fotogramma non caricabile.'));img.src=src;});}
+function loadImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error(`still FFmpeg non caricabile (${String(src).split('/').at(-1)||'percorso sconosciuto'})`));img.src=src;});}
+async function loadNativeScanImages(times,onProgress=()=>{}){
+ const images=new Array(times.length).fill(null),errors=[];
+ // Chunked extraction with per-frame fallback: one bad timestamp must
+ // not kill all 61 proposals or hide the real FFmpeg error.
+ for(let start=0;start<times.length;start+=6){
+  const chunk=times.slice(start,start+6);
+  try{
+   const frames=await extractNativeFrames(chunk,320);
+   if(frames.length!==chunk.length)throw Error(`FFmpeg ha restituito ${frames.length} still su ${chunk.length} richiesti`);
+   await Promise.all(frames.map(async(frame,index)=>{images[start+index]=await loadImage(window.__TAURI__.core.convertFileSrc(frame.path));}));
+  }catch(chunkError){
+   for(let index=0;index<chunk.length;index++){
+    try{
+     const [frame]=await extractNativeFrames([chunk[index]],320);
+     if(!frame)throw Error('nessuno still restituito');
+     images[start+index]=await loadImage(window.__TAURI__.core.convertFileSrc(frame.path));
+    }catch(e){errors.push(`${chunk[index].toFixed(1)} s: ${e.message||e}`);}
+   }
+   if(!images.some(Boolean)&&start===0&&errors.length===chunk.length)throw Error(`still FFmpeg non disponibili: ${errors[0]}`);
+  }
+  onProgress(Math.min(times.length,start+chunk.length),times.length);
+ }
+ return {images,errors};
+}
 async function loadNativeFrame(time){
  if(!nativeFrame)return false;
  const token=++nativeLoadToken;nativeFrame.time=Math.max(0,Math.min(time,Math.max(0,nativeFrame.duration-.05)));nativeFrame.loading=true;
@@ -356,14 +406,18 @@ async function runFrameScan({force=false}={}){
   const thumb=document.createElement('canvas');thumb.width=320;thumb.height=Math.max(90,Math.round(320*mediaHeight()/Math.max(1,mediaWidth())));const thumbCtx=thumb.getContext('2d');
   // Native stills: batch-extract only the sampled thumbnails from the
   // original; the current preview frame does not move.
-  let nativeImages=null;
-  if(nativeFrame){
-   const frames=await extractNativeFrames(times,320);
-   nativeImages=await Promise.all(frames.map(f=>loadImage(window.__TAURI__.core.convertFileSrc(f.path))));
+  let nativeImages=null,nativeErrors=[];
+  if(window.__TAURI__&&(nativeFrame||pendingNative)){
+   // Desktop proposals always come from FFmpeg stills of the original,
+   // even when the direct WebView preview happens to be visible.
+   const loaded=await loadNativeScanImages(times,(done,total)=>feedbackBar.update(frameScanFeedback('sampling',done,total,scanSeconds)));
+   nativeImages=loaded.images;nativeErrors=loaded.errors;
+   if(nativeImages.filter(Boolean).length<3)throw Error(`still FFmpeg insufficienti (${nativeImages.filter(Boolean).length}/${times.length}): ${nativeErrors[0]||'nessun dettaglio da FFmpeg'}`);
   }
   for(let i=0;i<times.length;i++){
    if(frameScanCancel||token!==frameScanToken)throw Error('Cancelled');
    feedbackBar.update(frameScanFeedback('sampling',i,times.length,scanSeconds));
+   if(nativeImages&&!nativeImages[i])continue;
    if(!nativeImages)await seekOnce(times[i]);
    if(frameScanCancel||token!==frameScanToken)throw Error('Cancelled');
    ctx.drawImage(nativeImages?nativeImages[i]:mediaSource(),0,0,w,h);
@@ -382,7 +436,7 @@ async function runFrameScan({force=false}={}){
    feedbackBar.update(frameScanFeedback('sampling',i+1,times.length,scanSeconds));
    if(i%6===5)await new Promise(resolve=>setTimeout(resolve,0));
   }
-  if(samples.length<3)throw Error('Miniature non leggibili.');
+  if(samples.length<3)throw Error(`miniature leggibili insufficienti (${samples.length}/${times.length})${nativeErrors.length?`: ${nativeErrors[0]}`:''}`);
   feedbackBar.update(frameScanFeedback('ranking',times.length,times.length,scanSeconds));
   await new Promise(resolve=>setTimeout(resolve,0));
   frameSuggestions=rankFrameSuggestions(samples,{limit:5,minGapSeconds:Math.max(2,scanSeconds/30)});
@@ -390,13 +444,13 @@ async function runFrameScan({force=false}={}){
   if(!nativeFrame)await seekOnce(Math.min(restore,Math.max(0,mediaDuration()-.05)));
   renderFrameSuggestions();syncVideoNav();drawFrameOverlay();updateFooter();
   $('wfFrameStatus').textContent=`${frameSuggestions.length} fotogrammi proposti nei primi ${Math.round(scanSeconds)} secondi. Criteri: campo, nitidezza, occlusioni, rete/pali, luminosità. Scegli tu.`;
-  feedbackBar.finish({...frameScanFeedback('done',times.length,times.length,scanSeconds),detail:`${frameSuggestions.length} proposte cliccabili con miniature e tempi. La barra sotto il video resta libera.`});
+  feedbackBar.finish({...frameScanFeedback('done',times.length,times.length,scanSeconds),detail:`${frameSuggestions.length} proposte cliccabili con miniature e tempi${nativeImages?' da still FFmpeg dell’originale':''}${nativeErrors.length?`; ${nativeErrors.length} still saltati (${nativeErrors[0]})`:''}. La barra sotto il video resta libera.`});
   return true;
  }catch(e){
   if(!nativeFrame)await seekOnce(Math.min(restore,Math.max(0,(mediaDuration()||0)-.05))).catch(()=>{});
   if(e.message==='Cancelled'){feedbackBar.finish(frameScanFeedback('cancelled',samples.length,times.length,scanSeconds));$('wfFrameStatus').textContent='Ricerca annullata: scegli con la barra sotto il video.';}
   else if(e.message==='VideoNonDecodificato'){videoBroken=true;frameScanFor=null;feedbackBar.finish({...frameScanFeedback('error',samples.length,times.length,scanSeconds),stage:'Video non decodificato dalla WebView: nessuna proposta.',detail:'Passo ai fotogrammi FFmpeg su richiesta, senza copia intera e senza finestre a sorpresa. Proposte esistenti conservate.'});$('wfFrameStatus').textContent='Il video non viene decodificato: uso fotogrammi FFmpeg su richiesta, nessuna copia intera.';if(window.__TAURI__&&pendingNative)enableNativeFrames('Decodifica originale verificata non riuscita nella scansione: passo ai fotogrammi FFmpeg su richiesta, una sola conversione.');}
-  else{feedbackBar.finish(frameScanFeedback('error',samples.length,times.length,scanSeconds));$('wfFrameStatus').textContent='Ricerca automatica non riuscita: scegli con la barra sotto il video.';}
+  else{frameScanFor=null;const detail=`${e.message||e} · ${samples.length} miniature leggibili su ${times.length}. Puoi riprovare con “Cerca di nuovo” o scegliere con la barra.`;feedbackBar.finish({...frameScanFeedback('error',samples.length,times.length,scanSeconds),stage:'Ricerca fotogrammi ottimali non riuscita.',detail});$('wfFrameStatus').textContent='Ricerca fotogrammi ottimali non riuscita: '+detail;}
   renderFrameSuggestions();syncVideoNav();return false;
  }finally{frameScanRunning=false;$('wfRescanFrames').disabled=false;if(activeFeedbackJob==='frame-scan')activeFeedbackJob=null;}
 }
@@ -424,7 +478,7 @@ function updateFooter(){
  let disabled=!matched()||!decoded();
  if(p==='frame')disabled=disabled||mediaTime()<0||Number.isFinite(mediaDuration())&&mediaTime()>=mediaDuration();
  if(['calibrate','person','ball','identity','map','review'].includes(p))disabled=disabled||!ready();
- if(p==='calibrate')try{fieldOverlay(calibrationDraft(analysis));}catch{disabled=true;}
+ if(p==='calibrate'){try{fieldOverlay(calibrationDraft(analysis));}catch{disabled=true;}if(sourceLooksBlack())disabled=true;}
  $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'?'Proposta da correggere: resta una bozza fino alla tua conferma.':p==='map'?'Identità e posizione si salvano separatamente.':p==='person'?'Proposte da confermare una a una nelle identità.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
 }
 function render(){
@@ -575,6 +629,14 @@ function drawPhoto(){
  const c=previewWindow(w().camera);w().camera={zoom:c.zoom,cx:c.cx,cy:c.cy};photo.style.cursor=['person','review'].includes(phase())?'crosshair':c.zoom>1?'grab':'default';
  ctx.drawImage(mediaSource(),c.x*mediaWidth(),c.y*mediaHeight(),c.width*mediaWidth(),c.height*mediaHeight(),0,0,photo.width,photo.height);
  $('wfZoom').textContent=c.zoom.toFixed(c.zoom%1?1:0)+'×';$('wfZoomOut').disabled=c.zoom<=1;$('wfZoomIn').disabled=c.zoom>=6;
+ if(phase()==='calibrate'&&sourceLooksBlack()){
+  for(let i=0;i<4;i++)$('wfCorner'+i).hidden=true;
+  ctx.fillStyle='rgba(11,20,31,.92)';ctx.fillRect(0,0,photo.width,photo.height);
+  ctx.fillStyle='#ffd7d7';ctx.font='bold 20px system-ui';ctx.textAlign='center';
+  ctx.fillText('Fotogramma scelto non caricato',photo.width/2,photo.height/2-12);
+  ctx.font='16px system-ui';ctx.fillText('Nessuna proposta campo su nero: carico lo still reale o segnalo l’errore.',photo.width/2,photo.height/2+20);
+  ctx.textAlign='left';return;
+ }
  if(phase()==='calibrate'){
   const points=calibrationDraft(analysis);ctx.save();ctx.globalAlpha=($('wfLineOpacity')?.value??75)/100;ctx.lineWidth=3;
   const seg=(a,b)=>{const c=clipSegment(a,b);if(!c)return;ctx.beginPath();ctx.moveTo(...imagePixel(c[0]));ctx.lineTo(...imagePixel(c[1]));ctx.stroke();};
@@ -756,7 +818,11 @@ function seekOnce(time){
 // Median background over sampled frames removes the players, as agreed:
 // the court is surveyed on the empty floor, then corrected with zoom.
 async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false){
- if(!Number.isFinite(mediaDuration())||mediaDuration()<10)return captureFrameImage();
+ if(!Number.isFinite(mediaDuration())||mediaDuration()<10){
+  const image=captureFrameImage();
+  if(!image||isBlankImageData(image))throw Error('fotogramma scelto nero o non caricato');
+  return image;
+ }
  const w=320,h=Math.max(90,Math.round(320*mediaHeight()/mediaWidth()));
  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d');const frames=[];
@@ -773,12 +839,12 @@ async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false){
    if(!nativeImages)await seekOnce(mediaDuration()*(i+.5)/9);
    ctx.drawImage(nativeImages?nativeImages[i]:mediaSource(),0,0,w,h);
    const image=ctx.getImageData(0,0,w,h);
-   if(image?.data?.length>=w*h*4)frames.push(image.data);
+   if(image?.data?.length>=w*h*4&&!isBlankImageData(image))frames.push(image.data);
    onProgress(i+1,9);
   }
- }catch{/* fall through to single frame */}
+ }catch(e){if(e.message==='Cancelled')throw e;/* handled by blank-frame check below */}
  if(!nativeFrame)await seekOnce(restore);
- if(frames.length<5)return captureFrameImage();
+ if(frames.length<5)throw Error('fotogrammi reali insufficienti per il fondo mediano: anteprima nera o non caricata');
  onProgress(9,9);
  await new Promise(resolve=>setTimeout(resolve,0));
  if(shouldCancel())throw Error('Cancelled');
@@ -788,18 +854,25 @@ async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false){
   data[i+c]=values[Math.floor(values.length/2)];
  }
  for(let i=3;i<w*h*4;i+=4)data[i]=255;
- return {width:w,height:h,data};
+ const median={width:w,height:h,data};
+ if(isBlankImageData(median))throw Error('fondo mediano nero: fotogramma reale non caricato');
+ return median;
 }
 let courtProposalRunning=false,courtCancelRequested=false;
 async function runCourtProposal(){
  const f=currentFrame(analysis);if(!f||courtProposalRunning)return false;
  courtProposalRunning=true;courtCancelRequested=false;activeFeedbackJob='court';
  feedbackBar.start(courtFeedback('preparing'),async()=>{courtCancelRequested=true;});
- $('wfCourtProposal').textContent='Rilevo il campo dal fondo mediano del video…';
+ $('wfCourtProposal').textContent='Carico il fotogramma scelto, poi rilevo il campo dal fondo mediano…';
  try{
+  await ensureChosenStill(f);
+  if(courtCancelRequested)throw Error('Cancelled');
+  drawPhoto();
   const image=await captureMedianImage((done,total)=>feedbackBar.update(courtFeedback(done>=total?'median':'sampling',done,total)),()=>courtCancelRequested);
   if(courtCancelRequested)throw Error('Cancelled');
-  if(!image||phase()!=='calibrate'||currentFrame(analysis)?.t!==f.t)return false;
+  if(!image||isBlankImageData(image))throw Error('fotogramma scelto nero o non caricato');
+  if(phase()!=='calibrate'||currentFrame(analysis)?.t!==f.t)return false;
+  await ensureChosenStill(f);
   feedbackBar.update(courtFeedback('fitting'));
   await new Promise(resolve=>setTimeout(resolve,0));
   if(courtCancelRequested)throw Error('Cancelled');
@@ -821,14 +894,15 @@ async function runCourtProposal(){
   return true;
  }catch(e){
   if(e.message==='Cancelled'){feedbackBar.finish(courtFeedback('cancelled'));$('wfCourtProposal').textContent='Rilievo annullato. Puoi correggere la proposta con zoom o riprovare.';}
-  else{feedbackBar.finish(courtFeedback('error'));$('wfCourtProposal').textContent='Rilievo automatico non riuscito: '+e.message+' La proposta generica va corretta con zoom.';}
+  else{feedbackBar.finish({...courtFeedback('error'),detail:'Nessuna proposta campo su fotogramma nero. Controlla il video o riprova il rilievo.'});$('wfCourtProposal').textContent='Rilievo campo non avviato: '+e.message+'. Nessuna proposta su nero: torna al fotogramma o riprova.';drawPhoto();}
   return false;
  }
  finally{courtProposalRunning=false;if(activeFeedbackJob==='court')activeFeedbackJob=null;}
 }
 function maybeProposeCourt(){
- const f=currentFrame(analysis);if(!f||f.calibration||courtProposalFor===f.t||!ready())return;
- if(w().fieldDraft?.source==='user_corrected')return;
+ const f=currentFrame(analysis);if(!f||f.calibration||!ready())return;
+ if(courtProposalFor===f.t&&!sourceLooksBlack())return;
+ if(w().fieldDraft?.source==='user_corrected'&&!sourceLooksBlack())return;
  runCourtProposal();
 }
 $('wfCourtReset').onclick=()=>{courtProposalFor=null;runCourtProposal().then(ok=>{if(ok)message('Proposta rilevata ripristinata.');});};

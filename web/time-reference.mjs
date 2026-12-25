@@ -14,6 +14,11 @@ export function makeTimeReference(offset) {
       return Math.max(0, t);
     },
     projectTime(fileTime) { return fileTime + offset; },
+    resultReference(projectStart, projectEnd) {
+      return { clock: 'project', project_offset_seconds: offset,
+        project_start: projectStart, project_end: projectEnd,
+        file_start: this.fileTime(projectStart), file_end: this.fileTime(projectEnd) };
+    },
     // Arguments for Tauri in-app jobs: start/end stay in project time and
     // the offset travels explicitly; the engine converts for decoding and
     // remaps every result time back to project time.

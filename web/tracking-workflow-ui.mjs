@@ -24,6 +24,7 @@ let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel
 let videoBroken=false,proxyAttemptedFor=null,proxyRunning=false;
 let explicitPersonSelection=false;
 let ballAutoKey=null,ballAutoAttempted=null,ballCancelRequested=false,ballRetryTimer=null,browserAbort=null;
+let personAutoKey=null,personRetryTimer=null,personAutoToken=0;
 let lineupCandidate=null;
 let analysis=null,media=null,file=null,objectURL=null,storage=null,history=[],saveBlocked=false,drag=null,formKey=null,team='near',restorable=null,wheelTimer=null,mapDrag=null,suppressMapClick=false;
 try{storage=window.localStorage;}catch{}
@@ -248,7 +249,7 @@ $('wfExport').onclick=async()=>{
  const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='rallylab-tracking.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
-const instructions={video:'Apri un video dal computer oppure riprendi un lavoro.',frame:'Scegli una foto proposta oppure scorri con la barra sotto il video. Poi premi “Usa questo fotogramma”.',calibrate:'Non segnare gli angoli da zero: questa è la proposta rilevata. Trascina solo ciò che è fuori posto, con zoom, poi conferma.',person:'Genera le proposte RF-DETR, controllale ed escludi arbitri e panchina. Clicca una persona per selezionarla.',ball:'Genero automaticamente tutte le traiettorie del video: verde osservata, arancione stimata. Puoi annullare o continuare.',identity:'Indica squadra e maglia, oppure scegli “Non riconoscibile” o “Non è un giocatore”.',map:'La persona resta selezionata nella foto. Usa la mappa a destra per posizionare il suo pallino, poi conferma.',review:'Scorri i fotogrammi, controlla foto e mappa e correggi le associazioni. Poi esporta il lavoro.'};
+const instructions={video:'Apri un video dal computer oppure riprendi un lavoro.',frame:'Scegli una foto proposta oppure scorri con la barra sotto il video. Poi premi “Usa questo fotogramma”.',calibrate:'Non segnare gli angoli da zero: questa è la proposta rilevata. Trascina solo ciò che è fuori posto, con zoom, poi conferma.',person:'Genero automaticamente le proposte RF-DETR: controllale ed escludi arbitri e panchina. Clicca una persona per selezionarla.',ball:'Genero automaticamente tutte le traiettorie del video: verde osservata, arancione stimata. Puoi annullare o continuare.',identity:'Indica squadra e maglia, oppure scegli “Non riconoscibile” o “Non è un giocatore”.',map:'La persona resta selezionata nella foto. Usa la mappa a destra per posizionare il suo pallino, poi conferma.',review:'Scorri i fotogrammi, controlla foto e mappa e correggi le associazioni. Poi esporta il lavoro.'};
 function updateFooter(){
  const p=phase(),index=visibleStep(p);$('wfBack').hidden=index===0;$('wfUndo').disabled=!history.length;
  $('wfOtherFrame').hidden=!['person','ball','identity','map','review'].includes(p);$('wfOtherFrame').textContent=p==='review'?'Aggiungi fotogramma':'Altro fotogramma';$('wfNext').hidden=false;
@@ -301,6 +302,7 @@ function render(){
    const draft=positionDraft(analysis);$('wfMapPerson').textContent=identity?`${state.team_names[identity.team]} · #${identity.jersey}`:'Persona non riconoscibile';
    $('wfPositionStatus').textContent=draft&&(draft.world[0]<-3||draft.world[0]>12||draft.world[1]<-3||draft.world[1]>21)?'La proposta è fuori dalla pianta: correggila o scegli “Posizione sconosciuta”.':draft?.source==='foot_projection'?'Punto proposto dai piedi: controllalo e confermalo.':'Punto collegato alla foto: conferma quando corrisponde alla persona.';
   }
+  if(p==='person')maybeRunPerson();else {personAutoToken++;clearTimeout(personRetryTimer);}
   if(p==='ball')maybeRunBallAll();
   if(p==='review')renderReview();
   renderTracking();
@@ -793,8 +795,16 @@ async function runJob(command,args,apply,infoEl,kind,browserRun=null){
  finally{unlisten?.();browserAbort=null;cancels.forEach(b=>b.hidden=true);runButtons.forEach(b=>b.disabled=false);if(activeFeedbackJob===kind)activeFeedbackJob=null;}
 }
 for(const id of ['wfCancelJob','wfCancelJob2'])$(id).onclick=cancelNativeJob;
-$('wfRunPerson').onclick=()=>{
- const frame=currentFrame(analysis);if(!frame)return;
+function runPersonProposals({manual=false}={}){
+ const frame=currentFrame(analysis);if(!frame||!matched())return;
+ if(activeFeedbackJob){
+  $('wfPersonInfo').textContent='Non sto ancora calcolando le persone: aspetto che finisca l’elaborazione in corso, poi parto automaticamente.';
+  clearTimeout(personRetryTimer);personRetryTimer=setTimeout(()=>{if(phase()==='person')runPersonProposals({manual});},700);return;
+ }
+ const key=`${analysis.video_name}:${analysis.video_size}:${frame.t}:${media.offset}`;
+ if(!manual&&personAutoKey===key)return;
+ personAutoKey=key;
+ $('wfPersonInfo').textContent=manual?'Premuto: preparo le proposte RF-DETR…':'Genero automaticamente le proposte RF-DETR per questo fotogramma…';
  // frame.t is project time; offset travels explicitly, engine decodes at
  // file time frame.t-offset and remaps results back to project time.
  const ref=makeTimeReference(media.offset);
@@ -805,7 +815,21 @@ $('wfRunPerson').onclick=()=>{
    record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;
   $('wfPersonInfo').textContent=`Proposte RF-DETR generate nell’app: ${result.added} aggiunte, ${result.skipped} già presenti. Conferma ogni persona; arbitri e panchina vanno esclusi.`;
  },'wfPersonInfo','person',({onProgress,signal})=>runBrowserPerson({sourceVideo:video,projectTime:frame.t,offset:media.offset,onProgress:progress=>onProgress({job:'person',...progress}),signal}));
-};
+}
+function maybeRunPerson(){
+ if(phase()!=='person'||!analysis||!matched())return;
+ const frame=currentFrame(analysis);if(!frame)return;
+ if(frame.people?.length){
+  $('wfPersonInfo').textContent=frame.people.some(person=>person.source==='rfdetr_proposal')
+   ?'Proposte RF-DETR già pronte per questo fotogramma: confermale o escludi arbitri e panchina.'
+   :'Persone già presenti in questo fotogramma: selezionale, oppure rigenera le proposte RF-DETR.';return;
+ }
+ const key=`${analysis.video_name}:${analysis.video_size}:${frame.t}:${media.offset}`;
+ if(personAutoKey===key)return;
+ const token=++personAutoToken;
+ setTimeout(()=>{if(token===personAutoToken&&phase()==='person')runPersonProposals();},0);
+}
+$('wfRunPerson').onclick=()=>{personAutoKey=null;runPersonProposals({manual:true});};
 function ballComplete(start,end){
  const b=analysis?.ball;
  return !!b&&(b.complete||(Number(b.start)<=start+.1&&Number(b.end)>=end-.1));

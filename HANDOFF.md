@@ -1,3 +1,10 @@
+> **25 dicembre 2026 — RF web e Persona automatica:** corretto il
+> riferimento temporale mancante nei risultati browser RF-DETR e
+> VballNet, che a 120 s venivano scartati al 98%; regressioni offset
+> 0 e 132. Entrando in Persona senza persone nel fotogramma, RF-DETR
+> parte automaticamente con feedback esplicito; il pulsante resta per
+> rigenerare. Niente build/tag/release.
+>
 > **25 dicembre 2026 — modelli anche sul web locale:** napo ha chiesto
 > perché le traiettorie palla non girassero sul web se gira in locale.
 > Ora RF-DETR e VballNet girano anche nel browser con ONNX Runtime Web

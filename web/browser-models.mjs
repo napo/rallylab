@@ -209,7 +209,7 @@ export async function runBrowserBall({ sourceVideo, start, end, offset = 0, net 
     onProgress({ stage: 'filtering', frames: total, total, fraction: 0.95,
       detail: 'Filtro traiettoria e ponti balistici…' });
     const result = ballGridJson({
-      raw, start, fps, net,
+      raw, start, end, offset, fps, net,
       inferenceSeconds: (performance.now() - started) / 1000,
     });
     result.warnings.push('Frames sampled at 30 fps by browser seeking; grayscale luma conversion in canvas.');
@@ -244,6 +244,9 @@ export async function runBrowserPerson({ sourceVideo, projectTime, offset = 0,
       model_sha256: BROWSER_MODELS.person.sha256,
       runtime: 'onnxruntime-web-wasm-cpu',
       step_seconds: 1,
+      time_reference: { clock: 'project', project_offset_seconds: offset,
+        project_start: projectTime, project_end: projectTime,
+        file_start: projectTime - offset, file_end: projectTime - offset },
       frames: [{ t: projectTime, people }],
       warnings: ['Proposals only: confirm each person; referees and bench may be included.',
         'Browser-local ONNX Runtime Web WASM CPU inference; no server.'],

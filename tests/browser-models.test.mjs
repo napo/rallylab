@@ -5,6 +5,7 @@ import {
   BROWSER_MODELS, decodeBallOutput, filterBallTrajectory, bridgeBallSegments,
   ballGridJson, decodeBrowserPeople, ensureBrowserModel, sha256Hex,
 } from '../web/browser-ball.mjs';
+import { makeTimeReference } from '../web/time-reference.mjs';
 
 test('browser ball decode mirrors the GridV3 contract', () => {
   const cells = 36 * 64, data = new Float32Array(9 * 4 * cells);
@@ -83,4 +84,31 @@ test('web wizard no longer refuses ball or person generation', async () => {
   const worker = await readFile(new URL('../web/browser-models-worker.mjs', import.meta.url), 'utf8');
   assert.match(worker, /onnxruntime-web@\$\{ORT_VERSION\}/);
   assert.match(worker, /executionProviders: \['wasm'\]/);
+});
+
+
+test('browser person and ball results carry project time reference at offsets 0 and 132', async () => {
+  const models = await readFile(new URL('../web/browser-models.mjs', import.meta.url), 'utf8');
+  assert.match(models, /time_reference: \{ clock: 'project', project_offset_seconds: offset,/);
+  for (const [offset, project] of [[0, 120], [132, 252]]) {
+    const ref = makeTimeReference(offset);
+    const person = { schema: 'rallylab-person-proposals/1', step_seconds: 1,
+      time_reference: ref.resultReference(project, project),
+      frames: [{ t: project, people: [] }] };
+    assert.equal(ref.checkResult(person, project, project).frames[0].t, project);
+    assert.equal(person.time_reference.file_start, 120);
+    const raw = Array.from({ length: 30 }, () => ({ x: .5, y: .5, score: .1 }));
+    const ball = ballGridJson({ raw, start: project, end: project + 1, offset });
+    assert.equal(ref.checkResult(ball, project, project + 1).start, project);
+    assert.equal(ball.time_reference.file_start, 120);
+    assert.equal(ball.time_reference.file_end, 121);
+  }
+});
+
+test('Persona step starts RF-DETR automatically with explicit feedback', async () => {
+  const ui = await readFile(new URL('../web/tracking-workflow-ui.mjs', import.meta.url), 'utf8');
+  assert.match(ui, /if\(p==='person'\)maybeRunPerson\(\);/);
+  assert.match(ui, /Genero automaticamente le proposte RF-DETR per questo fotogramma/);
+  assert.match(ui, /Non sto ancora calcolando le persone/);
+  assert.match(ui, /personAutoKey===key/);
 });

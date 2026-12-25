@@ -47,7 +47,7 @@ Il percorso segue sette passi, uno alla volta:
    e pan, opacità righe 75%; **Ripristina proposta**
    ripete il rilievo. La proposta può essere imprecisa e resta una bozza
    finché non premi **Conferma campo**.
-4. **Persona.** Genera le proposte RF-DETR per il fotogramma, controllale ed
+4. **Persona.** Le proposte RF-DETR si generano automaticamente entrando nel passo; controllale ed
    escludi arbitri e panchina; clicca una persona per selezionarla.
 5. **Palla.** Entrando nel passo, l'app genera automaticamente
    tutte le traiettorie VballNet dell'intero video, in blocchi sequenziali

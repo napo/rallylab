@@ -161,7 +161,7 @@ export function bridgeBallSegments(points, fps = 30, net = null) {
   return bridged;
 }
 
-export function ballGridJson({ raw, start, fps = 30, net = null, inferenceSeconds = null }) {
+export function ballGridJson({ raw, start, end = null, offset = 0, fps = 30, net = null, inferenceSeconds = null }) {
   const filtered = filterBallTrajectory(raw, fps);
   const bridged = bridgeBallSegments(filtered, fps, net);
   const points = filtered.map((p, i) => p ? { t: start + i / fps, ...p } : null).filter(Boolean);
@@ -170,7 +170,10 @@ export function ballGridJson({ raw, start, fps = 30, net = null, inferenceSecond
     model_id: BROWSER_MODELS.ball.id,
     model_sha256: BROWSER_MODELS.ball.sha256,
     runtime: 'onnxruntime-web-wasm-cpu',
-    start, end: start + raw.length / fps, fps,
+    start, end: end ?? start + raw.length / fps, fps,
+    time_reference: { clock: 'project', project_offset_seconds: offset,
+      project_start: start, project_end: end ?? start + raw.length / fps,
+      file_start: start - offset, file_end: (end ?? start + raw.length / fps) - offset },
     inference_seconds: inferenceSeconds,
     detections: raw.map((p, i) => ({ t: start + i / fps, ...p })),
     filtered: points,

@@ -127,6 +127,38 @@ export function netPosts(points){
  const inv=inverse(homography(points));
  return [project(inv,[-.75,9]),project(inv,[9.75,9])];
 }
+// Clip a segment to the image frame: no line is ever prolonged outside
+// the photo or beyond its real endpoints.
+export function clipSegment(a,b){
+ let [x0,y0]=a,[x1,y1]=b;const dx=x1-x0,dy=y1-y0;
+ let t0=0,t1=1;
+ for(const [p,q] of [[-dx,x0],[dx,1-x0],[-dy,y0],[dy,1-y0]]){
+  if(Math.abs(p)<1e-12){if(q<0)return null;continue;}
+  const r=q/p;if(p<0)t0=Math.max(t0,r);else t1=Math.min(t1,r);
+  if(t0>t1)return null;
+ }
+ return [[x0+dx*t0,y0+dy*t0],[x0+dx*t1,y0+dy*t1]];
+}
+// Only real net segments: tape between its two ends, mesh bottom clipped
+// to the tape span (never prolonged past the posts), posts base->tape.
+export function netDrawSegments(net){
+ const tape=clipSegment(net.tops[0],net.tops[1]);
+ const span=(seg)=>{
+  const d=[net.tops[1][0]-net.tops[0][0],net.tops[1][1]-net.tops[0][1]];
+  const len2=d[0]*d[0]+d[1]*d[1]||1;
+  const at=t=>[seg[0][0]+(seg[1][0]-seg[0][0])*t,seg[0][1]+(seg[1][1]-seg[0][1])*t];
+  const proj=p=>((p[0]-net.tops[0][0])*d[0]+(p[1]-net.tops[0][1])*d[1])/len2;
+  let a=proj(seg[0]),b=proj(seg[1]);if(a>b)[a,b]=[b,a];
+  a=Math.max(0,a);b=Math.min(1,b);if(a>=b)return null;
+  // map tape-span parameters back onto the bottom segment proportionally
+  const pa=proj(seg[0]),pb=proj(seg[1]);
+  const t=a===pa?0:(a-pa)/((pb-pa)||1),u=b===pb?1:(b-pa)/((pb-pa)||1);
+  return clipSegment(at(Math.min(t,u)),at(Math.max(t,u)));
+ };
+ return {tape,bottom:span(net.meshBottom),
+  posts:net.bases.map((base,i)=>clipSegment(base,net.tops[i])),
+  antennae:net.antennaBases.map((base,i)=>clipSegment(base,net.antennaTops[i]))};
+}
 export function courtLines(points){
  const inv=inverse(homography(points));
  return [0,6,9,12,18].map(y=>({y,kind:y===9?'net':y===0||y===18?'end':'attack',

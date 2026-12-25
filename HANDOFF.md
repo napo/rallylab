@@ -1,6 +1,14 @@
 > **Uso corrente (napo, 25 dicembre 2026):** niente build finché non ha
 > qualcosa che gli piace; si usa `npm run desktop:dev` da main.
 >
+> **25 dicembre 2026 — niente righe prolungate:** nel passo Campo si
+> disegnano solo segmenti reali, clippati al fotogramma e ai pali:
+> nastro fra le maniglie R, fondo telo entro la stessa campata,
+> centrale tratteggiata fra le laterali, 3 m arancioni, laterali/fondi
+> verdi fra gli angoli 1–4, antenne rosse. Legenda minima nel pannello.
+> Rete a confidenza molto bassa (es. copertura 31%) è dichiarata
+> debole e da verificare, mai presentata come buona.
+>
 > **25 dicembre 2026 — rete rilevata, non allineata a mano:** il passo
 > Campo rileva il rettangolo della rete sul fondo mediano
 > (`detectNet` in `web/court-proposal.mjs`): nastro all'altezza

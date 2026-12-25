@@ -80,3 +80,5 @@ body:has([data-step=calibrate]){overflow:auto}body:has([data-step=calibrate])>.a
 .ball-status[data-state="cancelled"]{border-color:#e8c547;color:#ffe89a}
 
 .corners button.net-handle{background:#d6339e}
+
+.court-legend{list-style:none;margin:.6rem 0;padding:0;display:grid;gap:.3rem;font-size:.9rem}.court-legend i{display:inline-block;width:1.6rem;height:.28rem;margin-right:.5rem;vertical-align:middle;border-radius:2px}

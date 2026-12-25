@@ -5,7 +5,7 @@ import {initializeReview} from './tracking.mjs';
 import {ensureAthletes} from './athletes.mjs';
 import {previewWindow,zoomPreview,personPreview} from './review-wizard.mjs';
 import {fieldOverlay,moveFieldCorner} from './court-setup.mjs';
-import {proposeCourt,netPosts,courtLines,netGeometry,detectNet} from './court-proposal.mjs';
+import {proposeCourt,netPosts,courtLines,netGeometry,detectNet,clipSegment,netDrawSegments} from './court-proposal.mjs';
 import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
 import {makeTimeReference} from './time-reference.mjs';
@@ -405,19 +405,22 @@ function drawPhoto(){
  $('wfZoom').textContent=c.zoom.toFixed(c.zoom%1?1:0)+'×';$('wfZoomOut').disabled=c.zoom<=1;$('wfZoomIn').disabled=c.zoom>=6;
  if(phase()==='calibrate'){
   const points=calibrationDraft(analysis);ctx.save();ctx.globalAlpha=($('wfLineOpacity')?.value??75)/100;ctx.lineWidth=3;
-  try{for(const line of courtLines(points)){ctx.beginPath();ctx.moveTo(...imagePixel(line.points[0]));ctx.lineTo(...imagePixel(line.points[1]));ctx.strokeStyle=line.kind==='net'?'#ff4fd8':line.kind==='attack'?'#ffae52':'#5ff16a';ctx.setLineDash([]);ctx.stroke();}
-   ctx.beginPath();points.forEach((point,i)=>{const [x,y]=imagePixel(point);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.closePath();ctx.strokeStyle='#5ff16a';ctx.stroke();
-   const posts=netPosts(points);ctx.beginPath();ctx.moveTo(...imagePixel(posts[0]));ctx.lineTo(...imagePixel(posts[1]));ctx.setLineDash([7,5]);ctx.strokeStyle='#ff4fd8';ctx.stroke();ctx.setLineDash([]);
+  const seg=(a,b)=>{const c=clipSegment(a,b);if(!c)return;ctx.beginPath();ctx.moveTo(...imagePixel(c[0]));ctx.lineTo(...imagePixel(c[1]));ctx.stroke();};
+  try{for(const line of courtLines(points)){ctx.strokeStyle=line.kind==='net'?'#ff4fd8':line.kind==='attack'?'#ffae52':'#5ff16a';ctx.setLineDash(line.kind==='net'?[7,5]:[]);seg(line.points[0],line.points[1]);}
+   ctx.setLineDash([]);ctx.strokeStyle='#5ff16a';
+   for(let i=0;i<4;i++)seg(points[i],points[(i+1)%4]);
+   const posts=netPosts(points);
    // Net elevation at the confirmed height: posts, tape, mesh, antennae.
    const netH=Number($('wfNetHeight')?.value||workflow(analysis).net_height_m||2.24);
    const detectedNet=w().fieldDraft?.net??null;const net=netGeometry(points,netH,detectedNet);
-   ctx.strokeStyle='rgba(255,79,216,.45)';ctx.lineWidth=1;
-   for(let i=0;i<=12;i++){const t=i/12,a=[net.tops[0][0]+(net.tops[1][0]-net.tops[0][0])*t,net.tops[0][1]+(net.tops[1][1]-net.tops[0][1])*t],b=[net.meshBottom[0][0]+(net.meshBottom[1][0]-net.meshBottom[0][0])*t,net.meshBottom[0][1]+(net.meshBottom[1][1]-net.meshBottom[0][1])*t];ctx.beginPath();ctx.moveTo(...imagePixel(a));ctx.lineTo(...imagePixel(b));ctx.stroke();}
-   ctx.strokeStyle='#ff4fd8';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(...imagePixel(net.tops[0]));ctx.lineTo(...imagePixel(net.tops[1]));ctx.stroke();
-   ctx.strokeStyle='#00dcff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(...imagePixel(net.meshBottom[0]));ctx.lineTo(...imagePixel(net.meshBottom[1]));ctx.stroke();
-   ctx.lineWidth=3;net.bases.forEach((base,i)=>{ctx.beginPath();ctx.moveTo(...imagePixel(base));ctx.lineTo(...imagePixel(net.tops[i]));ctx.stroke();});
-   ctx.strokeStyle='#ff5f57';ctx.lineWidth=3;net.antennaBases.forEach((base,i)=>{ctx.beginPath();ctx.moveTo(...imagePixel([base[0],base[1]]));ctx.lineTo(...imagePixel(net.antennaTops[i]));ctx.stroke();});
-   const [lx,ly]=imagePixel(net.label);ctx.globalAlpha=1;ctx.font='bold 15px system-ui';const label=detectedNet?`Rete rilevata ${netH.toFixed(2).replace('.',',')} m · telo 1 m`:`Nastro rete ${netH.toFixed(2).replace('.',',')} m`;const tw=ctx.measureText(label).width;ctx.fillStyle='rgba(11,20,31,.88)';ctx.fillRect(lx-tw/2-7,ly-26,tw+14,22);ctx.fillStyle='#ffd7f4';ctx.textAlign='center';ctx.fillText(label,lx,ly-10);ctx.textAlign='left';
+   const draw=netDrawSegments(net);
+   if(draw.tape&&draw.bottom){ctx.strokeStyle='rgba(255,79,216,.35)';ctx.lineWidth=1;
+    for(let i=1;i<12;i++){const t=i/12,a=[draw.tape[0][0]+(draw.tape[1][0]-draw.tape[0][0])*t,draw.tape[0][1]+(draw.tape[1][1]-draw.tape[0][1])*t],b=[draw.bottom[0][0]+(draw.bottom[1][0]-draw.bottom[0][0])*t,draw.bottom[0][1]+(draw.bottom[1][1]-draw.bottom[0][1])*t];seg(a,b);}}
+   ctx.strokeStyle='#ff4fd8';ctx.lineWidth=4;if(draw.tape)seg(draw.tape[0],draw.tape[1]);
+   ctx.strokeStyle='#00dcff';ctx.lineWidth=3;if(draw.bottom)seg(draw.bottom[0],draw.bottom[1]);
+   ctx.strokeStyle='#ff4fd8';ctx.lineWidth=3;draw.posts.forEach(s2=>{if(s2)seg(s2[0],s2[1]);});
+   ctx.strokeStyle='#ff5f57';ctx.lineWidth=3;draw.antennae.forEach(s2=>{if(s2)seg(s2[0],s2[1]);});
+   const [lx,ly]=imagePixel(net.label);ctx.globalAlpha=1;ctx.font='bold 15px system-ui';const weak=detectedNet&&(detectedNet.confidence==='molto bassa'||(detectedNet.coverage??1)<.4);const label=weak?`Rete da verificare · confidenza molto bassa`:detectedNet?`Rete rilevata ${netH.toFixed(2).replace('.',',')} m · telo 1 m`:`Nastro rete ${netH.toFixed(2).replace('.',',')} m`;const tw=ctx.measureText(label).width;ctx.fillStyle='rgba(11,20,31,.88)';ctx.fillRect(lx-tw/2-7,ly-26,tw+14,22);ctx.fillStyle='#ffd7f4';ctx.textAlign='center';ctx.fillText(label,lx,ly-10);ctx.textAlign='left';
    net.tops.forEach((point,i)=>{const h=$('wfNet'+i);if(!h)return;const r2=contentRect(photo),outer2=$('wfPhotoSurface').getBoundingClientRect(),left=(r2.left-outer2.left+(point[0]-c.x)/c.width*r2.width)/outer2.width*100,top=(r2.top-outer2.top+(point[1]-c.y)/c.height*r2.height)/outer2.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
    posts.forEach((point,i)=>{const h=$('wfPost'+i),r2=contentRect(photo),outer2=$('wfPhotoSurface').getBoundingClientRect(),left=(r2.left-outer2.left+(point[0]-c.x)/c.width*r2.width)/outer2.width*100,top=(r2.top-outer2.top+(point[1]-c.y)/c.height*r2.height)/outer2.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
   }catch{for(let i=0;i<2;i++){$('wfPost'+i).hidden=true;const nh=$('wfNet'+i);if(nh)nh.hidden=true;}ctx.beginPath();points.forEach((point,i)=>{const [x,y]=imagePixel(point);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.closePath();ctx.strokeStyle='#ff9f91';ctx.stroke();}
@@ -632,7 +635,7 @@ async function runCourtProposal(){
   try{net=detectNet(image,proposal.points,netH);}catch(e){netError=e.message;}
   w().fieldDraft={time:f.t,points:proposal.points,source:proposal.source,score_px:proposal.score_px,confidence:proposal.confidence,net};
   courtProposalFor=f.t;
-  const netText=net?` Rete rilevata: nastro a ${netH.toFixed(2).replace('.',',')} m e fondo telo 1 m sotto (confidenza ${net.confidence}, copertura nastro ${Math.round(net.coverage*100)}%). Trascina le maniglie R con zoom se è fuori posto.`:` Rete non rilevata (${netError}): il nastro disegnato è solo una stima da correggere.`;
+  const weak=net&&(net.confidence==='molto bassa'||net.coverage<.4);const netText=net?(weak?` ⚠ Rete debole, non fidarti: confidenza molto bassa, copertura nastro ${Math.round(net.coverage*100)}%. È solo un punto di partenza: correggi maniglie R, pali P e angoli con zoom.`:` Rete rilevata: nastro a ${netH.toFixed(2).replace('.',',')} m e fondo telo 1 m sotto (confidenza ${net.confidence}, copertura nastro ${Math.round(net.coverage*100)}%). Trascina le maniglie R con zoom se è fuori posto.`):` Rete non rilevata (${netError}): il nastro disegnato è solo una stima da correggere.`;
   $('wfCourtProposal').textContent=`Campo rilevato sul fondo mediano (confidenza ${proposal.confidence}, scarto medio circa ${proposal.score_px} px).${netText} Correggi con zoom e conferma: non è una calibrazione silenziosa.`;
   drawPhoto();updateFooter();save();
   feedbackBar.finish({...courtFeedback('done'),detail:`Campo confidenza ${proposal.confidence}, scarto circa ${proposal.score_px} px.${net?` Rete confidenza ${net.confidence}, copertura nastro ${Math.round(net.coverage*100)}%.`:''} Correggi con zoom e conferma.`});

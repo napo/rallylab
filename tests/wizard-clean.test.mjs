@@ -41,3 +41,12 @@ test('net tape drawn at confirmed height; ball status is persistent and immediat
  assert.match(ui,/✓ Fatto:/);
  assert.match(ui,/Traiettorie pronte — rigenera/);
 });
+
+test('court legend is minimal and weak net is not presented as good',async()=>{
+ const html=await read('tracking.html');const ui=await read('tracking-workflow-ui.mjs');
+ assert.match(html,/court-legend/);
+ for(const t of ['Nastro rete','Fondo telo','Centrale sotto rete','Linee dei 3 m','Laterali e fondi','Antenne'])assert.ok(html.includes(t),t);
+ assert.match(ui,/netDrawSegments/);
+ assert.match(ui,/Rete debole, non fidarti/);
+ assert.match(ui,/Rete da verificare/);
+});

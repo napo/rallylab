@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {proposeCourt,netPosts,courtLines,netGeometry,detectNet,detectNetFromCentre} from '../web/court-proposal.mjs';
+import {proposeCourt,netPosts,courtLines,netGeometry,detectNet,detectNetFromCentre,clipSegment,netDrawSegments} from '../web/court-proposal.mjs';
 import {homography,project} from '../web/project.mjs';
 import {inverse} from '../web/court-setup.mjs';
 
@@ -85,4 +85,13 @@ test('net geometry uses the detected rectangle and antennae above tape',()=>{
  assert.deepEqual(net.meshBottom,detected.meshBottom);
  assert.ok(net.antennaTops[0][1]<net.tape[0][1]);
  assert.equal(net.detected,true);
+});
+
+test('lines are clipped to real segments, never prolonged past posts or frame',()=>{
+ assert.deepEqual(clipSegment([-.5,.5],[.5,.5]),[[0,.5],[.5,.5]]);
+ assert.equal(clipSegment([-1,-1],[-.5,-.5]),null);
+ const net={tops:[[.2,.3],[.8,.3]],meshBottom:[[-.2,.41],[1.2,.41]],bases:[[.2,.55],[.8,.55]],antennaBases:[[.25,.5],[.75,.5]],antennaTops:[[.25,.22],[.75,.22]]};
+ const draw=netDrawSegments(net);
+ assert.ok(draw.bottom[0][0]>=.2&&draw.bottom[1][0]<=.8,`bottom ${draw.bottom}`);
+ assert.ok(draw.tape[0][0]>=0&&draw.tape[1][0]<=1);
 });

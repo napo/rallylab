@@ -1,3 +1,9 @@
+> **25 dicembre 2026 — rete facoltativa, spenta di default (decisione
+> napo):** niente rilevamento/disegno rete automatico; toggle esplicito
+> nel passo Campo per attivarla. Campo, Persona e Palla funzionano
+> senza; ponti balistici senza vincolo rete, dichiarato in UI.
+> Calibrazione confermata salva `net_enabled` e, se spenta, `net: null`.
+>
 > **25 dicembre 2026 — RF web e Persona automatica:** corretto il
 > riferimento temporale mancante nei risultati browser RF-DETR e
 > VballNet, che a 120 s venivano scartati al 98%; regressioni offset

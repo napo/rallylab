@@ -30,11 +30,13 @@ test('tracking page: seven visible steps, court proposal and ball are own steps,
 test('net tape drawn at confirmed height; ball status is persistent and immediate',async()=>{
  const html=await readFile(new URL('../web/tracking.html',import.meta.url),'utf8');
  const ui=await readFile(new URL('../web/tracking-workflow-ui.mjs',import.meta.url),'utf8');
- assert.match(html,/rileva il rettangolo della rete/);
+ assert.match(html,/facoltativa e spenta di default/);
+ assert.match(html,/id="wfNetEnabled" type="checkbox"/);
+ assert.doesNotMatch(html,/id="wfNetEnabled"[^>]*checked/);
  assert.match(html,/id="wfNet0"/);
  assert.match(html,/id="wfBallStatus"/);
  assert.match(ui,/netGeometry\(points,netH,detectedNet\)/);
- assert.match(ui,/detectNet\(image,proposal\.points,netH\)/);
+ assert.match(ui,/if\(netEnabled\(\)\)\{try\{net=detectNet\(image,proposal\.points,netH\)/);
  assert.match(ui,/Rete rilevata/);
  assert.match(ui,/Nastro rete/);
  assert.match(ui,/Premuto: preparo il calcolo/);
@@ -45,8 +47,21 @@ test('net tape drawn at confirmed height; ball status is persistent and immediat
 test('court legend is minimal and weak net is not presented as good',async()=>{
  const html=await read('tracking.html');const ui=await read('tracking-workflow-ui.mjs');
  assert.match(html,/court-legend/);
- for(const t of ['Nastro rete','Fondo telo','Centrale sotto rete','Linee dei 3 m','Laterali e fondi','Antenne'])assert.ok(html.includes(t),t);
+ for(const t of ['Nastro rete','Fondo telo','Linea centrale del campo','Linee dei 3 m','Laterali e fondi','Antenne'])assert.ok(html.includes(t),t);
  assert.match(ui,/netDrawSegments/);
  assert.match(ui,/Rete debole, non fidarti/);
  assert.match(ui,/Rete da verificare/);
+});
+
+test('net optional off by default: no auto detection/drawing, bridges declared unconstrained',async()=>{
+ const html=await read('tracking.html');const ui=await read('tracking-workflow-ui.mjs');
+ const wf=await read('tracking-workflow.mjs');
+ assert.match(html,/Attiva rilevamento e disegno della rete \(facoltativo\)/);
+ assert.match(html,/ponti balistici sono calcolati senza vincolo rete/);
+ assert.match(ui,/net_enabled===true/);
+ assert.match(ui,/if\(netEnabled\(\)\)\{/);
+ assert.match(ui,/Rete facoltativa spenta: nessun rilevamento o disegno rete/);
+ assert.match(ui,/Ponti balistici senza vincolo rete \(rete facoltativa spenta\)/);
+ assert.match(wf,/net_enabled:w\.net_enabled===true/);
+ assert.match(wf,/net:w\.net_enabled===true&&w\.fieldDraft\?\.net/);
 });

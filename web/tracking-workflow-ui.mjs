@@ -29,6 +29,11 @@ let lineupCandidate=null;
 let analysis=null,media=null,file=null,objectURL=null,storage=null,history=[],saveBlocked=false,drag=null,formKey=null,team='near',restorable=null,wheelTimer=null,mapDrag=null,suppressMapClick=false;
 try{storage=window.localStorage;}catch{}
 const w=()=>analysis?workflow(analysis):null;
+// Net is optional and OFF by default: only an explicit toggle enables
+// detection/drawing. Court, people and ball work without it; ball
+// bridges then run without a net constraint, declared in the UI.
+const netEnabled=()=>w()?.net_enabled===true;
+function syncNetToggle(){const on=netEnabled(),box=$('wfNetEnabled');if(box)box.checked=on;const controls=$('wfNetControls');if(controls)controls.hidden=!on;document.querySelectorAll?.('.net-legend')?.forEach(el=>el.hidden=!on);if(!on)for(const id of ['wfNet0','wfNet1','wfPost0','wfPost1']){const h=$(id);if(h)h.hidden=true;}}
 const matched=()=>!!analysis&&(media?.kind==='demo'||!!file&&file.name===analysis.video_name&&file.size===analysis.video_size);
 const phase=()=>!analysis||!matched()?'video':w().phase;
 const decoded=()=>!videoBroken&&!video.error&&video.readyState>=2&&video.videoWidth>0&&!video.seeking;
@@ -268,7 +273,7 @@ function render(){
  $('wfNewVideo').hidden=!analysis||!file||matched();
  try{$('wfRestorePrevious').hidden=!storage?.getItem(WORKFLOW_KEY+'.previous');}catch{$('wfRestorePrevious').hidden=true;}
  $('wfVideo').hidden=p!=='frame';$('wfVideoNav').hidden=p!=='frame';$('wfPhoto').hidden=p==='frame';frameOverlay.hidden=p!=='frame';$('wfPhotoTools').hidden=p==='frame';$('wfPhotoHint').hidden=p==='frame';
- for(const [id,which] of [['wfCourtTask','calibrate'],['wfFrameTask','frame'],['wfPersonTask','person'],['wfBallTask','ball'],['wfIdentityTask','identity'],['wfMapTask','map'],['wfReviewTask','review']])$(id).hidden=p!==which;
+ for(const [id,which] of [['wfCourtTask','calibrate'],['wfFrameTask','frame'],['wfPersonTask','person'],['wfBallTask','ball'],['wfIdentityTask','identity'],['wfMapTask','map'],['wfReviewTask','review']])$(id).hidden=p!==which;syncNetToggle();
  $('wfTask').hidden=false;$('wfMapTools').hidden=p!=='map';$('wfMapActions').hidden=p!=='map';$('wfMapLegend').hidden=p==='map';
  $('wfPhotoHint').textContent=p==='map'?'Persona bloccata: la foto è il riferimento. Sposta il pallino sulla mappa a destra.':'Usa +/− o la rotellina per ingrandire; trascina lo sfondo per spostare la foto.';$('wfMapPanel').hidden=!['identity','map','review'].includes(p)||p==='review'&&!currentFrame(analysis)?.calibration;
  for(let i=0;i<4;i++)$('wfCorner'+i).hidden=p!=='calibrate'||!ready();
@@ -412,7 +417,8 @@ function drawPhoto(){
   try{for(const line of courtLines(points)){ctx.strokeStyle=line.kind==='net'?'#ff4fd8':line.kind==='attack'?'#ffae52':'#5ff16a';ctx.setLineDash(line.kind==='net'?[7,5]:[]);seg(line.points[0],line.points[1]);}
    ctx.setLineDash([]);ctx.strokeStyle='#5ff16a';
    for(let i=0;i<4;i++)seg(points[i],points[(i+1)%4]);
-   const posts=netPosts(points);
+   const posts=netEnabled()?netPosts(points):[];
+   if(netEnabled()){
    // Net elevation at the confirmed height: posts, tape, mesh, antennae.
    const netH=Number($('wfNetHeight')?.value||workflow(analysis).net_height_m||2.24);
    const detectedNet=w().fieldDraft?.net??null;const net=netGeometry(points,netH,detectedNet);
@@ -426,6 +432,7 @@ function drawPhoto(){
    const [lx,ly]=imagePixel(net.label);ctx.globalAlpha=1;ctx.font='bold 15px system-ui';const weak=detectedNet&&(detectedNet.confidence==='molto bassa'||(detectedNet.coverage??1)<.4);const label=weak?`Rete da verificare · confidenza molto bassa`:detectedNet?`Rete rilevata ${netH.toFixed(2).replace('.',',')} m · telo 1 m`:`Nastro rete ${netH.toFixed(2).replace('.',',')} m`;const tw=ctx.measureText(label).width;ctx.fillStyle='rgba(11,20,31,.88)';ctx.fillRect(lx-tw/2-7,ly-26,tw+14,22);ctx.fillStyle='#ffd7f4';ctx.textAlign='center';ctx.fillText(label,lx,ly-10);ctx.textAlign='left';
    net.tops.forEach((point,i)=>{const h=$('wfNet'+i);if(!h)return;const r2=contentRect(photo),outer2=$('wfPhotoSurface').getBoundingClientRect(),left=(r2.left-outer2.left+(point[0]-c.x)/c.width*r2.width)/outer2.width*100,top=(r2.top-outer2.top+(point[1]-c.y)/c.height*r2.height)/outer2.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
    posts.forEach((point,i)=>{const h=$('wfPost'+i),r2=contentRect(photo),outer2=$('wfPhotoSurface').getBoundingClientRect(),left=(r2.left-outer2.left+(point[0]-c.x)/c.width*r2.width)/outer2.width*100,top=(r2.top-outer2.top+(point[1]-c.y)/c.height*r2.height)/outer2.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
+   }else{for(const id of ['wfNet0','wfNet1','wfPost0','wfPost1']){const h=$(id);if(h)h.hidden=true;}}
   }catch{for(let i=0;i<2;i++){$('wfPost'+i).hidden=true;const nh=$('wfNet'+i);if(nh)nh.hidden=true;}ctx.beginPath();points.forEach((point,i)=>{const [x,y]=imagePixel(point);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.closePath();ctx.strokeStyle='#ff9f91';ctx.stroke();}
   ctx.restore();const r=contentRect(photo),outer=$('wfPhotoSurface').getBoundingClientRect();
   points.forEach((point,i)=>{const h=$('wfCorner'+i),left=(r.left-outer.left+(point[0]-c.x)/c.width*r.width)/outer.width*100,top=(r.top-outer.top+(point[1]-c.y)/c.height*r.height)/outer.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
@@ -630,15 +637,15 @@ async function runCourtProposal(){
   const prior=calibrationDraft(analysis);
   const proposal=proposeCourt(image,{prior});
   lastMedianImage=image;
-  feedbackBar.update(courtFeedback('net'));
+  if(netEnabled())feedbackBar.update(courtFeedback('net'));
   await new Promise(resolve=>setTimeout(resolve,0));
   if(courtCancelRequested)throw Error('Cancelled');
   const netH=Number($('wfNetHeight')?.value||workflow(analysis).net_height_m||2.24);
   let net=null,netError=null;
-  try{net=detectNet(image,proposal.points,netH);}catch(e){netError=e.message;}
+  if(netEnabled()){try{net=detectNet(image,proposal.points,netH);}catch(e){netError=e.message;}}
   w().fieldDraft={time:f.t,points:proposal.points,source:proposal.source,score_px:proposal.score_px,confidence:proposal.confidence,net};
   courtProposalFor=f.t;
-  const weak=net&&(net.confidence==='molto bassa'||net.coverage<.4);const netText=net?(weak?` ⚠ Rete debole, non fidarti: confidenza molto bassa, copertura nastro ${Math.round(net.coverage*100)}%. È solo un punto di partenza: correggi maniglie R, pali P e angoli con zoom.`:` Rete rilevata: nastro a ${netH.toFixed(2).replace('.',',')} m e fondo telo 1 m sotto (confidenza ${net.confidence}, copertura nastro ${Math.round(net.coverage*100)}%). Trascina le maniglie R con zoom se è fuori posto.`):` Rete non rilevata (${netError}): il nastro disegnato è solo una stima da correggere.`;
+  const weak=net&&(net.confidence==='molto bassa'||net.coverage<.4);const netText=!netEnabled()?' Rete facoltativa spenta: nessun rilevamento o disegno rete; i ponti palla saranno senza vincolo rete.':net?(weak?` ⚠ Rete debole, non fidarti: confidenza molto bassa, copertura nastro ${Math.round(net.coverage*100)}%. È solo un punto di partenza: correggi maniglie R e angoli con zoom.`:` Rete rilevata: nastro a ${netH.toFixed(2).replace('.',',')} m e fondo telo 1 m sotto (confidenza ${net.confidence}, copertura nastro ${Math.round(net.coverage*100)}%). Trascina le maniglie R con zoom se è fuori posto.`):` Rete non rilevata (${netError}): il nastro disegnato è solo una stima da correggere.`;
   $('wfCourtProposal').textContent=`Campo rilevato sul fondo mediano (confidenza ${proposal.confidence}, scarto medio circa ${proposal.score_px} px).${netText} Correggi con zoom e conferma: non è una calibrazione silenziosa.`;
   drawPhoto();updateFooter();save();
   feedbackBar.finish({...courtFeedback('done'),detail:`Campo confidenza ${proposal.confidence}, scarto circa ${proposal.score_px} px.${net?` Rete confidenza ${net.confidence}, copertura nastro ${Math.round(net.coverage*100)}%.`:''} Correggi con zoom e conferma.`});
@@ -699,7 +706,13 @@ $('wfTrackExclude').onclick=()=>action(()=>{
 function drawBall(ctx){const b=analysis?.ball;if(!b||!f_time())return;const t=f_time();for(const p of ballTrail(b,t)){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.fill();}const p=ballAt(b,t);if(p){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.strokeStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.lineWidth=3;ctx.setLineDash(p.net_touch?[5,4]:[]);ctx.stroke();ctx.setLineDash([]);$('wfBallInfo').textContent=ballLabel(p);}else if(b)$('wfBallInfo').textContent='Palla non rilevata in questo istante.';}
 function f_time(){return currentFrame(analysis)?.t??null;}
 $('wfLineOpacity').oninput=e=>{$('wfLineOpacityOut').textContent=e.target.value+'%';drawPhoto();};
-$('wfNetHeight').onchange=e=>{if(!analysis)return;const netH=Number(e.target.value);workflow(analysis).net_height_m=netH;workflow(analysis).net_height_source='user_confirmed';
+$('wfNetEnabled').onchange=e=>{if(!analysis)return;const on=e.target.checked;w().net_enabled=on;syncNetToggle();
+ if(!on){if(w().fieldDraft)w().fieldDraft.net=null;save();drawPhoto();message('Rete spenta: nessun rilevamento o disegno rete. Campo, persone e palla funzionano senza; ponti balistici senza vincolo rete.');return;}
+ const netH=Number($('wfNetHeight')?.value||workflow(analysis).net_height_m||2.24);
+ if(lastMedianImage&&w().fieldDraft){try{w().fieldDraft.net=detectNet(lastMedianImage,calibrationDraft(analysis),netH);message(`Rete attivata e rilevata: confidenza ${w().fieldDraft.net.confidence}. Correggi le maniglie R con zoom se è fuori posto.`);}catch(err){message('Rete attivata ma non rilevata: '+err.message+' Puoi correggere il rettangolo stimato con le maniglie R.');}}
+ else message('Rete attivata: verrà rilevata alla prossima proposta campo; intanto il rettangolo stimato è correggibile con le maniglie R.');
+ save();drawPhoto();};
+$('wfNetHeight').onchange=e=>{if(!analysis||!netEnabled())return;const netH=Number(e.target.value);workflow(analysis).net_height_m=netH;workflow(analysis).net_height_source='user_confirmed';
  if(lastMedianImage&&w().fieldDraft){try{w().fieldDraft.net=detectNet(lastMedianImage,calibrationDraft(analysis),netH);message(`Rete rilevata di nuovo per ${netH.toFixed(2).replace('.',',')} m: nastro e fondo telo 1 m sotto, confidenza ${w().fieldDraft.net.confidence}.`);}catch{message('Rete non rilevata per questa altezza: resta il rettangolo precedente da correggere con le maniglie R.');}}
  else message(`Altezza rete ${netH.toFixed(2).replace('.',',')} m confermata: il rettangolo osservato resta, correggilo con le maniglie R se serve.`);
  save();drawPhoto();};
@@ -888,7 +901,7 @@ async function runBallAll({manual=false}={}){
    $('wfBallInfo').textContent=`Sto calcolando: ${analysis.ball?ballSegments(analysis.ball.points):0} segmenti trovati finora.`;
   }
   analysis.ball=mergeBall(parts,start,end);save();drawPhoto();
-  const detail=`${ballSegments(analysis.ball.points)} segmenti · ${analysis.ball.observed} punti osservati · ${analysis.ball.estimated} stimati · ${analysis.ball.net_touch} possibile tocco nastro, su tutto il video.`;
+  const detail=`${ballSegments(analysis.ball.points)} segmenti · ${analysis.ball.observed} punti osservati · ${analysis.ball.estimated} stimati · ${analysis.ball.net_touch} possibile tocco nastro, su tutto il video.${netEnabled()?'':' Ponti balistici senza vincolo rete (rete facoltativa spenta).'}`;
   $('wfBallInfo').textContent='Traiettorie complete: '+detail;setBallStatus(`✓ Fatto: ${detail} Le vedi sul video scorri con la barra (verde osservata, arancione stimata, rosso possibile tocco nastro), poi Continua: identità.`,'done');
   feedbackBar.finish({title:'VballNet · palla',stage:'Tutte le traiettorie sono pronte.',fraction:1,detail,state:'done'});
  }catch(e){

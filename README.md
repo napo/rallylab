@@ -40,7 +40,10 @@ Il percorso segue sette passi, uno alla volta:
    Dove non ci sono rilevamenti o punti manuali, non vengono inventati riquadri.
 3. **Campo.** L'app rileva una proposta dal fondo mediano campionato dal
    video (template 18x9 m, trasversali 0/6/9/12/18): non si segnano quattro
-   angoli da zero. Rileva anche il rettangolo della rete sul fondo
+   angoli da zero. La rete è facoltativa e spenta di default: nessun
+   rilevamento o disegno automatico; campo, persone e palla funzionano
+   senza e i ponti balistici sono senza vincolo rete, dichiarato. Solo
+   attivando il toggle rileva il rettangolo della rete sul fondo
    mediano: nastro all'altezza confermata e fondo del telo 1 m sotto
    (tolleranza 3 cm), con confidenza e copertura dichiarate. Trascina
    solo ciò che è fuori posto, angoli o maniglie R della rete, con zoom

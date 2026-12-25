@@ -1,3 +1,14 @@
+> **26 dicembre 2026 — test completo part-02, 3D esteso + DVW:** scambio
+> 60–75 s, RF-DETR 363 proposte persone su 31 fotogrammi, palla 206
+> osservati + 31 stimati, 4 proposte contatto. Revisione visiva esplicita
+> nel test: 70,50 dig near, 70,90 set near, 72,67 spike far, 74,00 dig
+> near; identità/maglie ignote (`$$` in DVW), home/set fixture dichiarati.
+> DVW riletta dal parser OpenVolleyScout: 4 azioni, warning solo roster
+> assente e valutazione ignota. Il 3D esistente non è sostituito:
+> `replay.html?rally=part02-test` aggiunge marcatori/archi stimati alla
+> scena pilota (`web/replay-rally-extension.mjs` + esempio JSON).
+> Suite JS 186/186, build/check-pages verdi. Niente build/tag/release.
+>
 > **26 dicembre 2026 — singolo scambio, proposte contatto, CSV:** nel
 > passo Controlla si sceglie uno scambio (inizio/fine, max 120 s).
 > Automatico: persone RF-DETR ogni 0,5 s nell'intervallo (desktop o web

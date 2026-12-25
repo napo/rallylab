@@ -1,0 +1,234 @@
+{
+  "schema": "rallylab-replay-rally-extension/1",
+  "source": "part-02.mp4",
+  "interval": [
+    60,
+    75
+  ],
+  "people_time": 72.5,
+  "people": [
+    {
+      "position": [
+        5.84,
+        0,
+        3.81
+      ],
+      "score": 0.794
+    },
+    {
+      "position": [
+        5.08,
+        0,
+        5.79
+      ],
+      "score": 0.789
+    },
+    {
+      "position": [
+        4.68,
+        0,
+        -3.44
+      ],
+      "score": 0.773
+    },
+    {
+      "position": [
+        -2.68,
+        0,
+        6.36
+      ],
+      "score": 0.769
+    },
+    {
+      "position": [
+        2.84,
+        0,
+        4.64
+      ],
+      "score": 0.727
+    },
+    {
+      "position": [
+        2.51,
+        0,
+        -0.01
+      ],
+      "score": 0.72
+    },
+    {
+      "position": [
+        -0.17,
+        0,
+        6.75
+      ],
+      "score": 0.618
+    },
+    {
+      "position": [
+        3.16,
+        0,
+        -0.77
+      ],
+      "score": 0.544
+    },
+    {
+      "position": [
+        -1.63,
+        0,
+        1.39
+      ],
+      "score": 0.478
+    },
+    {
+      "position": [
+        1.8,
+        0,
+        2.21
+      ],
+      "score": 0.447
+    },
+    {
+      "position": [
+        -2.39,
+        0,
+        -1.31
+      ],
+      "score": 0.304
+    }
+  ],
+  "contacts": [
+    {
+      "id": "contact-70500",
+      "t": 70.5,
+      "start": 70.25,
+      "end": 70.75,
+      "team": "near",
+      "athlete_id": null,
+      "jersey": null,
+      "action": "dig",
+      "action_status": "confirmed",
+      "contact_status": "confirmed",
+      "review_state": "confirmed",
+      "source": "contact_proposal",
+      "score": 0.759,
+      "evidence": {
+        "ball": "observed",
+        "ball_score": 0.8202158212661743,
+        "estimated_points_nearby": 2,
+        "proximity_image": 0.005,
+        "person_time_gap": 0,
+        "person_unambiguous": true,
+        "trajectory_angle_deg": 55.3,
+        "speed_change": 0.432,
+        "continuity": 0.762,
+        "text": "Indizi: palla osservata a 0.005 dal riquadro persona; direzione cambia di 55\u00b0; continuit\u00e0 temporale 76%. 2 punti stimati vicini non sono prova del contatto. Tocco e classificazione da confermare."
+      },
+      "position": [
+        -4.54,
+        1.0,
+        0.67
+      ],
+      "position_basis": "nearest RF-DETR person feet + action height estimate; identity unknown"
+    },
+    {
+      "id": "contact-70900",
+      "t": 70.9,
+      "start": 70.65,
+      "end": 71.15,
+      "team": "near",
+      "athlete_id": null,
+      "jersey": null,
+      "action": "set",
+      "action_status": "confirmed",
+      "contact_status": "confirmed",
+      "review_state": "confirmed",
+      "source": "contact_proposal",
+      "score": 0.813,
+      "evidence": {
+        "ball": "observed",
+        "ball_score": 0.4510590732097626,
+        "estimated_points_nearby": 2,
+        "proximity_image": 0.015,
+        "person_time_gap": 0.1,
+        "person_unambiguous": false,
+        "trajectory_angle_deg": 173.6,
+        "speed_change": 0.295,
+        "continuity": 0.167,
+        "text": "Indizi: palla osservata a 0.015 dal riquadro persona; direzione cambia di 174\u00b0; continuit\u00e0 temporale 17%. 2 punti stimati vicini non sono prova del contatto. Tocco e classificazione da confermare."
+      },
+      "position": [
+        -2.69,
+        2.2,
+        5.34
+      ],
+      "position_basis": "nearest RF-DETR person feet + action height estimate; identity unknown"
+    },
+    {
+      "id": "contact-72667",
+      "t": 72.66666666666667,
+      "start": 72.41666666666667,
+      "end": 72.91666666666667,
+      "team": "far",
+      "athlete_id": null,
+      "jersey": null,
+      "action": "spike",
+      "action_status": "confirmed",
+      "contact_status": "confirmed",
+      "review_state": "confirmed",
+      "source": "contact_proposal",
+      "score": 0.835,
+      "evidence": {
+        "ball": "observed",
+        "ball_score": 0.7392590045928955,
+        "estimated_points_nearby": 0,
+        "proximity_image": 0.032,
+        "person_time_gap": 0.167,
+        "person_unambiguous": false,
+        "trajectory_angle_deg": 175.7,
+        "speed_change": 0.036,
+        "continuity": 0.762,
+        "text": "Indizi: palla osservata a 0.032 dal riquadro persona; direzione cambia di 176\u00b0; continuit\u00e0 temporale 76%. Tocco e classificazione da confermare."
+      },
+      "position": [
+        -2.39,
+        2.7,
+        -1.31
+      ],
+      "position_basis": "nearest RF-DETR person feet + action height estimate; identity unknown"
+    },
+    {
+      "id": "contact-74000",
+      "t": 74,
+      "start": 73.75,
+      "end": 74.25,
+      "team": "near",
+      "athlete_id": null,
+      "jersey": null,
+      "action": "dig",
+      "action_status": "confirmed",
+      "contact_status": "confirmed",
+      "review_state": "confirmed",
+      "source": "contact_proposal",
+      "score": 0.715,
+      "evidence": {
+        "ball": "observed",
+        "ball_score": 0.46002957224845886,
+        "estimated_points_nearby": 4,
+        "proximity_image": 0.029,
+        "person_time_gap": 0,
+        "person_unambiguous": false,
+        "trajectory_angle_deg": 62.1,
+        "speed_change": 0.802,
+        "continuity": 0.524,
+        "text": "Indizi: palla osservata a 0.029 dal riquadro persona; direzione cambia di 62\u00b0; continuit\u00e0 temporale 52%. 4 punti stimati vicini non sono prova del contatto. Tocco e classificazione da confermare."
+      },
+      "position": [
+        2.19,
+        1.0,
+        2.12
+      ],
+      "position_basis": "nearest RF-DETR person feet + action height estimate; identity unknown"
+    }
+  ],
+  "limitations": "Extension of existing manual 3D replay; positions/heights estimated, identities and jerseys unknown, contacts explicitly reviewed in test."
+}

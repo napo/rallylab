@@ -17,7 +17,8 @@
     "dataset:export": "node scripts/dataset.mjs export",
     "evaluate": "node scripts/evaluate.mjs",
     "benchmark": "node scripts/benchmark-model.mjs",
-    "check:pages": "node scripts/check-pages.mjs"
+    "check:pages": "node scripts/check-pages.mjs",
+    "vball-external": "node scripts/vball-external.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "2.13.1"

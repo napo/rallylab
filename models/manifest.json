@@ -24,8 +24,35 @@
       "class_count": 80,
       "person_class": 0,
       "ball_class": 32
+    },
+    {
+      "id": "rfdetr-nano-quantized",
+      "file": "rfdetr-nano-quantized.onnx",
+      "sha256": "2981aa0a57781c0f1a5be171c3fded504c38fe8611326bc5e3d0f8a2e9a57085",
+      "source": "https://huggingface.co/onnx-community/rfdetr_nano-ONNX",
+      "license": "Apache-2.0",
+      "role": "person proposals in wizard Persona step, chosen frames/intervals, user confirms; ~200ms/frame modest CPU measured 2026-12-25",
+      "bundled": false,
+      "input": [
+        1,
+        3,
+        384,
+        384
+      ],
+      "preprocess": "RGB stretched 384x384, NCHW float32 /255",
+      "postprocess": "person class index 1, sigmoid >0.3, NMS IoU 0.5",
+      "binary": "person-rfdetr (feature ort-ball)",
+      "validation": "part-02 65s: 12 proposals incl. server, Rust release 0.66s/3 frames shared CPU 2026-12-25; proposals only, referees/bench may be included"
+    },
+    {
+      "id": "vballnet-gridv3",
+      "file": "VballNetGridV3_seq9_grayscale_20260908_225156.onnx",
+      "sha256": "5a3a03a490700c215257f8219c8975b636a8b0b199d08ce8f8749b736c618743",
+      "license": "MIT",
+      "role": "ball trajectory, observed/estimated/net-touch kept separate",
+      "bundled": false
     }
   ],
-  "runtime": "tract-onnx 0.23.12, Rust CPU",
+  "runtime": "tract-onnx default; ort ONNX Runtime optional feature ort-ball (packaging decision open)",
   "status": "Experimental object detection and IoU tracks; no actions, no 3D."
 }

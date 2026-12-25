@@ -1,0 +1,278 @@
+/* Review workspace. The ordinary task keeps the image, answers and navigation together. */
+.tracking-page:has(#reviewWizard:not([hidden])) > header{padding:10px 24px}
+.tracking-page:has(#reviewWizard:not([hidden])) main{max-width:1600px;margin:16px auto;padding:0 24px}
+.tracking-page:has(#reviewWizard:not([hidden])) .review-intro{display:none}
+/* Keep source/import errors and export feedback available below the workspace. */
+.tracking-page:has(#reviewWizard:not([hidden])) #reviewGuidance{margin:12px 0;padding:8px 14px;font-size:13px}
+.tracking-page:has(#reviewWizard:not([hidden])) #nextAction{display:none}
+.tracking-page:has(#reviewWizard:not([hidden])) main{display:flex;flex-direction:column}
+.tracking-page:has(#reviewWizard:not([hidden])) #reviewGuidance{order:2}
+.tracking-page:has(#reviewWizard:not([hidden])) #advancedReview{order:3;margin:0;font-size:13px}
+#reviewWizard{margin:0;padding:20px;box-shadow:0 16px 60px #0003;border-color:#304252;background:linear-gradient(145deg,#142332,#101a27)}
+.wizard-topbar{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.workspace-eyebrow{margin:0 0 4px;color:#83b8b2;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+#wizardTitle{margin:0;font-size:25px;line-height:1.2}
+.review-phases{display:flex;list-style:none;padding:0;margin:0;gap:16px;font-size:13px;color:#a7bacb}
+.review-phases li{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.review-phases span{display:grid;place-items:center;width:25px;height:25px;border:1px solid #536474;border-radius:50%;font-size:12px}
+.review-phases [data-state=current]{color:#87ecd2;font-weight:700}
+.review-phases [data-state=current] span{background:#70e1c4;border-color:#70e1c4;color:#082c28}
+.review-phases [data-state=previous] span{border-color:#70e1c4;color:#70e1c4}
+#reviewWizard .wizard-heading{margin:10px 0 14px;color:#a7bacb;font-size:13px}
+#reviewWizard #autosaveStatus{font-size:12px}
+#wizardMessage{margin:0 0 10px;font-size:13px;max-height:90px;overflow:auto}
+.wizard-workspace{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:24px;min-height:0}
+#wizardMedia,.wizard-task{min-width:0}
+#reviewWizard .crop-layout{grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:14px;align-items:start}
+#reviewWizard .crop-layout h3{margin:0;font-size:14px;line-height:32px}
+#reviewWizard #personCrop{height:clamp(240px,43dvh,500px);object-fit:contain;background:radial-gradient(ellipse at center,#1c3041,#080f19);border-color:#354858}
+#reviewWizard #framePreview{height:clamp(240px,43dvh,500px);max-height:none;object-fit:contain;border:0}
+#reviewWizard .crop-layout figcaption{font-size:11px;margin-top:8px;line-height:1.4}
+.frame-heading{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#reviewWizard #framePreviewWrap #expandFrame{font-size:11px;margin:0;padding:4px 8px;background:transparent;border-color:#475b6b}
+#reviewWizard .crop-layout:has(.expanded){grid-template-columns:1fr}
+#reviewWizard .crop-layout:has(.expanded) .person-figure{display:none}
+#reviewWizard .crop-layout figure.expanded{grid-column:auto;grid-row:auto}
+#reviewWizard details{margin:8px 0;padding:8px 10px;font-size:12px;border-color:#304252;border-radius:8px}
+#reviewWizard details[open]>summary{margin-bottom:8px}
+#reviewWizard details summary{color:#b5c9d6}
+.wizard-task{padding:16px;background:#0a142080;border:1px solid #304252;border-radius:14px}
+.wizard-task p{font-size:13px;line-height:1.5;margin:0 0 10px}
+#reviewWizard .answer-formation{grid-template-columns:1fr 1fr;gap:10px;margin:0}
+#reviewWizard .answer-team h3{font-size:14px;margin:0}
+#reviewWizard .answer-team>small{font-size:10px;color:#9eb3c4}
+#reviewWizard .answer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:10px;padding:4px;margin:6px 0 0;gap:6px}
+#reviewWizard .direct-athlete{font-size:14px;overflow-wrap:anywhere;min-height:54px;padding:6px 3px;border-radius:7px;line-height:1.2;background:#163e40}
+#reviewWizard .direct-athlete small{font-size:10px;margin-top:3px;line-height:1.2}
+#reviewWizard .direct-athlete.observed{background:#1b5649}
+#reviewWizard .direct-athlete:disabled{opacity:.65}
+#reviewWizard .direct-athlete.just-assigned{outline-width:2px}
+#personActions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 0}
+#personActions button{margin:0;font-size:12px;padding:9px 5px;background:transparent;border-color:#526474}
+#assignmentFeedback{font-size:12px;color:#87ecd2}
+#reviewWizard .wizard-footer{position:sticky;bottom:0;display:flex;gap:6px;margin:16px 0 0;padding:12px 0 0;background:#111e2bf5;border-color:#304252;align-items:center;z-index:4}
+#reviewWizard .wizard-footer>button{margin:0;font-size:13px;padding:9px 12px;min-height:40px}
+#wizardBack,#wizardUndo,#wizardSkip,#wizardExport{background:transparent;border-color:#475b6b}
+#wizardExport{margin-left:auto!important}
+.review-options{position:relative}
+#reviewWizard #reviewTools{margin:0;padding:9px 12px;font-size:13px;background:#142332}
+#reviewWizard #reviewTools[open]{position:absolute;bottom:0;right:0;width:min(400px,80vw);max-height:65dvh;overflow:auto;padding:16px;box-shadow:0 12px 50px #000a;border-color:#5a7b88}
+#reviewTools button{display:block;width:100%;margin:6px 0;text-align:left;font-size:13px}
+#reviewTools p{font-size:12px}
+#reviewWizard[data-mode=libero] .wizard-workspace,#reviewWizard[data-mode=summary] .wizard-workspace,#reviewWizard .wizard-workspace:has(#wizardMedia[hidden]){grid-template-columns:1fr}
+#reviewWizard[data-mode=lineup] .wizard-task,#reviewWizard[data-mode=summary] .wizard-task{padding:0;border:0;background:transparent}
+#reviewWizard .wizard-roster{gap:20px}
+#reviewWizard .wizard-team h3{font-size:15px;margin:6px 0}
+#reviewWizard .wizard-team .net{margin-top:0;font-size:11px}
+#reviewWizard .lineup-slot label{margin-top:4px;font-size:11px}
+#reviewWizard .lineup-slot strong{font-size:12px}
+#reviewWizard .lineup-slot input{padding:4px;font-size:14px}
+#reviewWizard .lineup-order{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#reviewWizard .lineup-slot{padding:8px;background:#142534;border:1px solid #3b5062;border-radius:8px}
+#reviewWizard .lineup-slot label{display:grid}
+#reviewWizard .lineup-slot input{text-align:center}
+#reviewWizard .rotation-path{font-size:11px;color:#a7bacb;margin:4px 0 8px}
+#reviewWizard .rotation-help{margin:8px 0 12px}
+#reviewWizard .lineup-slot input[type=checkbox]{justify-self:center}
+#reviewWizard #wizardPanel2{border:0;padding:0;max-width:720px;margin:auto}
+#reviewWizard .identity-grid{margin:12px 0;gap:6px}
+#reviewWizard .identity-grid button{font-size:13px;margin:0}
+/* Keep the reference image beside the initial lineup, including while editing it. */
+#reviewWizard[data-mode=lineup] .wizard-workspace{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}
+#reviewWizard[data-mode=lineup] .crop-layout{grid-template-columns:1fr}
+#reviewWizard[data-mode=lineup] .person-figure{display:none}
+#reviewWizard[data-mode=lineup] #wizardMedia{position:sticky;top:0}
+#reviewWizard[data-mode=lineup] .wizard-task{padding:0 10px 0 0}
+#lineupPhotoStatus{font-size:12px;line-height:1.5}
+/* A single quiet photo toolbar; less-used controls live in its disclosure. */
+#reviewWizard .frame-map-controls{top:auto;left:auto;bottom:8px;right:8px;display:flex;align-items:center;gap:2px;padding:3px;border:1px solid #5b718066;border-radius:9px;background:#0a1420eb;box-shadow:0 2px 8px #0005}
+#reviewWizard .frame-map-controls>div{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+#reviewWizard .frame-zoom-controls{flex-direction:row;gap:0}
+#reviewWizard #framePreviewWrap .frame-map-controls button{width:30px;height:30px;font-size:19px;border:0;background:transparent;border-radius:5px}
+#reviewWizard #framePreviewWrap #frameFit{order:1}
+#reviewWizard .frame-map-controls #frameZoomLevel{min-width:30px;font-size:11px;font-variant-numeric:tabular-nums}
+#reviewWizard .frame-map-controls .frame-more{position:relative;order:2;margin:0;padding:0;border:0;font-size:20px}
+#reviewWizard .frame-more>summary{list-style:none;display:grid;place-items:center;width:30px;height:30px;line-height:1}
+#reviewWizard .frame-more>summary::-webkit-details-marker{display:none}
+#reviewWizard .frame-more[open]>summary{margin:0;background:#24424d;border-radius:5px}
+.frame-extra{position:absolute;bottom:36px;right:0;padding:5px;border:1px solid #4a6374;border-radius:10px;background:#101e2bf5;box-shadow:0 4px 20px #0008}
+#reviewWizard .frame-extra .frame-pan-controls{grid-template-columns:repeat(3,30px);grid-template-rows:repeat(3,30px)}
+#reviewWizard .frame-extra .frame-fit-controls{margin-top:6px;padding-top:6px;border-top:1px solid #425766}
+@media(min-width:1000px) and (min-height:650px){
+ #reviewWizard{height:calc(100dvh - 154px);min-height:490px;display:flex;flex-direction:column}
+ .wizard-workspace{flex:1;overflow:auto;align-items:start;scrollbar-gutter:stable}
+ #wizardMedia,.wizard-task{max-height:100%;overflow:auto;scrollbar-width:thin}
+ #reviewWizard #personCrop,#reviewWizard #framePreview{height:clamp(210px,calc(100dvh - 365px),520px)}
+ .wizard-topbar,.wizard-heading,.wizard-footer{flex-shrink:0}
+}
+@media(max-width:1100px){
+ .wizard-workspace{grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+ #reviewWizard .crop-layout{grid-template-columns:1fr}
+ #reviewWizard .person-figure{display:grid;grid-template-columns:110px 1fr;gap:0 10px}
+ #reviewWizard .person-figure h3{grid-column:2;align-self:end}
+ #reviewWizard #personCrop{grid-column:1;grid-row:1/3;height:150px}
+ #reviewWizard .person-figure figcaption{grid-column:2}
+ #reviewWizard #framePreview{height:220px}
+ .review-phases{gap:10px;font-size:12px}
+}
+@media(max-width:760px){
+ .tracking-page:has(#reviewWizard:not([hidden])) > header{padding:8px 14px;gap:4px}
+ .tracking-page:has(#reviewWizard:not([hidden])) > header strong{font-size:20px}
+ .tracking-page:has(#reviewWizard:not([hidden])) > header nav{width:auto;margin-left:auto;font-size:11px;gap:8px}
+ .tracking-page:has(#reviewWizard:not([hidden])) main{padding:0 10px;margin:10px auto}
+ #reviewWizard{padding:12px;border-radius:12px}
+ .wizard-topbar{flex-direction:column-reverse;align-items:stretch;gap:12px}
+ .review-phases{justify-content:space-between;font-size:11px;gap:6px}
+ .review-phases span{height:20px;width:20px;font-size:10px}
+ .workspace-eyebrow{display:none}
+ #wizardTitle{font-size:21px}
+ #reviewWizard .wizard-heading{font-size:11px;margin:6px 0 10px;gap:3px}
+ #reviewWizard #autosaveStatus{font-size:10px}
+ .wizard-workspace{grid-template-columns:1fr;gap:10px}
+ #reviewWizard .crop-layout{grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:8px}
+ #reviewWizard .person-figure{display:block}
+ #reviewWizard #personCrop,#reviewWizard #framePreview{height:190px}
+ #reviewWizard .crop-layout h3{font-size:12px;line-height:28px}
+ #reviewWizard #framePreviewWrap #expandFrame{font-size:10px;padding:3px 4px}
+ #reviewWizard .crop-layout figcaption{font-size:10px;margin-top:4px}
+ #reviewWizard .frame-map-controls{bottom:4px;right:4px;padding:2px}
+ #reviewWizard #framePreviewWrap .frame-map-controls button,#reviewWizard .frame-more>summary{width:26px;height:30px}
+ #reviewWizard .frame-map-controls #frameZoomLevel{min-width:25px}
+ .wizard-task{padding:10px}
+ #reviewWizard .answer-formation{grid-template-columns:1fr 1fr;gap:8px}
+ #reviewWizard .answer-team h3{font-size:12px}
+ #reviewWizard .answer-team>small{display:none}
+ #reviewWizard .answer-grid{padding:2px;gap:4px}
+ #reviewWizard .direct-athlete{min-height:52px;font-size:12px;padding:4px 2px;overflow-wrap:anywhere}
+ #reviewWizard .direct-athlete small{font-size:9px}
+ #reviewWizard .wizard-footer{gap:5px;flex-wrap:wrap;margin-top:10px;padding:8px 0 calc(4px + env(safe-area-inset-bottom))}
+ #reviewWizard .wizard-footer>button{padding:7px 8px;font-size:12px;min-height:36px}
+ #reviewWizard #reviewTools{padding:7px;font-size:12px}
+ #reviewWizard[data-mode=lineup] .wizard-workspace{grid-template-columns:1fr}
+ #reviewWizard[data-mode=lineup] #wizardMedia{position:sticky;top:8px;z-index:2;background:#111e2b;border-radius:10px}
+ #reviewWizard[data-mode=lineup] #framePreview{height:200px}
+ #reviewWizard[data-mode=lineup] .wizard-task{padding:0}
+ #reviewWizard .wizard-roster{grid-template-columns:1fr;gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #reviewWizard button{transition:background .12s,border-color .12s}
+}
+
+/* Photograph and observed positions, independent of the starting rotation. */
+#reviewWizard[data-mode=lineup] .wizard-workspace{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#reviewWizard[data-mode=lineup] .wizard-task{padding:0;overflow:auto}
+.court-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#0a1420;border:1px solid #304252;border-radius:10px;margin-bottom:10px}
+.court-tabs button{margin:0;padding:8px 6px;font-size:12px;background:transparent;border-color:transparent;line-height:1.35;min-height:44px}
+.court-tabs [aria-selected=true]{background:#244a4b;border-color:#487d76;color:#b9ffeb}
+#courtSetupHelp{font-size:12px;line-height:1.4;margin-bottom:6px}
+.court-diagram{position:relative;width:min(100%,calc(clamp(200px,30dvh,320px) * .888889));height:clamp(200px,30dvh,320px);margin:0 auto;border-radius:10px;background:#0c1a28;isolation:isolate}
+.court-surface{position:absolute;left:12.5%;top:11.1111%;width:75%;height:66.6667%;border:2px solid #afc8cf;background:linear-gradient(#254f57 0 33.333%,#1a3b46 33.333%)}
+.court-net{position:absolute;left:-2px;right:-2px;top:-16px;text-align:center;border-bottom:3px dashed #d6e5e9;font-size:9px;letter-spacing:.15em;height:16px;line-height:10px;color:#b5c9d6}
+.court-attack-line{position:absolute;top:33.3333%;left:0;right:0;border-top:1px solid #afc8cf}
+.court-pin{position:absolute;transform:translate(-50%,-50%);z-index:2;margin:0;padding:0;width:38px;height:38px;border-radius:50%;border:2px solid #9ab0be;background:#263f52;font-size:11px;font-weight:700;line-height:1;box-shadow:0 2px 6px #0008}
+.court-pin.observed{background:#236e5a;border-color:#8ae3c4}
+.court-pin.proposed{background:#54462b;border-color:#ffdc91;border-style:dashed}
+.court-pin.selected{outline:3px solid #ffdc91;outline-offset:3px;z-index:3}
+.court-pin:focus-visible{outline:3px solid #fff;outline-offset:3px;z-index:7}
+.court-empty{position:absolute;left:8%;right:8%;top:30%;text-align:center;background:#0a1420ee;padding:12px;border-radius:8px;color:#bdd1df;pointer-events:none;z-index:4}
+#courtProjectionStatus{font-size:11px;line-height:1.4;margin:6px 0}
+.court-number-editor{position:sticky;bottom:0;padding:10px;background:#182c3a;border:1px solid #496577;border-radius:10px;z-index:5}
+.court-number-editor strong{font-size:12px}
+.number-entry{display:flex;align-items:end;gap:6px;margin:6px 0}
+.number-entry label{display:grid;gap:3px;font-size:11px;min-width:0;flex:1}
+.number-entry input,.number-entry select{width:100%;padding:7px;min-width:0;font-size:14px}
+.number-entry button{margin:0;padding:8px;font-size:12px;min-height:39px}
+.court-number-editor small{display:block;color:#abc1cf;font-size:10px;line-height:1.4}
+.court-tools{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.court-tools button{margin:0;padding:5px 8px;font-size:11px;background:transparent;border-color:#455c6c}
+.court-frame-navigation{display:flex;align-items:center;gap:8px;margin:10px 0 4px}
+.court-frame-navigation label{display:flex;align-items:center;gap:8px;font-size:12px;flex:1;min-width:0}
+.court-frame-navigation select{width:100%;font-size:13px;min-width:0;padding:6px}
+.court-frame-navigation button{margin:0;padding:6px 12px;min-height:36px;background:transparent;border-color:#455c6c}
+@media(max-width:760px){
+ #reviewWizard[data-mode=lineup] .wizard-workspace{grid-template-columns:1fr}
+ #reviewWizard[data-mode=lineup] #framePreview{height:170px}
+ .court-diagram{height:230px}
+ .court-tabs button{font-size:12px}
+ .court-frame-navigation{margin:6px 0 2px}
+ #lineupPhotoStatus{font-size:10px}
+ .court-pin{width:40px;height:40px}
+}
+
+@media(min-width:761px){
+ #courtPanel{display:grid;grid-template-columns:minmax(0,1fr);column-gap:12px;align-items:start}
+ #courtSetupHelp{grid-column:1/-1;grid-row:1}
+ #courtDiagram{grid-column:1;grid-row:2}
+ #courtProjectionStatus{grid-column:1/-1;grid-row:3}
+ #courtPanel>.court-tools{grid-column:1/-1;grid-row:4}
+ #courtPanel:has(#courtNumberEditor:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(150px,.85fr)}
+ #courtNumberEditor{position:static;grid-column:2;grid-row:2;align-self:start}
+ #courtNumberEditor .number-entry{display:grid;grid-template-columns:1fr}
+}
+.court-placement-handles{position:absolute;inset:0;pointer-events:none;z-index:2}
+#reviewWizard #framePreviewWrap .court-corner{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;margin:0;padding:0;border:2px solid #fff;border-radius:50%;background:#16715e;color:#fff;box-shadow:0 2px 8px #000b;font-size:14px;font-weight:700;line-height:1;cursor:grab;pointer-events:auto;touch-action:none}
+#reviewWizard #framePreviewWrap .court-corner:active{cursor:grabbing}
+#reviewWizard .frame-map-controls{z-index:3}
+.court-placement-actions{position:sticky;bottom:0;z-index:4;margin-top:8px;padding:10px;border:1px solid #47756f;border-radius:10px;background:#102d32}
+.court-placement-actions p{font-size:12px;line-height:1.45;margin:0 0 8px}
+.court-placement-actions button{margin:0 6px 0 0;font-size:13px;padding:8px 12px}
+#courtPlacementStatus[data-state=error]{color:#ffb19b}
+.court-team-name-form{grid-column:1/-1;grid-row:1;margin:0 0 8px}
+.court-team-name-form label{display:block;color:#a7bacb;font-size:11px}
+.court-team-name-form>div{display:flex;gap:6px;align-items:center}
+.court-team-name-form input{flex:1;min-width:0;width:100%;font-size:14px;padding:7px}
+.court-team-name-form button{margin:0;font-size:11px;padding:8px;background:transparent;border-color:#455c6c}
+#courtSideDescription{grid-column:1/-1;grid-row:2;font-size:11px;margin:0 0 6px}
+@media(min-width:761px){
+ #courtSetupHelp{grid-row:3}
+ #courtDiagram{grid-row:4}
+ #courtProjectionStatus{grid-row:5}
+ #courtPanel>.court-tools{grid-row:6}
+ #courtNumberEditor{grid-row:4}
+}
+
+/* Entry points live beside the photograph title and inside the empty court. */
+.frame-heading-actions{display:flex;align-items:center;gap:6px;margin-left:auto;max-width:100%;flex-wrap:wrap}
+#reviewWizard .frame-heading{flex-wrap:wrap}
+#reviewWizard #framePreviewWrap .court-entry-button{margin:0;padding:7px 10px;min-height:36px;font-size:12px;white-space:normal}
+#reviewWizard .court-entry-status{font-size:11px;line-height:1.4;margin:4px 0 8px;color:#b9d9d2}
+.court-empty{pointer-events:auto}
+#courtCalibrateEmpty{margin:4px 0;padding:10px 14px;min-height:44px;font-size:14px}
+.court-fullscreen-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;border-bottom:1px solid #304252;flex-shrink:0}
+.court-fullscreen-header h2{margin:0;font-size:21px}
+.court-fullscreen-header p{margin:4px 0 0;font-size:12px;color:#b4cbd7}
+#courtFullscreenFrame{white-space:nowrap}
+/* Calibration is a dedicated full-window screen, with the original photo canvas. */
+.tracking-page:has(#reviewWizard[data-calibrating=true]){overflow:hidden}
+.tracking-page:has(#reviewWizard[data-calibrating=true])>header,
+.tracking-page:has(#reviewWizard[data-calibrating=true]) main>:not(#reviewWizard){display:none!important}
+#reviewWizard[data-calibrating=true]{position:fixed;inset:0;z-index:100;width:100%;height:100dvh;max-height:none;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#080f19;display:flex;flex-direction:column}
+#reviewWizard[data-calibrating=true]>.wizard-topbar,
+#reviewWizard[data-calibrating=true]>.wizard-heading,
+#reviewWizard[data-calibrating=true]>#wizardMessage,
+#reviewWizard[data-calibrating=true]>.wizard-footer,
+#reviewWizard[data-calibrating=true] .wizard-task,
+#reviewWizard[data-calibrating=true] .person-figure,
+#reviewWizard[data-calibrating=true] .frame-heading,
+#reviewWizard[data-calibrating=true] #courtEntryStatus,
+#reviewWizard[data-calibrating=true] .frame-help,
+#reviewWizard[data-calibrating=true] #courtFrameNavigation,
+#reviewWizard[data-calibrating=true] #lineupPhotoStatus,
+#reviewWizard[data-calibrating=true] #choosePersonDetails,
+#reviewWizard[data-calibrating=true] #fullFrameDetails{display:none!important}
+#reviewWizard[data-calibrating=true] .wizard-workspace{display:block;flex:1;min-height:0;overflow:hidden;padding:0;scrollbar-gutter:auto}
+#reviewWizard[data-calibrating=true] #wizardMedia{position:static;height:100%;max-height:none;overflow:hidden}
+#reviewWizard[data-calibrating=true] #cropLayout{display:block;height:100%}
+#reviewWizard[data-calibrating=true] #framePreviewWrap{display:flex;flex-direction:column;height:100%;margin:0}
+#reviewWizard[data-calibrating=true] .frame-map{flex:1;min-height:0;border-radius:0;width:100%}
+#reviewWizard[data-calibrating=true] #framePreview{width:100%;height:100%;max-height:none;border:0;border-radius:0;object-fit:contain}
+#reviewWizard[data-calibrating=true] .court-placement-actions{position:static;flex-shrink:0;margin:0;padding:12px 24px;border:0;border-top:1px solid #304252;border-radius:0;background:#111e2b}
+#reviewWizard[data-calibrating=true] #courtPlacementHelp{display:none}
+#reviewWizard[data-calibrating=true] .court-placement-actions button{min-height:42px}
+@media(max-width:760px){
+ .court-fullscreen-header{padding:10px 14px;gap:8px;align-items:start}
+ .court-fullscreen-header h2{font-size:18px}
+ .court-fullscreen-header p{font-size:11px}
+ #courtFullscreenFrame{white-space:normal;font-size:10px}
+ #reviewWizard[data-calibrating=true] .court-placement-actions{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+}

@@ -16,38 +16,78 @@ npm test
 npm run dev
 ```
 
-Aprire http://127.0.0.1:1420/ . Le tre viste rimangono separate:
+Aprire http://127.0.0.1:1420/ . Le viste rimangono separate:
 
-- `index.html`: preparazione progetto, calibrazione e formazioni;
-- `tracking.html`: risultati reali già calcolati, campione annotabile e correzioni;
-- `replay.html`: demo 3D ricostruita manualmente per 8,5 secondi, indipendente dal motore.
+- `index.html`: preparazione progetto e analisi desktop;
+- `tracking.html`: percorso guidato **Video, persone e mappa**;
+- `replay.html`: demo 3D manuale per 8,5 secondi, indipendente dal motore.
 
-La preparazione e la revisione seguono quattro passaggi con istruzioni contestuali.
-Le schermate si chiamano **Prepara il video** e **Rivedi le atlete**. Il pulsante
-per l’analisi è disponibile nell’app desktop; nel browser si parte dall’esempio
-o dai risultati salvati. Formazioni, valutazione e opzioni tecniche sono raccolte
-in sezioni facoltative. Le modifiche richiedono un salvataggio esplicito.
+Il nuovo percorso segue sei passaggi e un controllo finale:
 
-In **Rivedi le atlete**, sotto “Un altro esempio disponibile”, **Apri solo i risultati automatici: 02:12–02:14** carica clip e sei risultati
-storici già inclusi, senza inferenza. **Prova con il video di esempio** aggiunge
-tre riferimenti con una bozza manuale per una sola atleta: le altre undici identità
-sono da revisionare. Non sono disponibili riferimenti completi o misure globali
-di accuratezza. [Procedura di annotazione e valutazione](docs/EVALUATION.md).
+1. **Scegli il video.** Apri un file personale, il breve esempio incluso oppure
+   un lavoro JSON. Un video personale si può annotare anche senza rilevamenti.
+2. **Scegli il fotogramma.** Scorri il video, usa un tempo preciso o uno dei
+   fotogrammi disponibili, poi premi **Usa questo fotogramma**. In pausa,
+   l’overlay mostra persone e maglie disponibili proprio per quella foto.
+   Dove non ci sono rilevamenti o punti manuali, non vengono inventati riquadri.
+3. **Calibra il campo.** La calibrazione occupa tutta la finestra. Sposta i
+   quattro angoli del campo sovrapposto: perimetro, rete e linee dei tre metri
+   devono corrispondere alla foto. Usa +/−, rotellina e trascinamento per zoom
+   e pan; le frecce regolano gli angoli, Maiusc aumenta il passo. Conferma
+   esplicitamente; Indietro o Esc abbandonano la bozza.
+4. **Scegli una persona.** Clicca un riquadro nella foto oppure, se manca,
+   vicino ai piedi. Anche un pallino sulla mappa seleziona la stessa persona.
+5. **Dichiara chi è.** La foto si ingrandisce sulla persona. Scegli Squadra A/B
+   e numero di maglia, oppure **Non riconoscibile**. I numeri già riconosciuti
+   si possono riusare. Nome squadra e ruolo libero sono facoltativi: non serve
+   compilare una formazione, assegnare rotazioni o indicare una titolare sostituita.
+   **Non è un giocatore** esclude arbitri e altre persone dalla mappa e torna
+   alla selezione. La scelta è salvata e correggibile riselezionando la persona.
+6. **Segna dove si trova.** La persona resta bloccata nella foto, come riferimento;
+   la mappa occupa tutta la metà destra. Clicca per sistemare il suo pallino.
+   Usa +/− o la rotellina per ingrandire il campo e trascina per spostare la vista;
+   ◎ inquadra il pallino e ⌂ mostra tutto il campo. Le frecce della tastiera
+   spostano il punto di 5 cm. La croce nella foto indica il punto corrispondente
+   tramite la calibrazione. I clic nella foto non modificano persona o posizione.
+   Conferma oppure indica **Posizione sconosciuta**, poi scegli un'altra persona
+   o un altro fotogramma. Zoom e pan della mappa restano distinti da quelli della foto.
+7. **Controlla la sequenza.** Dalla scelta delle persone premi **Controlla sequenza**:
+   scorri in ordine le foto del lavoro con etichette e mappa affiancata. I conteggi
+   distinguono persone controllate, non giocatori e persone da controllare.
+   Clicca la persona o **Correggi fotogramma** per riaprire le scelte; puoi aggiungere
+   un altro fotogramma oppure usare **Esporta lavoro**. La fase viene ripristinata
+   alla riapertura. Le associazioni non vengono ancora propagate automaticamente
+   al resto del video: questo controllo riguarda le foto scelte.
 
-L’interfaccia consente di inizializzare sei identità per squadra, aggiungere
-persone mancate, correggere riquadri/ID, assegnare la formazione, associare
-osservazioni alle atlete e proporre continuità IoU. Le proposte richiedono
-conferma; le posizioni perse restano sconosciute. Le maglie illeggibili restano
-vuote. Il libero già in campo occupa una delle sei posizioni, con la titolare
-sostituita registrata separatamente. Sostituzioni e successivi scambi del libero
-non sono ancora gestiti.
+Identità e posizione hanno conferme distinte. Una proposta non diventa una
+conferma automaticamente; una maglia duplicata nella stessa squadra e nello
+stesso fotogramma viene segnalata. Ogni fotogramma richiede una calibrazione
+confermata: quella precedente è soltanto una bozza riutilizzabile. Cambiare
+calibrazione rende da ricontrollare le posizioni confermate con quella precedente.
+Salti e piedi nascosti possono richiedere una correzione manuale della proiezione.
 
-Esportare il JSON per salvare identità, riferimenti, calibrazione, associazioni
-e storico. `raw_frames` conserva i rilevamenti originali e `frames` le correzioni.
-Non c’è autosalvataggio o annullamento. Per riaprire una revisione dell’esempio,
-caricare prima l’esempio incluso e poi il JSON esportato. Per altri video aprire
-l’originale e importare i risultati corrispondenti. Il browser prepara e rivede;
-**non esegue inferenza Rust/ONNX**.
+Il percorso salva automaticamente sul dispositivo e riprende nel punto raggiunto.
+**Esporta lavoro** produce il JSON da conservare. Alla riapertura di un video
+personale occorre selezionare di nuovo lo stesso file: non viene archiviato nel
+browser. **Annulla modifica** conserva fino a 20 modifiche nella pagina aperta;
+la cronologia riparte al ripristino. Prima di aprire un lavoro diverso viene
+archiviato il salvataggio precedente, recuperabile dalla schermata iniziale.
+Se manca spazio, il salvataggio precedente resta intatto e il lavoro corrente
+rimane esportabile. È possibile riprendere anche il salvataggio del wizard precedente.
+
+Le nuove annotazioni sono additive, in `review_wizard.workflow`: conservano
+`raw_frames`, i risultati `frames`, le identità storiche, i riferimenti indipendenti
+e la loro provenienza. Un punto manuale non crea un rilevamento del modello.
+Le nuove maglie non completano automaticamente i dodici riferimenti di valutazione.
+Il browser non esegue inferenza Rust/ONNX e questo rifacimento non modifica
+il modello né introduce tracking automatico su un video personale.
+
+Le tabelle e gli strumenti precedenti sono accessibili nel collegamento tecnico
+in fondo alla pagina e in `tracking-legacy.html`.
+La [procedura di valutazione](docs/EVALUATION.md) rimane separata dal percorso
+ordinario. Il campione incluso ha una bozza manuale per una sola atleta e non
+consente misure globali di accuratezza. Sostituzioni e successivi scambi del
+libero non sono ancora gestiti automaticamente.
 
 ## GitHub Pages
 
@@ -70,7 +110,7 @@ npm run build
 npm run check:pages
 ```
 
-La verifica locale è passata con 32 test e 35 risorse (16 moduli, 7 video, 3 JSON).
+L’ultima verifica locale è passata con 92 test e 45 risorse (23 moduli, 7 video, 3 JSON).
 Il controllo serve davvero `dist` sotto `/rallylab/` e verifica pagine, collegamenti,
 grafo degli import JavaScript, esempi JSON, immagini e sette video con richieste
 HTTP Range. Non prova WebGL, codec e riproduzione nel browser reale.
@@ -156,6 +196,17 @@ presunta disponibile, nessuna risorsa a pagamento è avviata e nessun video vien
 caricato automaticamente. Prima completare riferimenti e confronto con modelli
 generici/risoluzioni diverse; un nuovo addestramento non è stato deciso.
 
+## Scambio con Volleyball-Metrics
+
+`scripts/vball-external.mjs` converte in entrambe le direzioni tra i
+rilevamenti RallyLab e il formato `vball-external-2` di
+[kairsato/Volleyball-Metrics](https://github.com/kairsato/Volleyball-Metrics):
+identità legate con id e squadra, rilevamenti non assegnati senza id,
+posizioni in metri dalla calibrazione, palla, azioni confermate e angoli del
+campo. In import le associazioni restano proposte da revisionare e scambi,
+azioni e posa sono conservati in `external_import`. Corrispondenze e limiti:
+[docs/VBALL-EXTERNAL.md](docs/VBALL-EXTERNAL.md).
+
 ## Verifiche e limiti
 
 ```sh
@@ -170,8 +221,11 @@ python3 -m unittest discover -s training -p 'test_*.py'
 
 I test coprono geometria, progetti, correzioni, dati originali, identità, perdite,
 metriche, separazione train/validation/evaluation ed esportazioni evidenze/DVW.
-Un test DOM simula apertura, annotazione, tracking, aggiunta, export e reimport;
-non sostituisce un controllo visivo nel browser. Il server di test HTTP richiede
+I test DOM coprono anche il wizard sulla demo: crop dal video selezionato e offset,
+formazione/libero, conferme e proposte, ritorno indietro, annullamento, eccezioni,
+salvataggio e ripristino, export e conservazione dei dati originali. Verificano
+i gestori e le chiamate canvas, non la decodifica o il layout in un browser reale.
+Il server di test HTTP richiede
 il permesso di aprire una porta locale negli ambienti con sandbox restrittivo.
 
 È stato verificato anche l’accordo numerico di tract con ONNX Runtime sul modello
@@ -190,3 +244,4 @@ non sono dipendenze del nuovo motore.
 
 Codice AGPL-3.0-or-later; modello incluso AGPL-3.0, Three.js MIT. Serializer/parser
 DVW da napo/openvolleyscout: [README-DVW.md](README-DVW.md) e licenze vendorizzate.
+Person proposals (wizard Persona step): `person-rfdetr VIDEO MODEL.onnx START END STEP_SECONDS OUTPUT.json` runs RF-DETR nano quantized on chosen frames/intervals (CPU-first, same ONNX path if a GPU accelerates it) and writes `rallylab-person-proposals/1` JSON. Load it in Persona: proposals are added unconfirmed, duplicates skipped, referees/bench excluded by the user as non-players. Model and ONNX Runtime are not bundled yet (packaging decision open).

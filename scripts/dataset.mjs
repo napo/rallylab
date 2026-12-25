@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {initializeReview} from '../web/tracking.mjs';
 import {ensureAthletes} from '../web/athletes.mjs';
+import {reviewReport} from '../web/review-data.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 export async function inspectDataset(manifestPath){
  const bytes=await readFile(manifestPath),m=JSON.parse(bytes),base=path.dirname(path.resolve(manifestPath));
@@ -19,7 +20,7 @@ export async function inspectDataset(manifestPath){
    if(!Number.isInteger(f.frame)||!a.frames[f.frame]||seen.has(f.frame)||Math.abs(a.frames[f.frame].t-f.t)>.00001||typeof f.image!=='string')throw Error('Invalid reference frame');seen.add(f.frame);
    const imagePath=path.resolve(base,f.image),image=await readFile(imagePath),digest=hash(image);if(digest!==f.sha256)throw Error('Image checksum mismatch: '+f.image);
    if(images.has(digest)&&images.get(digest)!==g.id)throw Error('Same image occurs in separate recording groups');images.set(digest,g.id);
-   const reference=a.athletes.references.find(r=>r.frame===f.frame);records.push({group:g.id,split:g.split,frame:f.frame,t:f.t,imagePath,image_sha256:digest,reference:reference??null,complete:!!reference?.complete,analysis_sha256:hash(analysisBytes)});
+   const reference=a.athletes.references.find(r=>r.frame===f.frame);records.push({group:g.id,split:g.split,frame:f.frame,t:f.t,imagePath,image_sha256:digest,reference:reference??null,complete:!!reference?.complete&&!reference.labels.some(l=>l.source==='manual_visual_draft'),review:reviewReport(a),provenance:structuredClone(a.provenance??null),analysis_sha256:hash(analysisBytes)});
   }
  }
  return {manifest:m,manifest_sha256:hash(bytes),records};

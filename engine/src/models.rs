@@ -87,11 +87,59 @@ pub fn ensure_models(cache: &Path, specs: &[ModelSpec], cancel: &AtomicBool,
     }).collect()
 }
 
+fn url_host(url: &str) -> Option<String> {
+    let rest = url.split("://").nth(1)?;
+    let authority = rest.split('/').next()?;
+    let hostport = authority.rsplit('@').next()?;
+    if let Some(rest) = hostport.strip_prefix('[') {
+        return rest.split(']').next().map(|h| h.to_ascii_lowercase());
+    }
+    Some(hostport.split(':').next()?.to_ascii_lowercase())
+}
+fn no_proxy_matches(host: &str, no_proxy: &str) -> bool {
+    no_proxy.split(',').map(str::trim).filter(|e| !e.is_empty()).any(|entry| {
+        if entry == "*" { return true; }
+        let entry = entry.to_ascii_lowercase();
+        let entry_host = if let Some(rest) = entry.strip_prefix('[') {
+            rest.split(']').next().unwrap_or_default()
+        } else { entry.split(':').next().unwrap_or_default() };
+        let suffix = entry_host.strip_prefix('.').unwrap_or(entry_host);
+        host == suffix || host.ends_with(&format!(".{suffix}"))
+    })
+}
+/// System proxy for an https URL: HTTPS_PROXY/https_proxy, then
+/// HTTP_PROXY/http_proxy, then ALL_PROXY/all_proxy; NO_PROXY/no_proxy
+/// bypasses matching hosts. Returns the variable used, never credentials.
+fn proxy_from_env(url: &str, get: impl Fn(&str) -> Option<String>) -> Result<Option<(String, ureq::Proxy)>> {
+    let host = url_host(url).context("Invalid model download URL")?;
+    if let Some(np) = get("NO_PROXY").or_else(|| get("no_proxy")) {
+        if no_proxy_matches(&host, &np) { return Ok(None); }
+    }
+    for name in ["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"] {
+        if let Some(value) = get(name).filter(|v| !v.trim().is_empty()) {
+            let proxy = ureq::Proxy::new(value.trim())
+                .map_err(|e| anyhow::anyhow!("Invalid proxy in {name}: {e}"))?;
+            return Ok(Some((name.into(), proxy)));
+        }
+    }
+    Ok(None)
+}
+
 pub fn fetch_https(spec: &ModelSpec, progress: &mut dyn FnMut(u64, u64), cancel: &AtomicBool) -> Result<Vec<u8>> {
-    let resp = ureq::get(&spec.download_url).call()
-        .with_context(|| format!("Cannot download {} (offline?)", spec.id))?;
-    let total = resp.header("Content-Length").and_then(|v| v.parse().ok()).unwrap_or(spec.size_bytes);
-    let mut reader = resp.into_reader();
+    let proxy = proxy_from_env(&spec.download_url, |k| std::env::var(k).ok())?;
+    let route = proxy.as_ref().map(|(name, _)| format!("via system proxy ({name})"))
+        .unwrap_or_else(|| "direct connection (no system proxy)".into());
+    let agent = ureq::Agent::config_builder()
+        .input_buffer_size(1024 * 1024)
+        .proxy(proxy.map(|(_, p)| p))
+        .tls_config(ureq::tls::TlsConfig::builder()
+            .root_certs(ureq::tls::RootCerts::PlatformVerifier).build())
+        .build().new_agent();
+    let mut resp = agent.get(&spec.download_url).call()
+        .map_err(|e| anyhow::anyhow!("Cannot download {} {route}: {e}", spec.id))?;
+    let total = resp.headers().get("content-length")
+        .and_then(|v| v.to_str().ok()).and_then(|v| v.parse().ok()).unwrap_or(spec.size_bytes);
+    let mut reader = resp.body_mut().as_reader();
     let mut bytes = Vec::with_capacity(total as usize); let mut buf = [0u8; 65536];
     loop {
         if cancel.load(Ordering::Relaxed) { bail!("Download cancelled"); }
@@ -139,6 +187,24 @@ mod tests {
         let st = ensure_models(&dir, &[s], &cancel, |_| {}, |_, _, _| Ok(b"wrong".to_vec()));
         assert_eq!(st[0].state, "error"); assert!(!dir.join("m.onnx").exists());
         let _ = fs::remove_dir_all(&dir);
+    }
+    #[test] fn proxy_env_precedence_and_no_proxy_bypass() {
+        let env = |pairs: &[(&str, &str)]| {
+            let pairs: Vec<(String, String)> = pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+            move |k: &str| pairs.iter().find(|(n, _)| n == k).map(|(_, v)| v.clone())
+        };
+        let url = "https://huggingface.co/model.onnx";
+        let (name, _) = proxy_from_env(url, env(&[("http_proxy", "http://proxy:3128"),
+            ("HTTPS_PROXY", "http://proxy:3128")])).unwrap().unwrap();
+        assert_eq!(name, "HTTPS_PROXY");
+        let (name, _) = proxy_from_env(url, env(&[("all_proxy", "http://proxy:3128")])).unwrap().unwrap();
+        assert_eq!(name, "all_proxy");
+        assert!(proxy_from_env(url, env(&[("HTTPS_PROXY", "http://proxy:3128"),
+            ("NO_PROXY", "localhost,.huggingface.co")])).unwrap().is_none());
+        assert!(proxy_from_env("https://example.com/m", env(&[("HTTPS_PROXY", "http://proxy:3128"),
+            ("no_proxy", "*")])).unwrap().is_none());
+        assert!(proxy_from_env(url, env(&[])).unwrap().is_none());
+        assert!(proxy_from_env(url, env(&[("HTTPS_PROXY", "fakeproto://proxy")])).is_err());
     }
     #[test] fn distributed_manifest_has_two_downloadable_models() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();

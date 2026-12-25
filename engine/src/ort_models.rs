@@ -100,12 +100,29 @@ impl FrameStream {
 }
 impl Drop for FrameStream { fn drop(&mut self) { self.stop(); } }
 
-/// Which output positions of one SEQ window are new, preserving the exact
-/// pre-streaming sequence: full non-overlapping windows, and a final short
-/// window reusing the last SEQ frames while emitting only its new tail.
-fn ball_window_new_count(total_seen: usize) -> usize {
-    let tail = total_seen % SEQ;
-    if tail == 0 { SEQ } else { tail.min(total_seen) }
+/// Output positions to emit from the final window. A whole video shorter
+/// than SEQ is padded at the end (last frame repeated), so its real frames
+/// are the FIRST N positions. The tail of a longer sequence reuses the
+/// last SEQ frames, so its new frames are the LAST N positions.
+fn ball_tail_output_range(total_seen: usize) -> std::ops::Range<usize> {
+    if total_seen < SEQ { 0..total_seen }
+    else { let tail = total_seen % SEQ; SEQ - tail..SEQ }
+}
+
+/// (global frame index, window output position) pairs emitted for a whole
+/// sequence, in order: full non-overlapping SEQ windows, then the tail.
+fn ball_emitted_indices(total_seen: usize) -> Vec<(usize, usize)> {
+    let mut out = vec![]; let mut start = 0;
+    while start + SEQ <= total_seen {
+        out.extend((0..SEQ).map(|p| (start + p, p))); start += SEQ;
+    }
+    if start < total_seen {
+        out.extend(ball_tail_output_range(total_seen).map(|p| {
+            let global = if total_seen < SEQ { p } else { total_seen - (SEQ - p) };
+            (global, p)
+        }));
+    }
+    out
 }
 
 /// `start`/`end` are project times; decoding uses file times and every
@@ -164,7 +181,7 @@ pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<Ne
     // exactly like the previous whole-clip implementation.
     let mut window: VecDeque<Vec<u8>> = VecDeque::with_capacity(SEQ);
     let mut seen = 0usize; let mut emitted = 0usize;
-    let mut run_window = |sess: &mut Session, frames: &VecDeque<Vec<u8>>, new: usize,
+    let mut run_window = |sess: &mut Session, frames: &VecDeque<Vec<u8>>, emit: std::ops::Range<usize>,
                           detections: &mut Vec<serde_json::Value>, emitted: &mut usize| -> Result<()> {
         let mut input = Vec::with_capacity(SEQ * WIDTH * HEIGHT);
         for i in 0..SEQ {
@@ -175,7 +192,7 @@ pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<Ne
         let outputs = sess.run(ort::inputs![Tensor::from_array(([1usize,SEQ,HEIGHT,WIDTH], input))?])?;
         let (_, data) = outputs[0].try_extract_tensor::<f32>()?;
         let points = decode_output(data).context("Unexpected GridV3 output shape")?;
-        for p in &points[SEQ - new..] {
+        for p in &points[emit] {
             detections.push(serde_json::json!({"t":start + *emitted as f64 / fps,"x":p.x,"y":p.y,"score":p.score}));
             *emitted += 1;
         }
@@ -190,7 +207,7 @@ pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<Ne
                 window.push_back(frame);
                 if seen % SEQ == 0 {
                     // Just filled a non-overlapping SEQ block.
-                    run_window(&mut sess, &window, SEQ, &mut detections, &mut emitted)?;
+                    run_window(&mut sess, &window, 0..SEQ, &mut detections, &mut emitted)?;
                     progress(JobProgress{job:"ball".into(),frames:emitted,total:expected_total.max(emitted),
                         fraction:(emitted as f64/expected_total as f64).min(1.)});
                 }
@@ -202,9 +219,7 @@ pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<Ne
     let tail = seen % SEQ;
     if tail != 0 {
         if cancel.load(Ordering::Relaxed) { bail!("Cancelled"); }
-        let new = ball_window_new_count(seen);
-        debug_assert_eq!(new, tail.min(seen));
-        run_window(&mut sess, &window, new, &mut detections, &mut emitted)?;
+        run_window(&mut sess, &window, ball_tail_output_range(seen), &mut detections, &mut emitted)?;
     }
     debug_assert_eq!(emitted, seen);
     progress(JobProgress{job:"ball".into(),frames:emitted,total:emitted,fraction:1.});
@@ -247,10 +262,21 @@ mod tests {
         assert!(TimeReference::new(-1.).is_err());
     }
     #[test]
-    fn ball_tail_window_emits_only_new_frames() {
-        assert_eq!(ball_window_new_count(18), SEQ);
-        assert_eq!(ball_window_new_count(20), 2); // short tail, ring reused
-        assert_eq!(ball_window_new_count(60), 6);
-        assert_eq!(ball_window_new_count(4), 4); // clip shorter than SEQ
+    fn ball_emitted_temporal_indices_exact() {
+        // (global frame, window output position). Whole video < SEQ:
+        // end-padded, so the FIRST N positions are the real frames.
+        assert_eq!(ball_emitted_indices(4),
+            vec![(0,0),(1,1),(2,2),(3,3)]);
+        assert_eq!(ball_emitted_indices(8),
+            vec![(0,0),(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(7,7)]);
+        assert_eq!(ball_emitted_indices(9),
+            vec![(0,0),(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(7,7),(8,8)]);
+        // Longer sequence tail: ring reuses last SEQ frames, LAST N positions.
+        assert_eq!(ball_emitted_indices(10),
+            vec![(0,0),(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(7,7),(8,8),(9,8)]);
+        assert_eq!(ball_emitted_indices(20),
+            vec![(0,0),(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(7,7),(8,8),
+                 (9,0),(10,1),(11,2),(12,3),(13,4),(14,5),(15,6),(16,7),(17,8),
+                 (18,7),(19,8)]);
     }
 }

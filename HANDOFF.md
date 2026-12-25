@@ -45,6 +45,15 @@
 
 # RallyLab · handoff · 21 dicembre 2026
 
+> **25 dicembre 2026 — download modelli con proxy di sistema (locale, in
+> attesa approvazione diff prima del push):** `fetch_https` onora
+> HTTPS_PROXY/https_proxy, HTTP_PROXY/http_proxy, ALL_PROXY/all_proxy e
+> bypass NO_PROXY/no_proxy; certificati verificati con lo store di
+> piattaforma; errore dichiara la rotta (proxy o diretta) senza credenziali.
+> ureq aggiornato a 3: la 2.x rompeva il CONNECT con proxy autenticato.
+> Separato in questo diff: fix `run_window` per video sotto SEQ.
+> Main resta b7b4bbe finché napo non approva.
+
 > **25 dicembre 2026 — modelli al primo avvio e inferenza in-app (locale,
 > in attesa approvazione diff/anteprima prima del push):** all'avvio desktop
 > RF-DETR/VballNet mancanti o invalidi si scaricano con progresso, verifica

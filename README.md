@@ -196,6 +196,17 @@ presunta disponibile, nessuna risorsa a pagamento è avviata e nessun video vien
 caricato automaticamente. Prima completare riferimenti e confronto con modelli
 generici/risoluzioni diverse; un nuovo addestramento non è stato deciso.
 
+## Scambio con Volleyball-Metrics
+
+`scripts/vball-external.mjs` converte in entrambe le direzioni tra i
+rilevamenti RallyLab e il formato `vball-external-2` di
+[kairsato/Volleyball-Metrics](https://github.com/kairsato/Volleyball-Metrics):
+identità legate con id e squadra, rilevamenti non assegnati senza id,
+posizioni in metri dalla calibrazione, palla, azioni confermate e angoli del
+campo. In import le associazioni restano proposte da revisionare e scambi,
+azioni e posa sono conservati in `external_import`. Corrispondenze e limiti:
+[docs/VBALL-EXTERNAL.md](docs/VBALL-EXTERNAL.md).
+
 ## Verifiche e limiti
 
 ```sh
@@ -233,3 +244,4 @@ non sono dipendenze del nuovo motore.
 
 Codice AGPL-3.0-or-later; modello incluso AGPL-3.0, Three.js MIT. Serializer/parser
 DVW da napo/openvolleyscout: [README-DVW.md](README-DVW.md) e licenze vendorizzate.
+Person proposals (wizard Persona step): `person-rfdetr VIDEO MODEL.onnx START END STEP_SECONDS OUTPUT.json` runs RF-DETR nano quantized on chosen frames/intervals (CPU-first, same ONNX path if a GPU accelerates it) and writes `rallylab-person-proposals/1` JSON. Load it in Persona: proposals are added unconfirmed, duplicates skipped, referees/bench excluded by the user as non-players. Model and ONNX Runtime are not bundled yet (packaging decision open).

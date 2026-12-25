@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{fs, io::Read, path::PathBuf, process::{Child, Command, Stdio}, sync::atomic::{AtomicBool, Ordering}};
 use tract_onnx::prelude::*;
+pub mod ball_grid;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Request { pub video: PathBuf, pub model: PathBuf, pub start: f64, pub end: f64, pub fps: f64, pub confidence: f32 }
@@ -132,3 +133,4 @@ pub fn verify_model(path:&std::path::Path)->Result<serde_json::Value> {
  }
  Ok(serde_json::json!({"verified":true,"reference_runtime":contract.parity_source,"model_id":contract.id,"model_version":contract.version,"model_sha256":hash,"manifest_sha256":manifest_hash,"output_shape":view.shape(),"maximum_absolute_error":max_error,"atol":0.001,"rtol":0.001,"runtime":"tract-onnx 0.23.12 CPU","engine_version":env!("CARGO_PKG_VERSION"),"engine_source_sha256":format!("{:x}",Sha256::digest(include_bytes!("lib.rs")))}))
 }
+pub mod person_rfdetr;

@@ -1,0 +1,57 @@
+// Ball trajectory from the ball-grid engine (schema rallylab-ball-grid/1).
+// Points are observed, estimated (short interpolation or ballistic
+// bridge) or estimated with a likely net-cord touch. Estimated points
+// are never presented as observed.
+
+export function parseBall(data) {
+  if (!data || data.schema !== 'rallylab-ball-grid/1' || !Array.isArray(data.filtered)) {
+    throw Error('File palla non riconosciuto: serve un JSON rallylab-ball-grid/1.');
+  }
+  const points = data.filtered
+    .filter(p => p && Number.isFinite(p.t) && Number.isFinite(p.x) && Number.isFinite(p.y))
+    .map(p => ({
+      t: p.t, x: p.x, y: p.y,
+      score: Number.isFinite(p.score) ? p.score : null,
+      estimated: !!p.estimated,
+      net_touch: !!p.net_touch,
+    }))
+    .sort((a, b) => a.t - b.t);
+  if (!points.length) throw Error('Il file palla non contiene punti.');
+  return {
+    schema: 'rallylab-ball/1',
+    source_schema: data.schema,
+    model_sha256: data.model_sha256 || null,
+    start: data.start ?? points[0].t,
+    end: data.end ?? points[points.length - 1].t,
+    observed: points.filter(p => !p.estimated).length,
+    estimated: points.filter(p => p.estimated && !p.net_touch).length,
+    net_touch: points.filter(p => p.net_touch).length,
+    points,
+  };
+}
+
+// Nearest ball point to time t, only within half a frame at 30 fps
+// by default: a gap in the trajectory stays a gap.
+export function ballAt(ball, t, tolerance = 1 / 60) {
+  if (!ball?.points?.length) return null;
+  let lo = 0, hi = ball.points.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (ball.points[mid].t < t) lo = mid + 1; else hi = mid;
+  }
+  const candidates = [ball.points[lo], ball.points[lo - 1]].filter(Boolean);
+  const best = candidates.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a);
+  return Math.abs(best.t - t) <= tolerance ? best : null;
+}
+
+// Trail of points up to t, for drawing the recent flight.
+export function ballTrail(ball, t, seconds = 0.7) {
+  if (!ball?.points?.length) return [];
+  return ball.points.filter(p => p.t <= t + 1 / 60 && p.t >= t - seconds);
+}
+
+export function ballLabel(point) {
+  if (!point) return '';
+  if (point.net_touch) return 'Palla stimata, possibile tocco del nastro';
+  return point.estimated ? 'Palla stimata (ponte balistico)' : 'Palla osservata';
+}

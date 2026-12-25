@@ -17,3 +17,21 @@ debug = 0
 
 [profile.test]
 debug = 0
+
+[features]
+ort-ball = ["dep:ort"]
+# ort also powers person-rfdetr; same ONNX Runtime path on CPU, GPU accelerates only
+
+[dependencies.ort]
+version = "=2.0.0-rc.10"
+optional = true
+
+[[bin]]
+name = "ball-grid"
+path = "src/bin/ball-grid.rs"
+required-features = ["ort-ball"]
+
+[[bin]]
+name = "person-rfdetr"
+path = "src/bin/person-rfdetr.rs"
+required-features = ["ort-ball"]

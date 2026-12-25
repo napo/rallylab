@@ -65,3 +65,22 @@ test('net optional off by default: no auto detection/drawing, bridges declared u
  assert.match(wf,/net_enabled:w\.net_enabled===true/);
  assert.match(wf,/net:w\.net_enabled===true&&w\.fieldDraft\?\.net/);
 });
+
+test('desktop video proxy: one expected choice, no surprise dialog, cancel preserves frames',async()=>{
+ const ui=await readFile(new URL('../web/tracking-workflow-ui.mjs',import.meta.url),'utf8');
+ const rust=await readFile(new URL('../src-tauri/src/main.rs',import.meta.url),'utf8');
+ // Initial desktop choice is explained in the wizard before the dialog.
+ assert.match(ui,/Scegli il video nella finestra di sistema/);
+ assert.match(ui,/pick_and_prepare_video_proxy/);
+ // Automatic recovery uses the remembered path only, never a dialog.
+ assert.match(ui,/rememberedOnly:true/);
+ assert.match(rust,/never opens a dialog/);
+ assert.match(rust,/NATIVE_PATH_UNKNOWN/);
+ // Cancel/error preserves current video, frames and proposals.
+ assert.match(ui,/Scelta annullata: non è cambiato nulla/);
+ assert.match(ui,/Fotogrammi e proposte già presenti non vengono cancellati/);
+ assert.doesNotMatch(ui,/videoBroken=true;frameScanCancel=true;frameScanToken\+\+;frameSuggestions=\[\]/);
+ // Proxy progress is reported in the wizard feedback bar.
+ assert.match(rust,/video-proxy-progress/);
+ assert.match(ui,/listenProxyProgress/);
+});

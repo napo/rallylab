@@ -21,7 +21,7 @@ const $=id=>document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),ma
 let trackingIssue=null;
 let courtProposalFor=null,lastMedianImage=null;
 let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel=false,frameScanToken=0;
-let videoBroken=false,proxyAttemptedFor=null,proxyRunning=false;
+let videoBroken=false,proxyAttemptedFor=null,proxyRunning=false,proxyProgressUnlisten=null;
 let explicitPersonSelection=false;
 let ballAutoKey=null,ballAutoAttempted=null,ballCancelRequested=false,ballPauseRequested=false,ballRetryTimer=null,browserAbort=null;
 let personAutoKey=null,personRetryTimer=null,personAutoToken=0;
@@ -97,7 +97,7 @@ function localVideo(){
  const a=newManualVideo(file,video.duration,video.videoWidth,video.videoHeight);workflow(a).phase='frame';activate(a,{kind:'local',offset:0});
 }
 $('wfVideoFile').onchange=()=>{
- const chosen=$('wfVideoFile').files[0];if(!chosen)return;file=chosen;media={kind:'local',offset:0};videoBroken=false;proxyAttemptedFor=null;frameSuggestions=[];frameScanFor=null;
+ const chosen=$('wfVideoFile').files[0];if(!chosen)return;file=chosen;media={kind:'local',offset:0};videoBroken=false;proxyAttemptedFor=null;frameScanFor=null;
  if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(file);video.src=objectURL;
  $('wfVideoName').textContent=file.name;$('wfFfmpegOpen').hidden=true;message('Carico il video…');render();
 };
@@ -117,39 +117,73 @@ video.onerror=()=>{
  // that this WebKitGTK cannot decode): stop any scan, drop black
  // proposals, and on desktop create the FFmpeg proxy automatically.
  const desktop=!!window.__TAURI__;
- videoBroken=true;frameScanCancel=true;frameScanToken++;frameSuggestions=[];frameScanFor=null;
- message(describeVideoError({file,errorCode:video.error?.code,canPlay:file?.type?video.canPlayType(file.type):'',desktop}));
- $('wfFfmpegOpen').hidden=!desktop;
+ videoBroken=true;frameScanCancel=true;frameScanToken++;frameScanFor=null;
+ message(describeVideoError({file,errorCode:video.error?.code,canPlay:file?.type?video.canPlayType(file.type):'',desktop})+' Fotogrammi e proposte già presenti non vengono cancellati.');
+ $('wfFfmpegOpen').hidden=!desktop;$('wfFfmpegOpen').textContent='Scegli lo stesso file e crea la copia riproducibile';
  renderFrameSuggestions();
- if(desktop)prepareVideoProxy({automatic:true});
+ if(desktop)prepareVideoProxy({automatic:true,rememberedOnly:true});
 };
-async function prepareVideoProxy({automatic=false}={}){
+async function listenProxyProgress(){
+ if(proxyProgressUnlisten||!window.__TAURI__?.event?.listen)return;
+ proxyProgressUnlisten=await window.__TAURI__.event.listen('video-proxy-progress',event=>{
+  const p=event.payload||{};
+  feedbackBar.update({title:'Video riproducibile',stage:p.stage||'Preparo la copia H.264…',fraction:p.fraction??null,detail:p.detail||'Il video attuale resta visibile finché la copia non è pronta.'});
+ });
+}
+function applyVideoProxy(out){
+ const same=analysis&&analysis.video_name===out.name&&analysis.video_size===out.size;
+ if(!same){analysis=null;frameSuggestions=[];frameScanFor=null;}
+ file={name:out.name,size:out.size,type:'video/mp4'};media={kind:'local',offset:0};
+ videoBroken=false;proxyAttemptedFor=null;
+ if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}
+ video.src=window.__TAURI__.core.convertFileSrc(out.proxy_path);
+ $('wfVideoName').textContent=`${out.name} · copia FFmpeg ${out.width}×${out.height}, codec originale ${out.codec||'sconosciuto'}`;
+ $('wfFfmpegOpen').hidden=true;
+ feedbackBar.finish({title:'Video riproducibile',stage:out.cached?'Copia H.264 già in cache: la carico.':'Copia H.264 pronta: la carico.',fraction:1,detail:'Continuo con questa; l’originale non è stato toccato.',state:'done'});
+ message('Copia riproducibile pronta: continuo con questa, l’originale non è stato toccato.');render();
+}
+async function prepareVideoProxy({automatic=false,rememberedOnly=false,pick=false}={}){
  if(!window.__TAURI__||proxyRunning)return;
  const key=file?`${file.name}:${file.size}`:'';
  if(automatic&&proxyAttemptedFor===key)return;
  proxyAttemptedFor=key;proxyRunning=true;
  const button=$('wfFfmpegOpen');button.hidden=false;button.disabled=true;
  activeFeedbackJob='video-proxy';
- feedbackBar.start({title:'Video riproducibile',stage:'La WebView non decodifica questo file: creo una copia H.264 con FFmpeg…',fraction:null,detail:'Scegli lo stesso file nella finestra di sistema. L’originale non viene toccato.'},null);
- message('Creo automaticamente una copia H.264 riproducibile con FFmpeg: scegli lo stesso file nella finestra di sistema.');
+ await listenProxyProgress().catch(()=>{});
+ feedbackBar.start({title:'Video riproducibile',stage:pick?'Scegli il video nella finestra di sistema.':'La WebView non decodifica questo file: preparo la copia H.264 con FFmpeg, senza altre finestre.',fraction:null,detail:pick?'Se annulli, video e fotogrammi attuali restano come sono.':'Puoi annullare: video e fotogrammi attuali non vengono cancellati.'},async()=>{await window.__TAURI__.core.invoke('cancel_analysis');});
+ message(pick?'Scegli il video: se annulli, non cambia nulla.':'Preparo la copia riproducibile con FFmpeg. Nessuna finestra a sorpresa; puoi annullare senza perdere fotogrammi o proposte.');
  try{
-  const out=await window.__TAURI__.core.invoke('prepare_video_proxy');
-  if(!out){feedbackBar.finish({title:'Video riproducibile',stage:'Conversione annullata: nessun file scelto.',fraction:null,detail:'Puoi riprovare con il pulsante “Apri con FFmpeg”.',state:'cancelled'});message('Conversione annullata: nessun file scelto.');return;}
-  feedbackBar.update({title:'Video riproducibile',stage:'Copia pronta: la carico e cerco i fotogrammi…',fraction:.9,detail:`${out.width}×${out.height}, codec originale ${out.codec||'sconosciuto'}.`});
-  file={name:out.name,size:out.size,type:'video/mp4'};media={kind:'local',offset:0};
-  videoBroken=false;frameSuggestions=[];frameScanFor=null;
-  if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}
-  video.src=window.__TAURI__.core.convertFileSrc(out.proxy_path);
-  $('wfVideoName').textContent=`${out.name} · copia FFmpeg ${out.width}×${out.height}, codec originale ${out.codec||'sconosciuto'}`;
-  button.hidden=true;
-  feedbackBar.finish({title:'Video riproducibile',stage:'Copia H.264 pronta.',fraction:1,detail:'Continuo con questa; l’originale non è stato toccato.',state:'done'});
-  message('Copia riproducibile pronta: continuo con questa, l’originale non è stato toccato.');render();
+  const out=pick
+   ?await window.__TAURI__.core.invoke('pick_and_prepare_video_proxy')
+   :await window.__TAURI__.core.invoke('prepare_video_proxy',{videoName:file?.name||null,videoSize:file?.size||null});
+  if(!out){
+   feedbackBar.finish({title:'Video riproducibile',stage:'Scelta annullata: non è cambiato nulla.',fraction:null,detail:'Video, fotogrammi e proposte attuali sono rimasti come erano.',state:'cancelled'});
+   message('Scelta annullata: video e fotogrammi attuali non sono stati toccati.');return;
+  }
+  applyVideoProxy(out);
  }catch(e){
-  feedbackBar.finish({title:'Video riproducibile',stage:'FFmpeg non è riuscito a convertire il video.',fraction:null,detail:String(e),state:'error'});
-  message('FFmpeg non è riuscito a convertire il video: '+String(e));
+  const text=String(e);
+  if(text.includes('NATIVE_PATH_UNKNOWN')){
+   button.textContent='Scegli lo stesso file e crea la copia riproducibile';
+   feedbackBar.finish({title:'Video riproducibile',stage:'Questo file è nero nella WebView e non conosco il suo percorso nativo.',fraction:null,detail:'Premi il pulsante qui sotto solo quando vuoi: si aprirà la scelta file, poi creo la copia senza altre finestre. Fotogrammi e proposte restano.',state:'error'});
+   message('Video nero nella WebView: fotogrammi e proposte sono conservati. Quando vuoi, premi “Scegli lo stesso file e crea la copia riproducibile”.');
+  }else if(/annullata/i.test(text)){
+   feedbackBar.finish({title:'Video riproducibile',stage:'Conversione annullata.',fraction:null,detail:'Video, fotogrammi e proposte attuali non sono stati cancellati. Puoi riprovare quando vuoi.',state:'cancelled'});
+   message('Conversione annullata: fotogrammi e proposte sono conservati. Puoi riprovare con il pulsante FFmpeg.');
+  }else{
+   feedbackBar.finish({title:'Video riproducibile',stage:'FFmpeg non è riuscito a convertire il video.',fraction:null,detail:text,state:'error'});
+   message('FFmpeg non è riuscito a convertire il video: '+text+' Fotogrammi e proposte sono conservati.');
+  }
  }finally{proxyRunning=false;button.disabled=false;if(activeFeedbackJob==='video-proxy')activeFeedbackJob=null;}
 }
-$('wfFfmpegOpen').onclick=()=>prepareVideoProxy();
+// Desktop: one expected native file choice, explained in the wizard
+// before it opens. The remembered path then serves proxy/person/ball
+// with no surprise dialogs; cancelling preserves the current state.
+$('wfVideoFile').addEventListener?.('click',event=>{
+ if(!window.__TAURI__)return;
+ event.preventDefault();prepareVideoProxy({pick:true});
+});
+$('wfFfmpegOpen').onclick=()=>prepareVideoProxy({pick:true});
 $('wfSeek').onclick=()=>seek(Number($('wfSeekTime').value));
 $('wfFrameList').onchange=()=>{if($('wfFrameList').value!=='')seek(Number($('wfFrameList').value));};
 $('wfSeekTime').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('wfSeek').click();}};
@@ -233,7 +267,7 @@ async function runFrameScan({force=false}={}){
  }catch(e){
   await seekOnce(Math.min(restore,Math.max(0,(video.duration||0)-.05))).catch(()=>{});
   if(e.message==='Cancelled'){feedbackBar.finish(frameScanFeedback('cancelled',samples.length,times.length,scanSeconds));$('wfFrameStatus').textContent='Ricerca annullata: scegli con la barra sotto il video.';}
-  else if(e.message==='VideoNonDecodificato'){videoBroken=true;frameSuggestions=[];frameScanFor=null;feedbackBar.finish({...frameScanFeedback('error',samples.length,times.length,scanSeconds),stage:'Video non decodificato dalla WebView: nessuna proposta.',detail:'Creo una copia H.264 con FFmpeg e riprovo su quella.'});$('wfFrameStatus').textContent='Il video non viene decodificato: creo la copia riproducibile con FFmpeg.';if(window.__TAURI__)prepareVideoProxy({automatic:true});}
+  else if(e.message==='VideoNonDecodificato'){videoBroken=true;frameScanFor=null;feedbackBar.finish({...frameScanFeedback('error',samples.length,times.length,scanSeconds),stage:'Video non decodificato dalla WebView: nessuna proposta.',detail:'Provo la copia H.264 dal percorso già scelto, senza finestre a sorpresa. Proposte esistenti conservate.'});$('wfFrameStatus').textContent='Il video non viene decodificato: creo la copia riproducibile con FFmpeg.';if(window.__TAURI__)prepareVideoProxy({automatic:true,rememberedOnly:true});}
   else{feedbackBar.finish(frameScanFeedback('error',samples.length,times.length,scanSeconds));$('wfFrameStatus').textContent='Ricerca automatica non riuscita: scegli con la barra sotto il video.';}
   renderFrameSuggestions();syncVideoNav();return false;
  }finally{frameScanRunning=false;$('wfRescanFrames').disabled=false;if(activeFeedbackJob==='frame-scan')activeFeedbackJob=null;}

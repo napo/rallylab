@@ -1,3 +1,17 @@
+> **26 dicembre 2026 — desktop: niente dialoghi FFmpeg a sorpresa:**
+> napo caricava il file, diventava nero, compariva veloce una finestra
+> FFmpeg incomprensibile e annullando sparivano i fotogrammi. Causa: il
+> file scelto via HTML non lascia il percorso nativo, quindi il proxy
+> automatico riapriva la scelta file e l'annulla lasciava il video nero
+> con proposte cancellate. Ora su desktop la scelta video è un unico
+> dialogo atteso, spiegato prima nella barra del wizard; il percorso
+> viene ricordato e proxy/persona/palla lo riusano senza secondo
+> dialogo. Proxy FFmpeg con progresso nella barra e annulla che conserva
+> video, fotogrammi e proposte; recupero automatico solo dal percorso
+> ricordato, altrimenti stato spiegato e pulsante esplicito. Test JS
+> 171/171, cargo test --locked src-tauri 2/2. Niente build/tag/release;
+> prova GUI sul PC di napo da confermare.
+>
 > **25 dicembre 2026 — ETA palla, wizard alleggerito, clessidra, pausa/ripresa:**
 > barra palla con stima tempo rimanente onesta da fotogrammi/s misurati
 > (null finché non c'è misura sufficiente: "stima tempo in corso"),

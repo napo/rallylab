@@ -53,6 +53,40 @@ export function modelFeedback(payload, overallFraction = null) {
   }
 }
 
+export function formatDurationIt(seconds) {
+  const s = Number(seconds);
+  if (!Number.isFinite(s) || s < 0) return '';
+  if (s < 55) return `circa ${Math.max(5, Math.round(s / 5) * 5)} s`;
+  if (s < 3600) return `circa ${Math.max(1, Math.round(s / 60))} min`;
+  const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+  return m ? `circa ${h} h ${String(m).padStart(2, '0')} min` : `circa ${h} h`;
+}
+
+// Honest remaining-time estimate from the measured frame rate over a
+// recent window. Returns null until enough work has been measured, so
+// the UI says "stima in corso" instead of inventing a number.
+export function createEtaTracker({ windowMs = 30000, minDone = 60, minElapsedMs = 3000 } = {}) {
+  const samples = [];
+  return {
+    update(done, total, nowMs = Date.now()) {
+      done = Number(done); total = Number(total);
+      if (!Number.isFinite(done) || !Number.isFinite(total) || total <= 0 || done < 0) return null;
+      if (!samples.length || done > samples[samples.length - 1].done) samples.push({ done, at: nowMs });
+      while (samples.length > 2 && nowMs - samples[0].at > windowMs) samples.shift();
+      const first = samples[0], last = samples[samples.length - 1];
+      const elapsedMs = last.at - first.at, measured = last.done - first.done;
+      if (done < minDone || elapsedMs < minElapsedMs || measured <= 0) return null;
+      const ratePerSecond = measured / (elapsedMs / 1000);
+      const remainingSeconds = Math.max(0, total - done) / ratePerSecond;
+      return {
+        ratePerSecond,
+        remainingSeconds,
+        text: `${formatDurationIt(remainingSeconds)} rimanenti (stima da ${Math.round(ratePerSecond)} fotogrammi/s misurati)`,
+      };
+    },
+  };
+}
+
 export function jobFeedback(payload) {
   const job = payload?.job;
   const title = job === 'person' ? 'RF-DETR · persone'

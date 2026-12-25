@@ -20,7 +20,7 @@ test('tracking page: seven visible steps, court proposal and ball are own steps,
   assert.ok(html.includes(step),step);
  assert.match(html,/class="demo3d" href="replay\.html"/);
  assert.match(html,/id="wfCourtTask"/);
- assert.match(html,/Non segnare gli angoli da zero/);
+ assert.match(html,/Trascina solo ciò che è fuori posto/);
  assert.match(html,/Ripristina proposta rilevata/);
  assert.match(html,/id="wfBallTask"/);
  assert.match(html,/<details id="wfAdvanced" class="advanced">/);

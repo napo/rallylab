@@ -107,3 +107,28 @@ export function ballSegments(points, maxGapSeconds = 0.2) {
   }
   return segments;
 }
+
+// Persistent pause/resume state for chunked ball generation. Completed
+// chunk indices are stored with the work, so resuming later never
+// recomputes a finished chunk; points already found stay in analysis.ball.
+export function ballProgress(start, end, chunks, doneChunks = [], paused = false) {
+  return {
+    schema: 'rallylab-ball-progress/1',
+    start, end,
+    total_chunks: chunks.length,
+    done_chunks: [...new Set(doneChunks)].filter(i => Number.isInteger(i) && i >= 0 && i < chunks.length).sort((a, b) => a - b),
+    paused: !!paused,
+  };
+}
+
+export function ballResumePlan(progress, start, end, chunks) {
+  const all = chunks.map((_, i) => i);
+  if (!progress || progress.schema !== 'rallylab-ball-progress/1'
+      || Math.abs(progress.start - start) > 0.1 || Math.abs(progress.end - end) > 0.1
+      || progress.total_chunks !== chunks.length || !Array.isArray(progress.done_chunks)) {
+    return { done: [], remaining: all, paused: false };
+  }
+  const done = [...new Set(progress.done_chunks)]
+    .filter(i => Number.isInteger(i) && i >= 0 && i < chunks.length).sort((a, b) => a - b);
+  return { done, remaining: all.filter(i => !done.includes(i)), paused: !!progress.paused };
+}

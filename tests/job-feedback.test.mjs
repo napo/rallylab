@@ -8,6 +8,8 @@ import {
   formatBytes,
   jobFeedback,
   modelFeedback,
+  createEtaTracker,
+  formatDurationIt,
 } from '../web/job-feedback.mjs';
 
 test('model feedback names preparation, download, SHA and terminal states', () => {
@@ -97,4 +99,38 @@ test('fraction and byte formatting are bounded and readable', () => {
   assert.equal(clampFraction(2), 1);
   assert.equal(clampFraction('nope'), null);
   assert.match(formatBytes(28_826_010), /MB/);
+});
+
+test('ETA is honest: null until measured, then from measured frame rate', () => {
+  const eta = createEtaTracker();
+  assert.equal(eta.update(10, 7200, 0), null, 'too little measured work');
+  assert.equal(eta.update(100, 7200, 1000), null, 'too short a window');
+  const estimate = eta.update(414, 7200, 11000);
+  assert.ok(estimate.ratePerSecond > 30 && estimate.ratePerSecond < 45);
+  assert.match(estimate.text, /circa \d+ min rimanenti \(stima da \d+ fotogrammi\/s misurati\)/);
+  assert.equal(formatDurationIt(30), 'circa 30 s');
+  assert.equal(formatDurationIt(240), 'circa 4 min');
+  assert.equal(formatDurationIt(3900), 'circa 1 h 05 min');
+});
+
+test('hourglass animates only while running and respects reduced motion; details closed', async () => {
+  const html = await readFile(new URL('../web/tracking.html', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../web/tracking-workflow.css', import.meta.url), 'utf8');
+  assert.match(html, /class="hourglass"[^>]*aria-hidden="true"/);
+  assert.doesNotMatch(html, /\.gif/);
+  assert.match(css, /data-state=running\] \.hourglass\{animation:hourglass-flip/);
+  assert.match(css, /prefers-reduced-motion:reduce\)\{\.job-feedback\[data-state=running\] \.hourglass\{animation:none\}/);
+  assert.ok((html.match(/<details class="step-details">/g) || []).length >= 4, 'secondary info in closed details');
+  assert.doesNotMatch(html, /<details class="step-details" open/);
+  assert.match(html, /aria-pressed="false">Mostra etichette/);
+});
+
+test('ball pause/resume wiring: pause button, Riprendi, persistent progress', async () => {
+  const html = await readFile(new URL('../web/tracking.html', import.meta.url), 'utf8');
+  const ui = await readFile(new URL('../web/tracking-workflow-ui.mjs', import.meta.url), 'utf8');
+  assert.match(html, /id="wfPauseBall"[^>]*>⏸ Pausa/);
+  assert.match(html, /id="wfRestartBall"/);
+  assert.match(ui, /analysis\.ball_progress=ballProgress\(start,end,chunks,doneChunks,ballPauseRequested\)/);
+  assert.match(ui, /Riprendi traiettorie/);
+  assert.match(ui, /for\(chunkIndex of plan\.remaining\)/);
 });

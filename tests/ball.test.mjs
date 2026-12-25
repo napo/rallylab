@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseBall, ballAt, ballTrail, ballLabel, ballChunks, mergeBall, ballSegments} from '../web/ball.mjs';
+import {parseBall, ballAt, ballTrail, ballLabel, ballChunks, mergeBall, ballSegments, ballProgress, ballResumePlan} from '../web/ball.mjs';
 
 const sample = {
   schema: 'rallylab-ball-grid/1',
@@ -54,4 +54,18 @@ test('whole-video ball generation chunks long videos and merges all points', () 
 test('ballSegments counts continuous trajectories for progress feedback', () => {
   assert.equal(ballSegments([{t:0},{t:.1},{t:.2},{t:1},{t:1.1},{t:3}]),3);
   assert.equal(ballSegments([]),0);
+});
+
+test('pause/resume: completed chunks persist and are never recomputed', () => {
+  const chunks = ballChunks(0, 600); // 3 chunks of 240 s
+  assert.equal(chunks.length, 3);
+  const progress = ballProgress(0, 600, chunks, [0, 0, 7], true);
+  assert.deepEqual(progress.done_chunks, [0], 'duplicates and out-of-range dropped');
+  const plan = ballResumePlan(progress, 0, 600, chunks);
+  assert.deepEqual(plan.done, [0]);
+  assert.deepEqual(plan.remaining, [1, 2], 'resume skips finished chunk');
+  assert.equal(plan.paused, true);
+  // Mismatched video/range: no false resume.
+  assert.deepEqual(ballResumePlan(progress, 0, 300, ballChunks(0, 300)).remaining, [0, 1]);
+  assert.deepEqual(ballResumePlan(null, 0, 600, chunks).remaining, [0, 1, 2]);
 });

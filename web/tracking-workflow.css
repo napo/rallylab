@@ -82,3 +82,10 @@ body:has([data-step=calibrate]){overflow:auto}body:has([data-step=calibrate])>.a
 .corners button.net-handle{background:#d6339e}
 
 .court-legend{list-style:none;margin:.6rem 0;padding:0;display:grid;gap:.3rem;font-size:.9rem}.court-legend i{display:inline-block;width:1.6rem;height:.28rem;margin-right:.5rem;vertical-align:middle;border-radius:2px}
+.job-feedback-title{display:inline-flex;gap:8px;align-items:center}
+.hourglass{color:var(--accent);flex:none;transform-origin:50% 50%}
+.job-feedback[data-state=running] .hourglass{animation:hourglass-flip 2.4s ease-in-out infinite}
+@keyframes hourglass-flip{0%,35%{transform:rotate(0)}50%,85%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+.step-details{margin:8px 0;color:var(--muted);font-size:13px}
+.step-details summary{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.job-feedback[data-state=running] .hourglass{animation:none}}

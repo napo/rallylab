@@ -1,3 +1,16 @@
+> **25 dicembre 2026 — ETA palla, wizard alleggerito, clessidra, pausa/ripresa:**
+> barra palla con stima tempo rimanente onesta da fotogrammi/s misurati
+> (null finché non c'è misura sufficiente: "stima tempo in corso"),
+> dettaglio in una riga. Informazioni secondarie dei passi in
+> `<details>` chiusi; etichette grezze R/T nascoste di default (restano
+> selezionata e identità confermate, toggle "Mostra etichette").
+> Clessidra SVG animata solo mentre un job gira, ferma con
+> `prefers-reduced-motion`, nessuna GIF. Pausa calcolo palla: blocchi
+> completati e punti salvati in `analysis.ball_progress`/`analysis.ball`;
+> "Riprendi traiettorie" salta i blocchi fatti, "Ricomincia da zero"
+> esplicito; entrando nel passo con lavoro in pausa non riparte da solo.
+> Test JS 170/170. Niente build/tag/release.
+>
 > **25 dicembre 2026 — rete facoltativa, spenta di default (decisione
 > napo):** niente rilevamento/disegno rete automatico; toggle esplicito
 > nel passo Campo per attivarla. Campo, Persona e Palla funzionano

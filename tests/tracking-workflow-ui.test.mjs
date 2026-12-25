@@ -111,7 +111,7 @@ test('non-player action skips identity and map, survives reopening and supports 
 test('frame picker overlays same-frame people and labels, clears during seek and never invents detections',async()=>{
  const ui=await workflowDOM();try{
   const {$}=ui;await demo(ui);const overlay=$('wfFrameOverlay');assert.equal(overlay.hidden,false);
-  assert.equal(overlay.paintCalls.some(c=>c.method==='strokeRect'),false);assert.ok(overlay.paintCalls.some(c=>c.method==='fillText'&&/^T/.test(c.args[0])));
+  assert.equal(overlay.paintCalls.some(c=>c.method==='strokeRect'),false);assert.equal(overlay.paintCalls.some(c=>c.method==='fillText'&&/^T/.test(c.args[0])),false,'raw labels hidden by default');
   assert.equal(state(ui).frames.length,0);overlay.paintCalls=[];
   $('wfVideo').seeking=true;$('wfVideo').onseeking();assert.equal(overlay.paintCalls.some(c=>c.method==='strokeRect'),false);
   $('wfVideo').seeking=false;$('wfSeekTime').value='.2';$('wfSeek').click();$('wfVideo').onseeked();assert.match($('wfFrameStatus').textContent,/Nessuna persona rilevata/);

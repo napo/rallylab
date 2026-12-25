@@ -178,7 +178,7 @@ export async function runBrowserBall({ sourceVideo, start, end, offset = 0, net 
       onProgress({
         stage: 'inference', frames: emitted, total,
         fraction: 0.05 + 0.85 * emitted / total,
-        detail: `${emitted} di ${total} fotogrammi · segmenti candidati finora: ${provisionalSegments(raw.filter(Boolean), fps)} · CPU locale (WASM), nessun server`,
+        detail: `${emitted} di ${total} fotogrammi`,
       });
     };
     for (let index = 0; index < total; index++) {
@@ -235,7 +235,7 @@ export async function runBrowserPerson({ sourceVideo, projectTime, offset = 0,
     await seek(video, projectTime - offset + 0.001, signal);
     const rgb = rgbFrame(video, element, ctx);
     onProgress({ stage: 'inference', frames: 0, total: 1, fraction: 0.65,
-      detail: 'Inferenza RF-DETR su CPU locale (WASM), nessun server…' });
+      detail: 'Inferenza RF-DETR in locale…' });
     const people = await callWorker('person-frame',
       { modelBytes: bytes, rgb: rgb.buffer }, [rgb.buffer]);
     return {

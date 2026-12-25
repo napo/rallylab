@@ -20,7 +20,7 @@ import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFr
 
 const $=id=>document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
 let trackingIssue=null;
-let courtProposalFor=null,lastMedianImage=null;
+let courtProposalFor=null,lastMedianImage=null,courtBackground=null;
 let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel=false,frameScanToken=0;
 let videoBroken=false,pendingNative=null,nativeFrame=null,nativeLoadToken=0,nativePlayTimer=null,nativeSeekTimer=null,frameCacheStatus=null;
 // Conversion isolation + one-attempt guard: a conversion job belongs to
@@ -186,17 +186,17 @@ async function ensureChosenStill(frame){
  if(nativeFrame){
   if(!nativeFrame.image||nativeFrame.loading||Math.abs(nativeFrame.time-target)>.075)await loadNativeFrame(target);
   if(!nativeFrame?.image||nativeFrame.loading||Math.abs(nativeFrame.time-target)>.075||sourceLooksBlack(nativeFrame.image))throw Error(`fotogramma scelto a ${target.toFixed(1)} s non caricato dall’anteprima FFmpeg`);
-  return true;
+  courtBackground={time:frame.t,source:nativeFrame.image,kind:'ffmpeg-still'};return courtBackground;
  }
  if(!nativeFrame&&Math.abs(video.currentTime-target)>.075)await seekOnce(target);
  if(sourceLooksBlack(video)){
   if(window.__TAURI__&&pendingNative&&enableNativeFrames('Il fotogramma scelto è nero nella WebView: carico lo still reale con FFmpeg prima della proposta campo.')){
    await loadNativeFrame(target);
-   if(nativeFrame?.image&&!sourceLooksBlack(nativeFrame.image))return true;
+   if(nativeFrame?.image&&!sourceLooksBlack(nativeFrame.image)){courtBackground={time:frame.t,source:nativeFrame.image,kind:'ffmpeg-still'};return courtBackground;}
   }
-  throw Error(`fotogramma scelto a ${target.toFixed(1)} s nero o non caricato`);
+  courtBackground=null;throw Error(`fotogramma scelto a ${target.toFixed(1)} s nero o non caricato`);
  }
- return true;
+ courtBackground={time:frame.t,source:video,kind:'original-video'};return courtBackground;
 }
 async function extractNativeFrames(times,width){
  const frames=await window.__TAURI__.core.invoke('extract_video_frames',{times,width,videoName:file?.name||null,videoSize:file?.size||null});
@@ -478,8 +478,8 @@ function updateFooter(){
  let disabled=!matched()||!decoded();
  if(p==='frame')disabled=disabled||mediaTime()<0||Number.isFinite(mediaDuration())&&mediaTime()>=mediaDuration();
  if(['calibrate','person','ball','identity','map','review'].includes(p))disabled=disabled||!ready();
- if(p==='calibrate'){try{fieldOverlay(calibrationDraft(analysis));}catch{disabled=true;}if(sourceLooksBlack())disabled=true;}
- $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'?'Proposta da correggere: resta una bozza fino alla tua conferma.':p==='map'?'Identità e posizione si salvano separatamente.':p==='person'?'Proposte da confermare una a una nelle identità.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
+ if(p==='calibrate'){try{fieldOverlay(calibrationDraft(analysis));}catch{disabled=true;}if(courtBackground?.time!==currentFrame(analysis)?.t||sourceLooksBlack(courtBackground.source))disabled=true;}
+ $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'?courtProposalFor===currentFrame(analysis)?.t?'Proposta rilevata sullo stesso fotogramma di sfondo: correggila, resta una bozza fino alla tua conferma.':'Bozza geometrica non ancora rilevata: correggila sul fotogramma scelto; Conferma campo è disabilitata se il fotogramma manca o è nero.':p==='map'?'Identità e posizione si salvano separatamente.':p==='person'?'Proposte da confermare una a una nelle identità.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
 }
 function render(){
  const p=phase(),index=visibleStep(p);$('workflowRoot').dataset.step=p;placeJobFeedback(p);
@@ -627,9 +627,9 @@ function drawPhoto(){
  if(phase()==='frame'&&nativeFrame){if(nativeFrame.image)ctx.drawImage(nativeFrame.image,0,0,photo.width,photo.height);return;}
  if(!ready()){ctx.fillStyle='#b8cbd7';ctx.font='16px system-ui';ctx.fillText('Attendo il fotogramma corrispondente…',20,35);return;}
  const c=previewWindow(w().camera);w().camera={zoom:c.zoom,cx:c.cx,cy:c.cy};photo.style.cursor=['person','review'].includes(phase())?'crosshair':c.zoom>1?'grab':'default';
- ctx.drawImage(mediaSource(),c.x*mediaWidth(),c.y*mediaHeight(),c.width*mediaWidth(),c.height*mediaHeight(),0,0,photo.width,photo.height);
+ const bgSource=phase()==='calibrate'&&courtBackground?.time===currentFrame(analysis)?.t?courtBackground.source:mediaSource();const bgW=bgSource?.naturalWidth||bgSource?.videoWidth||mediaWidth(),bgH=bgSource?.naturalHeight||bgSource?.videoHeight||mediaHeight();ctx.drawImage(bgSource,c.x*bgW,c.y*bgH,c.width*bgW,c.height*bgH,0,0,photo.width,photo.height);
  $('wfZoom').textContent=c.zoom.toFixed(c.zoom%1?1:0)+'×';$('wfZoomOut').disabled=c.zoom<=1;$('wfZoomIn').disabled=c.zoom>=6;
- if(phase()==='calibrate'&&sourceLooksBlack()){
+ if(phase()==='calibrate'&&(courtBackground?.time!==currentFrame(analysis)?.t||sourceLooksBlack(courtBackground.source))){
   for(let i=0;i<4;i++)$('wfCorner'+i).hidden=true;
   ctx.fillStyle='rgba(11,20,31,.92)';ctx.fillRect(0,0,photo.width,photo.height);
   ctx.fillStyle='#ffd7d7';ctx.font='bold 20px system-ui';ctx.textAlign='center';
@@ -817,7 +817,7 @@ function seekOnce(time){
 }
 // Median background over sampled frames removes the players, as agreed:
 // the court is surveyed on the empty floor, then corrected with zoom.
-async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false){
+async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false,chosenStill=null){
  if(!Number.isFinite(mediaDuration())||mediaDuration()<10){
   const image=captureFrameImage();
   if(!image||isBlankImageData(image))throw Error('fotogramma scelto nero o non caricato');
@@ -844,6 +844,7 @@ async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false){
   }
  }catch(e){if(e.message==='Cancelled')throw e;/* handled by blank-frame check below */}
  if(!nativeFrame)await seekOnce(restore);
+ if(chosenStill){const cc=document.createElement('canvas');cc.width=w;cc.height=h;const cctx=cc.getContext('2d');cctx.drawImage(chosenStill.source,0,0,w,h);const ci=cctx.getImageData(0,0,w,h);if(isBlankImageData(ci))throw Error('fotogramma scelto nero: rilievo interrotto');frames.push(ci.data);}
  if(frames.length<5)throw Error('fotogrammi reali insufficienti per il fondo mediano: anteprima nera o non caricata');
  onProgress(9,9);
  await new Promise(resolve=>setTimeout(resolve,0));
@@ -858,20 +859,20 @@ async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false){
  if(isBlankImageData(median))throw Error('fondo mediano nero: fotogramma reale non caricato');
  return median;
 }
-let courtProposalRunning=false,courtCancelRequested=false;
+let courtProposalRunning=false,courtCancelRequested=false,courtProposalToken=0,courtProposalFrame=null;
 async function runCourtProposal(){
- const f=currentFrame(analysis);if(!f||courtProposalRunning)return false;
- courtProposalRunning=true;courtCancelRequested=false;activeFeedbackJob='court';
+ const f=currentFrame(analysis);if(!f)return false;if(courtProposalRunning&&courtProposalFrame===f.t)return false;
+ const token=++courtProposalToken;courtProposalFrame=f.t;courtProposalRunning=true;courtCancelRequested=false;activeFeedbackJob='court';
  feedbackBar.start(courtFeedback('preparing'),async()=>{courtCancelRequested=true;});
  $('wfCourtProposal').textContent='Carico il fotogramma scelto, poi rilevo il campo dal fondo mediano…';
  try{
-  await ensureChosenStill(f);
+  const chosenStill=await ensureChosenStill(f);
   if(courtCancelRequested)throw Error('Cancelled');
-  drawPhoto();
-  const image=await captureMedianImage((done,total)=>feedbackBar.update(courtFeedback(done>=total?'median':'sampling',done,total)),()=>courtCancelRequested);
+  drawPhoto();updateFooter();
+  const image=await captureMedianImage((done,total)=>feedbackBar.update(courtFeedback(done>=total?'median':'sampling',done,total)),()=>courtCancelRequested,chosenStill);
   if(courtCancelRequested)throw Error('Cancelled');
   if(!image||isBlankImageData(image))throw Error('fotogramma scelto nero o non caricato');
-  if(phase()!=='calibrate'||currentFrame(analysis)?.t!==f.t)return false;
+  if(token!==courtProposalToken||phase()!=='calibrate'||currentFrame(analysis)?.t!==f.t)return false;
   await ensureChosenStill(f);
   feedbackBar.update(courtFeedback('fitting'));
   await new Promise(resolve=>setTimeout(resolve,0));
@@ -885,7 +886,7 @@ async function runCourtProposal(){
   const netH=Number($('wfNetHeight')?.value||workflow(analysis).net_height_m||2.24);
   let net=null,netError=null;
   if(netEnabled()){try{net=detectNet(image,proposal.points,netH);}catch(e){netError=e.message;}}
-  w().fieldDraft={time:f.t,points:proposal.points,source:proposal.source,score_px:proposal.score_px,confidence:proposal.confidence,net};
+  w().fieldDraft={time:f.t,points:proposal.points,source:proposal.source,score_px:proposal.score_px,confidence:proposal.confidence,net,background_time:chosenStill.time,background_kind:chosenStill.kind,detector_input:'median-including-chosen-still'};
   courtProposalFor=f.t;
   const weak=net&&(net.confidence==='molto bassa'||net.coverage<.4);const netText=!netEnabled()?' Rete facoltativa spenta: nessun rilevamento o disegno rete; i ponti palla saranno senza vincolo rete.':net?(weak?` ⚠ Rete debole, non fidarti: confidenza molto bassa, copertura nastro ${Math.round(net.coverage*100)}%. È solo un punto di partenza: correggi maniglie R e angoli con zoom.`:` Rete rilevata: nastro a ${netH.toFixed(2).replace('.',',')} m e fondo telo 1 m sotto (confidenza ${net.confidence}, copertura nastro ${Math.round(net.coverage*100)}%). Trascina le maniglie R con zoom se è fuori posto.`):` Rete non rilevata (${netError}): il nastro disegnato è solo una stima da correggere.`;
   $('wfCourtProposal').textContent=`Campo rilevato sul fondo mediano (confidenza ${proposal.confidence}, scarto medio circa ${proposal.score_px} px).${netText} Correggi con zoom e conferma: non è una calibrazione silenziosa.`;
@@ -893,11 +894,12 @@ async function runCourtProposal(){
   feedbackBar.finish({...courtFeedback('done'),detail:`Campo confidenza ${proposal.confidence}, scarto circa ${proposal.score_px} px.${net?` Rete confidenza ${net.confidence}, copertura nastro ${Math.round(net.coverage*100)}%.`:''} Correggi con zoom e conferma.`});
   return true;
  }catch(e){
+  if(token!==courtProposalToken)return false;
   if(e.message==='Cancelled'){feedbackBar.finish(courtFeedback('cancelled'));$('wfCourtProposal').textContent='Rilievo annullato. Puoi correggere la proposta con zoom o riprovare.';}
-  else{feedbackBar.finish({...courtFeedback('error'),detail:'Nessuna proposta campo su fotogramma nero. Controlla il video o riprova il rilievo.'});$('wfCourtProposal').textContent='Rilievo campo non avviato: '+e.message+'. Nessuna proposta su nero: torna al fotogramma o riprova.';drawPhoto();}
+  else{courtProposalFor=null;feedbackBar.finish({...courtFeedback('error'),detail:'Nessuna proposta campo su fotogramma nero. Controlla il video o riprova il rilievo.'});$('wfCourtProposal').textContent='Rilievo campo non avviato: '+e.message+'. Campo non rilevato: la geometria mostrata è solo una bozza e Conferma campo è disabilitata.';drawPhoto();}
   return false;
  }
- finally{courtProposalRunning=false;if(activeFeedbackJob==='court')activeFeedbackJob=null;}
+ finally{if(token===courtProposalToken){courtProposalRunning=false;courtProposalFrame=null;if(activeFeedbackJob==='court')activeFeedbackJob=null;}}
 }
 function maybeProposeCourt(){
  const f=currentFrame(analysis);if(!f||f.calibration||!ready())return;

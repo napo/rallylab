@@ -102,7 +102,12 @@ test('court proposal loads chosen still first and never finishes on black',async
  assert.match(ui,/fotogrammi reali insufficienti per il fondo mediano/);
  assert.match(ui,/Nessuna proposta campo su fotogramma nero/);
  assert.match(ui,/Fotogramma scelto non caricato/);
- assert.match(ui,/if\(sourceLooksBlack\(\)\)disabled=true/);
+ assert.match(ui,/courtBackground=\{time:frame\.t,source:nativeFrame\.image,kind:'ffmpeg-still'\}/);
+ assert.match(ui,/median-including-chosen-still/);
+ assert.match(ui,/background_time:chosenStill\.time/);
+ assert.match(ui,/bgSource\?\.naturalWidth/);
+ assert.match(ui,/Bozza geometrica non rilevata: Conferma campo resta disabilitata/);
+ assert.match(ui,/courtBackground\?\.time!==currentFrame\(analysis\)\?\.t/);
 });
 
 test('desktop frame suggestions use FFmpeg stills with detailed failure',async()=>{

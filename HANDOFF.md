@@ -1,3 +1,13 @@
+> **26 dicembre 2026 — Campo sullo stesso fotogramma scelto:** riprodotto
+> su part-02 a 16 s confrontando sfondo calibrazione e ingresso rilevatore.
+> Lo still scelto (originale o FFmpeg) è ora l'esatto sfondo Campo, disegnato
+> con le sue dimensioni naturali, e viene incluso nel fondo mediano passato
+> al rilevatore (`background_time`, `detector_input` salvati nella bozza).
+> Se manca o è nero: rilievo interrotto, niente “campo rilevato”, geometria
+> dichiarata bozza e Conferma campo disabilitata. Nuovo fotogramma invalida
+> il rilievo precedente. Test JS 181/181, build/check-pages verdi.
+> Niente build/tag/release; clic GUI sul PC di napo da confermare.
+>
 > **26 dicembre 2026 — isolamento elaborazioni:** job persone e palla
 > associati al progetto e al video di partenza (`web/job-isolation.mjs`);
 > cambio progetto/video li annulla e invalida, risultati tardivi ignorati

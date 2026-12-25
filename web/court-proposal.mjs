@@ -137,9 +137,23 @@ export function courtLines(points){
 // Vertical image scale is estimated from the centre-line width (9 m), so
 // this is a labelled reference to check against the real net, not a
 // camera-calibrated measurement.
-export function netGeometry(points,heightM=2.24){
+export function netGeometry(points,heightM=2.24,detected=null){
  const inv=inverse(homography(points));
  const left=project(inv,[0,9]),right=project(inv,[9,9]);
+ if(detected?.tape?.length===2&&detected?.meshBottom?.length===2){
+  // Observed rectangle: tape and mesh bottom as detected/corrected.
+  const tape=detected.tape,bottom=detected.meshBottom;
+  const at=(seg,t)=>[seg[0][0]+(seg[1][0]-seg[0][0])*t,seg[0][1]+(seg[1][1]-seg[0][1])*t];
+  // Sidelines sit 0.75 m inside the posts along the 10.5 m post span.
+  const antennaBases=[left,right];
+  const antennaTops=[0.75/10.5,9.75/10.5].map(t=>{
+   const top=at(tape,t),bot=at(bottom,t),d=[top[0]-bot[0],top[1]-bot[1]];
+   return [top[0]+d[0]*.8,top[1]+d[1]*.8];
+  });
+  return {height_m:heightM,bases:detected.bases??netPosts(points),tops:tape,tape,
+   meshBottom:bottom,antennaBases,antennaTops,
+   label:at(tape,.5),detected:true,confidence:detected.confidence??null};
+ }
  const width=Math.hypot(right[0]-left[0],right[1]-left[1]);
  const perMetre=width/9;
  // Up = perpendicular to the centre line, pointing to smaller image y.
@@ -155,5 +169,99 @@ export function netGeometry(points,heightM=2.24){
   antennaBases,
   antennaTops:antennaBases.map(p=>raise(p,heightM+0.8)),
   label:raise([(left[0]+right[0])/2,(left[1]+right[1])/2],heightM),
+ };
+}
+
+// Net rectangle detection on the median background. The net is a known
+// rectangle: tape at the confirmed height, mesh bottom 1.00 m below it
+// (tolerance 3 cm), posts outside the sidelines. Vertical image scale
+// differs at the two posts under perspective, so each post gets its own
+// pixels-per-metre D: tape = base + height*D, bottom = tape - 1.00*D.
+// Candidates are scored on oriented edges along tape and bottom cord,
+// mesh texture inside the rectangle and a capped white-tape term; a
+// view-dependent prior on D (from the court homography: longitudinal vs
+// transverse scale at the centre) stops wall/floor lines impersonating
+// the net. Proposal to correct with zoom, never silent calibration.
+export function detectNet(image,points,heightM=2.24){
+ if(!image||!Number.isInteger(image.width)||!Number.isInteger(image.height)||image.width<32||image.height<18||!image.data||image.data.length<image.width*image.height*4)
+  throw Error('Fotogramma non leggibile per il rilievo della rete.');
+ const inv=inverse(homography(points));
+ const left=project(inv,[0,9]),right=project(inv,[9,9]);
+ const centre=project(inv,[4.5,9]),widthStep=project(inv,[5.5,9]),lengthStep=project(inv,[4.5,10]);
+ const widthScale=Math.hypot(widthStep[0]-centre[0],widthStep[1]-centre[1]);
+ const lengthScale=Math.hypot(lengthStep[0]-centre[0],lengthStep[1]-centre[1]);
+ const ratio=widthScale>0?lengthScale/widthScale:.5;
+ return detectNetFromCentre(image,left,right,heightM,ratio);
+}
+
+export function detectNetFromCentre(image,left,right,heightM=2.24,ratio=.5){
+ const scale=Math.min(1,320/image.width),w=Math.max(32,Math.round(image.width*scale)),h=Math.max(18,Math.round(image.height*scale));
+ const gray=new Float32Array(w*h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const sx=Math.min(image.width-1,Math.floor(x/scale)),sy=Math.min(image.height-1,Math.floor(y/scale)),i=(sy*image.width+sx)*4;
+  gray[y*w+x]=(image.data[i]*.299+image.data[i+1]*.587+image.data[i+2]*.114)/255;
+ }
+ const gx=new Float32Array(w*h),gy=new Float32Array(w*h),mag=new Float32Array(w*h);
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;
+  gx[i]=(gray[i+1]-gray[i-1])/2;gy[i]=(gray[i+w]-gray[i-w])/2;mag[i]=Math.hypot(gx[i],gy[i]);}
+ const sample=(arr,x,y)=>{
+  if(x<0||y<0||x>w-1||y>h-1)return 0;
+  const x0=Math.floor(x),y0=Math.floor(y),x1=Math.min(w-1,x0+1),y1=Math.min(h-1,y0+1),fx=x-x0,fy=y-y0;
+  return (arr[y0*w+x0]*(1-fx)+arr[y0*w+x1]*fx)*(1-fy)+(arr[y1*w+x0]*(1-fx)+arr[y1*w+x1]*fx)*fy;
+ };
+ const L=[left[0]*image.width*scale,left[1]*image.height*scale],R=[right[0]*image.width*scale,right[1]*image.height*scale];
+ const d=[R[0]-L[0],R[1]-L[1]],width=Math.hypot(d[0],d[1]),u=[d[0]/width,d[1]/width],per=width/9;
+ const bases=[[L[0]-u[0]*per*.75,L[1]-u[1]*per*.75],[R[0]+u[0]*per*.75,R[1]+u[1]*per*.75]];
+ const segScore=(a,b)=>{
+  const vals=[];
+  for(let i=0;i<49;i++){const t=.03+.94*i/48;vals.push(Math.abs(sample(gy,a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)));}
+  const sorted=[...vals].sort((p,q)=>p-q);
+  return {score:vals.reduce((s,v)=>s+Math.min(v,.35),0)/vals.length+.5*sorted[Math.floor(.7*vals.length)],
+          coverage:vals.filter(v=>v>.05).length/vals.length};
+ };
+ const bright=(a,b,dy)=>{let s=0;for(let i=0;i<49;i++){const t=.03+.94*i/48;s+=sample(gray,a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+dy);}return s/49;};
+ const meshScore=(tops,bots)=>{
+  let s=0,n=0;
+  for(let i=0;i<33;i++){const t=.05+.9*i/32;
+   const top=[tops[0][0]+(tops[1][0]-tops[0][0])*t,tops[0][1]+(tops[1][1]-tops[0][1])*t];
+   const bot=[bots[0][0]+(bots[1][0]-bots[0][0])*t,bots[0][1]+(bots[1][1]-bots[0][1])*t];
+   for(let j=0;j<5;j++){const q=.15+.7*j/4;s+=Math.min(sample(mag,top[0]+(bot[0]-top[0])*q,top[1]+(bot[1]-top[1])*q),.25);n++;}}
+  return s/n;
+ };
+ const f0=clamp(1.5*Math.sqrt(Math.max(.01,ratio)),.4,1.4);
+ const evaluate=(f1,f2,shift,dx)=>{
+  const Ds=[per*f1,per*f2];
+  const tops=bases.map((b,i)=>[b[0]+dx*per,b[1]-Ds[i]*(heightM+shift)]);
+  const bots=tops.map((t,i)=>[t[0],t[1]+Ds[i]*1.0]);
+  if(tops.some(p=>p[1]<2)||bots.some(p=>p[1]>h-2))return null;
+  const top=segScore(tops[0],tops[1]),bot=segScore(bots[0],bots[1]),mesh=meshScore(tops,bots);
+  const white=bright(tops[0],tops[1],2)-bright(tops[0],tops[1],-3);
+  const score=2.4*top.score+1.3*bot.score+1.2*mesh+.5*Math.min(.12,Math.max(0,white))
+   -.8*Math.abs(Math.log(Math.sqrt(f1*f2)/f0))-.15*Math.abs(Math.log(f1/f2))-.2*Math.abs(dx)-.05*Math.abs(shift);
+  return {score,f1,f2,shift,dx,tops,bots,top,bot,mesh,white};
+ };
+ let best=null;
+ const search=(f1s,f2s,shifts,dxs)=>{
+  for(const f1 of f1s)for(const f2 of f2s){
+   if(Math.abs(Math.log(f1/f2))>1)continue;
+   for(const shift of shifts)for(const dx of dxs){
+    const c=evaluate(f1,f2,shift,dx);
+    if(c&&(!best||c.score>best.score))best=c;
+   }
+  }
+ };
+ const range=(a,b,s)=>{const out=[];for(let v=a;v<=b+1e-9;v+=s)out.push(Number(v.toFixed(4)));return out;};
+ search(range(.45,1.9,.05),range(.45,1.9,.05),[-.25,0,.25],[-.3,0,.3]);
+ if(best)search(range(best.f1-.05,best.f1+.05,.025),range(best.f2-.05,best.f2+.05,.025),
+   [best.shift-.125,best.shift,best.shift+.125],[best.dx]);
+ if(!best)throw Error('Rete non rilevata nel fotogramma.');
+ const norm=p=>[p[0]/(image.width*scale),p[1]/(image.height*scale)];
+ const confidence=best.top.coverage>=.65&&best.mesh>=.035?'media':best.top.coverage>=.4?'bassa':'molto bassa';
+ return {
+  source:'auto_net_proposal',height_m:heightM,mesh_m:1,mesh_tolerance_m:.03,
+  tape:best.tops.map(norm),meshBottom:best.bots.map(norm),bases:bases.map(norm),
+  vertical_scale:[best.f1,best.f2].map(f=>Number(f.toFixed(3))),
+  coverage:Number(best.top.coverage.toFixed(2)),bottom_coverage:Number(best.bot.coverage.toFixed(2)),
+  mesh_score:Number(best.mesh.toFixed(3)),score:Number(best.score.toFixed(3)),confidence,
  };
 }

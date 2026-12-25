@@ -78,3 +78,5 @@ body:has([data-step=calibrate]){overflow:auto}body:has([data-step=calibrate])>.a
 .ball-status[data-state="done"]{border-color:#2fbf71;color:#9ff0c3}
 .ball-status[data-state="error"]{border-color:#ff5f57;color:#ffb3ae}
 .ball-status[data-state="cancelled"]{border-color:#e8c547;color:#ffe89a}
+
+.corners button.net-handle{background:#d6339e}

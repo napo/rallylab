@@ -30,9 +30,12 @@ test('tracking page: seven visible steps, court proposal and ball are own steps,
 test('net tape drawn at confirmed height; ball status is persistent and immediate',async()=>{
  const html=await readFile(new URL('../web/tracking.html',import.meta.url),'utf8');
  const ui=await readFile(new URL('../web/tracking-workflow-ui.mjs',import.meta.url),'utf8');
- assert.match(html,/Nastro della rete|nastro della rete/);
+ assert.match(html,/rileva il rettangolo della rete/);
+ assert.match(html,/id="wfNet0"/);
  assert.match(html,/id="wfBallStatus"/);
- assert.match(ui,/netGeometry\(points,netH\)/);
+ assert.match(ui,/netGeometry\(points,netH,detectedNet\)/);
+ assert.match(ui,/detectNet\(image,proposal\.points,netH\)/);
+ assert.match(ui,/Rete rilevata/);
  assert.match(ui,/Nastro rete/);
  assert.match(ui,/Premuto: preparo il calcolo/);
  assert.match(ui,/✓ Fatto:/);

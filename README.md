@@ -40,8 +40,11 @@ Il percorso segue sette passi, uno alla volta:
    Dove non ci sono rilevamenti o punti manuali, non vengono inventati riquadri.
 3. **Campo.** L'app rileva una proposta dal fondo mediano campionato dal
    video (template 18x9 m, trasversali 0/6/9/12/18): non si segnano quattro
-   angoli da zero. Trascina solo ciò che è fuori posto, con zoom e pan,
-   opacità righe 75% e altezza rete da confermare; **Ripristina proposta**
+   angoli da zero. Rileva anche il rettangolo della rete sul fondo
+   mediano: nastro all'altezza confermata e fondo del telo 1 m sotto
+   (tolleranza 3 cm), con confidenza e copertura dichiarate. Trascina
+   solo ciò che è fuori posto, angoli o maniglie R della rete, con zoom
+   e pan, opacità righe 75%; **Ripristina proposta**
    ripete il rilievo. La proposta può essere imprecisa e resta una bozza
    finché non premi **Conferma campo**.
 4. **Persona.** Genera le proposte RF-DETR per il fotogramma, controllale ed

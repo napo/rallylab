@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {proposeCourt,netPosts,courtLines,netGeometry} from '../web/court-proposal.mjs';
+import {proposeCourt,netPosts,courtLines,netGeometry,detectNet,detectNetFromCentre} from '../web/court-proposal.mjs';
 import {homography,project} from '../web/project.mjs';
 import {inverse} from '../web/court-setup.mjs';
 
@@ -51,4 +51,38 @@ test('net geometry draws tape at confirmed height with posts and antennae',()=>{
  assert.ok(Math.abs(net.antennaBases[0][0]-.15)<1e-9);
  const higher=netGeometry(points,2.43);
  assert.ok(higher.tops[0][1]<net.tops[0][1]); // men's tape higher in image
+});
+
+function syntheticNet(){
+ // Behind-end view: centre line y=.55, tape y=.30, mesh bottom y=.41
+ // (1 m mesh, tape 2.24 m: D=.11 of height per metre).
+ const w=640,h=360,data=new Uint8ClampedArray(w*h*4);
+ for(let i=0;i<w*h;i++){data[i*4]=90;data[i*4+1]=110;data[i*4+2]=130;data[i*4+3]=255;}
+ const set=(x,y,v)=>{if(x<0||y<0||x>=w||y>=h)return;const j=(y*w+x)*4;data[j]=data[j+1]=data[j+2]=v;};
+ for(let x=70;x<=570;x++){
+  for(let dy=-2;dy<=2;dy++)set(x,Math.round(.30*h)+dy,245);       // white tape
+  for(let dy=-1;dy<=1;dy++)set(x,Math.round(.41*h)+dy,220);       // bottom cord
+ }
+ for(let x=70;x<=570;x+=8)for(let y=Math.round(.30*h);y<=Math.round(.41*h);y++)set(x,y,40); // mesh cords
+ for(let y=Math.round(.30*h);y<=Math.round(.41*h);y+=8)for(let x=70;x<=570;x++)set(x,y,60);
+ return {width:w,height:h,data};
+}
+
+test('net detection finds tape and 1 m mesh bottom, not from manual alignment',()=>{
+ const net=detectNetFromCentre(syntheticNet(),[.17,.55],[.83,.55],2.24,.17);
+ assert.equal(net.source,'auto_net_proposal');
+ assert.equal(net.mesh_m,1);
+ assert.ok(Math.abs(net.tape[0][1]-.30)<.03,`tape y ${net.tape[0][1]}`);
+ assert.ok(Math.abs(net.meshBottom[0][1]-.41)<.03,`bottom y ${net.meshBottom[0][1]}`);
+ assert.ok(net.coverage>.5);
+});
+
+test('net geometry uses the detected rectangle and antennae above tape',()=>{
+ const points=[[.15,.85],[.85,.85],[.85,.15],[.15,.15]];
+ const detected={tape:[[.1,.3],[.9,.3]],meshBottom:[[.1,.41],[.9,.41]],bases:[[.1,.55],[.9,.55]],confidence:'media'};
+ const net=netGeometry(points,2.24,detected);
+ assert.deepEqual(net.tape,detected.tape);
+ assert.deepEqual(net.meshBottom,detected.meshBottom);
+ assert.ok(net.antennaTops[0][1]<net.tape[0][1]);
+ assert.equal(net.detected,true);
 });

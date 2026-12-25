@@ -97,7 +97,7 @@ export function calibrationDraft(a){
 }
 export function confirmCalibration(a){
  const f=currentFrame(a),w=workflow(a),points=calibrationDraft(a),matrix=homography(points).map(n=>n===0?0:n),before=f.calibration??null;
- if(JSON.stringify(before?.points)!==JSON.stringify(points)){f.calibration={points:structuredClone(points),matrix,source:'human_confirmed',proposal_source:w.fieldDraft?.source??'previous',proposal_score_px:w.fieldDraft?.score_px??null,frame_t:f.t};record(a,'workflow_calibration',before,f.calibration);}
+ if(JSON.stringify(before?.points)!==JSON.stringify(points)){f.calibration={points:structuredClone(points),matrix,source:'human_confirmed',proposal_source:w.fieldDraft?.source??'previous',proposal_score_px:w.fieldDraft?.score_px??null,frame_t:f.t,net_height_m:w.net_height_m??null,net:w.fieldDraft?.net?structuredClone(w.fieldDraft.net):null};record(a,'workflow_calibration',before,f.calibration);}
  delete w.fieldDraft;w.phase='person';w.camera={zoom:1,cx:.5,cy:.5};
 }
 export function selectPerson(a,point,{radius=.015,phase='identity'}={}){

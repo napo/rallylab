@@ -1,6 +1,17 @@
 > **Uso corrente (napo, 25 dicembre 2026):** niente build finché non ha
 > qualcosa che gli piace; si usa `npm run desktop:dev` da main.
 >
+> **25 dicembre 2026 — rete rilevata, non allineata a mano:** il passo
+> Campo rileva il rettangolo della rete sul fondo mediano
+> (`detectNet` in `web/court-proposal.mjs`): nastro all'altezza
+> confermata, fondo telo 1,00 m sotto (tolleranza 3 cm), scala
+> verticale prospettica diversa ai due pali, prior dalla geometria
+> del campo contro righe di parete/pavimento. Feedback con confidenza
+> e copertura nastro; maniglie R trascinabili con zoom, fondo telo
+> solidale. Verificato su part-02 (copertura 69%) e nuova palestra
+> (86%), confidenza media in entrambe: proposta da correggere, non
+> calibrazione silenziosa.
+>
 > **25 dicembre 2026 — nastro rete disegnato, stato palla persistente:**
 > nel passo Campo la linea rosa in alto è il nastro all'altezza
 > confermata, con pali, rete e antenne, etichetta con il valore; serve

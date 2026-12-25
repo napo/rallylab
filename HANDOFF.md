@@ -1,6 +1,21 @@
 > **Uso corrente (napo, 25 dicembre 2026):** niente build finché non ha
 > qualcosa che gli piace; si usa `npm run desktop:dev` da main.
 >
+> **25 dicembre 2026 — video non riproducibile in WebView:** errore
+> dettagliato con nome, dimensione, tipo, codice WebView e ipotesi codec
+> (`web/video-open.mjs`); su desktop pulsante “Apri con FFmpeg” che sonda
+> con FFprobe e crea copia proxy H.264 in cache app-data `video-cache/`
+> (originale intatto, protocollo asset limitato a quella cartella).
+> Provati HEVC MOV, MKV e VP9 WebM da part-02: proxy H.264 corretti.
+> Incluso nel push main 9f92a78.
+>
+> **25 dicembre 2026 — desktop:dev su clone pulito:** Tauri valida le
+> risorse bundle anche in dev e lo staging ORT è gitignored, quindi
+> `desktop:dev` falliva con `resources/ort/ThirdPartyNotices.txt doesn't
+> exist`. Correzione: `beforeDevCommand` Linux esegue prima
+> `prepare-ort` (download solo la prima volta, fast path con SHA in
+> cache), poi il dev server; bundle invariato.
+>
 > **25 dicembre 2026 — Fotogramma con barra e proposte:**
 > barra di navigazione sotto il video (play/pausa, ±10 s, fotogramma
 > precedente/successivo, scrub con marcatori, tempo/durata). Al passo

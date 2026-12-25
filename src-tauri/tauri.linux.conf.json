@@ -1,5 +1,6 @@
 {
   "build": {
+    "beforeDevCommand": "node scripts/prepare-ort.mjs && npm run dev",
     "beforeBuildCommand": "npm run build && node scripts/prepare-ort.mjs"
   },
   "bundle": {

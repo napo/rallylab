@@ -281,8 +281,12 @@ criteri dichiarati: campo visibile, nitidezza, poche occlusioni/atlete
 sparse rispetto al fondo mediano, rete/pali e luminosità. È una proposta:
 l'utente può annullare la ricerca, ignorarla e scegliere liberamente con la
 barra.
-Packaging Linux: `scripts/prepare-ort.mjs` scarica ONNX Runtime 1.22.0
-ufficiale (archivio con SHA-256 fissato) e lo impacchetta come risorsa
+Packaging Linux: `npm run desktop:dev` prepara da solo lo staging ORT
+(`scripts/prepare-ort.mjs`, download solo la prima volta) perché Tauri
+valida le risorse del bundle anche in sviluppo e lo staging è gitignored:
+su un clone pulito non serve nessun passo manuale. Lo script scarica
+ONNX Runtime 1.22.0 ufficiale (archivio con SHA-256 fissato) e lo
+impacchetta come risorsa
 dell’app; `ort` lo carica esplicitamente (`load-dynamic`), nessun download
 di librerie native in build e nessuna dipendenza da ONNX Runtime di sistema.
 Il `.deb` dichiara `ffmpeg` come dipendenza (fornisce `ffmpeg`/`ffprobe`);

@@ -10,6 +10,9 @@ test('Linux installer bundles ONNX Runtime and depends on FFmpeg', async () => {
   assert.equal(conf.bundle.resources['resources/ort/libonnxruntime.so.1'], 'ort/libonnxruntime.so.1');
   assert.deepEqual(conf.bundle.linux.deb.depends, ['ffmpeg']);
   assert.match(conf.build.beforeBuildCommand, /prepare-ort/);
+  // Tauri validates bundle resources even in dev, and the ORT staging is
+  // gitignored: desktop:dev on a clean clone must stage it first.
+  assert.match(conf.build.beforeDevCommand, /^node scripts\/prepare-ort\.mjs && npm run dev$/);
 });
 
 test('ort loads the bundled library explicitly, no build-machine download', async () => {

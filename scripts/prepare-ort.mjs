@@ -35,6 +35,14 @@ mkdirSync(cache, { recursive: true });
 mkdirSync(stagedDir, { recursive: true });
 const archive = path.join(cache, asset.file);
 const sha = (f) => createHash('sha256').update(readFileSync(f)).digest('hex');
+// Fast path for repeated desktop:dev runs: staged files present and the
+// cached archive still matches the pinned checksum.
+const staged = [asset.staged, 'LICENSE', 'ThirdPartyNotices.txt']
+  .map((f) => path.join(stagedDir, f));
+if (staged.every((f) => existsSync(f)) && existsSync(archive) && sha(archive) === asset.sha256) {
+  console.log(`prepare-ort: ONNX Runtime ${VERSION} (${key}) already staged`);
+  process.exit(0);
+}
 if (!existsSync(archive) || sha(archive) !== asset.sha256) {
   const url = `https://github.com/microsoft/onnxruntime/releases/download/v${VERSION}/${asset.file}`;
   console.log(`prepare-ort: downloading ${url}`);

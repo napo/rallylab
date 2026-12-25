@@ -2,8 +2,13 @@
 > associati al progetto e al video di partenza (`web/job-isolation.mjs`);
 > cambio progetto/video li annulla e invalida, risultati tardivi ignorati
 > prima di applicare o salvare. Conversione già isolata con token video.
-> Regressione A/B: avvia su A, apri B prima della fine, completa A, B
-> resta invariato. Test JS 177/177. Niente build/tag/release.
+> `invalidateJobs()` ripristina subito controlli dell'elaborazione
+> invalidata (pulsanti utilizzabili, Annulla nascosti, feedback attivo
+> rimosso, stato passo resettato); il finally del vecchio job è
+> identity-guarded (`createJobUiState`) e non interferisce con un nuovo
+> job già avviato. Regressione A/B: avvia su A, apri B prima della fine,
+> completa A, B resta invariato, controlli/feedback coerenti.
+> Test JS 178/178. Niente build/tag/release.
 >
 > **26 dicembre 2026 — desktop senza copia video intera:** napo ha
 > chiesto di evitare la copia H.264 completa (spazio su disco; sul web

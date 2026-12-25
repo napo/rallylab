@@ -10,7 +10,7 @@ import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments,b
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
 import {makeTimeReference} from './time-reference.mjs';
 import {describeVideoError,verifiedDecodeFailure,createProxyAttemptTracker} from './video-open.mjs';
-import {createJobIsolation} from './job-isolation.mjs';
+import {createJobIsolation,createJobUiState} from './job-isolation.mjs';
 import {createJobFeedback,modelFeedback,jobFeedback,courtFeedback,createEtaTracker,MODEL_NAMES} from './job-feedback.mjs';
 import {frameSampleTimes,grayscaleFromImage,isBlankSample,rankFrameSuggestions,frameScanFeedback,formatFrameTime,FRAME_SCAN_SECONDS} from './frame-suggestions.mjs';
 import {reviewReport} from './review-data.mjs';
@@ -79,11 +79,26 @@ let activeFeedbackJob=null;
 const jobIsolation=createJobIsolation();
 const currentVideo=()=>analysis?{name:analysis.video_name,size:analysis.video_size,offset:media?.offset??0}:null;
 const jobCurrent=job=>jobIsolation.isCurrent(job,analysis,currentVideo());
+// Controls/feedback of the invalidated job are restored immediately on
+// project/video change; the old job's finally is identity-guarded in
+// jobUi.finish(), so it cannot disturb a new job already started.
+const jobUi=createJobUiState({
+ runButtons:[$('wfRunPerson'),$('wfRunBall')],
+ cancelButtons:[$('wfCancelJob'),$('wfCancelJob2'),$('wfJobCancel')],
+ hideFeedback:()=>feedbackBar.hide(),
+ resetStatus:kind=>{
+  if(kind==='ball'){$('wfBallInfo').textContent='';setBallStatus('Traiettorie non ancora calcolate.','idle');}
+  if(kind==='person')$('wfPersonInfo').textContent='';
+ }
+});
 function invalidateJobs(){
  jobIsolation.invalidate();clearTimeout(personRetryTimer);clearTimeout(ballRetryTimer);
  personAutoToken++;ballCancelRequested=true;
- if(activeFeedbackJob==='person'||activeFeedbackJob==='ball')activeFeedbackJob=null;
+ const invalidated=jobUi.invalidate();
+ if(invalidated)activeFeedbackJob=null;
+ else if(!activeFeedbackJob)feedbackBar.hide(); // stale terminal feedback from the previous project
  cancelNativeJob().catch(()=>{});
+ if(invalidated)browserAbort=null;
 }
 function placeJobFeedback(p){
  const parent={video:$('wfSource'),frame:$('wfFrameTask'),calibrate:$('wfCourtTask'),person:$('wfPersonTask'),ball:$('wfBallTask'),identity:$('wfIdentityTask'),map:$('wfMapTask'),review:$('wfReviewTask')}[p];
@@ -922,9 +937,7 @@ async function runJob(command,args,apply,infoEl,kind,browserRun=null){
  if(!window.__TAURI__&&!browserRun){message('Generazione non disponibile per questo lavoro nel browser.');return;}
  if(!analysis)return;
  if(activeFeedbackJob){message('Un’altra elaborazione è in corso: aspetta che finisca o annullala, poi riprova.');return;}
- const cancels=[$('wfCancelJob'),$('wfCancelJob2')];cancels.forEach(b=>b.hidden=false);
- const runButtons=[$('wfRunPerson'),$('wfRunBall')];runButtons.forEach(b=>b.disabled=true);
- activeFeedbackJob=kind;const job=jobIsolation.begin(kind,analysis,currentVideo());
+ activeFeedbackJob=kind;const job=jobUi.begin(jobIsolation.begin(kind,analysis,currentVideo()));
  browserAbort=new AbortController();
  feedbackBar.start(jobFeedback({job:kind,stage:'selecting',fraction:0}),cancelNativeJob);
  let unlisten;
@@ -962,7 +975,7 @@ async function runJob(command,args,apply,infoEl,kind,browserRun=null){
   message(cancelled?'Operazione annullata.':'Generazione non riuscita: '+e);
   feedbackBar.finish({...jobFeedback({job:kind,stage:cancelled?'cancelled':'error',fraction:null}),detail:cancelled?'Nessun risultato è stato applicato.':String(e)});
  }
- finally{unlisten?.();const wasCurrent=jobCurrent(job);jobIsolation.finish(job);if(wasCurrent){browserAbort=null;cancels.forEach(b=>b.hidden=true);runButtons.forEach(b=>b.disabled=false);if(activeFeedbackJob===kind)activeFeedbackJob=null;}}
+ finally{unlisten?.();jobIsolation.finish(job);if(jobUi.finish(job)){browserAbort=null;if(activeFeedbackJob===kind)activeFeedbackJob=null;}}
 }
 for(const id of ['wfCancelJob','wfCancelJob2'])$(id).onclick=cancelNativeJob;
 function runPersonProposals({manual=false}={}){
@@ -1035,13 +1048,11 @@ async function runBallAll({manual=false,restart=false}={}){
   return;
  }
  if(!manual&&ballAutoAttempted===key)return;
- ballAutoAttempted=key;ballCancelRequested=false;ballPauseRequested=false;activeFeedbackJob='ball';const job=jobIsolation.begin('ball',analysis,currentVideo());
+ ballAutoAttempted=key;ballCancelRequested=false;ballPauseRequested=false;activeFeedbackJob='ball';const job=jobUi.begin(jobIsolation.begin('ball',analysis,currentVideo()));
  const ref=makeTimeReference(media.offset);
  const parts=plan.done.length&&analysis.ball?.points?.length
   ?[{points:analysis.ball.points,model_sha256:analysis.ball.model_sha256??null,time_reference:analysis.ball.time_reference??null}]:[];
  const doneChunks=[...plan.done];
- const cancels=[$('wfCancelJob'),$('wfCancelJob2')];cancels.forEach(b=>b.hidden=false);
- $('wfRunBall').disabled=true;$('wfRunPerson').disabled=true;
  let unlisten=null,chunkIndex=0;browserAbort=new AbortController();
  const cancelBall=async()=>{ballCancelRequested=true;await cancelNativeJob();};
  setBallStatus(plan.done.length?`⏳ Riprendo dal blocco ${plan.remaining[0]+1} di ${chunks.length}: i ${plan.done.length} blocchi già fatti non si ricalcolano…`:'⏳ Sto calcolando tutte le traiettorie del video…','running');feedbackBar.start({title:'VballNet · palla',stage:plan.done.length?'Riprendo le traiettorie dai blocchi salvati…':'Genero automaticamente tutte le traiettorie del video…',fraction:plan.done.length/chunks.length,detail:'Puoi mettere in pausa e riprendere in un secondo momento.'},cancelBall);
@@ -1103,10 +1114,10 @@ async function runBallAll({manual=false,restart=false}={}){
    setBallStatus((cancelled?'⏹ Annullato: ':'✗ Non riuscito: ')+$('wfBallInfo').textContent,cancelled?'paused':'error');feedbackBar.finish({title:'VballNet · palla',stage:cancelled?'Generazione annullata, blocchi salvati.':'Generazione non riuscita.',fraction:doneChunks.length/chunks.length,detail:$('wfBallInfo').textContent,state:cancelled?'cancelled':'error'});
   }
  }finally{
-  unlisten?.();const wasCurrent=jobCurrent(job);jobIsolation.finish(job);
-  if(wasCurrent){browserAbort=null;cancels.forEach(b=>b.hidden=true);
-   if($('wfBallStatus')?.dataset.state!=='done')$('wfRunBall').disabled=false;$('wfRunPerson').disabled=false;
-   if(activeFeedbackJob==='ball')activeFeedbackJob=null;}
+  unlisten?.();jobIsolation.finish(job);
+  // Identity-guarded: an invalidated job whose finally runs after a new
+  // job started must not touch the new job's controls or feedback.
+  if(jobUi.finish(job)){browserAbort=null;if(activeFeedbackJob==='ball')activeFeedbackJob=null;}
  }
 }
 function maybeRunBallAll(){

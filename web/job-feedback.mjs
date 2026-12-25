@@ -216,6 +216,7 @@ export function createJobFeedback(elements) {
     },
     hide() {
       root.hidden = true;
+      cancel.hidden = true;
       cancelHandler = null;
       currentFraction = null;
       lastAnnouncement = '';

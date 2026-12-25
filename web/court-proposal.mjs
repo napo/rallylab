@@ -132,3 +132,28 @@ export function courtLines(points){
  return [0,6,9,12,18].map(y=>({y,kind:y===9?'net':y===0||y===18?'end':'attack',
   points:[project(inv,[0,y]),project(inv,[9,y])]}));
 }
+// Net elevation drawn from the confirmed height: post bases on the centre
+// line, tape at height_m, antennae 0.80 m above the tape over the sidelines.
+// Vertical image scale is estimated from the centre-line width (9 m), so
+// this is a labelled reference to check against the real net, not a
+// camera-calibrated measurement.
+export function netGeometry(points,heightM=2.24){
+ const inv=inverse(homography(points));
+ const left=project(inv,[0,9]),right=project(inv,[9,9]);
+ const width=Math.hypot(right[0]-left[0],right[1]-left[1]);
+ const perMetre=width/9;
+ // Up = perpendicular to the centre line, pointing to smaller image y.
+ let up=[-(right[1]-left[1])/width,(right[0]-left[0])/width];
+ if(up[1]>0)up=[-up[0],-up[1]];
+ const raise=(p,m)=>[p[0]+up[0]*perMetre*m,p[1]+up[1]*perMetre*m];
+ const bases=netPosts(points);
+ const tops=bases.map(p=>raise(p,heightM));
+ const antennaBases=[left,right];
+ return {
+  height_m:heightM,bases,tops,tape:tops,
+  meshBottom:bases.map(p=>raise(p,Math.max(0,heightM-1))),
+  antennaBases,
+  antennaTops:antennaBases.map(p=>raise(p,heightM+0.8)),
+  label:raise([(left[0]+right[0])/2,(left[1]+right[1])/2],heightM),
+ };
+}

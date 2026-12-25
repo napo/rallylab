@@ -1,6 +1,16 @@
 > **Uso corrente (napo, 25 dicembre 2026):** niente build finché non ha
 > qualcosa che gli piace; si usa `npm run desktop:dev` da main.
 >
+> **25 dicembre 2026 — nastro rete disegnato, stato palla persistente:**
+> nel passo Campo la linea rosa in alto è il nastro all'altezza
+> confermata, con pali, rete e antenne, etichetta con il valore; serve
+> per ponti palla, possibile tocco nastro e altezze stimate, scala
+> verticale stimata dalla larghezza centrale (riferimento da controllare
+> sul nastro vero, non misura calibrata). Passo Palla: feedback
+> immediato al click, stato persistente separato dal testo per-fotogramma
+> (che lo sovrascriveva), pulsante "✓ Traiettorie pronte — rigenera" e
+> riepilogo segmenti/punti con dove vederle.
+>
 > **25 dicembre 2026 — palla automatica, niente silenzio:** entrando nel
 > passo Palla su desktop, VballNet genera da solo tutte le traiettorie
 > dell'intero video (blocchi sequenziali da 240 s, punti uniti sullo

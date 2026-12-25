@@ -73,3 +73,8 @@ body:has([data-step=calibrate]){overflow:auto}body:has([data-step=calibrate])>.a
 .frame-suggestion[aria-pressed=true]{border-color:var(--yellow);outline:2px solid #ffe09b55}
 .frame-manual{margin-top:14px}.frame-manual summary{cursor:pointer;color:var(--accent);font-size:13px}
 @media(max-width:849px){.video-nav{gap:4px;padding:8px}.video-nav button{padding:7px 6px}.video-nav output{display:none}.frame-suggestion{grid-template-columns:96px 1fr}.frame-suggestion img{width:96px}}
+.ball-status{border:1px solid #35506a;border-radius:10px;padding:.6rem .8rem;font-weight:600}
+.ball-status[data-state="running"]{border-color:#ffae52;color:#ffd9a8}
+.ball-status[data-state="done"]{border-color:#2fbf71;color:#9ff0c3}
+.ball-status[data-state="error"]{border-color:#ff5f57;color:#ffb3ae}
+.ball-status[data-state="cancelled"]{border-color:#e8c547;color:#ffe89a}

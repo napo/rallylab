@@ -5,7 +5,7 @@ import {initializeReview} from './tracking.mjs';
 import {ensureAthletes} from './athletes.mjs';
 import {previewWindow,zoomPreview,personPreview} from './review-wizard.mjs';
 import {fieldOverlay,moveFieldCorner} from './court-setup.mjs';
-import {proposeCourt,netPosts,courtLines} from './court-proposal.mjs';
+import {proposeCourt,netPosts,courtLines,netGeometry} from './court-proposal.mjs';
 import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
 import {makeTimeReference} from './time-reference.mjs';
@@ -408,6 +408,15 @@ function drawPhoto(){
   try{for(const line of courtLines(points)){ctx.beginPath();ctx.moveTo(...imagePixel(line.points[0]));ctx.lineTo(...imagePixel(line.points[1]));ctx.strokeStyle=line.kind==='net'?'#ff4fd8':line.kind==='attack'?'#ffae52':'#5ff16a';ctx.setLineDash([]);ctx.stroke();}
    ctx.beginPath();points.forEach((point,i)=>{const [x,y]=imagePixel(point);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.closePath();ctx.strokeStyle='#5ff16a';ctx.stroke();
    const posts=netPosts(points);ctx.beginPath();ctx.moveTo(...imagePixel(posts[0]));ctx.lineTo(...imagePixel(posts[1]));ctx.setLineDash([7,5]);ctx.strokeStyle='#ff4fd8';ctx.stroke();ctx.setLineDash([]);
+   // Net elevation at the confirmed height: posts, tape, mesh, antennae.
+   const netH=Number($('wfNetHeight')?.value||workflow(analysis).net_height_m||2.24);
+   const net=netGeometry(points,netH);
+   ctx.strokeStyle='rgba(255,79,216,.45)';ctx.lineWidth=1;
+   for(let i=0;i<=12;i++){const t=i/12,a=[net.tops[0][0]+(net.tops[1][0]-net.tops[0][0])*t,net.tops[0][1]+(net.tops[1][1]-net.tops[0][1])*t],b=[net.meshBottom[0][0]+(net.meshBottom[1][0]-net.meshBottom[0][0])*t,net.meshBottom[0][1]+(net.meshBottom[1][1]-net.meshBottom[0][1])*t];ctx.beginPath();ctx.moveTo(...imagePixel(a));ctx.lineTo(...imagePixel(b));ctx.stroke();}
+   ctx.strokeStyle='#ff4fd8';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(...imagePixel(net.tops[0]));ctx.lineTo(...imagePixel(net.tops[1]));ctx.stroke();
+   ctx.lineWidth=3;net.bases.forEach((base,i)=>{ctx.beginPath();ctx.moveTo(...imagePixel(base));ctx.lineTo(...imagePixel(net.tops[i]));ctx.stroke();});
+   ctx.strokeStyle='#ff5f57';ctx.lineWidth=3;net.antennaBases.forEach((base,i)=>{ctx.beginPath();ctx.moveTo(...imagePixel([base[0],base[1]]));ctx.lineTo(...imagePixel(net.antennaTops[i]));ctx.stroke();});
+   const [lx,ly]=imagePixel(net.label);ctx.globalAlpha=1;ctx.font='bold 15px system-ui';const label=`Nastro rete ${netH.toFixed(2).replace('.',',')} m`;const tw=ctx.measureText(label).width;ctx.fillStyle='rgba(11,20,31,.88)';ctx.fillRect(lx-tw/2-7,ly-26,tw+14,22);ctx.fillStyle='#ffd7f4';ctx.textAlign='center';ctx.fillText(label,lx,ly-10);ctx.textAlign='left';
    posts.forEach((point,i)=>{const h=$('wfPost'+i),r2=contentRect(photo),outer2=$('wfPhotoSurface').getBoundingClientRect(),left=(r2.left-outer2.left+(point[0]-c.x)/c.width*r2.width)/outer2.width*100,top=(r2.top-outer2.top+(point[1]-c.y)/c.height*r2.height)/outer2.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
   }catch{for(let i=0;i<2;i++)$('wfPost'+i).hidden=true;ctx.beginPath();points.forEach((point,i)=>{const [x,y]=imagePixel(point);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.closePath();ctx.strokeStyle='#ff9f91';ctx.stroke();}
   ctx.restore();const r=contentRect(photo),outer=$('wfPhotoSurface').getBoundingClientRect();
@@ -653,7 +662,7 @@ $('wfTrackExclude').onclick=()=>action(()=>{
 function drawBall(ctx){const b=analysis?.ball;if(!b||!f_time())return;const t=f_time();for(const p of ballTrail(b,t)){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.fill();}const p=ballAt(b,t);if(p){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.strokeStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.lineWidth=3;ctx.setLineDash(p.net_touch?[5,4]:[]);ctx.stroke();ctx.setLineDash([]);$('wfBallInfo').textContent=ballLabel(p);}else if(b)$('wfBallInfo').textContent='Palla non rilevata in questo istante.';}
 function f_time(){return currentFrame(analysis)?.t??null;}
 $('wfLineOpacity').oninput=e=>{$('wfLineOpacityOut').textContent=e.target.value+'%';drawPhoto();};
-$('wfNetHeight').onchange=e=>{if(analysis){workflow(analysis).net_height_m=Number(e.target.value);workflow(analysis).net_height_source='user_confirmed';save();}};
+$('wfNetHeight').onchange=e=>{if(analysis){workflow(analysis).net_height_m=Number(e.target.value);workflow(analysis).net_height_source='user_confirmed';save();drawPhoto();message(`Nastro rete disegnato a ${Number(e.target.value).toFixed(2).replace('.',',')} m: controlla che stia sul nastro vero.`);}};
 $('wfBallFile').onchange=async e=>{try{const f=e.target.files[0];if(!f||!analysis)return;analysis.ball=parseBall(JSON.parse(await f.text()));$('wfBallInfo').textContent=`Palla: ${analysis.ball.observed} osservati, ${analysis.ball.estimated} stimati, ${analysis.ball.net_touch} possibile tocco nastro.`;save();drawPhoto();}catch(err){$('wfBallInfo').textContent='Palla non caricata: '+err.message;}};
 $('wfPersonFile').onchange=async e=>{try{const file=e.target.files[0];if(!file||!analysis)return;const proposals=parsePersonProposals(JSON.parse(await file.text()));const frame=currentFrame(analysis);const pf=frame&&proposalsAt(proposals,frame.t);if(!pf)throw Error('Nessuna proposta vicino a questo fotogramma: genera le proposte per questo tempo o intervallo.');let result;if(!action(()=>{result=applyPersonProposals(frame,pf);record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;$('wfPersonInfo').textContent=`Proposte RF-DETR a ${pf.t.toFixed(3)} s: ${result.added} aggiunte, ${result.skipped} già presenti. Conferma ogni persona; arbitri e panchina vanno esclusi.`;}catch(err){$('wfPersonInfo').textContent='Proposte non caricate: '+err.message;}};
 // First-start model manager + in-app RF-DETR/VballNet (desktop only).
@@ -753,15 +762,22 @@ function ballComplete(start,end){
  const b=analysis?.ball;
  return !!b&&(b.complete||(Number(b.start)<=start+.1&&Number(b.end)>=end-.1));
 }
+function setBallStatus(text,state='idle'){
+ const el=$('wfBallStatus');if(el){el.textContent=text;el.dataset.state=state;}
+ const b=$('wfRunBall');
+ if(b&&state==='running'){b.textContent='⏳ Calcolo traiettorie in corso…';b.disabled=true;}
+ if(b&&state==='done'){b.textContent='✓ Traiettorie pronte — rigenera';b.disabled=false;}
+ if(b&&(state==='error'||state==='cancelled'||state==='idle')){b.textContent='Genera tutte le traiettorie';b.disabled=false;}
+}
 async function runBallAll({manual=false}={}){
- if(!analysis||!matched())return;
- if(!window.__TAURI__){const detail='Sul web non calcolo le traiettorie: apri l’app desktop oppure importa un JSON ball-grid dalle Avanzate.';$('wfBallInfo').textContent=detail;feedbackBar.finish({title:'VballNet · palla',stage:'Non sto calcolando le traiettorie.',fraction:null,detail,state:'error'});return;}
+ if(!analysis||!matched()){setBallStatus('Non sto calcolando: riapri lo stesso video per generare le traiettorie.','error');return;}
+ if(!window.__TAURI__){const detail='Sul web non calcolo le traiettorie: apri l’app desktop oppure importa un JSON ball-grid dalle Avanzate.';$('wfBallInfo').textContent=detail;setBallStatus('Non calcolate: '+detail,'error');feedbackBar.finish({title:'VballNet · palla',stage:'Non sto calcolando le traiettorie.',fraction:null,detail,state:'error'});return;}
  if(!Number.isFinite(video.duration)||video.duration<=0){const detail='Attendo la durata del video, poi genero automaticamente tutte le traiettorie.';$('wfBallInfo').textContent=detail;feedbackBar.start({title:'VballNet · palla',stage:'Non sto ancora calcolando: attendo il video…',fraction:null,detail},null);setTimeout(()=>{if(phase()==='ball')runBallAll({manual});},700);return;}
  const start=media.offset,end=media.offset+video.duration;
  const key=`${analysis.video_name}:${analysis.video_size}:${start}:${end.toFixed(3)}`;
- if(ballComplete(start,end)&&!manual){const detail=`${ballSegments(analysis.ball.points)} segmenti · ${analysis.ball.observed} punti osservati · ${analysis.ball.estimated} stimati · ${analysis.ball.net_touch} possibile tocco nastro.`;$('wfBallInfo').textContent='Traiettorie già complete, non ricalcolo: '+detail;feedbackBar.finish({title:'VballNet · palla',stage:'Traiettorie già pronte per tutto il video.',fraction:1,detail,state:'done'});return;}
+ if(ballComplete(start,end)&&!manual){const detail=`${ballSegments(analysis.ball.points)} segmenti · ${analysis.ball.observed} punti osservati · ${analysis.ball.estimated} stimati · ${analysis.ball.net_touch} possibile tocco nastro.`;$('wfBallInfo').textContent='Traiettorie già complete, non ricalcolo: '+detail;setBallStatus(`✓ Fatto: ${detail} Le vedi sul video scorri con la barra (verde osservata, arancione stimata), poi Continua: identità.`,'done');feedbackBar.finish({title:'VballNet · palla',stage:'Traiettorie già pronte per tutto il video.',fraction:1,detail,state:'done'});return;}
  if(activeFeedbackJob){
-  $('wfBallInfo').textContent='Non sto ancora calcolando la palla: aspetto che finisca l’elaborazione in corso, poi parto automaticamente.';
+  $('wfBallInfo').textContent='Non sto ancora calcolando la palla: aspetto che finisca l’elaborazione in corso, poi parto automaticamente.';setBallStatus('⏳ Premuto: aspetto che finisca l’elaborazione in corso, poi calcolo le traiettorie.','running');
   clearTimeout(ballRetryTimer);ballRetryTimer=setTimeout(()=>{if(phase()==='ball')runBallAll({manual});},700);return;
  }
  if(!manual&&ballAutoAttempted===key)return;
@@ -771,7 +787,7 @@ async function runBallAll({manual=false}={}){
  $('wfRunBall').disabled=true;$('wfRunPerson').disabled=true;
  let unlisten=null,chunkIndex=0;
  const cancelBall=async()=>{ballCancelRequested=true;await cancelNativeJob();};
- feedbackBar.start({title:'VballNet · palla',stage:'Genero automaticamente tutte le traiettorie del video…',fraction:0,detail:`${chunks.length} ${chunks.length===1?'blocco':'blocchi'}, ${Math.round(video.duration)} secondi. Puoi continuare a usare l’app o annullare.`},cancelBall);
+ setBallStatus('⏳ Sto calcolando tutte le traiettorie del video…');feedbackBar.start({title:'VballNet · palla',stage:'Genero automaticamente tutte le traiettorie del video…',fraction:0,detail:`${chunks.length} ${chunks.length===1?'blocco':'blocchi'}, ${Math.round(video.duration)} secondi. Puoi continuare a usare l’app o annullare.`},cancelBall);
  try{
   unlisten=await window.__TAURI__.event.listen('job-progress',e=>{
    if(e.payload.job!=='ball')return;
@@ -797,7 +813,7 @@ async function runBallAll({manual=false}={}){
   }
   analysis.ball=mergeBall(parts,start,end);save();drawPhoto();
   const detail=`${ballSegments(analysis.ball.points)} segmenti · ${analysis.ball.observed} punti osservati · ${analysis.ball.estimated} stimati · ${analysis.ball.net_touch} possibile tocco nastro, su tutto il video.`;
-  $('wfBallInfo').textContent='Traiettorie complete: '+detail;
+  $('wfBallInfo').textContent='Traiettorie complete: '+detail;setBallStatus(`✓ Fatto: ${detail} Le vedi sul video scorri con la barra (verde osservata, arancione stimata, rosso possibile tocco nastro), poi Continua: identità.`,'done');
   feedbackBar.finish({title:'VballNet · palla',stage:'Tutte le traiettorie sono pronte.',fraction:1,detail,state:'done'});
  }catch(e){
   const cancelled=ballCancelRequested||/cancel/i.test(String(e));
@@ -805,10 +821,10 @@ async function runBallAll({manual=false}={}){
   $('wfBallInfo').textContent=cancelled
    ?`Generazione annullata${parts.length?' — conservo i blocchi già completati':''}. Premi “Genera tutte le traiettorie” per riprovare.`
    :'Generazione palla non riuscita: '+String(e);
-  feedbackBar.finish({title:'VballNet · palla',stage:cancelled?'Generazione annullata.':'Generazione non riuscita.',fraction:parts.length/chunks.length,detail:$('wfBallInfo').textContent,state:cancelled?'cancelled':'error'});
+  setBallStatus((cancelled?'⏹ Annullato: ':'✗ Non riuscito: ')+$('wfBallInfo').textContent,cancelled?'cancelled':'error');feedbackBar.finish({title:'VballNet · palla',stage:cancelled?'Generazione annullata.':'Generazione non riuscita.',fraction:parts.length/chunks.length,detail:$('wfBallInfo').textContent,state:cancelled?'cancelled':'error'});
  }finally{
   unlisten?.();cancels.forEach(b=>b.hidden=true);
-  $('wfRunBall').disabled=false;$('wfRunPerson').disabled=false;
+  if($('wfBallStatus')?.dataset.state!=='done')$('wfRunBall').disabled=false;$('wfRunPerson').disabled=false;
   if(activeFeedbackJob==='ball')activeFeedbackJob=null;
  }
 }
@@ -820,4 +836,4 @@ function maybeRunBallAll(){
  if(ballAutoKey===key)return;ballAutoKey=key;
  setTimeout(()=>{if(phase()==='ball')runBallAll();},0);
 }
-$('wfRunBall').onclick=()=>{ballAutoAttempted=null;runBallAll({manual:true});};
+$('wfRunBall').onclick=()=>{setBallStatus('⏳ Premuto: preparo il calcolo di tutte le traiettorie…');$('wfBallInfo').textContent='Preparazione calcolo traiettorie…';ballAutoAttempted=null;runBallAll({manual:true});};

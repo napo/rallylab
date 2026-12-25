@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {proposeCourt,netPosts,courtLines} from '../web/court-proposal.mjs';
+import {proposeCourt,netPosts,courtLines,netGeometry} from '../web/court-proposal.mjs';
 import {homography,project} from '../web/project.mjs';
 import {inverse} from '../web/court-setup.mjs';
 
@@ -40,4 +40,15 @@ test('net posts derive from centre line outside sidelines; lines are 6-3-3-6',()
 
 test('unreadable frame is refused, not invented',()=>{
  assert.throws(()=>proposeCourt({width:10,height:10,data:new Uint8Array(4)}),/non leggibile/);
+});
+
+test('net geometry draws tape at confirmed height with posts and antennae',()=>{
+ const points=[[.15,.85],[.85,.85],[.85,.15],[.15,.15]];
+ const net=netGeometry(points,2.24);
+ // centre line y=.5, width .7 => per metre .0777; tape 2.24m above bases
+ assert.ok(Math.abs(net.tops[0][1]-(.5-.7/9*2.24))<1e-9);
+ assert.ok(net.antennaTops[0][1]<net.tops[0][1]); // antenna above tape
+ assert.ok(Math.abs(net.antennaBases[0][0]-.15)<1e-9);
+ const higher=netGeometry(points,2.43);
+ assert.ok(higher.tops[0][1]<net.tops[0][1]); // men's tape higher in image
 });

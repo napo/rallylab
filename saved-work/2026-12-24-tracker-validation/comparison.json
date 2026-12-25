@@ -1,0 +1,172 @@
+{
+  "schema": "rallylab-frozen-tracker-validation-report/1",
+  "protocol": {
+    "schema": "rallylab-frozen-tracker-validation/1",
+    "source": {
+      "path": "/home/napo/Desktop/compresso.mp4",
+      "sha256": "0075ad7770605788385f129a6018d40d3696765361a9e7e13ecfbbd75755599b",
+      "width": 1280,
+      "height": 720,
+      "duration": 8004.5,
+      "frame_rate": 60,
+      "used_only_locally": true
+    },
+    "frozen_tracker_sha256": "2f8f4ca4b4c186e0b4c2ccf9a38a4330201c8a74e586e3e2cf1c510efbab3caa",
+    "frozen_reference_experiment": "saved-work/2026-12-24-libero-low-confidence",
+    "fps": 3,
+    "strong_threshold": 0.3,
+    "weak_threshold": 0.05,
+    "model": "models/yolov8n.onnx",
+    "clips": [
+      {
+        "id": "A",
+        "start": 600,
+        "end": 625,
+        "duration": 25,
+        "selection_reason": "Movimenti e incroci delle atlete nel campo, davanti alla rete e al soggetto in primo piano."
+      },
+      {
+        "id": "B",
+        "start": 2398,
+        "end": 2423,
+        "duration": 25,
+        "selection_reason": "Passaggio di gruppo vicino alla camera, occlusioni e uscite/rientri presso i bordi inferiore/sinistro."
+      },
+      {
+        "id": "C",
+        "start": 4798,
+        "end": 4823,
+        "duration": 25,
+        "selection_reason": "Azione, avvicinamento/raggruppamento e separazione vicino alla rete."
+      }
+    ],
+    "selection_before_tracker_outputs": true,
+    "selection_basis": "Raw video contact sheet; no model/tracker output seen for these intervals.",
+    "scope": "Same local original recording, three disjoint further intervals; not independent matches.",
+    "parameters_not_tuned": true
+  },
+  "frozen_tracker_source_byte_identical": true,
+  "reference_regression_passed": true,
+  "clips": [
+    {
+      "clip": "A",
+      "start": 600,
+      "end": 625,
+      "frames": 75,
+      "reviewed_weak_observations": 26,
+      "baseline_visible_gaps_on_reviewed_events": 13,
+      "correct_local_person_reassociations": 12,
+      "correct_local_athlete_reassociations": 12,
+      "incorrect_reassociations": 1,
+      "uncertain_reassociations": 13,
+      "observed_person_to_person_swaps": 0,
+      "uncertain_identity_correspondence": 13,
+      "baseline_local_ID_fragmentations_with_coherent_weak_bridge": 4,
+      "remaining_uncertain_lineage_bridges": 2,
+      "performance": {
+        "baseline": {
+          "cpu_seconds": 0.6509000000000005,
+          "wall_seconds": 0.651832175999516,
+          "tracker_and_audit_cpu_seconds": 0.000694414,
+          "tracker_and_audit_wall_seconds": 0.000769715,
+          "path": "A/run-0-baseline.json"
+        },
+        "weak": {
+          "cpu_seconds": 0.9354209999999998,
+          "wall_seconds": 0.9364315820002957,
+          "tracker_and_audit_cpu_seconds": 0.022455407,
+          "tracker_and_audit_wall_seconds": 0.022570159,
+          "path": "A/run-1-weak.json"
+        }
+      },
+      "shared_inference": {
+        "wall_seconds": 9.163545426999917,
+        "cpu_user_seconds": 12.371656000000002,
+        "cpu_system_seconds": 0.48626699999999995,
+        "cpu_seconds": 12.857923000000001
+      }
+    },
+    {
+      "clip": "B",
+      "start": 2398,
+      "end": 2423,
+      "frames": 75,
+      "reviewed_weak_observations": 28,
+      "baseline_visible_gaps_on_reviewed_events": 20,
+      "correct_local_person_reassociations": 20,
+      "correct_local_athlete_reassociations": 15,
+      "incorrect_reassociations": 0,
+      "uncertain_reassociations": 8,
+      "observed_person_to_person_swaps": 0,
+      "uncertain_identity_correspondence": 8,
+      "baseline_local_ID_fragmentations_with_coherent_weak_bridge": 8,
+      "remaining_uncertain_lineage_bridges": 0,
+      "performance": {
+        "baseline": {
+          "cpu_seconds": 0.701141999999999,
+          "wall_seconds": 0.7013866830002371,
+          "tracker_and_audit_cpu_seconds": 0.000869834,
+          "tracker_and_audit_wall_seconds": 0.000931211,
+          "path": "B/run-0-baseline.json"
+        },
+        "weak": {
+          "cpu_seconds": 0.8630059999999986,
+          "wall_seconds": 0.8630957820005278,
+          "tracker_and_audit_cpu_seconds": 0.013798513,
+          "tracker_and_audit_wall_seconds": 0.013854301,
+          "path": "B/run-1-weak.json"
+        }
+      },
+      "shared_inference": {
+        "wall_seconds": 8.872289262000777,
+        "cpu_user_seconds": 12.842506,
+        "cpu_system_seconds": 0.42726500000000023,
+        "cpu_seconds": 13.269770999999999
+      }
+    },
+    {
+      "clip": "C",
+      "start": 4798,
+      "end": 4823,
+      "frames": 75,
+      "reviewed_weak_observations": 20,
+      "baseline_visible_gaps_on_reviewed_events": 9,
+      "correct_local_person_reassociations": 9,
+      "correct_local_athlete_reassociations": 8,
+      "incorrect_reassociations": 0,
+      "uncertain_reassociations": 11,
+      "observed_person_to_person_swaps": 0,
+      "uncertain_identity_correspondence": 11,
+      "baseline_local_ID_fragmentations_with_coherent_weak_bridge": 4,
+      "remaining_uncertain_lineage_bridges": 2,
+      "performance": {
+        "baseline": {
+          "cpu_seconds": 0.7819780000000005,
+          "wall_seconds": 0.7823747589991399,
+          "tracker_and_audit_cpu_seconds": 0.000822413,
+          "tracker_and_audit_wall_seconds": 0.000897727,
+          "path": "C/run-0-baseline.json"
+        },
+        "weak": {
+          "cpu_seconds": 1.3893700000000013,
+          "wall_seconds": 1.3908061719994294,
+          "tracker_and_audit_cpu_seconds": 0.03071599,
+          "tracker_and_audit_wall_seconds": 0.030809129,
+          "path": "C/run-1-weak.json"
+        }
+      },
+      "shared_inference": {
+        "wall_seconds": 8.69950744200105,
+        "cpu_user_seconds": 12.596942999999996,
+        "cpu_system_seconds": 0.44884000000000057,
+        "cpu_seconds": 13.045782999999995
+      }
+    }
+  ],
+  "review_scope": "All 74 newly accepted weak observations inspected on before/current baseline/current variant/after contact sheets. Partial single-reviewer event audit, not complete per-person annotation on 225 frames. Later evidence used only for review, never tracker decisions.",
+  "loss_scope": "Visible gaps counted only on reviewed weak-event samples. Not all misses in the excerpts.",
+  "identity_scope": "Birth-event lineage comparisons avoid mistaking numeric renumbering for identity switches. Local coherent strong returns after a weak bridge do not prove global identity preservation.",
+  "recommendation": "Do not integrate as automatic identity reassociation in the app yet, even behind an experimental toggle. Keep offline research mode; weak proposals require explicit review. False-positive propagation and 32 uncertain events remain unresolved.",
+  "accuracy": null,
+  "global_ID_switch_count": null
+}

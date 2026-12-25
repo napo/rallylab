@@ -1,0 +1,49 @@
+{
+  "existing_files_verified": 698,
+  "changed_existing_files": [],
+  "frozen_tracker_source_identical": true,
+  "rust_tests_passed": 18,
+  "clips": [
+    {
+      "clip": "D",
+      "raw_frames": 75,
+      "raw_cache_integrity": true,
+      "weak_created_new_ids": 0,
+      "weak_observations": 26,
+      "verdicts": {
+        "correct": 14,
+        "uncertain": 12
+      }
+    },
+    {
+      "clip": "E",
+      "raw_frames": 75,
+      "raw_cache_integrity": true,
+      "weak_created_new_ids": 0,
+      "weak_observations": 29,
+      "verdicts": {
+        "correct": 17,
+        "uncertain": 11,
+        "incorrect": 1
+      }
+    },
+    {
+      "clip": "F",
+      "raw_frames": 75,
+      "raw_cache_integrity": true,
+      "weak_created_new_ids": 0,
+      "weak_observations": 42,
+      "verdicts": {
+        "correct": 29,
+        "uncertain": 8,
+        "incorrect": 5
+      }
+    }
+  ],
+  "lineage_verdicts": {
+    "uncertain": 17,
+    "correct": 19,
+    "incorrect": 1
+  },
+  "video_sha256": "528bf590144f0ee1c576b33168d698507e8fc3796814b046ef6361d468790b51"
+}

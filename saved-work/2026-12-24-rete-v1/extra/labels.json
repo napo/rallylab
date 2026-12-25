@@ -1,0 +1,2540 @@
+[
+  {
+    "t": 360.0,
+    "image": "360-1.png",
+    "sha256": "06984c5b204b8162067351f5f898eeebb09662649620895ccef8acadfaff066c",
+    "items": [
+      {
+        "box": [
+          422,
+          320,
+          439,
+          372
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          473,
+          326,
+          507,
+          435
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          540,
+          327,
+          582,
+          437
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          540,
+          315,
+          558,
+          340
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          559,
+          315,
+          587,
+          390
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          597,
+          313,
+          620,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          642,
+          313,
+          667,
+          366
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          785,
+          312,
+          819,
+          387
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          834,
+          315,
+          889,
+          433
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          871,
+          306,
+          893,
+          386
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      }
+    ]
+  },
+  {
+    "t": 360.3333333333333,
+    "image": "360-2.png",
+    "sha256": "3dff88c0ea1eb463c2e5e71dd0f5fb6bc4964c8e687975e0bd468e72f94d1001",
+    "items": [
+      {
+        "box": [
+          422,
+          320,
+          439,
+          372
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          467,
+          326,
+          503,
+          435
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          540,
+          327,
+          583,
+          437
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          536,
+          316,
+          554,
+          342
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          556,
+          315,
+          587,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          597,
+          313,
+          620,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          633,
+          313,
+          656,
+          366
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          769,
+          312,
+          799,
+          387
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          834,
+          315,
+          889,
+          433
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          869,
+          320,
+          894,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          858,
+          304,
+          878,
+          327
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      }
+    ]
+  },
+  {
+    "t": 360.6666666666667,
+    "image": "360-3.png",
+    "sha256": "47a3ea06383c67aa6a435057c1a5e674ec3d5c7cc4499106e866697c10733adb",
+    "items": [
+      {
+        "box": [
+          422,
+          320,
+          439,
+          372
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          461,
+          326,
+          503,
+          435
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          548,
+          326,
+          594,
+          437
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          534,
+          316,
+          551,
+          339
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          558,
+          315,
+          587,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          597,
+          313,
+          620,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          622,
+          313,
+          653,
+          366
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          754,
+          312,
+          779,
+          387
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          823,
+          315,
+          887,
+          433
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          874,
+          320,
+          898,
+          411
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          840,
+          307,
+          862,
+          406
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      }
+    ]
+  },
+  {
+    "t": 361.0,
+    "image": "360-4.png",
+    "sha256": "e13376f4d5d50204905b311a7284d8e66548ce39f4f1d25763a88b22655c08c3",
+    "items": [
+      {
+        "box": [
+          422,
+          320,
+          439,
+          372
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          461,
+          326,
+          503,
+          435
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          553,
+          325,
+          596,
+          437
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          529,
+          316,
+          546,
+          332
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          554,
+          315,
+          574,
+          339
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          597,
+          313,
+          620,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          619,
+          313,
+          638,
+          366
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          735,
+          312,
+          771,
+          389
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          849,
+          315,
+          885,
+          433
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          874,
+          320,
+          898,
+          411
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          835,
+          307,
+          857,
+          410
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 361.3333333333333,
+    "image": "360-5.png",
+    "sha256": "08570ff296e54f9da168b8324b5c4fe4c1128833af7fd85b661c6b8b2fb8cdfd",
+    "items": [
+      {
+        "box": [
+          422,
+          320,
+          439,
+          372
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          465,
+          326,
+          505,
+          435
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          555,
+          324,
+          596,
+          437
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          523,
+          316,
+          540,
+          331
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          554,
+          315,
+          572,
+          352
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          597,
+          313,
+          620,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          612,
+          313,
+          632,
+          366
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          719,
+          312,
+          747,
+          389
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          840,
+          315,
+          885,
+          433
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          875,
+          320,
+          910,
+          411
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          820,
+          307,
+          850,
+          415
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 361.6666666666667,
+    "image": "360-6.png",
+    "sha256": "807af2cabe1c5d9a572f3cc3d1a79ddda33ffdfc492d9b1dbceb55fd6da9219e",
+    "items": [
+      {
+        "box": [
+          421,
+          320,
+          439,
+          372
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          466,
+          326,
+          506,
+          435
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          554,
+          324,
+          597,
+          437
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          517,
+          316,
+          533,
+          331
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          548,
+          315,
+          566,
+          353
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          597,
+          313,
+          620,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          705,
+          312,
+          739,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          842,
+          315,
+          884,
+          433
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          891,
+          320,
+          915,
+          411
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          805,
+          312,
+          837,
+          425
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 900.0,
+    "image": "900-1.png",
+    "sha256": "24a07d6bb3359e80d249c0765f7ec551bab7561d3b1e6b11b6dbba535914cb87",
+    "items": [
+      {
+        "box": [
+          445,
+          318,
+          481,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          499,
+          316,
+          522,
+          386
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          528,
+          317,
+          548,
+          355
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          572,
+          314,
+          598,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          594,
+          314,
+          625,
+          388
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          695,
+          313,
+          721,
+          395
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          753,
+          322,
+          795,
+          460
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          787,
+          331,
+          821,
+          442
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          814,
+          311,
+          843,
+          422
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          836,
+          314,
+          884,
+          446
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          854,
+          308,
+          872,
+          331
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      }
+    ]
+  },
+  {
+    "t": 900.3333333333334,
+    "image": "900-2.png",
+    "sha256": "d6f1ec6af466d5e5b15755a19713654cd84086b467595c4b29f1c7ff2ff71576",
+    "items": [
+      {
+        "box": [
+          437,
+          318,
+          456,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          502,
+          316,
+          527,
+          386
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          533,
+          316,
+          553,
+          349
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          588,
+          314,
+          613,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          607,
+          314,
+          628,
+          388
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          695,
+          313,
+          721,
+          395
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          753,
+          322,
+          795,
+          460
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          789,
+          331,
+          835,
+          442
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          830,
+          312,
+          868,
+          422
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          856,
+          314,
+          898,
+          453
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          861,
+          307,
+          881,
+          338
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      }
+    ]
+  },
+  {
+    "t": 900.6666666666666,
+    "image": "900-3.png",
+    "sha256": "03d66bbd86d35a7e665c6c1c1375fc0f1604204e6b8377cddfc4b303cbd49f8f",
+    "items": [
+      {
+        "box": [
+          423,
+          318,
+          446,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          511,
+          315,
+          534,
+          381
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          533,
+          316,
+          553,
+          349
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          595,
+          314,
+          621,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          615,
+          314,
+          637,
+          388
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          697,
+          313,
+          728,
+          395
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          759,
+          322,
+          808,
+          460
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          792,
+          331,
+          844,
+          442
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          866,
+          314,
+          892,
+          421
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          871,
+          317,
+          944,
+          460
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          868,
+          307,
+          886,
+          326
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      }
+    ]
+  },
+  {
+    "t": 901.0,
+    "image": "900-4.png",
+    "sha256": "9639a17b0dfc65fd24824bb563056b6d6602a2bdf2194aac4766e2ec1a333195",
+    "items": [
+      {
+        "box": [
+          407,
+          318,
+          434,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          517,
+          315,
+          538,
+          380
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          532,
+          316,
+          553,
+          354
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          559,
+          320,
+          576,
+          340
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          600,
+          314,
+          625,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          621,
+          314,
+          646,
+          388
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          700,
+          313,
+          730,
+          395
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          758,
+          322,
+          808,
+          460
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          817,
+          331,
+          849,
+          442
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          862,
+          307,
+          899,
+          392
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          881,
+          314,
+          918,
+          422
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          920,
+          317,
+          957,
+          460
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 901.3333333333334,
+    "image": "900-5.png",
+    "sha256": "27a38212bc0acd08e8927cf961ff3805515ba3f1384c1a1ebe944f200f52c2f8",
+    "items": [
+      {
+        "box": [
+          396,
+          318,
+          417,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          522,
+          314,
+          541,
+          379
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          532,
+          316,
+          549,
+          373
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          569,
+          320,
+          586,
+          341
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          602,
+          314,
+          626,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          627,
+          314,
+          652,
+          388
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          709,
+          313,
+          736,
+          395
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          758,
+          322,
+          808,
+          460
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          830,
+          331,
+          877,
+          442
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          866,
+          307,
+          893,
+          390
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          907,
+          314,
+          948,
+          421
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          938,
+          317,
+          1003,
+          460
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 901.6666666666666,
+    "image": "900-6.png",
+    "sha256": "79f51956aa41600a40c47d7f76be5c1ad40b9d8204283d77c6598666b69d7fd4",
+    "items": [
+      {
+        "box": [
+          386,
+          318,
+          406,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          528,
+          314,
+          551,
+          379
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          578,
+          320,
+          594,
+          340
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          607,
+          314,
+          631,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          631,
+          314,
+          656,
+          388
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          714,
+          313,
+          740,
+          395
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          758,
+          322,
+          808,
+          460
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          851,
+          331,
+          883,
+          442
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          867,
+          307,
+          892,
+          392
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          935,
+          314,
+          961,
+          418
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          973,
+          315,
+          1019,
+          460
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 1440.0,
+    "image": "1440-1.png",
+    "sha256": "dbe6fe441186fe67354127234a9fe54e938e8725ce9c71089959879e0d6b0d22",
+    "items": [
+      {
+        "box": [
+          360,
+          326,
+          397,
+          411
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          424,
+          325,
+          464,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          492,
+          315,
+          517,
+          386
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          577,
+          308,
+          597,
+          342
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          603,
+          315,
+          634,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          703,
+          322,
+          746,
+          453
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          752,
+          312,
+          775,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          772,
+          302,
+          797,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          855,
+          324,
+          890,
+          436
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          886,
+          303,
+          909,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          939,
+          332,
+          983,
+          413
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 1440.3333333333333,
+    "image": "1440-2.png",
+    "sha256": "d94b494229eeb7986103ae6aca3a42894a619e4890c32ca184892a9a27882b58",
+    "items": [
+      {
+        "box": [
+          345,
+          331,
+          365,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          423,
+          326,
+          472,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          495,
+          315,
+          519,
+          386
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          579,
+          308,
+          599,
+          338
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          604,
+          315,
+          629,
+          371
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          687,
+          322,
+          742,
+          453
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          755,
+          312,
+          780,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          772,
+          302,
+          793,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          858,
+          324,
+          888,
+          436
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          886,
+          303,
+          909,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          939,
+          332,
+          983,
+          413
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 1440.6666666666667,
+    "image": "1440-3.png",
+    "sha256": "c5dba699f1f428d42962590af9dafc566424e039dcf0eb4bc71579e25e25d94c",
+    "items": [
+      {
+        "box": [
+          317,
+          331,
+          358,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          421,
+          326,
+          472,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          495,
+          315,
+          519,
+          386
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          579,
+          308,
+          599,
+          345
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          601,
+          315,
+          625,
+          354
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          673,
+          322,
+          748,
+          453
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          755,
+          312,
+          780,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          772,
+          302,
+          793,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          860,
+          324,
+          890,
+          436
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          886,
+          303,
+          909,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          942,
+          332,
+          980,
+          413
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 1441.0,
+    "image": "1440-4.png",
+    "sha256": "ffc2cfd490534c7ceacf350c7dc5e4949d27a94460e25b0c517ca6113d971605",
+    "items": [
+      {
+        "box": [
+          304,
+          331,
+          335,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          293,
+          326,
+          321,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          429,
+          321,
+          477,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          495,
+          315,
+          519,
+          386
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          579,
+          308,
+          600,
+          365
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          597,
+          315,
+          615,
+          335
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          667,
+          322,
+          739,
+          453
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          755,
+          312,
+          780,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          772,
+          302,
+          793,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          860,
+          324,
+          890,
+          436
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          886,
+          303,
+          909,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          945,
+          332,
+          980,
+          413
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 1441.3333333333333,
+    "image": "1440-5.png",
+    "sha256": "301010a27e24e685e3b8c9c35bb11e2c71612c428a93da779fc557ced0a1fa6f",
+    "items": [
+      {
+        "box": [
+          289,
+          331,
+          309,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          328,
+          326,
+          348,
+          404
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          452,
+          321,
+          476,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          495,
+          315,
+          519,
+          386
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          574,
+          308,
+          594,
+          336
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          563,
+          316,
+          592,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          682,
+          322,
+          745,
+          453
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          755,
+          312,
+          780,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          772,
+          302,
+          793,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          860,
+          324,
+          890,
+          436
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          886,
+          303,
+          909,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          945,
+          332,
+          980,
+          413
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  },
+  {
+    "t": 1441.6666666666667,
+    "image": "1440-6.png",
+    "sha256": "b1764c7d2451487d8fc428a269a54c8a46e2037f6ce113bda7b93e5d630cb81e",
+    "items": [
+      {
+        "box": [
+          265,
+          331,
+          298,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          376,
+          326,
+          399,
+          411
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          461,
+          321,
+          497,
+          409
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          495,
+          315,
+          519,
+          386
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          574,
+          308,
+          592,
+          341
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          561,
+          316,
+          590,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": true
+      },
+      {
+        "box": [
+          682,
+          322,
+          745,
+          453
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          755,
+          312,
+          780,
+          398
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          772,
+          302,
+          793,
+          384
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          860,
+          324,
+          890,
+          436
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          886,
+          303,
+          909,
+          391
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      },
+      {
+        "box": [
+          948,
+          332,
+          983,
+          413
+        ],
+        "state": "unknown",
+        "id": "",
+        "source": "assistant_visual_draft",
+        "uncertain": false
+      }
+    ]
+  }
+]

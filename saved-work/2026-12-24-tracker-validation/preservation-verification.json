@@ -1,0 +1,109 @@
+{
+  "existing_files_verified": 362,
+  "changed_existing_files": [],
+  "preexisting_git_diff_byte_identical": true,
+  "original_and_reference_binaries_unchanged": true,
+  "reference_raw_cache_intact": true,
+  "frozen_tracker_source_identical": true,
+  "reference_regression_passed": true,
+  "rust_tests_passed": 18,
+  "clips": [
+    {
+      "clip": "A",
+      "raw_frames": 75,
+      "weak_observations": 26,
+      "weak_created_new_ids": 0,
+      "raw_cache_integrity": true,
+      "frozen_parameters": {
+        "assignment": "strict mutual uniqueness; ambiguity is left unresolved",
+        "causal": true,
+        "enabled": true,
+        "last_box_iou_min": 0.25,
+        "max_age_seconds": 0.6,
+        "max_since_strong_seconds": 0.6,
+        "min_strong_observations": 2,
+        "motion": "constant velocity from last two strong bottom-center observations; no future frame",
+        "person_class_only": true,
+        "predicted_foot_x_gate_widths": 1.25,
+        "predicted_foot_y_gate_heights": 0.25,
+        "size_ratio_range": [
+          0.5,
+          2.0
+        ],
+        "strong_birth_threshold": 0.3,
+        "weak_confirms_identity": false,
+        "weak_creates_id": false,
+        "weak_max_exclusive": 0.3,
+        "weak_min": 0.05
+      }
+    },
+    {
+      "clip": "B",
+      "raw_frames": 75,
+      "weak_observations": 28,
+      "weak_created_new_ids": 0,
+      "raw_cache_integrity": true,
+      "frozen_parameters": {
+        "assignment": "strict mutual uniqueness; ambiguity is left unresolved",
+        "causal": true,
+        "enabled": true,
+        "last_box_iou_min": 0.25,
+        "max_age_seconds": 0.6,
+        "max_since_strong_seconds": 0.6,
+        "min_strong_observations": 2,
+        "motion": "constant velocity from last two strong bottom-center observations; no future frame",
+        "person_class_only": true,
+        "predicted_foot_x_gate_widths": 1.25,
+        "predicted_foot_y_gate_heights": 0.25,
+        "size_ratio_range": [
+          0.5,
+          2.0
+        ],
+        "strong_birth_threshold": 0.3,
+        "weak_confirms_identity": false,
+        "weak_creates_id": false,
+        "weak_max_exclusive": 0.3,
+        "weak_min": 0.05
+      }
+    },
+    {
+      "clip": "C",
+      "raw_frames": 75,
+      "weak_observations": 20,
+      "weak_created_new_ids": 0,
+      "raw_cache_integrity": true,
+      "frozen_parameters": {
+        "assignment": "strict mutual uniqueness; ambiguity is left unresolved",
+        "causal": true,
+        "enabled": true,
+        "last_box_iou_min": 0.25,
+        "max_age_seconds": 0.6,
+        "max_since_strong_seconds": 0.6,
+        "min_strong_observations": 2,
+        "motion": "constant velocity from last two strong bottom-center observations; no future frame",
+        "person_class_only": true,
+        "predicted_foot_x_gate_widths": 1.25,
+        "predicted_foot_y_gate_heights": 0.25,
+        "size_ratio_range": [
+          0.5,
+          2.0
+        ],
+        "strong_birth_threshold": 0.3,
+        "weak_confirms_identity": false,
+        "weak_creates_id": false,
+        "weak_max_exclusive": 0.3,
+        "weak_min": 0.05
+      }
+    }
+  ],
+  "unified_comparison_seconds": 75,
+  "unified_comparison_frames": 225,
+  "gallery_local_links_valid": 84,
+  "reviewed_weak_observations": 74,
+  "correct_local": 41,
+  "incorrect": 1,
+  "uncertain": 32,
+  "global_accuracy_claimed": false,
+  "UI_or_model_modified": false,
+  "integration_performed": false
+}

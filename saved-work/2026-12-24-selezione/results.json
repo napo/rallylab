@@ -1,0 +1,1712 @@
+{
+  "auditSHA256": "bdca4e4132fcb3303bfffe04ddaad69776f593bc98b8e20187e60e55172f4ae8",
+  "groups": {
+    "evaluation": {
+      "full": {
+        "uncertain_fragments": 0,
+        "overlapping_fragments": 0,
+        "pending": 0,
+        "exclusions": 0,
+        "visible": 178,
+        "tp_before": 79,
+        "tp": 79,
+        "fp_before": 51,
+        "fp": 51,
+        "lost": 0,
+        "gained": 0,
+        "merged": 0,
+        "raw": 130,
+        "candidates": 130,
+        "outside_kept": 1,
+        "margin_kept": 54,
+        "beyond_lines_matched": 5,
+        "unknown_matched": 3,
+        "ambiguous": 0,
+        "all_edge": 0,
+        "station_review": 0
+      },
+      "full+net": {
+        "uncertain_fragments": 13,
+        "overlapping_fragments": 10,
+        "pending": 0,
+        "exclusions": 12,
+        "visible": 178,
+        "tp_before": 95,
+        "tp": 95,
+        "fp_before": 75,
+        "fp": 60,
+        "lost": 0,
+        "gained": 0,
+        "merged": 83,
+        "raw": 253,
+        "candidates": 155,
+        "outside_kept": 2,
+        "margin_kept": 56,
+        "beyond_lines_matched": 5,
+        "unknown_matched": 9,
+        "ambiguous": 0,
+        "all_edge": 13,
+        "station_review": 0,
+        "unmerged_fragments": 3,
+        "overlap_50": 0,
+        "any_overlap": 0,
+        "excluded": 12
+      },
+      "full+wide": {
+        "uncertain_fragments": 7,
+        "overlapping_fragments": 2,
+        "pending": 0,
+        "exclusions": 5,
+        "visible": 178,
+        "tp_before": 89,
+        "tp": 89,
+        "fp_before": 63,
+        "fp": 53,
+        "lost": 0,
+        "gained": 0,
+        "merged": 111,
+        "raw": 263,
+        "candidates": 142,
+        "outside_kept": 1,
+        "margin_kept": 55,
+        "beyond_lines_matched": 5,
+        "unknown_matched": 8,
+        "ambiguous": 0,
+        "all_edge": 7,
+        "station_review": 0,
+        "unmerged_fragments": 5,
+        "overlap_50": 0,
+        "any_overlap": 0,
+        "excluded": 5
+      }
+    },
+    "additional": {
+      "full": {
+        "uncertain_fragments": 0,
+        "overlapping_fragments": 0,
+        "pending": 0,
+        "exclusions": 0,
+        "visible": 201,
+        "tp_before": 102,
+        "tp": 102,
+        "fp_before": 55,
+        "fp": 55,
+        "lost": 0,
+        "gained": 0,
+        "merged": 0,
+        "raw": 157,
+        "candidates": 157,
+        "outside_kept": 0,
+        "margin_kept": 48,
+        "beyond_lines_matched": 2,
+        "unknown_matched": 102,
+        "ambiguous": 2,
+        "all_edge": 0,
+        "station_review": 0
+      },
+      "full+net": {
+        "uncertain_fragments": 13,
+        "overlapping_fragments": 6,
+        "pending": 1,
+        "exclusions": 12,
+        "visible": 201,
+        "tp_before": 133,
+        "tp": 132,
+        "fp_before": 80,
+        "fp": 62,
+        "lost": 0,
+        "gained": 0,
+        "merged": 116,
+        "raw": 329,
+        "candidates": 194,
+        "outside_kept": 5,
+        "margin_kept": 49,
+        "beyond_lines_matched": 3,
+        "unknown_matched": 132,
+        "ambiguous": 3,
+        "all_edge": 13,
+        "station_review": 0,
+        "unmerged_fragments": 7,
+        "overlap_50": 1,
+        "any_overlap": 1,
+        "excluded": 12
+      },
+      "full+wide": {
+        "uncertain_fragments": 4,
+        "overlapping_fragments": 3,
+        "pending": 0,
+        "exclusions": 4,
+        "visible": 201,
+        "tp_before": 116,
+        "tp": 116,
+        "fp_before": 66,
+        "fp": 61,
+        "lost": 0,
+        "gained": 0,
+        "merged": 140,
+        "raw": 322,
+        "candidates": 177,
+        "outside_kept": 0,
+        "margin_kept": 53,
+        "beyond_lines_matched": 2,
+        "unknown_matched": 116,
+        "ambiguous": 2,
+        "all_edge": 4,
+        "station_review": 0,
+        "excluded": 4,
+        "overlap_50": 0,
+        "any_overlap": 0,
+        "unmerged_fragments": 1
+      }
+    }
+  },
+  "review": [
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/01.png",
+      "t": 132.33333333333334,
+      "key": "net/3",
+      "status": "uncertain_fragment",
+      "box": [
+        288.027072,
+        330.0440184,
+        296.6735488,
+        403.3043712
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/01.png",
+      "t": 132.33333333333334,
+      "key": "net/4",
+      "status": "excluded",
+      "box": [
+        825.7362304000001,
+        250.9017696,
+        848.5856,
+        300.326148
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/02.png",
+      "t": 132.66666666666666,
+      "key": "net/3",
+      "status": "uncertain_fragment",
+      "box": [
+        288,
+        321.68331359999996,
+        301.4015744,
+        403.77261599999997
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/1",
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 0.9758511531644161
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/03.png",
+      "t": 133,
+      "key": "net/2",
+      "status": "uncertain_fragment",
+      "box": [
+        288.0567936,
+        322.674012,
+        303.378816,
+        402.7397328
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/2",
+      "links": [
+        {
+          "key": "full/2",
+          "coverage": 0.977895558302583
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/03.png",
+      "t": 133,
+      "key": "net/5",
+      "status": "uncertain_fragment",
+      "box": [
+        288.0199296,
+        447.769368,
+        307.42772479999996,
+        522.258408
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/04.png",
+      "t": 133.33333333333334,
+      "key": "net/1",
+      "status": "uncertain_fragment",
+      "box": [
+        288,
+        322.71607439999997,
+        308.667456,
+        403.74856800000003
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/1",
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 0.9940792518499975
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/04.png",
+      "t": 133.33333333333334,
+      "key": "net/4",
+      "status": "excluded",
+      "box": [
+        826.484864,
+        251.46359999999999,
+        850.46144,
+        303.36253919999996
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/05.png",
+      "t": 133.66666666666666,
+      "key": "net/0",
+      "status": "uncertain_fragment",
+      "box": [
+        288,
+        322.2462528,
+        310.695808,
+        402.545232
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/1",
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/05.png",
+      "t": 133.66666666666666,
+      "key": "net/4",
+      "status": "excluded",
+      "box": [
+        825.936256,
+        251.218008,
+        849.8776959999999,
+        301.2967008
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/05.png",
+      "t": 133.66666666666666,
+      "key": "net/5",
+      "status": "uncertain_fragment",
+      "box": [
+        288.025472,
+        444.201264,
+        305.2410368,
+        522.7362
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/06.png",
+      "t": 610,
+      "key": "net/3",
+      "status": "uncertain_fragment",
+      "box": [
+        288.0261248,
+        322.19172000000003,
+        310.8667008,
+        395.52083999999996
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/0",
+      "links": [
+        {
+          "key": "full/0",
+          "coverage": 0.9850496416803766
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/06.png",
+      "t": 610,
+      "key": "net/7",
+      "status": "excluded",
+      "box": [
+        830.680064,
+        251.9210736,
+        850.6112,
+        302.8612032
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/07.png",
+      "t": 610.3333333333334,
+      "key": "net/2",
+      "status": "uncertain_fragment",
+      "box": [
+        288.01117439999996,
+        323.3264112,
+        309.5269376,
+        394.4796048
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/1",
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 0.9515809433306085
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/07.png",
+      "t": 610.3333333333334,
+      "key": "net/9",
+      "status": "excluded",
+      "box": [
+        828.025856,
+        251.923032,
+        850.7274239999999,
+        301.599864
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/08.png",
+      "t": 610.6666666666666,
+      "key": "net/0",
+      "status": "uncertain_fragment",
+      "box": [
+        288,
+        321.95606399999997,
+        307.5213568,
+        395.233776
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/1",
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/08.png",
+      "t": 610.6666666666666,
+      "key": "net/5",
+      "status": "excluded",
+      "box": [
+        828.7879680000001,
+        252.05986080000002,
+        850.804096,
+        301.692672
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/09.png",
+      "t": 611,
+      "key": "net/1",
+      "status": "uncertain_fragment",
+      "box": [
+        288.0875264,
+        321.7595328,
+        310.991104,
+        397.17177119999997
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/0",
+      "links": [
+        {
+          "key": "full/0",
+          "coverage": 0.9805495017826005
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/09.png",
+      "t": 611,
+      "key": "net/6",
+      "status": "excluded",
+      "box": [
+        829.9621632000001,
+        251.7768576,
+        851.0007424,
+        303.045156
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/10.png",
+      "t": 611.3333333333334,
+      "key": "net/0",
+      "status": "uncertain_fragment",
+      "box": [
+        288.5254912,
+        321.63552,
+        310.99255039999997,
+        397.974672
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/2",
+      "links": [
+        {
+          "key": "full/2",
+          "coverage": 0.9676439262061278
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/10.png",
+      "t": 611.3333333333334,
+      "key": "net/6",
+      "status": "excluded",
+      "box": [
+        831.1537152,
+        251.5115736,
+        850.61248,
+        302.5446336
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/11.png",
+      "t": 611.6666666666666,
+      "key": "net/1",
+      "status": "uncertain_fragment",
+      "box": [
+        288.05309439999996,
+        321.8938992,
+        309.60544,
+        396.828144
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/0",
+      "links": [
+        {
+          "key": "full/0",
+          "coverage": 0.9914432155933437
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/11.png",
+      "t": 611.6666666666666,
+      "key": "net/5",
+      "status": "excluded",
+      "box": [
+        830.8592256,
+        251.0041896,
+        850.930432,
+        302.5459224
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/12.png",
+      "t": 1650,
+      "key": "net/5",
+      "status": "excluded",
+      "box": [
+        830.185984,
+        251.76074400000002,
+        851.152512,
+        301.2993864
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/13.png",
+      "t": 1650.3333333333333,
+      "key": "net/3",
+      "status": "excluded",
+      "box": [
+        831.7348479999999,
+        253.2111552,
+        851.1183871999999,
+        299.4602688
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+net",
+      "image": "frames/14.png",
+      "t": 1650.6666666666667,
+      "key": "net/6",
+      "status": "excluded",
+      "box": [
+        832.1926912000001,
+        252.353232,
+        851.2798336000001,
+        300.919284
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/02.png",
+      "t": 132.66666666666666,
+      "key": "wide/8",
+      "status": "uncertain_fragment",
+      "box": [
+        213.78132480000002,
+        398.664324,
+        306.105856,
+        521.686944
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/05.png",
+      "t": 133.66666666666666,
+      "key": "wide/5",
+      "status": "excluded",
+      "box": [
+        827.2558592,
+        252.68142959999997,
+        849.691392,
+        301.699116
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/05.png",
+      "t": 133.66666666666666,
+      "key": "wide/7",
+      "status": "uncertain_fragment",
+      "box": [
+        212.99998720000002,
+        390.9966768,
+        250.370688,
+        481.437576
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/09.png",
+      "t": 611,
+      "key": "wide/7",
+      "status": "excluded",
+      "box": [
+        831.6490880000001,
+        253.6882848,
+        851.126528,
+        299.61594
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/10.png",
+      "t": 611.3333333333334,
+      "key": "wide/7",
+      "status": "excluded",
+      "box": [
+        831.3692159999999,
+        253.13870880000002,
+        851.3162239999999,
+        300.863952
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/11.png",
+      "t": 611.6666666666666,
+      "key": "wide/8",
+      "status": "excluded",
+      "box": [
+        831.5611264,
+        252.51235200000002,
+        851.39968,
+        301.0260528
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/12.png",
+      "t": 1650,
+      "key": "wide/5",
+      "status": "uncertain_fragment",
+      "box": [
+        213.01574399999998,
+        389.24766719999997,
+        256.1559424,
+        486.8925624
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/12.png",
+      "t": 1650,
+      "key": "wide/6",
+      "status": "excluded",
+      "box": [
+        831.39904,
+        253.50235200000003,
+        851.4015231999999,
+        297.8659008
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/13.png",
+      "t": 1650.3333333333333,
+      "key": "wide/4",
+      "status": "uncertain_fragment",
+      "box": [
+        212.99998720000002,
+        389.07990720000004,
+        256.6107776,
+        485.76412799999997
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/4",
+      "links": [
+        {
+          "key": "full/4",
+          "coverage": 0.9029778436812865
+        }
+      ]
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/15.png",
+      "t": 1651,
+      "key": "wide/4",
+      "status": "uncertain_fragment",
+      "box": [
+        213.012992,
+        388.97356320000006,
+        240.77699840000002,
+        487.254168
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/16.png",
+      "t": 1651.3333333333333,
+      "key": "wide/4",
+      "status": "uncertain_fragment",
+      "box": [
+        212.99998720000002,
+        386.9892432,
+        259.3418496,
+        489.56987519999996
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "evaluation",
+      "method": "full+wide",
+      "image": "frames/17.png",
+      "t": 1651.6666666666667,
+      "key": "wide/4",
+      "status": "uncertain_fragment",
+      "box": [
+        213.003264,
+        387.92980800000004,
+        261.49856,
+        487.9876752
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/5",
+      "links": [
+        {
+          "key": "full/5",
+          "coverage": 0.6443947108138616
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/18.png",
+      "t": 360,
+      "key": "net/3",
+      "status": "uncertain_fragment",
+      "box": [
+        288.05291520000003,
+        324.03096,
+        297.72784640000003,
+        396.56592
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/18.png",
+      "t": 360,
+      "key": "net/7",
+      "status": "excluded",
+      "box": [
+        826.7301120000001,
+        251.87279759999998,
+        849.2814079999999,
+        300.148128
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/19.png",
+      "t": 360.3333333333333,
+      "key": "net/2",
+      "status": "uncertain_fragment",
+      "box": [
+        288.051712,
+        324.17877599999997,
+        297.6184704,
+        396.565848
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": [
+        {
+          "key": "full/0",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/19.png",
+      "t": 360.3333333333333,
+      "key": "net/8",
+      "status": "excluded",
+      "box": [
+        826.9593600000001,
+        251.86176,
+        849.0827904,
+        300.3735312
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/20.png",
+      "t": 360.6666666666667,
+      "key": "net/3",
+      "status": "uncertain_fragment",
+      "box": [
+        288.0515072,
+        324.2257488,
+        297.747008,
+        396.557496
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": [
+        {
+          "key": "full/0",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/20.png",
+      "t": 360.6666666666667,
+      "key": "net/8",
+      "status": "excluded",
+      "box": [
+        827.500544,
+        252.24755039999997,
+        849.1181184,
+        299.64832559999996
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/21.png",
+      "t": 361,
+      "key": "net/3",
+      "status": "uncertain_fragment",
+      "box": [
+        288.0529408,
+        324.5970744,
+        297.7756288,
+        396.6368688
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/21.png",
+      "t": 361,
+      "key": "net/8",
+      "status": "excluded",
+      "box": [
+        827.3988352000001,
+        251.6426208,
+        849.231616,
+        301.4820936
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/22.png",
+      "t": 361.3333333333333,
+      "key": "net/4",
+      "status": "uncertain_fragment",
+      "box": [
+        288.050048,
+        325.85260320000003,
+        297.0951808,
+        396.31993919999996
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/22.png",
+      "t": 361.3333333333333,
+      "key": "net/8",
+      "status": "excluded",
+      "box": [
+        826.911488,
+        251.5736736,
+        849.4734976,
+        301.58893439999997
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/23.png",
+      "t": 361.6666666666667,
+      "key": "net/5",
+      "status": "uncertain_fragment",
+      "box": [
+        288.0494336,
+        326.45196,
+        296.49423360000003,
+        396.347832
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/24.png",
+      "t": 900,
+      "key": "net/1",
+      "status": "uncertain_fragment",
+      "box": [
+        288,
+        321.6528,
+        307.0648576,
+        391.76104319999996
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/0",
+      "links": [
+        {
+          "key": "full/0",
+          "coverage": 0.9876074943495384
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/24.png",
+      "t": 900,
+      "key": "net/9",
+      "status": "excluded",
+      "box": [
+        829.1396351999999,
+        250.883784,
+        850.4030720000001,
+        297.7394904
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/25.png",
+      "t": 900.3333333333334,
+      "key": "net/2",
+      "status": "uncertain_fragment",
+      "box": [
+        288.0324224,
+        323.188056,
+        307.30428159999997,
+        391.54118400000004
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/0",
+      "links": [
+        {
+          "key": "full/0",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/26.png",
+      "t": 900.6666666666666,
+      "key": "net/2",
+      "status": "uncertain_fragment",
+      "box": [
+        288.0086144,
+        322.320456,
+        305.9325056,
+        394.10679600000003
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/1",
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/26.png",
+      "t": 900.6666666666666,
+      "key": "net/5",
+      "status": "uncertain_fragment",
+      "box": [
+        870.60608,
+        318.0490704,
+        927.374272,
+        453.4006536
+      ],
+      "maxIoU": 0.7272317888456504,
+      "nearestLabelIndex": 9,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/3",
+      "links": [
+        {
+          "key": "full/3",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/26.png",
+      "t": 900.6666666666666,
+      "key": "net/7",
+      "status": "excluded",
+      "box": [
+        827.5413760000001,
+        251.1653328,
+        851.1011840000001,
+        299.046456
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/27.png",
+      "t": 901,
+      "key": "net/2",
+      "status": "uncertain_fragment",
+      "box": [
+        288.00741120000004,
+        323.317296,
+        308.69228799999996,
+        394.851852
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/2",
+      "links": [
+        {
+          "key": "full/2",
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/28.png",
+      "t": 901.3333333333334,
+      "key": "net/1",
+      "status": "uncertain_fragment",
+      "box": [
+        288,
+        322.78068,
+        310.2045312,
+        396.938952
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/1",
+      "links": [
+        {
+          "key": "full/1",
+          "coverage": 0.9734337499126197
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/28.png",
+      "t": 901.3333333333334,
+      "key": "net/7",
+      "status": "excluded",
+      "box": [
+        827.175168,
+        251.5273488,
+        850.3907839999999,
+        299.0123424
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/29.png",
+      "t": 901.6666666666666,
+      "key": "net/5",
+      "status": "excluded",
+      "box": [
+        829.147904,
+        251.13400560000002,
+        851.9597568,
+        301.09615199999996
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/30.png",
+      "t": 1440,
+      "key": "net/10",
+      "status": "excluded",
+      "box": [
+        831.1494399999999,
+        250.584192,
+        852.1400319999999,
+        301.3589088
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/31.png",
+      "t": 1440.3333333333333,
+      "key": "net/10",
+      "status": "excluded",
+      "box": [
+        830.9722879999999,
+        250.92381600000002,
+        850.825344,
+        299.957976
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/34.png",
+      "t": 1441.3333333333333,
+      "key": "net/6",
+      "status": "uncertain_fragment",
+      "box": [
+        288,
+        332.0622576,
+        304.8508288,
+        407.289672
+      ],
+      "maxIoU": 0.729205525922874,
+      "nearestLabelIndex": 0,
+      "lost": [],
+      "pending": [
+        0
+      ],
+      "blocker": null,
+      "links": [
+        {
+          "key": "full/7",
+          "coverage": 0.7370028048628675
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+net",
+      "image": "frames/35.png",
+      "t": 1441.6666666666667,
+      "key": "net/7",
+      "status": "excluded",
+      "box": [
+        829.1670272,
+        251.540784,
+        850.882944,
+        299.3103648
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+wide",
+      "image": "frames/19.png",
+      "t": 360.3333333333333,
+      "key": "wide/8",
+      "status": "excluded",
+      "box": [
+        825.1136768000001,
+        251.21208959999998,
+        849.6370688000001,
+        298.4396976
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+wide",
+      "image": "frames/24.png",
+      "t": 900,
+      "key": "wide/7",
+      "status": "uncertain_fragment",
+      "box": [
+        212.99998720000002,
+        392.28405119999996,
+        266.4425216,
+        479.2806216
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/6",
+      "links": [
+        {
+          "key": "full/6",
+          "coverage": 0.9306464028771808
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+wide",
+      "image": "frames/26.png",
+      "t": 900.6666666666666,
+      "key": "wide/6",
+      "status": "uncertain_fragment",
+      "box": [
+        212.99998720000002,
+        392.10909119999997,
+        265.2434176,
+        483.739992
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/5",
+      "links": [
+        {
+          "key": "full/5",
+          "coverage": 0.9236649208659454
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+wide",
+      "image": "frames/29.png",
+      "t": 901.6666666666666,
+      "key": "wide/8",
+      "status": "excluded",
+      "box": [
+        830.10528,
+        252.7482456,
+        852.7942400000001,
+        300.9709728
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+wide",
+      "image": "frames/30.png",
+      "t": 1440,
+      "key": "wide/10",
+      "status": "excluded",
+      "box": [
+        831.3365120000001,
+        252.5255784,
+        853.100416,
+        299.3203224
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+wide",
+      "image": "frames/33.png",
+      "t": 1441,
+      "key": "wide/8",
+      "status": "uncertain_fragment",
+      "box": [
+        213.018112,
+        390.70115999999996,
+        261.8656896,
+        517.216716
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    },
+    {
+      "group": "additional",
+      "method": "full+wide",
+      "image": "frames/35.png",
+      "t": 1441.6666666666667,
+      "key": "wide/9",
+      "status": "uncertain_fragment",
+      "box": [
+        213.2904064,
+        390.602016,
+        259.8097792,
+        483.592536
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": "full/11",
+      "links": [
+        {
+          "key": "full/11",
+          "coverage": 0.9794001711142172
+        }
+      ]
+    },
+    {
+      "group": "additional",
+      "method": "full+wide",
+      "image": "frames/35.png",
+      "t": 1441.6666666666667,
+      "key": "wide/11",
+      "status": "excluded",
+      "box": [
+        828.8854272000001,
+        252.190656,
+        851.449088,
+        298.69605359999997
+      ],
+      "maxIoU": 0.0,
+      "nearestLabelIndex": null,
+      "lost": [],
+      "pending": [],
+      "blocker": null,
+      "links": []
+    }
+  ]
+}

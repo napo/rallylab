@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-24",
+  "source": "rallylab-tracking-formazioni-recuperate.json",
+  "integrity": "all saved hashes match",
+  "import_exact": true,
+  "restore_exact": true,
+  "export_exact": true,
+  "phase": "review",
+  "old_observations_imported": 0,
+  "conflict_text": "132.000 s · T4 · Vecchia associazione video diversa: conferma attuale conservata · vecchia maglia 24 / attuale 22\n132.000 s · T4 · Bozza del riferimento diversa",
+  "browser_visual_verified": false,
+  "browser_blocker": "browser access host unavailable",
+  "method": "DOM handler harness with persistent storage map"
+}

@@ -1,0 +1,38 @@
+   Compiling rallylab-libero-probe v0.5.0 (/home/napo/Documents/development/rallylab/saved-work/2026-12-24-libero-low-confidence/native)
+    Finished `release` profile [optimized] target(s) in 2.02s
+     Running unittests src/lib.rs (/home/napo/dev/rallylab/engine/target/release/deps/rallylab_libero_probe-8da8c826acbd5b79)
+
+running 18 tests
+test reassociate::tests::multiple_active_tracks_mean_uncertainty ... ok
+test reassociate::tests::rear_person_fails_feet_gate_even_if_higher_score ... ok
+test reassociate::tests::expired_track_not_reactivated ... ok
+test reassociate::tests::strong_has_priority_over_weak ... ok
+test reassociate::tests::weak_alone_never_creates_id ... ok
+test reassociate::tests::weak_needs_two_strong_observations ... ok
+test reassociate::tests::weak_cannot_keep_track_alive_without_strong_support ... ok
+test reassociate::tests::weak_ball_not_associated ... ok
+test reassociate::tests::weak_reuses_id_and_preserves_score ... ok
+test reassociate::tests::multiple_candidates_mean_uncertainty ... ok
+test reassociate::tests::gap_filled_then_strong_rejoins_same_track ... ok
+test tests::invalid_clip_fails_before_model_access ... ok
+test tests::letterbox_maps_to_original_coordinates ... ok
+test tests::nms_removes_duplicates_not_distinct_people ... ok
+test tests::rejects_bad_hash_and_contract ... ok
+test tests::rejects_wrong_model_contract ... ok
+test tests::single_class_contract_at_alternate_resolution ... ok
+test tests::tracker_preserves_id_only_for_recent_overlap ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/home/napo/dev/rallylab/engine/target/release/deps/rallylab_libero_probe-6ad5132271bafdc0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rallylab_libero_probe
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

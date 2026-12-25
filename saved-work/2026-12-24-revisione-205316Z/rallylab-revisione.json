@@ -1,0 +1,2486 @@
+{
+  "schema": "rallylab-mini-review/1",
+  "dataset": "785c49e1421f3d7cf482bd969bf58dd28d7429694810b3678d56a4122e9248a5",
+  "exported_at": "2026-12-24T20:53:16.859Z",
+  "frames": [
+    {
+      "complete": true,
+      "t": 132,
+      "source_frame": 7929,
+      "items": [
+        {
+          "box": [
+            1045,
+            308,
+            1078,
+            439
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:35:39.051Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            911,
+            329,
+            956,
+            416
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:19:30.604Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            676,
+            335,
+            774,
+            464
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:26:56.766Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            814,
+            352,
+            862,
+            432
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:35:15.173Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            692,
+            315,
+            714,
+            364
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:20:34.768Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            831,
+            313,
+            855,
+            361
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:13:27.030Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            350,
+            326,
+            367,
+            378
+          ],
+          "state": "player",
+          "id": "B-1",
+          "reviewed_at": "2026-12-24T20:27:34.781Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            541,
+            330,
+            564,
+            382
+          ],
+          "state": "player",
+          "id": "B-6",
+          "reviewed_at": "2026-12-24T20:42:52.498Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            570,
+            314,
+            598,
+            404
+          ],
+          "state": "player",
+          "id": "B-2",
+          "reviewed_at": "2026-12-24T20:24:50.031Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            607,
+            320,
+            627,
+            358
+          ],
+          "state": "player",
+          "id": "B-3",
+          "reviewed_at": "2026-12-24T20:25:24.559Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            643,
+            313,
+            663,
+            356
+          ],
+          "state": "player",
+          "id": "B-4",
+          "reviewed_at": "2026-12-24T20:25:54.855Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            264,
+            324,
+            295,
+            406
+          ],
+          "state": "other",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:42:28.001Z",
+          "origin": "historical_detection",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            610,
+            333,
+            677,
+            516
+          ],
+          "state": "other",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:45:34.426Z",
+          "origin": "historical_detection",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            133,
+            335,
+            168,
+            411
+          ],
+          "state": "other",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:45:42.886Z",
+          "origin": "historical_detection",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 132.33333333333334,
+      "source_frame": 7949,
+      "items": [
+        {
+          "box": [
+            1045,
+            308,
+            1078,
+            439
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:35:41.710Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            911,
+            329,
+            956,
+            416
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:35:55.504Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            682,
+            335,
+            779,
+            464
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:26:59.373Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            814,
+            352,
+            862,
+            432
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:35:21.919Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            686,
+            315,
+            716,
+            398
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:45:50.157Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            837,
+            308,
+            866,
+            392
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:13:23.186Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            358,
+            326,
+            372,
+            379
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:42:39.755Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            541,
+            330,
+            564,
+            382
+          ],
+          "state": "player",
+          "id": "B-6",
+          "reviewed_at": "2026-12-24T20:42:54.670Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            570,
+            314,
+            598,
+            404
+          ],
+          "state": "player",
+          "id": "B-2",
+          "reviewed_at": "2026-12-24T20:24:53.288Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            609,
+            320,
+            629,
+            358
+          ],
+          "state": "player",
+          "id": "B-3",
+          "reviewed_at": "2026-12-24T20:25:29.617Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            644,
+            313,
+            664,
+            356
+          ],
+          "state": "player",
+          "id": "B-4",
+          "reviewed_at": "2026-12-24T20:25:57.887Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 132.66666666666666,
+      "source_frame": 7969,
+      "items": [
+        {
+          "box": [
+            1045,
+            308,
+            1078,
+            439
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:35:43.521Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            911,
+            329,
+            956,
+            416
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:35:58.354Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            696,
+            335,
+            781,
+            464
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:27:01.794Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            813,
+            347,
+            861,
+            432
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:35:24.848Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            680,
+            315,
+            710,
+            398
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:20:41.611Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            843,
+            308,
+            872,
+            392
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:46:01.144Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            541,
+            330,
+            564,
+            382
+          ],
+          "state": "player",
+          "id": "B-6",
+          "reviewed_at": "2026-12-24T20:42:57.048Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            570,
+            314,
+            598,
+            404
+          ],
+          "state": "player",
+          "id": "B-2",
+          "reviewed_at": "2026-12-24T20:24:56.576Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            611,
+            320,
+            631,
+            357
+          ],
+          "state": "player",
+          "id": "B-3",
+          "reviewed_at": "2026-12-24T20:25:32.841Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            648,
+            313,
+            668,
+            356
+          ],
+          "state": "player",
+          "id": "B-4",
+          "reviewed_at": "2026-12-24T20:26:00.389Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 133,
+      "source_frame": 7989,
+      "items": [
+        {
+          "box": [
+            1041,
+            313,
+            1084,
+            439
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:35:45.136Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            906,
+            325,
+            951,
+            416
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:36:01.278Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            684,
+            337,
+            773,
+            461
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:27:03.743Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            807,
+            349,
+            850,
+            428
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:35:27.112Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            674,
+            315,
+            705,
+            398
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:20:44.336Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            849,
+            308,
+            876,
+            392
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:13:14.969Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            385,
+            316,
+            402,
+            371
+          ],
+          "state": "player",
+          "id": "B-1",
+          "reviewed_at": "2026-12-24T20:46:07.283Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            541,
+            328,
+            565,
+            382
+          ],
+          "state": "player",
+          "id": "B-6",
+          "reviewed_at": "2026-12-24T20:42:59.318Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            565,
+            319,
+            598,
+            403
+          ],
+          "state": "player",
+          "id": "B-2",
+          "reviewed_at": "2026-12-24T20:25:00.698Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            611,
+            320,
+            632,
+            357
+          ],
+          "state": "player",
+          "id": "B-3",
+          "reviewed_at": "2026-12-24T20:25:36.128Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            648,
+            313,
+            672,
+            359
+          ],
+          "state": "player",
+          "id": "B-4",
+          "reviewed_at": "2026-12-24T20:26:03.757Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 133.33333333333334,
+      "source_frame": 8009,
+      "items": [
+        {
+          "box": [
+            1043,
+            316,
+            1093,
+            439
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:35:46.529Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            901,
+            324,
+            942,
+            415
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:36:04.538Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            671,
+            335,
+            743,
+            449
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:36:14.804Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            826,
+            343,
+            865,
+            428
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:35:29.806Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            671,
+            314,
+            703,
+            399
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:20:47.020Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            857,
+            308,
+            886,
+            392
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:17:59.349Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            395,
+            317,
+            416,
+            374
+          ],
+          "state": "player",
+          "id": "B-1",
+          "reviewed_at": "2026-12-24T20:36:30.186Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            541,
+            315,
+            565,
+            380
+          ],
+          "state": "player",
+          "id": "B-5",
+          "reviewed_at": "2026-12-24T20:43:02.500Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            554,
+            326,
+            593,
+            405
+          ],
+          "state": "player",
+          "id": "B-2",
+          "reviewed_at": "2026-12-24T20:25:04.965Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            607,
+            315,
+            630,
+            360
+          ],
+          "state": "player",
+          "id": "B-3",
+          "reviewed_at": "2026-12-24T20:25:39.532Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            650,
+            314,
+            674,
+            365
+          ],
+          "state": "player",
+          "id": "B-4",
+          "reviewed_at": "2026-12-24T20:27:24.928Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 133.66666666666666,
+      "source_frame": 8029,
+      "items": [
+        {
+          "box": [
+            1067,
+            314,
+            1103,
+            432
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:35:48.082Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            905,
+            324,
+            946,
+            415
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:36:06.136Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            667,
+            349,
+            729,
+            449
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:36:12.290Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            848,
+            346,
+            896,
+            431
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:35:31.354Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            670,
+            315,
+            717,
+            399
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:20:49.265Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            871,
+            308,
+            899,
+            390
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:18:01.579Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            408,
+            322,
+            451,
+            382
+          ],
+          "state": "player",
+          "id": "B-1",
+          "reviewed_at": "2026-12-24T20:23:59.825Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            521,
+            317,
+            547,
+            388
+          ],
+          "state": "player",
+          "id": "B-6",
+          "reviewed_at": "2026-12-24T20:26:36.396Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            539,
+            323,
+            564,
+            408
+          ],
+          "state": "player",
+          "id": "B-5",
+          "reviewed_at": "2026-12-24T20:29:20.835Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            605,
+            314,
+            629,
+            359
+          ],
+          "state": "player",
+          "id": "B-3",
+          "reviewed_at": "2026-12-24T20:25:42.641Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            648,
+            315,
+            673,
+            365
+          ],
+          "state": "player",
+          "id": "B-4",
+          "reviewed_at": "2026-12-24T20:27:22.426Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 610,
+      "source_frame": 36609,
+      "items": [
+        {
+          "box": [
+            1244,
+            322,
+            1280,
+            413
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:29:52.042Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            881,
+            302,
+            908,
+            389
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:30:41.132Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            815,
+            322,
+            859,
+            439
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:43:14.113Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            721,
+            325,
+            776,
+            464
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:43:20.122Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            642,
+            328,
+            680,
+            433
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:43:23.759Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            542,
+            328,
+            589,
+            438
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:43:28.299Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            411,
+            320,
+            440,
+            384
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:43:32.208Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            573,
+            315,
+            592,
+            361
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:43:35.815Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            590,
+            318,
+            609,
+            390
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:43:39.910Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            605,
+            317,
+            626,
+            395
+          ],
+          "state": "player",
+          "id": "B-13",
+          "reviewed_at": "2026-12-24T20:43:47.653Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            626,
+            314,
+            648,
+            391
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:46:12.798Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 610.3333333333334,
+      "source_frame": 36629,
+      "items": [
+        {
+          "box": [
+            1219,
+            311,
+            1259,
+            412
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:46:19.866Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            881,
+            302,
+            908,
+            389
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:30:44.347Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            816,
+            322,
+            860,
+            439
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:46:23.897Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            701,
+            325,
+            756,
+            464
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:46:27.072Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            616,
+            328,
+            667,
+            433
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:46:33.248Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            533,
+            328,
+            595,
+            438
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:46:36.390Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            398,
+            320,
+            421,
+            384
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:46:39.148Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            575,
+            315,
+            595,
+            374
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:46:47.893Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            588,
+            318,
+            610,
+            396
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:46:51.657Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            607,
+            317,
+            630,
+            395
+          ],
+          "state": "player",
+          "id": "B-13",
+          "reviewed_at": "2026-12-24T20:43:52.843Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            629,
+            314,
+            649,
+            356
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:46:57.930Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 610.6666666666666,
+      "source_frame": 36649,
+      "items": [
+        {
+          "box": [
+            1202,
+            316,
+            1229,
+            412
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:30:21.265Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            883,
+            302,
+            912,
+            389
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:30:46.766Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            825,
+            322,
+            867,
+            439
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:31:35.652Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            706,
+            325,
+            743,
+            464
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:31:40.630Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            591,
+            328,
+            648,
+            433
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:31:55.357Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            544,
+            321,
+            567,
+            438
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:47:05.350Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            384,
+            320,
+            412,
+            384
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:47:07.857Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            580,
+            315,
+            607,
+            396
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:47:15.392Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:47:30.522Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:47:34.765Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 611,
+      "source_frame": 36669,
+      "items": [
+        {
+          "box": [
+            1166,
+            320,
+            1213,
+            414
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:30:24.084Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            888,
+            302,
+            917,
+            389
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:30:49.061Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            840,
+            316,
+            883,
+            434
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:47:39.491Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            701,
+            325,
+            738,
+            464
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:47:42.415Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            587,
+            328,
+            632,
+            435
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:31:58.873Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            533,
+            314,
+            551,
+            339
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:47:45.547Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            382,
+            323,
+            396,
+            381
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:47:50.090Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            580,
+            315,
+            607,
+            396
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:47:54.037Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:47:57.293Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:00.158Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 611.3333333333334,
+      "source_frame": 36689,
+      "items": [
+        {
+          "box": [
+            1138,
+            320,
+            1181,
+            414
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:30:13.393Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            890,
+            302,
+            917,
+            389
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:30:52.602Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            854,
+            316,
+            916,
+            431
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:48:04.029Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            695,
+            325,
+            733,
+            463
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:48:06.949Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            579,
+            328,
+            624,
+            435
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:32:03.164Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            515,
+            328,
+            539,
+            439
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:48:11.337Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            357,
+            319,
+            374,
+            381
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:13.899Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            582,
+            315,
+            606,
+            396
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:23.280Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:26.751Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:33:54.868Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 611.6666666666666,
+      "source_frame": 36709,
+      "items": [
+        {
+          "box": [
+            1117,
+            318,
+            1144,
+            414
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:30:16.112Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            887,
+            302,
+            912,
+            389
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:30:55.271Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            894,
+            311,
+            930,
+            431
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:31:09.408Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            693,
+            325,
+            731,
+            463
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:37:42.472Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            587,
+            323,
+            632,
+            435
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:32:05.757Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            511,
+            328,
+            535,
+            439
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:32:52.028Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            346,
+            319,
+            371,
+            381
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:33:38.934Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            582,
+            315,
+            606,
+            396
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:33:42.647Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:33:45.777Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:34:02.473Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 1650,
+      "source_frame": 99009,
+      "items": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:38:03.889Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            703,
+            332,
+            744,
+            419
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:38:57.511Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            620,
+            319,
+            677,
+            432
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:39:58.906Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            666,
+            315,
+            690,
+            407
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:40:35.446Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            682,
+            314,
+            707,
+            399
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:39:52.697Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            713,
+            307,
+            735,
+            341
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:44:05.789Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            533,
+            309,
+            553,
+            391
+          ],
+          "state": "player",
+          "id": "B-9",
+          "reviewed_at": "2026-12-24T20:45:00.594Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            547,
+            298,
+            567,
+            390
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:29.721Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            561,
+            305,
+            581,
+            383
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:32.263Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 1650.3333333333333,
+      "source_frame": 99029,
+      "items": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:38:08.125Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            714,
+            329,
+            754,
+            419
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:39:00.088Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            654,
+            319,
+            687,
+            432
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:40:02.246Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            687,
+            315,
+            714,
+            398
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:39:46.760Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            712,
+            307,
+            736,
+            386
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:41:23.261Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            533,
+            309,
+            553,
+            391
+          ],
+          "state": "player",
+          "id": "B-9",
+          "reviewed_at": "2026-12-24T20:45:08.274Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            547,
+            298,
+            567,
+            390
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:44:15.913Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            561,
+            305,
+            581,
+            346
+          ],
+          "state": "player",
+          "id": "B-17",
+          "reviewed_at": "2026-12-24T20:44:28.925Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 1650.6666666666667,
+      "source_frame": 99049,
+      "items": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:38:10.646Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            730,
+            329,
+            774,
+            419
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:39:02.175Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            670,
+            319,
+            725,
+            432
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:39:34.783Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            691,
+            315,
+            719,
+            398
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:41:02.859Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            717,
+            307,
+            741,
+            398
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:41:27.225Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            529,
+            309,
+            549,
+            391
+          ],
+          "state": "player",
+          "id": "B-9",
+          "reviewed_at": "2026-12-24T20:45:11.711Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            545,
+            303,
+            565,
+            378
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:34.982Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            565,
+            305,
+            585,
+            342
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:38.996Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 1651,
+      "source_frame": 99069,
+      "items": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:38:13.059Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            747,
+            325,
+            785,
+            417
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:39:04.110Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            702,
+            317,
+            737,
+            432
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:39:30.227Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            691,
+            315,
+            719,
+            398
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:40:59.963Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            729,
+            307,
+            761,
+            398
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:41:46.492Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            527,
+            314,
+            545,
+            391
+          ],
+          "state": "player",
+          "id": "B-9",
+          "reviewed_at": "2026-12-24T20:45:15.280Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            541,
+            315,
+            559,
+            349
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:44.625Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            564,
+            315,
+            585,
+            342
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:47.097Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 1651.3333333333333,
+      "source_frame": 99089,
+      "items": [
+        {
+          "box": [
+            819,
+            313,
+            867,
+            424
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:38:15.117Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            763,
+            325,
+            800,
+            420
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:39:05.816Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            717,
+            317,
+            763,
+            435
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:39:27.504Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            701,
+            315,
+            726,
+            398
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:41:07.115Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            720,
+            315,
+            741,
+            396
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:41:58.082Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            746,
+            307,
+            776,
+            398
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:48:51.016Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            522,
+            314,
+            540,
+            391
+          ],
+          "state": "player",
+          "id": "B-9",
+          "reviewed_at": "2026-12-24T20:45:17.962Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            540,
+            315,
+            558,
+            366
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:48:53.422Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            566,
+            315,
+            587,
+            342
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:49:00.895Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "t": 1651.6666666666667,
+      "source_frame": 99109,
+      "items": [
+        {
+          "box": [
+            819,
+            313,
+            867,
+            424
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:38:18.237Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            772,
+            325,
+            819,
+            420
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:39:07.318Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            742,
+            317,
+            775,
+            435
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:39:09.684Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            704,
+            315,
+            729,
+            398
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:41:09.874Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            730,
+            315,
+            751,
+            396
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:41:15.071Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            762,
+            307,
+            792,
+            398
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:42:04.059Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            522,
+            314,
+            540,
+            391
+          ],
+          "state": "player",
+          "id": "B-9",
+          "reviewed_at": "2026-12-24T20:45:21.136Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            540,
+            315,
+            558,
+            389
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:42:12.673Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            566,
+            315,
+            587,
+            342
+          ],
+          "state": "unknown",
+          "id": "",
+          "reviewed_at": "2026-12-24T20:42:16.239Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        }
+      ]
+    }
+  ]
+}

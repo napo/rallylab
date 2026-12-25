@@ -1,0 +1,26 @@
+{
+  "selection": "Fixed beginning, middle, end: indices 0,3,5 of six; no quality-based cherry picking",
+  "frames": [
+    {
+      "frame": 0,
+      "clip_seconds": 0.0,
+      "source_seconds": 132.0,
+      "source_frame_sha256": "a1513df8053bae86f0e751713da9d68dd5b987e150ca53028f580515929e3600",
+      "figure": "figures/confronto-00.png"
+    },
+    {
+      "frame": 3,
+      "clip_seconds": 1.0,
+      "source_seconds": 133.0,
+      "source_frame_sha256": "c83350c3e2c2745b2984fe5b48d4440a601855ff96e5d68b47d336507927cd83",
+      "figure": "figures/confronto-03.png"
+    },
+    {
+      "frame": 5,
+      "clip_seconds": 1.6666666666666667,
+      "source_seconds": 133.66666666666666,
+      "source_frame_sha256": "f836e279b3604094b6688c5ce5778aedb9e47388fc764e71b2163c92d88e7640",
+      "figure": "figures/confronto-05.png"
+    }
+  ]
+}

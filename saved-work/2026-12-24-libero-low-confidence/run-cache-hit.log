@@ -1,0 +1,149 @@
+{
+  "raw_cache_hit": true,
+  "baseline_matches_original_rust_exactly": true,
+  "weak_birth_checks": [
+    {
+      "frame": 3,
+      "track_id": 8,
+      "born_strong_at_frame": 0
+    },
+    {
+      "frame": 4,
+      "track_id": 7,
+      "born_strong_at_frame": 0
+    },
+    {
+      "frame": 4,
+      "track_id": 6,
+      "born_strong_at_frame": 0
+    },
+    {
+      "frame": 5,
+      "track_id": 5,
+      "born_strong_at_frame": 0
+    }
+  ],
+  "low_observations": 4,
+  "critical_anchor_5426": {
+    "anchor": 5426,
+    "below_strong_threshold": true,
+    "candidate": {
+      "anchor": 5426,
+      "detection": {
+        "bbox": [
+          0.6491087675094604,
+          0.483583927154541,
+          0.6910057067871094,
+          0.595189094543457
+        ],
+        "class_id": 0,
+        "confidence": 0.09800857305526733,
+        "track_id": 0
+      }
+    },
+    "kept_at_005": true,
+    "suppressed_by_anchor": null
+  },
+  "diagnosis_score": 0.09800782799720764,
+  "rust_score_delta": 7.450580596923828e-07,
+  "critical_low_assignments": [
+    {
+      "anchor": 2435,
+      "bbox": [
+        0.42611876130104065,
+        0.44366201758384705,
+        0.4613160192966461,
+        0.5668684244155884
+      ],
+      "confidence": 0.21947643160820007,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.3609772324562073,
+      "last_strong_t": 1.0,
+      "predicted_foot": [
+        0.4525928795337677,
+        0.5603649020195007
+      ],
+      "track_id": 7
+    },
+    {
+      "anchor": 5426,
+      "bbox": [
+        0.6491087675094604,
+        0.483583927154541,
+        0.6910057067871094,
+        0.595189094543457
+      ],
+      "confidence": 0.09800857305526733,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.25892484188079834,
+      "last_strong_t": 1.0,
+      "predicted_foot": [
+        0.637483537197113,
+        0.5954107642173767
+      ],
+      "track_id": 6
+    }
+  ],
+  "critical_rear_anchor_2374": {
+    "anchor": 2374,
+    "below_strong_threshold": true,
+    "candidate": {
+      "anchor": 2374,
+      "detection": {
+        "bbox": [
+          0.65755295753479,
+          0.41632360219955444,
+          0.691826581954956,
+          0.5503576397895813
+        ],
+        "class_id": 0,
+        "confidence": 0.17004239559173584,
+        "track_id": 0
+      }
+    },
+    "kept_at_005": false,
+    "suppressed_by_anchor": 2373
+  },
+  "changed_strong_track_assignments": [
+    {
+      "frame": 5,
+      "anchor": 2434,
+      "baseline_track": 12,
+      "experimental_track": 7,
+      "bbox": [
+        0.4219580590724945,
+        0.4421800374984741,
+        0.4423392415046692,
+        0.5669264197349548
+      ]
+    },
+    {
+      "frame": 5,
+      "anchor": 2534,
+      "baseline_track": 13,
+      "experimental_track": 6,
+      "bbox": [
+        0.6677364706993103,
+        0.48852667212486267,
+        0.6985503435134888,
+        0.5885149836540222
+      ]
+    },
+    {
+      "frame": 5,
+      "anchor": 2654,
+      "baseline_track": 14,
+      "experimental_track": 12,
+      "bbox": [
+        0.1630624532699585,
+        0.5409358739852905,
+        0.1968735009431839,
+        0.6675336956977844
+      ]
+    }
+  ],
+  "quality_metrics": null,
+  "limitation": "Six correlated frames, manual partial review only. No claim of global absence of ID switches."
+}

@@ -1,0 +1,36 @@
+{
+  "platform": "Linux-7.3.0-15-generic-x86_64-with-glibc2.44",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-1370P",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "ffmpeg": "ffmpeg version 8.1.2-2ubuntu2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "python": "3.14.8 (main, Oct  1 2026, 20:09:47) [GCC 15.3.0]",
+  "threading_environment": {
+    "OMP_NUM_THREADS": null,
+    "RAYON_NUM_THREADS": null,
+    "TRACT_NUM_THREADS": null
+  },
+  "binary_sha256": "00528562ae2b068ca797ede2a216f349053cfd8289ada1f5f875bc8e389cc366",
+  "frozen_tracker_sha256": "2f8f4ca4b4c186e0b4c2ccf9a38a4330201c8a74e586e3e2cf1c510efbab3caa"
+}

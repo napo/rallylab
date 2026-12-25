@@ -1,0 +1,25 @@
+{
+  "current_path": "/home/napo/Downloads/rallylab-tracking.json",
+  "current_sha256": "29db6e209b12356f66398943cfc0a4838d6d6043bb13e220d18157fbee095452",
+  "previous_path": "/home/napo/Downloads/rallylab-detections-reviewed.json",
+  "previous_sha256": "055c744068fdcbe88b7988ac0491bdfeeebf8ddeb420083c7266920930766725",
+  "originals_unchanged": true,
+  "recovered_positions": 12,
+  "ignored_old_observations": 17,
+  "current_observations_unchanged": true,
+  "workflow_unchanged": true,
+  "drafts_unchanged": true,
+  "calibration_unchanged": true,
+  "round_trip_equal": true,
+  "conflicts": [
+    {
+      "kind": "historical_binding",
+      "t": 132,
+      "person": "T4",
+      "athlete_id": "near-6",
+      "old_jersey": 24,
+      "current_jersey": 22,
+      "status": "needs_review"
+    }
+  ]
+}

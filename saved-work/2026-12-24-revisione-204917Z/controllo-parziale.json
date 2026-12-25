@@ -1,0 +1,4990 @@
+{
+  "sha256": "33a63959caecafaae6d350f6e2d9278d40bb61ef93c1ed3f832af7899e155679",
+  "scope": "Abbinamenti sulle sole annotazioni esplicite, incluse identit\u00e0 ignote. Nessuna metrica globale sui fotogrammi aperti.",
+  "rows": [
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        1045,
+        308,
+        1078,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        911,
+        329,
+        956,
+        416
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        676,
+        335,
+        774,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        814,
+        352,
+        862,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        692,
+        315,
+        714,
+        364
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        831,
+        313,
+        855,
+        361
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "B-1",
+      "box": [
+        350,
+        326,
+        367,
+        378
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "B-6",
+      "box": [
+        541,
+        330,
+        564,
+        382
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "B-2",
+      "box": [
+        570,
+        314,
+        598,
+        404
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "B-3",
+      "box": [
+        607,
+        320,
+        627,
+        358
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "baseline",
+      "player": "B-4",
+      "box": [
+        643,
+        313,
+        663,
+        356
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        1045,
+        308,
+        1078,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        911,
+        329,
+        956,
+        416
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        676,
+        335,
+        774,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        814,
+        352,
+        862,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        692,
+        315,
+        714,
+        364
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        831,
+        313,
+        855,
+        361
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "B-1",
+      "box": [
+        350,
+        326,
+        367,
+        378
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "B-6",
+      "box": [
+        541,
+        330,
+        564,
+        382
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "B-2",
+      "box": [
+        570,
+        314,
+        598,
+        404
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "B-3",
+      "box": [
+        607,
+        320,
+        627,
+        358
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 0,
+      "t": 132,
+      "mode": "weak",
+      "player": "B-4",
+      "box": [
+        643,
+        313,
+        663,
+        356
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        1045,
+        308,
+        1078,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        911,
+        329,
+        956,
+        416
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        682,
+        335,
+        779,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        814,
+        352,
+        862,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        686,
+        315,
+        716,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        837,
+        308,
+        866,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        358,
+        326,
+        372,
+        379
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "B-6",
+      "box": [
+        541,
+        330,
+        564,
+        382
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "B-2",
+      "box": [
+        570,
+        314,
+        598,
+        404
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "B-3",
+      "box": [
+        609,
+        320,
+        629,
+        358
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "baseline",
+      "player": "B-4",
+      "box": [
+        644,
+        313,
+        664,
+        356
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        1045,
+        308,
+        1078,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        911,
+        329,
+        956,
+        416
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        682,
+        335,
+        779,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        814,
+        352,
+        862,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        686,
+        315,
+        716,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        837,
+        308,
+        866,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        358,
+        326,
+        372,
+        379
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "B-6",
+      "box": [
+        541,
+        330,
+        564,
+        382
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "B-2",
+      "box": [
+        570,
+        314,
+        598,
+        404
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "B-3",
+      "box": [
+        609,
+        320,
+        629,
+        358
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 1,
+      "t": 132.33333333333334,
+      "mode": "weak",
+      "player": "B-4",
+      "box": [
+        644,
+        313,
+        664,
+        356
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        1045,
+        308,
+        1078,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        911,
+        329,
+        956,
+        416
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        696,
+        335,
+        781,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        813,
+        347,
+        861,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        680,
+        315,
+        710,
+        398
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        843,
+        308,
+        872,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "baseline",
+      "player": "B-6",
+      "box": [
+        541,
+        330,
+        564,
+        382
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "baseline",
+      "player": "B-2",
+      "box": [
+        570,
+        314,
+        598,
+        404
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "baseline",
+      "player": "B-3",
+      "box": [
+        611,
+        320,
+        631,
+        357
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "baseline",
+      "player": "B-4",
+      "box": [
+        648,
+        313,
+        668,
+        356
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        1045,
+        308,
+        1078,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        911,
+        329,
+        956,
+        416
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        696,
+        335,
+        781,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        813,
+        347,
+        861,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        680,
+        315,
+        710,
+        398
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        843,
+        308,
+        872,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "weak",
+      "player": "B-6",
+      "box": [
+        541,
+        330,
+        564,
+        382
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "weak",
+      "player": "B-2",
+      "box": [
+        570,
+        314,
+        598,
+        404
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "weak",
+      "player": "B-3",
+      "box": [
+        611,
+        320,
+        631,
+        357
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 2,
+      "t": 132.66666666666666,
+      "mode": "weak",
+      "player": "B-4",
+      "box": [
+        648,
+        313,
+        668,
+        356
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        1041,
+        313,
+        1084,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        906,
+        325,
+        951,
+        416
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        684,
+        337,
+        773,
+        461
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        807,
+        349,
+        850,
+        428
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        674,
+        315,
+        705,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        849,
+        308,
+        876,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "B-1",
+      "box": [
+        385,
+        316,
+        402,
+        371
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "B-6",
+      "box": [
+        541,
+        328,
+        565,
+        382
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "B-2",
+      "box": [
+        565,
+        319,
+        598,
+        403
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "B-3",
+      "box": [
+        611,
+        320,
+        632,
+        357
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "baseline",
+      "player": "B-4",
+      "box": [
+        648,
+        313,
+        672,
+        359
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        1041,
+        313,
+        1084,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        906,
+        325,
+        951,
+        416
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        684,
+        337,
+        773,
+        461
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        807,
+        349,
+        850,
+        428
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        674,
+        315,
+        705,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        849,
+        308,
+        876,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "B-1",
+      "box": [
+        385,
+        316,
+        402,
+        371
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "B-6",
+      "box": [
+        541,
+        328,
+        565,
+        382
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "B-2",
+      "box": [
+        565,
+        319,
+        598,
+        403
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "B-3",
+      "box": [
+        611,
+        320,
+        632,
+        357
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 3,
+      "t": 133,
+      "mode": "weak",
+      "player": "B-4",
+      "box": [
+        648,
+        313,
+        672,
+        359
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        1043,
+        316,
+        1093,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        901,
+        324,
+        942,
+        415
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        671,
+        335,
+        743,
+        449
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        826,
+        343,
+        865,
+        428
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        671,
+        314,
+        703,
+        399
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        857,
+        308,
+        886,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "B-1",
+      "box": [
+        395,
+        317,
+        416,
+        374
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "B-5",
+      "box": [
+        541,
+        315,
+        565,
+        380
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "B-2",
+      "box": [
+        554,
+        326,
+        593,
+        405
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "B-3",
+      "box": [
+        607,
+        315,
+        630,
+        360
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "baseline",
+      "player": "B-4",
+      "box": [
+        650,
+        314,
+        674,
+        365
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        1043,
+        316,
+        1093,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        901,
+        324,
+        942,
+        415
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        671,
+        335,
+        743,
+        449
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        826,
+        343,
+        865,
+        428
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        671,
+        314,
+        703,
+        399
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        857,
+        308,
+        886,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "B-1",
+      "box": [
+        395,
+        317,
+        416,
+        374
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "B-5",
+      "box": [
+        541,
+        315,
+        565,
+        380
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "B-2",
+      "box": [
+        554,
+        326,
+        593,
+        405
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "B-3",
+      "box": [
+        607,
+        315,
+        630,
+        360
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 4,
+      "t": 133.33333333333334,
+      "mode": "weak",
+      "player": "B-4",
+      "box": [
+        650,
+        314,
+        674,
+        365
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        1067,
+        314,
+        1103,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        905,
+        324,
+        946,
+        415
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        667,
+        349,
+        729,
+        449
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        848,
+        346,
+        896,
+        431
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        670,
+        315,
+        717,
+        399
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        871,
+        308,
+        899,
+        390
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "B-1",
+      "box": [
+        408,
+        322,
+        451,
+        382
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "B-6",
+      "box": [
+        521,
+        317,
+        547,
+        388
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "B-5",
+      "box": [
+        539,
+        323,
+        564,
+        408
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "B-3",
+      "box": [
+        605,
+        314,
+        629,
+        359
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "baseline",
+      "player": "B-4",
+      "box": [
+        648,
+        315,
+        673,
+        365
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        1067,
+        314,
+        1103,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        905,
+        324,
+        946,
+        415
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        667,
+        349,
+        729,
+        449
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        848,
+        346,
+        896,
+        431
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        670,
+        315,
+        717,
+        399
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        871,
+        308,
+        899,
+        390
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "B-1",
+      "box": [
+        408,
+        322,
+        451,
+        382
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "B-6",
+      "box": [
+        521,
+        317,
+        547,
+        388
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "B-5",
+      "box": [
+        539,
+        323,
+        564,
+        408
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "B-3",
+      "box": [
+        605,
+        314,
+        629,
+        359
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 5,
+      "t": 133.66666666666666,
+      "mode": "weak",
+      "player": "B-4",
+      "box": [
+        648,
+        315,
+        673,
+        365
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        1244,
+        322,
+        1280,
+        413
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        881,
+        302,
+        908,
+        389
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        815,
+        322,
+        859,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        721,
+        325,
+        776,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        642,
+        328,
+        680,
+        433
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        542,
+        328,
+        589,
+        438
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        411,
+        320,
+        440,
+        384
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        573,
+        315,
+        592,
+        361
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        590,
+        318,
+        609,
+        390
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "B-13",
+      "box": [
+        605,
+        317,
+        626,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        626,
+        314,
+        648,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        1244,
+        322,
+        1280,
+        413
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        881,
+        302,
+        908,
+        389
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        815,
+        322,
+        859,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        721,
+        325,
+        776,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        642,
+        328,
+        680,
+        433
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        542,
+        328,
+        589,
+        438
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        411,
+        320,
+        440,
+        384
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        573,
+        315,
+        592,
+        361
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        590,
+        318,
+        609,
+        390
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "B-13",
+      "box": [
+        605,
+        317,
+        626,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 6,
+      "t": 610,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        626,
+        314,
+        648,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        1219,
+        311,
+        1259,
+        412
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        881,
+        302,
+        908,
+        389
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        816,
+        322,
+        860,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        701,
+        325,
+        756,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        616,
+        328,
+        667,
+        433
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        533,
+        328,
+        595,
+        438
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        398,
+        320,
+        421,
+        384
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        575,
+        315,
+        595,
+        374
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        588,
+        318,
+        610,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "B-13",
+      "box": [
+        607,
+        317,
+        630,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        629,
+        314,
+        649,
+        356
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        1219,
+        311,
+        1259,
+        412
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        881,
+        302,
+        908,
+        389
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        816,
+        322,
+        860,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        701,
+        325,
+        756,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        616,
+        328,
+        667,
+        433
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        533,
+        328,
+        595,
+        438
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        398,
+        320,
+        421,
+        384
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        575,
+        315,
+        595,
+        374
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        588,
+        318,
+        610,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "B-13",
+      "box": [
+        607,
+        317,
+        630,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 7,
+      "t": 610.3333333333334,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        629,
+        314,
+        649,
+        356
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        1202,
+        316,
+        1229,
+        412
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        883,
+        302,
+        912,
+        389
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        825,
+        322,
+        867,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        706,
+        325,
+        743,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        591,
+        328,
+        648,
+        433
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        544,
+        321,
+        567,
+        438
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        384,
+        320,
+        412,
+        384
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        580,
+        315,
+        607,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        623,
+        317,
+        648,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        642,
+        314,
+        662,
+        392
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        1202,
+        316,
+        1229,
+        412
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        883,
+        302,
+        912,
+        389
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        825,
+        322,
+        867,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        706,
+        325,
+        743,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        591,
+        328,
+        648,
+        433
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        544,
+        321,
+        567,
+        438
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        384,
+        320,
+        412,
+        384
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        580,
+        315,
+        607,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        623,
+        317,
+        648,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 8,
+      "t": 610.6666666666666,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        642,
+        314,
+        662,
+        392
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        1166,
+        320,
+        1213,
+        414
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        888,
+        302,
+        917,
+        389
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        840,
+        316,
+        883,
+        434
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        701,
+        325,
+        738,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        587,
+        328,
+        632,
+        435
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        533,
+        314,
+        551,
+        339
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        382,
+        323,
+        396,
+        381
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        580,
+        315,
+        607,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        623,
+        317,
+        648,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        642,
+        314,
+        662,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        1166,
+        320,
+        1213,
+        414
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        888,
+        302,
+        917,
+        389
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        840,
+        316,
+        883,
+        434
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        701,
+        325,
+        738,
+        464
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        587,
+        328,
+        632,
+        435
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        533,
+        314,
+        551,
+        339
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        382,
+        323,
+        396,
+        381
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        580,
+        315,
+        607,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        623,
+        317,
+        648,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 9,
+      "t": 611,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        642,
+        314,
+        662,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        1138,
+        320,
+        1181,
+        414
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        890,
+        302,
+        917,
+        389
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        854,
+        316,
+        916,
+        431
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        695,
+        325,
+        733,
+        463
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        579,
+        328,
+        624,
+        435
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        515,
+        328,
+        539,
+        439
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        357,
+        319,
+        374,
+        381
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        582,
+        315,
+        606,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        623,
+        317,
+        648,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        642,
+        314,
+        662,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        1138,
+        320,
+        1181,
+        414
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        890,
+        302,
+        917,
+        389
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        854,
+        316,
+        916,
+        431
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        695,
+        325,
+        733,
+        463
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        579,
+        328,
+        624,
+        435
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        515,
+        328,
+        539,
+        439
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        357,
+        319,
+        374,
+        381
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        582,
+        315,
+        606,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        623,
+        317,
+        648,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 10,
+      "t": 611.3333333333334,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        642,
+        314,
+        662,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        1117,
+        318,
+        1144,
+        414
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        887,
+        302,
+        912,
+        389
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        894,
+        311,
+        930,
+        431
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        693,
+        325,
+        731,
+        463
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        587,
+        323,
+        632,
+        435
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        511,
+        328,
+        535,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        346,
+        319,
+        371,
+        381
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        582,
+        315,
+        606,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        623,
+        317,
+        648,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        642,
+        314,
+        662,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        1117,
+        318,
+        1144,
+        414
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        887,
+        302,
+        912,
+        389
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        894,
+        311,
+        930,
+        431
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        693,
+        325,
+        731,
+        463
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        587,
+        323,
+        632,
+        435
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        511,
+        328,
+        535,
+        439
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        346,
+        319,
+        371,
+        381
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        582,
+        315,
+        606,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        623,
+        317,
+        648,
+        395
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 11,
+      "t": 611.6666666666666,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        642,
+        314,
+        662,
+        392
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        825,
+        313,
+        869,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        703,
+        332,
+        744,
+        419
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        620,
+        319,
+        677,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        666,
+        315,
+        690,
+        407
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        682,
+        314,
+        707,
+        399
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        713,
+        307,
+        735,
+        341
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "baseline",
+      "player": "B-9",
+      "box": [
+        533,
+        309,
+        553,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        547,
+        298,
+        567,
+        390
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        561,
+        305,
+        581,
+        383
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        825,
+        313,
+        869,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        703,
+        332,
+        744,
+        419
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        620,
+        319,
+        677,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        666,
+        315,
+        690,
+        407
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        682,
+        314,
+        707,
+        399
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        713,
+        307,
+        735,
+        341
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "weak",
+      "player": "B-9",
+      "box": [
+        533,
+        309,
+        553,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        547,
+        298,
+        567,
+        390
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 12,
+      "t": 1650,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        561,
+        305,
+        581,
+        383
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        825,
+        313,
+        869,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        714,
+        329,
+        754,
+        419
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        654,
+        319,
+        687,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        687,
+        315,
+        714,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        712,
+        307,
+        736,
+        386
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "baseline",
+      "player": "B-9",
+      "box": [
+        533,
+        309,
+        553,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        547,
+        298,
+        567,
+        390
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "baseline",
+      "player": "B-17",
+      "box": [
+        561,
+        305,
+        581,
+        346
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        825,
+        313,
+        869,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        714,
+        329,
+        754,
+        419
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        654,
+        319,
+        687,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        687,
+        315,
+        714,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        712,
+        307,
+        736,
+        386
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "weak",
+      "player": "B-9",
+      "box": [
+        533,
+        309,
+        553,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        547,
+        298,
+        567,
+        390
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 13,
+      "t": 1650.3333333333333,
+      "mode": "weak",
+      "player": "B-17",
+      "box": [
+        561,
+        305,
+        581,
+        346
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        825,
+        313,
+        869,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        730,
+        329,
+        774,
+        419
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        670,
+        319,
+        725,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        691,
+        315,
+        719,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        717,
+        307,
+        741,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "baseline",
+      "player": "B-9",
+      "box": [
+        529,
+        309,
+        549,
+        391
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        545,
+        303,
+        565,
+        378
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        565,
+        305,
+        585,
+        342
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        825,
+        313,
+        869,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        730,
+        329,
+        774,
+        419
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        670,
+        319,
+        725,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        691,
+        315,
+        719,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        717,
+        307,
+        741,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "weak",
+      "player": "B-9",
+      "box": [
+        529,
+        309,
+        549,
+        391
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        545,
+        303,
+        565,
+        378
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 14,
+      "t": 1650.6666666666667,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        565,
+        305,
+        585,
+        342
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        825,
+        313,
+        869,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        747,
+        325,
+        785,
+        417
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        702,
+        317,
+        737,
+        432
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        691,
+        315,
+        719,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        729,
+        307,
+        761,
+        398
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "baseline",
+      "player": "B-9",
+      "box": [
+        527,
+        314,
+        545,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        541,
+        315,
+        559,
+        349
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        564,
+        315,
+        585,
+        342
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        825,
+        313,
+        869,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        747,
+        325,
+        785,
+        417
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        702,
+        317,
+        737,
+        432
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        691,
+        315,
+        719,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        729,
+        307,
+        761,
+        398
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "weak",
+      "player": "B-9",
+      "box": [
+        527,
+        314,
+        545,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        541,
+        315,
+        559,
+        349
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 15,
+      "t": 1651,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        564,
+        315,
+        585,
+        342
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        819,
+        313,
+        867,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        763,
+        325,
+        800,
+        420
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        717,
+        317,
+        763,
+        435
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        701,
+        315,
+        726,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        720,
+        315,
+        741,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        746,
+        307,
+        776,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "baseline",
+      "player": "B-9",
+      "box": [
+        522,
+        314,
+        540,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        540,
+        315,
+        558,
+        366
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        566,
+        315,
+        587,
+        342
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        819,
+        313,
+        867,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        763,
+        325,
+        800,
+        420
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        717,
+        317,
+        763,
+        435
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        701,
+        315,
+        726,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        720,
+        315,
+        741,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        746,
+        307,
+        776,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "weak",
+      "player": "B-9",
+      "box": [
+        522,
+        314,
+        540,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        540,
+        315,
+        558,
+        366
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 16,
+      "t": 1651.3333333333333,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        566,
+        315,
+        587,
+        342
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "baseline",
+      "player": "A-68",
+      "box": [
+        819,
+        313,
+        867,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "baseline",
+      "player": "A-69",
+      "box": [
+        772,
+        325,
+        819,
+        420
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "baseline",
+      "player": "A-2",
+      "box": [
+        742,
+        317,
+        775,
+        435
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "baseline",
+      "player": "A-8",
+      "box": [
+        704,
+        315,
+        729,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "baseline",
+      "player": "A-17",
+      "box": [
+        730,
+        315,
+        751,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "baseline",
+      "player": "A-24",
+      "box": [
+        762,
+        307,
+        792,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "baseline",
+      "player": "B-9",
+      "box": [
+        522,
+        314,
+        540,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        540,
+        315,
+        558,
+        389
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "baseline",
+      "player": "",
+      "box": [
+        566,
+        315,
+        587,
+        342
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "weak",
+      "player": "A-68",
+      "box": [
+        819,
+        313,
+        867,
+        424
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "weak",
+      "player": "A-69",
+      "box": [
+        772,
+        325,
+        819,
+        420
+      ],
+      "matched": true,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "weak",
+      "player": "A-2",
+      "box": [
+        742,
+        317,
+        775,
+        435
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "weak",
+      "player": "A-8",
+      "box": [
+        704,
+        315,
+        729,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "weak",
+      "player": "A-17",
+      "box": [
+        730,
+        315,
+        751,
+        396
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "weak",
+      "player": "A-24",
+      "box": [
+        762,
+        307,
+        792,
+        398
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "weak",
+      "player": "B-9",
+      "box": [
+        522,
+        314,
+        540,
+        391
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        540,
+        315,
+        558,
+        389
+      ],
+      "matched": false,
+      "ambiguous": false
+    },
+    {
+      "frame": 17,
+      "t": 1651.6666666666667,
+      "mode": "weak",
+      "player": "",
+      "box": [
+        566,
+        315,
+        587,
+        342
+      ],
+      "matched": false,
+      "ambiguous": false
+    }
+  ]
+}

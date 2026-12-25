@@ -1,0 +1,10 @@
+{
+  "schema":"rallylab-selection/1",
+  "scope":"compresso.mp4, singola camera fissa, sei intervalli già studiati",
+  "courtMetres":[9,18],
+  "marginMetres":3,
+  "station":{"enabled":true,"xyxy":[813,239,864,310],"coverage":0.75,"source":"Stima visiva dell’assistente sul fotogramma originale a 610 s, postazione sopra il palo. Non confermata dall’utente."},
+  "edgeTolerancePx":2,
+  "linkCoverage":0.5,
+  "rules":"Piedi stimati al centro inferiore. Fuori dalla fascia resta candidabile. Postazione esclusa solo se contiene il centro e copre la frazione richiesta, senza piedi plausibili nel campo esteso. Frammenti al bordo interno conservati come evidenze incerte da verificare. Nessuna assegnazione automatica."
+}

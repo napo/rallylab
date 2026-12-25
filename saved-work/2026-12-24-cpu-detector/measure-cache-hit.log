@@ -1,0 +1,41 @@
+{
+  "cache_hit": true,
+  "summary": {
+    "baseline": {
+      "seconds": [
+        0.8752989820000039,
+        0.9918296749997353,
+        1.0640413400001307
+      ],
+      "median_seconds": 0.9918296749997353,
+      "median_seconds_per_sampled_frame": 0.16530494583328922,
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ],
+      "detections": "release-runs/timed-0-baseline.json"
+    },
+    "960": {
+      "seconds": [
+        1.1854559399998834,
+        1.5252554940002483,
+        1.6685518990002493
+      ],
+      "median_seconds": 1.5252554940002483,
+      "median_seconds_per_sampled_frame": 0.2542092490000414,
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ],
+      "detections": "release-runs/timed-1-960.json"
+    }
+  }
+}

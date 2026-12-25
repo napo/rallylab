@@ -1,0 +1,45 @@
+{
+  "schema": "rallylab-frozen-tracker-validation/1",
+  "source": {
+    "path": "/home/napo/Desktop/compresso.mp4",
+    "sha256": "0075ad7770605788385f129a6018d40d3696765361a9e7e13ecfbbd75755599b",
+    "width": 1280,
+    "height": 720,
+    "duration": 8004.5,
+    "frame_rate": 60,
+    "used_only_locally": true
+  },
+  "frozen_tracker_sha256": "2f8f4ca4b4c186e0b4c2ccf9a38a4330201c8a74e586e3e2cf1c510efbab3caa",
+  "frozen_reference_experiment": "saved-work/2026-12-24-libero-low-confidence",
+  "fps": 3,
+  "strong_threshold": 0.3,
+  "weak_threshold": 0.05,
+  "model": "models/yolov8n.onnx",
+  "clips": [
+    {
+      "id": "A",
+      "start": 600,
+      "end": 625,
+      "duration": 25,
+      "selection_reason": "Movimenti e incroci delle atlete nel campo, davanti alla rete e al soggetto in primo piano."
+    },
+    {
+      "id": "B",
+      "start": 2398,
+      "end": 2423,
+      "duration": 25,
+      "selection_reason": "Passaggio di gruppo vicino alla camera, occlusioni e uscite/rientri presso i bordi inferiore/sinistro."
+    },
+    {
+      "id": "C",
+      "start": 4798,
+      "end": 4823,
+      "duration": 25,
+      "selection_reason": "Azione, avvicinamento/raggruppamento e separazione vicino alla rete."
+    }
+  ],
+  "selection_before_tracker_outputs": true,
+  "selection_basis": "Raw video contact sheet; no model/tracker output seen for these intervals.",
+  "scope": "Same local original recording, three disjoint further intervals; not independent matches.",
+  "parameters_not_tuned": true
+}

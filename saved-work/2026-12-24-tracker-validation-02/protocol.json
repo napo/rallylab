@@ -1,0 +1,61 @@
+{
+  "schema": "rallylab-frozen-tracker-validation/2",
+  "source": {
+    "path": "/home/napo/Desktop/compresso.mp4",
+    "sha256": "0075ad7770605788385f129a6018d40d3696765361a9e7e13ecfbbd75755599b",
+    "width": 1280,
+    "height": 720,
+    "duration": 8004.5,
+    "frame_rate": 60,
+    "used_only_locally": true
+  },
+  "frozen_tracker_sha256": "2f8f4ca4b4c186e0b4c2ccf9a38a4330201c8a74e586e3e2cf1c510efbab3caa",
+  "frozen_reference_experiment": "saved-work/2026-12-24-tracker-validation",
+  "fps": 3,
+  "strong_threshold": 0.3,
+  "weak_threshold": 0.05,
+  "model": "models/yolov8n.onnx",
+  "clips": [
+    {
+      "id": "D",
+      "start": 3600,
+      "end": 3625,
+      "duration": 25,
+      "selection_reason": "Azione e passaggi in primo piano: ingressi dal bordo inferiore e movimento verso la panchina, con occlusioni."
+    },
+    {
+      "id": "E",
+      "start": 5400,
+      "end": 5425,
+      "duration": 25,
+      "selection_reason": "Azione, incroci e raggruppamento delle atlete presso la rete, con soggetto in primo piano."
+    },
+    {
+      "id": "F",
+      "start": 7200,
+      "end": 7225,
+      "duration": 25,
+      "selection_reason": "Azione e separazione/raggruppamento di atlete con uniforme simile, occlusioni presso la rete."
+    }
+  ],
+  "selection_before_tracker_outputs": true,
+  "selection_basis": "Contact sheet of original video at 3000/3600/5400/6200/7200 seconds, selected before any tracker output for these intervals.",
+  "scope": "Same local original recording, three disjoint further intervals; not independent matches.",
+  "parameters_not_tuned": true,
+  "batch": 2,
+  "regression_reference_experiment": "saved-work/2026-12-24-libero-low-confidence",
+  "previous_intervals_preserved": [
+    [
+      600,
+      625
+    ],
+    [
+      2398,
+      2423
+    ],
+    [
+      4798,
+      4823
+    ]
+  ]
+}

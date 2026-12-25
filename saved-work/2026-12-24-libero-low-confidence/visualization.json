@@ -1,0 +1,9 @@
+{
+  "source": "Original six resampled clip frames, no interpolation",
+  "figure_track_labels": "Provisional machine track IDs, never jerseys or confirmed athlete identities",
+  "colors": {
+    "green": "strong detector observation",
+    "orange_dashed": "weak observed candidate reassociated to preexisting track, not confirmed",
+    "red_dotted": "misleading higher local score, not selected for libero"
+  }
+}

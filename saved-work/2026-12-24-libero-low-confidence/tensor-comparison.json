@@ -1,0 +1,11 @@
+{
+  "rust_vs_diagnosis_input_max_abs_error": 0.0,
+  "rust_vs_diagnosis_output_max_abs_error": 0.000885009765625,
+  "allclose_atol_rtol_001": true,
+  "output_elements": 529200,
+  "diagnosis_output_shape": [
+    84,
+    6300
+  ],
+  "rust_frame_04_sha256": "34177921ec969cc21194d297790feb5c8bb9af8d73d9666af955eef5288085f0"
+}

@@ -1,0 +1,73 @@
+--- original engine/src/lib.rs (unchanged)
++++ experiment native/src/lib.rs
+@@ -93,6 +93,13 @@
+   let tensor=Tensor::from_shape(&[1,3,h,w],&input)?;let result=model.run(tvec!(tensor.into()))?;
+   if result.len()!=1{bail!("Model must have one detection output");}
+   let view=result[0].to_plain_array_view::<f32>()?;let flat=view.as_slice().context("Non-contiguous ONNX output")?;
++  if let Ok(dir)=std::env::var("RALLYLAB_RAW_DIR"){
++   let base=std::path::Path::new(&dir);let i=frames.len();
++   let bytes:Vec<u8>=flat.iter().flat_map(|x|x.to_le_bytes()).collect();
++   fs::write(base.join(format!("frame-{i:02}.f32")),bytes)?;
++   fs::write(base.join(format!("frame-{i:02}.shape.json")),serde_json::to_vec(view.shape())?)?;
++   if i==4{fs::write(base.join("frame-04-input.f32"),input.iter().flat_map(|x|x.to_le_bytes()).collect::<Vec<_>>())?;}
++  }
+   let mut detections=parse_output_contract(flat,view.shape(),req.confidence,rw,rh,w,h,contract.class_count,contract.person_class,contract.ball_class)?;tracker.update(t,&mut detections);frames.push(Frame{t,detections});
+   progress(Progress{frames:frames.len(),t,fraction:((t-req.start)/(req.end-req.start)).clamp(0.,1.)});
+  }
+@@ -132,3 +139,56 @@
+  }
+  Ok(serde_json::json!({"verified":true,"reference_runtime":contract.parity_source,"model_id":contract.id,"model_version":contract.version,"model_sha256":hash,"manifest_sha256":manifest_hash,"output_shape":view.shape(),"maximum_absolute_error":max_error,"atol":0.001,"rtol":0.001,"runtime":"tract-onnx 0.23.12 CPU","engine_version":env!("CARGO_PKG_VERSION"),"engine_source_sha256":format!("{:x}",Sha256::digest(include_bytes!("lib.rs")))}))
+ }
++
++mod reassociate;
++use reassociate::{Candidate,TwoStage};
++fn indexed_before_nms(data:&[f32],shape:&[usize],confidence:f32,rw:usize,rh:usize,w:usize,h:usize,classes:usize,person:usize,ball:Option<usize>)->Result<Vec<Candidate>> {
++ if shape.len()!=3||shape[0]!=1||shape[1]!=4+classes||shape[2]==0||data.len()!=(4+classes)*shape[2]{bail!("Unsupported output {shape:?}; expected YOLO detect [1,4+classes,N], no embedded NMS");}
++ let n=shape[2];let mut ds=vec![];let ox=((w-rw)/2) as f32;let oy=((h-rh)/2) as f32;
++ for i in 0..n {let best=(0..classes).map(|c|(c,data[(c+4)*n+i])).filter(|(_,s)|s.is_finite()).max_by(|a,b|a.1.total_cmp(&b.1));let Some((class_id,score))=best else {continue};if class_id!=person&&Some(class_id)!=ball||score<confidence||score>1. {continue;}
++ let cx=data[i];let cy=data[n+i];let bw=data[2*n+i];let bh=data[3*n+i];if ![cx,cy,bw,bh].iter().all(|x|x.is_finite())||bw<=0.||bh<=0. {continue;}
++ let b=[((cx-bw/2.-ox)/rw as f32).clamp(0.,1.),((cy-bh/2.-oy)/rh as f32).clamp(0.,1.),((cx+bw/2.-ox)/rw as f32).clamp(0.,1.),((cy+bh/2.-oy)/rh as f32).clamp(0.,1.)];if b[2]>b[0]&&b[3]>b[1]{ds.push(Candidate{anchor:i,detection:Detection{track_id:0,bbox:b,confidence:score,class_id:if class_id==person {0}else{32}}});}
++ }Ok(ds)
++}
++
++fn nms_indexed(mut ds:Vec<Candidate>)->Vec<Candidate>{
++ ds.sort_by(|a,b|b.detection.confidence.total_cmp(&a.detection.confidence));let mut out:Vec<Candidate>=vec![];
++ for c in ds{if out.iter().all(|x|x.detection.class_id!=c.detection.class_id||iou(x.detection.bbox,c.detection.bbox)<0.45){out.push(c);}}out
++}
++pub fn replay(directory:&std::path::Path,weak_enabled:bool)->Result<serde_json::Value>{
++ let mut base:Analysis=serde_json::from_slice(&fs::read(directory.join("analysis.json"))?)?;
++ let mut baseline_tracker=Tracker::default();let mut experiment=TwoStage::default();
++ let mut frames=vec![];let mut audits=vec![];
++ for (fi,original) in base.frames.iter().enumerate(){
++  let bytes=fs::read(directory.join(format!("frame-{fi:02}.f32")))?;
++  if bytes.len()%4!=0{bail!("Truncated raw tensor");}
++  let flat:Vec<f32>=bytes.chunks_exact(4).map(|c|f32::from_le_bytes(c.try_into().unwrap())).collect();
++  let shape:Vec<usize>=serde_json::from_slice(&fs::read(directory.join(format!("frame-{fi:02}.shape.json")))?)?;
++  let before=indexed_before_nms(&flat,&shape,0.05,640,360,640,480,80,0,Some(32))?;
++  let kept=nms_indexed(before.clone());
++  let high:Vec<Candidate>=kept.iter().filter(|c|c.detection.confidence>=0.3).cloned().collect();
++  let low:Vec<Candidate>=kept.iter().filter(|c|c.detection.confidence<0.3).cloned().collect();
++  let expected=parse_output(&flat,&shape,0.3,640,360)?;
++  if serde_json::to_value(&expected)?!=serde_json::to_value(high.iter().map(|c|c.detection.clone()).collect::<Vec<_>>())?{bail!("Indexed/NMS high detections differ from baseline parser");}
++  let (detections,mut audit)=if weak_enabled{experiment.update(original.t,&high,&low)}else{
++   let mut ds=expected;baseline_tracker.update(original.t,&mut ds);
++   if serde_json::to_value(&ds)?!=serde_json::to_value(&original.detections)?{bail!("Replayed baseline differs from live Rust engine");}
++   (ds,serde_json::json!({"t":original.t,"accepted_weak":[],"strong_births":[],"weak_candidates":[]}))
++  };
++  let mut probes=vec![];
++  for anchor in [5426usize,2374usize]{
++   let raw=before.iter().find(|c|c.anchor==anchor);
++   if let Some(c)=raw{
++    let blocker=kept.iter().find(|k|k.anchor!=anchor&&k.detection.class_id==c.detection.class_id&&k.detection.confidence>=c.detection.confidence&&iou(k.detection.bbox,c.detection.bbox)>=0.45);
++    probes.push(serde_json::json!({"anchor":anchor,"candidate":c,"below_strong_threshold":c.detection.confidence<0.3,"kept_at_005":kept.iter().any(|k|k.anchor==anchor),"suppressed_by_anchor":blocker.map(|k|k.anchor)}));
++   }
++  }
++  audit["frame"]=fi.into();audit["all_candidates_before_nms"]=serde_json::to_value(&before)?;
++  audit["kept_after_nms"]=serde_json::to_value(&kept)?;audit["anchor_probes"]=serde_json::to_value(probes)?;
++  audit["strong_observations"]=serde_json::to_value(high.iter().zip(detections.iter()).map(|(c,d)|serde_json::json!({"anchor":c.anchor,"track_id":d.track_id,"confidence":d.confidence,"bbox":d.bbox})).collect::<Vec<_>>())?;
++  frames.push(Frame{t:original.t,detections});audits.push(audit);
++ }
++ base.frames=frames;
++ base.provenance["experimental_low_association"]=serde_json::json!({"enabled":weak_enabled,"strong_birth_threshold":0.3,"weak_min":0.05,"weak_max_exclusive":0.3,"person_class_only":true,"causal":true,"motion":"constant velocity from last two strong bottom-center observations; no future frame","last_box_iou_min":0.25,"predicted_foot_x_gate_widths":1.25,"predicted_foot_y_gate_heights":0.25,"size_ratio_range":[0.5,2.0],"max_age_seconds":0.6,"max_since_strong_seconds":0.6,"min_strong_observations":2,"assignment":"strict mutual uniqueness; ambiguity is left unresolved","weak_creates_id":false,"weak_confirms_identity":false});
++ Ok(serde_json::json!({"schema":"rallylab-experimental-low-association/1","application_integration":false,"analysis":base,"audit":audits}))
++}

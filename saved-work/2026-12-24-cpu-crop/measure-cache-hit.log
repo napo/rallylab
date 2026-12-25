@@ -1,0 +1,59 @@
+{
+  "cache_hit": true,
+  "summary": {
+    "baseline": {
+      "seconds": [
+        1.1738108009994903,
+        1.0853165440003067,
+        1.4313349650001328
+      ],
+      "median_seconds": 1.1738108009994903,
+      "median_seconds_per_sampled_frame": 0.19563513349991504,
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ],
+      "detections": "release-runs/timed-0-baseline.json"
+    },
+    "960": {
+      "seconds": [
+        1.5098028390002582,
+        1.6098251389994402,
+        1.7260631949993694
+      ],
+      "median_seconds": 1.6098251389994402,
+      "median_seconds_per_sampled_frame": 0.26830418983324006,
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ],
+      "detections": "release-runs/timed-1-960.json"
+    },
+    "ritaglio": {
+      "seconds": [
+        1.35008592000122,
+        1.0689396380003018,
+        1.239670857999954
+      ],
+      "median_seconds": 1.239670857999954,
+      "median_seconds_per_sampled_frame": 0.206611809666659,
+      "person_counts": [
+        9,
+        8,
+        8,
+        8,
+        8,
+        9
+      ],
+      "detections": "release-runs/timed-2-ritaglio.json"
+    }
+  }
+}

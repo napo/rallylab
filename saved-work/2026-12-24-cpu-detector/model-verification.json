@@ -1,0 +1,43 @@
+{
+  "download_sha256": "01d7aa04e4f6a21784ec5dee4b8377d4bd83bec2b85078c99815ec3d3093d49e",
+  "baseline_sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+  "onnx": "1.20.0",
+  "onnxruntime": "1.26.0",
+  "learned_tensor_count": 127,
+  "baseline_dynamic_learned_tensors_identical": true,
+  "variants": {
+    "640": {
+      "model_sha256": "f33960780f39e5aeb06475ef06a2ddc6e0d983bbf488e97fbe99c7b68c455d95",
+      "input": [
+        1,
+        3,
+        480,
+        640
+      ],
+      "output": [
+        1,
+        84,
+        6300
+      ],
+      "initializers_unchanged": true,
+      "dynamic_static_max_absolute_error": 0.0,
+      "bundled_static640_max_absolute_error": 0.0
+    },
+    "960": {
+      "model_sha256": "6b372eb29a708dee925ce944b92a41088b24d5724efcde8a4d1cc44dbb9b880c",
+      "input": [
+        1,
+        3,
+        544,
+        960
+      ],
+      "output": [
+        1,
+        84,
+        10710
+      ],
+      "initializers_unchanged": true,
+      "dynamic_static_max_absolute_error": 0.0
+    }
+  }
+}

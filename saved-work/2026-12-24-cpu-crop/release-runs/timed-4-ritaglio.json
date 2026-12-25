@@ -1,0 +1,648 @@
+{
+  "schema": "rallylab-detections/1",
+  "video_name": "clip-132-134.mp4",
+  "video_size": 247458,
+  "width": 960,
+  "height": 540,
+  "has_audio": false,
+  "model_sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+  "provenance": {
+    "ball_class": 32,
+    "class_count": 80,
+    "engine_revision": "unrecorded",
+    "engine_source_sha256": "e79390223cba00f9b6d37ee05549fbfe3eb37db01c5575074b3a74641284ebf5",
+    "engine_version": "0.5.0",
+    "experimental_roi": {
+      "crop_before_resize": true,
+      "decoded_scaled_size": [
+        640,
+        304
+      ],
+      "enabled": true,
+      "output_coordinates": "normalized to original full frame",
+      "outside_region": "NOT ANALYZED when enabled; no absence claim",
+      "xywh": [
+        160,
+        160,
+        800,
+        380
+      ]
+    },
+    "input": [
+      1,
+      3,
+      480,
+      640
+    ],
+    "manifest_sha256": "486533e0e4f56d6dc51cf3b689c537ec02056ef515be9ceade0ccc6cb3ab76b0",
+    "model_id": "yolov8n-coco-unileon",
+    "model_license": "AGPL-3.0",
+    "model_sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+    "model_source": "https://huggingface.co/unileon-robotics/YOLO8-ONNX/resolve/main/yolov8n.onnx",
+    "model_version": "bundled-0.5.0",
+    "parameters": {
+      "confidence": 0.30000001192092896,
+      "end": 2.0,
+      "fps": 3.0,
+      "nms_iou": 0.45,
+      "start": 0.0,
+      "tracker_iou": 0.25,
+      "tracker_max_gap_seconds": 0.6
+    },
+    "parent_engine_source_sha256": "e6520ec2922af5f09bc1b84cf0764ce865bc918effdf60014a12abbbb720ec91",
+    "person_class": 0,
+    "preprocess": "RGB float32 NCHW /255; centered letterbox padding 114; integer rounding",
+    "runtime": "tract-onnx 0.23.12 CPU"
+  },
+  "start": 0.0,
+  "end": 2.0,
+  "fps": 3.0,
+  "frames": [
+    {
+      "t": 0.0,
+      "detections": [
+        {
+          "track_id": 1,
+          "bbox": [
+            0.20610955,
+            0.44989586,
+            0.230454,
+            0.56216806
+          ],
+          "confidence": 0.80383956,
+          "class_id": 0
+        },
+        {
+          "track_id": 2,
+          "bbox": [
+            0.4736263,
+            0.46218848,
+            0.53165674,
+            0.7163015
+          ],
+          "confidence": 0.7875318,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.5453004,
+            0.47086912,
+            0.5981543,
+            0.64213955
+          ],
+          "confidence": 0.75648034,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.81658393,
+            0.42374024,
+            0.84299606,
+            0.6077298
+          ],
+          "confidence": 0.7002914,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.44282702,
+            0.43484858,
+            0.46765068,
+            0.56276685
+          ],
+          "confidence": 0.6138753,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.7162196,
+            0.45817629,
+            0.7466418,
+            0.57773846
+          ],
+          "confidence": 0.48797208,
+          "class_id": 0
+        },
+        {
+          "track_id": 7,
+          "bbox": [
+            0.272953,
+            0.45417312,
+            0.28705433,
+            0.5229762
+          ],
+          "confidence": 0.45495194,
+          "class_id": 0
+        },
+        {
+          "track_id": 8,
+          "bbox": [
+            0.42336175,
+            0.4667441,
+            0.44016746,
+            0.52908516
+          ],
+          "confidence": 0.37730807,
+          "class_id": 0
+        },
+        {
+          "track_id": 9,
+          "bbox": [
+            0.6416655,
+            0.51192605,
+            0.6745617,
+            0.59482735
+          ],
+          "confidence": 0.36380005,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 0.3333333333333333,
+      "detections": [
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47345892,
+            0.45996672,
+            0.5305056,
+            0.7171033
+          ],
+          "confidence": 0.8172379,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.8147639,
+            0.42665595,
+            0.84323853,
+            0.6073432
+          ],
+          "confidence": 0.75433683,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.20820661,
+            0.44915634,
+            0.23336975,
+            0.5631574
+          ],
+          "confidence": 0.747637,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.55434614,
+            0.47624376,
+            0.5996161,
+            0.64104515
+          ],
+          "confidence": 0.7091805,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.7201868,
+            0.4612402,
+            0.7450664,
+            0.5759919
+          ],
+          "confidence": 0.52803314,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.44353595,
+            0.46855915,
+            0.46702904,
+            0.5619784
+          ],
+          "confidence": 0.48321307,
+          "class_id": 0
+        },
+        {
+          "track_id": 9,
+          "bbox": [
+            0.6395159,
+            0.50222456,
+            0.67573774,
+            0.59490615
+          ],
+          "confidence": 0.47164518,
+          "class_id": 0
+        },
+        {
+          "track_id": 8,
+          "bbox": [
+            0.4233109,
+            0.46716568,
+            0.4400075,
+            0.5291284
+          ],
+          "confidence": 0.33707362,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 0.6666666666666666,
+      "detections": [
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47441298,
+            0.4594823,
+            0.5303008,
+            0.71679324
+          ],
+          "confidence": 0.82677746,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.81627595,
+            0.42908862,
+            0.84346044,
+            0.6090813
+          ],
+          "confidence": 0.78314954,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.21381524,
+            0.4496484,
+            0.23654842,
+            0.56187224
+          ],
+          "confidence": 0.7705097,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.71323574,
+            0.4564882,
+            0.7446893,
+            0.57822907
+          ],
+          "confidence": 0.74747366,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.5606181,
+            0.46965548,
+            0.6075436,
+            0.6358004
+          ],
+          "confidence": 0.5677892,
+          "class_id": 0
+        },
+        {
+          "track_id": 9,
+          "bbox": [
+            0.63461506,
+            0.4820525,
+            0.67443305,
+            0.59463906
+          ],
+          "confidence": 0.5390645,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.44265476,
+            0.46295086,
+            0.46619597,
+            0.5620632
+          ],
+          "confidence": 0.5086174,
+          "class_id": 0
+        },
+        {
+          "track_id": 8,
+          "bbox": [
+            0.42336217,
+            0.46831554,
+            0.439895,
+            0.52920634
+          ],
+          "confidence": 0.32701105,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 1.0,
+      "detections": [
+        {
+          "track_id": 1,
+          "bbox": [
+            0.21782376,
+            0.44981012,
+            0.23862585,
+            0.560017
+          ],
+          "confidence": 0.8088021,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.8139104,
+            0.43434054,
+            0.84714705,
+            0.6090557
+          ],
+          "confidence": 0.78953755,
+          "class_id": 0
+        },
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47461203,
+            0.46077213,
+            0.530065,
+            0.7171871
+          ],
+          "confidence": 0.7666105,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.54930013,
+            0.4743121,
+            0.5996057,
+            0.6249121
+          ],
+          "confidence": 0.7514852,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.7099151,
+            0.45354536,
+            0.7416693,
+            0.5758589
+          ],
+          "confidence": 0.643117,
+          "class_id": 0
+        },
+        {
+          "track_id": 9,
+          "bbox": [
+            0.63042945,
+            0.49381715,
+            0.6651461,
+            0.5919255
+          ],
+          "confidence": 0.5959358,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.44162247,
+            0.44620076,
+            0.4661424,
+            0.56289625
+          ],
+          "confidence": 0.5151818,
+          "class_id": 0
+        },
+        {
+          "track_id": 10,
+          "bbox": [
+            0.5089504,
+            0.45999908,
+            0.53373784,
+            0.6079157
+          ],
+          "confidence": 0.35831228,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 1.3333333333333333,
+      "detections": [
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47338882,
+            0.4581643,
+            0.531946,
+            0.71724343
+          ],
+          "confidence": 0.78744084,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.22013122,
+            0.4498821,
+            0.24214265,
+            0.5610504
+          ],
+          "confidence": 0.77039605,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.81504864,
+            0.4391753,
+            0.85422146,
+            0.6068824
+          ],
+          "confidence": 0.74205846,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.5360715,
+            0.4716316,
+            0.5784568,
+            0.6251716
+          ],
+          "confidence": 0.6556945,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.708142,
+            0.45199683,
+            0.73554784,
+            0.57236385
+          ],
+          "confidence": 0.5949184,
+          "class_id": 0
+        },
+        {
+          "track_id": 11,
+          "bbox": [
+            0.6462392,
+            0.35021326,
+            0.66374624,
+            0.41793072
+          ],
+          "confidence": 0.33380195,
+          "class_id": 0
+        },
+        {
+          "track_id": 12,
+          "bbox": [
+            0.31268615,
+            0.41194364,
+            0.32899514,
+            0.5083333
+          ],
+          "confidence": 0.31644848,
+          "class_id": 0
+        },
+        {
+          "track_id": 13,
+          "bbox": [
+            0.16674055,
+            0.54639226,
+            0.19702645,
+            0.66693896
+          ],
+          "confidence": 0.30708706,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 1.6666666666666667,
+      "detections": [
+        {
+          "track_id": 2,
+          "bbox": [
+            0.4740205,
+            0.45710507,
+            0.5419911,
+            0.7172626
+          ],
+          "confidence": 0.75700206,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.8343223,
+            0.43523932,
+            0.8599723,
+            0.5962372
+          ],
+          "confidence": 0.73898935,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.22447787,
+            0.44878572,
+            0.24344425,
+            0.55922794
+          ],
+          "confidence": 0.69448125,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.70874715,
+            0.46124178,
+            0.7352472,
+            0.5798941
+          ],
+          "confidence": 0.68744344,
+          "class_id": 0
+        },
+        {
+          "track_id": 14,
+          "bbox": [
+            0.66694224,
+            0.48858845,
+            0.6983672,
+            0.5893811
+          ],
+          "confidence": 0.62063444,
+          "class_id": 0
+        },
+        {
+          "track_id": 11,
+          "bbox": [
+            0.6460348,
+            0.34984216,
+            0.6639412,
+            0.41767353
+          ],
+          "confidence": 0.44891766,
+          "class_id": 0
+        },
+        {
+          "track_id": 15,
+          "bbox": [
+            0.42238006,
+            0.45311403,
+            0.44254008,
+            0.5626483
+          ],
+          "confidence": 0.43014467,
+          "class_id": 0
+        },
+        {
+          "track_id": 16,
+          "bbox": [
+            0.40764824,
+            0.45773923,
+            0.42375672,
+            0.5395673
+          ],
+          "confidence": 0.36695772,
+          "class_id": 0
+        },
+        {
+          "track_id": 13,
+          "bbox": [
+            0.16666667,
+            0.5453941,
+            0.19627652,
+            0.6674931
+          ],
+          "confidence": 0.35694093,
+          "class_id": 0
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "COCO detections include spectators/referees; not twelve confirmed players.",
+    "IoU IDs are provisional and can switch after occlusion. No jersey recognition.",
+    "Generic sports-ball class is not a validated volleyball detector. No actions, contacts or 3D inferred.",
+    "Timestamps refer to resampled video frames, not exact contact times. Audio presence is inspected, not analyzed."
+  ]
+}

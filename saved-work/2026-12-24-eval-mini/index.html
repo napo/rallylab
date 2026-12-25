@@ -1,0 +1,31 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RallyLab · Revisione locale</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:16px;max-width:1520px;background:#eff3f5;color:#182f42;font:15px/1.4 system-ui}header,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{margin-bottom:14px}strong{font-size:20px}small,#save{color:#516677}button,select,input,label.file{font:inherit;background:white;padding:7px 10px;border:1px solid #bdcdd5;border-radius:7px;color:inherit;max-width:100%}button,label.file,select{cursor:pointer}button:hover,label.file:hover{background:#d9eeef}button.active,.primary{background:#00695e;color:white;border-color:#00695e}.primary:hover{background:#07564d}button:disabled{opacity:.55;cursor:default}.push{margin-left:auto}main{display:grid;grid-template-columns: minmax(0,1.9fr) minmax(325px,1fr);gap:14px;margin:12px auto}section,aside,details{background:white;border-radius:12px;padding:13px;min-width:0}canvas{width:100%;display:block;border-radius:6px;touch-action:none;cursor:crosshair}#scene{background:#182f42}#strip{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:9px 0}#strip button{padding:3px;font-size:12px}#strip canvas{cursor:pointer}#people{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}#people button{padding:5px 8px}#notes{border-left:4px solid #d59a20;background:#fff6dd;padding:8px;margin:8px 0}#notes:empty{display:none}#crop{max-width:330px;background:#142b36;margin:8px auto}#quick{margin:8px 0}.row{margin:7px 0}#identity{width:145px}summary{cursor:pointer}p{margin:7px 0}#status{color:#934006} @media(max-width:850px){main{grid-template-columns:1fr}body{padding:7px}}
+</style>
+<header><strong>RallyLab</strong> Revisione locale <span id="progress"></span><span class="push" id="save"></span>
+<button id="undo">Annulla</button><label class="file">Importa<input id="file" type="file" accept=".json" hidden></label><button class="primary" id="export">Esporta JSON</button></header>
+<nav><select id="clip"><option value="0">02:12 · Ricezione</option><option value="6">10:10 · Bordo campo</option><option value="12">27:30 · Gruppo</option></select>
+<button id="prev">←</button><b id="time"></b><button id="next">→</button><button id="todo" class="push">Prossima bozza</button><button id="libero">Caso libero</button></nav>
+<main><section>
+<canvas id="scene" width="1280" height="720"></canvas>
+<div class="row"><button id="add">+ Persona mancante</button><button id="hide">Nascondi riquadri</button><span id="tip"></span></div>
+<small>Seleziona un riquadro. Trascina il centro per spostarlo o un angolo per ridimensionarlo. Puoi farlo anche sull’ingrandimento.</small>
+<div id="strip"></div><small>Stessa zona nei sei istanti · un clic seleziona il riquadro più vicino. Verifica che sia la stessa persona.</small>
+<div id="people"></div>
+<button id="complete"></button><p id="status" role="status"></p>
+</section>
+<aside><b id="label"></b><canvas id="crop" width="400" height="320"></canvas>
+<div id="notes"></div>
+<small>Usa un codice stabile nella sequenza, anche senza maglia leggibile. Es. A-22, B-8, P01. Ogni scelta vale per un solo istante.</small>
+<div class="row"><input id="identity" aria-label="Identità locale" maxlength="24" placeholder="Codice atleta"><button class="primary" id="confirm">Conferma atleta</button></div>
+<div class="row" id="quick"></div>
+<div class="row"><button id="unknown">Atleta · ID ignota</button><button id="other">Fuori gioco / staff</button><button id="empty">Nessuna persona</button><button id="duplicate">Doppione</button><button id="unsure">Incerto</button><button id="reset">Riapri bozza</button></div>
+<small>“Incerto” lascia aperta la presenza. Se l’atleta è visibile ma il codice è dubbio, scegli “ID ignota”. Per una persona del tutto nascosta scarta il riquadro vuoto. Non ricostruire parti invisibili.</small>
+</aside></main>
+<details><summary>Fonti, regole e salvataggio</summary>
+<p>Rivedi tutte le atlete in gioco di entrambe le squadre, anche parzialmente visibili. Escludi panchina, pubblico e staff. Prima di chiudere un istante controlla tutta l’immagine senza riquadri. La chiusura dichiara che non mancano atlete visibili. Ogni modifica la revoca.</p>
+<p>Le bozze visive sono dell’assistente. Le note a 02:12 riportano le vecchie associazioni e le esclusioni del workflow. Nessuna decisione viene propagata. I numeri di posto storici non identificano le persone nei successivi spezzoni. I tempi indicati sono quelli del motore, con il tempo effettivo del video tra parentesi.</p>
+<p>Il browser tenta il salvataggio su questo dispositivo. Esporta il JSON prima di chiudere, cambiare browser o spostare la cartella. Per riprendere, importa quel file.</p>
+</details>
+<script src="data.js"></script><script src="review.js"></script></html>

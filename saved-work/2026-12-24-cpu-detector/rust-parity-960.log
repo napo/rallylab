@@ -1,0 +1,2 @@
+    Finished `dev` profile [unoptimized] target(s) in 0.10s
+     Running `engine/target/debug/verify-model saved-work/2026-12-24-cpu-detector/models/static-960/yolov8n.onnx`

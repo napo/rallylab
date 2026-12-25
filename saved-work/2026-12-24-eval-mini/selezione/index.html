@@ -1,0 +1,22 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RallyLab · Selezione delle candidate</title>
+<style>
+*{box-sizing:border-box}body{max-width:1600px;margin:auto;padding:16px;background:#edf2f5;color:#142f40;font:15px/1.45 system-ui}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}h1{font-size:21px;margin:0 auto 0 0}main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:14px}article,aside,details{min-width:0;background:white;padding:13px;border-radius:12px}button,select,input,label.file{font:inherit;color:inherit;background:white;border:1px solid #bdccd5;padding:6px 9px;border-radius:6px;max-width:100%}button,select,label.file{cursor:pointer}button:disabled{opacity:.55}button:hover,.file:hover{background:#e2f1f0}button.main,.active{background:#006456;color:white}canvas{width:100%;display:block;touch-action:none;cursor:crosshair;margin-bottom:10px}p{margin:8px 0}small{color:#42596b}#list{max-height:390px;overflow:auto;display:grid;gap:4px}#list button{text-align:left;font-size:14px;border-left:6px solid var(--color)}#info{background:#edf4f6;padding:10px;border-radius:6px;overflow-wrap:anywhere}#notice{color:#864010}#zone{font-variant-numeric:tabular-nums}a{color:#005d59}details{margin-top:12px}summary{cursor:pointer}#source{overflow-wrap:anywhere} @media(max-width:900px){main{grid-template-columns:1fr}#list{max-height:200px}}
+</style>
+<header><h1>RallyLab · Selezione delle candidate</h1><a href="Rapporto.pdf">Rapporto</a><label class="file">Importa regole<input type="file" id="import" accept=".json" hidden></label><button id="save">Esporta regole</button><button id="audit" class="main">Esporta registro</button></header>
+<nav><select id="clip"></select><button id="prev">←</button><select id="time"></select><button id="next">→</button><select id="pass"><option value="full">Baseline</option><option value="net" selected>Baseline + rete</option><option value="wide">Baseline + ampio</option></select><button id="risk">Regressione net/6</button><span id="counts"></span></nav>
+<main><article>
+<canvas id="photo"></canvas>
+<div class="row"><button id="draw">Disegna postazione</button><label><input id="enabled" type="checkbox"> Escludi postazione</label><button id="reset">Ripristina postazione</button><label><input id="merged" type="checkbox"> Mostra fusioni</label><label><input id="clean" type="checkbox"> Foto pulita</label></div>
+<div id="zone"></div><p id="notice" role="status"></p>
+<small>Trascina sulla foto per delimitare la postazione dopo aver premuto “Disegna postazione”. Le regole valgono per tutti gli istanti della stessa camera. La foto originale rimane intatta.</small>
+<p><b style="color:#006753">Verde</b> campo · <b style="color:#007aa1">Ciano</b> fascia esterna · <b style="color:#505493">Viola</b> altre posizioni · <b style="color:#b71e34">Rosso</b> postazione esclusa · <b style="color:#a65500">Arancio</b> frammento incerto · grigio fusioni.</p>
+<small>“Certe” indica solo l’ammissione alla lista, senza confermare identità o ruolo. I frammenti arancioni restano evidenze consultabili anche se sovrapposti. Linea bianca = calibrazione. Tratteggio viola = ritaglio. Il punto indica i piedi stimati. Seleziona un riquadro per leggere i dettagli. I risultati storici del rapporto non cambiano con l’anteprima.</small>
+</article><aside>
+<b id="title"></b><div id="list"></div><p id="info"></p><button id="restore" hidden></button>
+</aside></main>
+<details><summary>Regole, origine e limiti</summary>
+<p id="source"></p><p id="rules"></p>
+<p>La distanza è stimata sul piano del campo. Il punto inferiore di un corpo coperto può essere impreciso. Una posizione esterna resta selezionabile. Un possibile aggancio al quadro intero è un indizio di sovrapposizione, senza attribuzione d’identità. Le decisioni manuali si applicano allo stesso riquadro e allo stesso istante nei confronti pertinenti.</p>
+<p>La pagina usa soltanto rilevazioni archiviate. Le modifiche restano nella scheda finché non esporti le regole. Il registro conserva le rilevazioni, la configurazione e gli esiti per tutte le foto. I fotogrammi aggiuntivi hanno riferimenti provvisori.</p></details>
+<script src="inputs.js"></script><script src="selection.js"></script><script src="ui.js"></script></html>

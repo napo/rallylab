@@ -1,0 +1,853 @@
+[
+  {
+    "id": "L01",
+    "clip": "D",
+    "first_frame": 8,
+    "last_frame": 8,
+    "observations": 1,
+    "baseline_track": 22,
+    "weak_track": 5,
+    "baseline_birth": [
+      8,
+      2524
+    ],
+    "weak_birth": [
+      0,
+      2440
+    ],
+    "preceding_weak_event": "D-007-T5",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L02",
+    "clip": "D",
+    "first_frame": 13,
+    "last_frame": 19,
+    "observations": 7,
+    "baseline_track": 33,
+    "weak_track": 25,
+    "baseline_birth": [
+      13,
+      2529
+    ],
+    "weak_birth": [
+      10,
+      2447
+    ],
+    "preceding_weak_event": "D-012-T25",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L03",
+    "clip": "D",
+    "first_frame": 22,
+    "last_frame": 27,
+    "observations": 6,
+    "baseline_track": 47,
+    "weak_track": 15,
+    "baseline_birth": [
+      22,
+      5531
+    ],
+    "weak_birth": [
+      3,
+      3058
+    ],
+    "preceding_weak_event": "D-021-T15",
+    "local_verdict": "correct",
+    "subject_type": "courtside_person",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L04",
+    "clip": "D",
+    "first_frame": 34,
+    "last_frame": 37,
+    "observations": 4,
+    "baseline_track": 60,
+    "weak_track": 52,
+    "baseline_birth": [
+      34,
+      5647
+    ],
+    "weak_birth": [
+      30,
+      5647
+    ],
+    "preceding_weak_event": "D-033-T52",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L05",
+    "clip": "D",
+    "first_frame": 46,
+    "last_frame": 46,
+    "observations": 1,
+    "baseline_track": 71,
+    "weak_track": 63,
+    "baseline_birth": [
+      46,
+      2505
+    ],
+    "weak_birth": [
+      43,
+      2503
+    ],
+    "preceding_weak_event": "D-045-T63",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L06",
+    "clip": "D",
+    "first_frame": 49,
+    "last_frame": 53,
+    "observations": 5,
+    "baseline_track": 76,
+    "weak_track": 61,
+    "baseline_birth": [
+      49,
+      2577
+    ],
+    "weak_birth": [
+      42,
+      2658
+    ],
+    "preceding_weak_event": "D-048-T61",
+    "local_verdict": "correct",
+    "subject_type": "courtside_person",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Il ponte sulla persona arancione è coerente, ma il riquadro forte successivo si mescola con l’atleta scura. Anche baseline T76 segue gli stessi contorni compositi: nessun ulteriore scambio attribuibile con certezza alla sola variante."
+  },
+  {
+    "id": "L07",
+    "clip": "D",
+    "first_frame": 49,
+    "last_frame": 51,
+    "observations": 3,
+    "baseline_track": 80,
+    "weak_track": 68,
+    "baseline_birth": [
+      49,
+      5346
+    ],
+    "weak_birth": [
+      46,
+      5346
+    ],
+    "preceding_weak_event": "D-048-T68",
+    "local_verdict": "correct",
+    "subject_type": "official",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L08",
+    "clip": "D",
+    "first_frame": 56,
+    "last_frame": 56,
+    "observations": 1,
+    "baseline_track": 105,
+    "weak_track": 85,
+    "baseline_birth": [
+      56,
+      5447
+    ],
+    "weak_birth": [
+      53,
+      5447
+    ],
+    "preceding_weak_event": "D-055-T85",
+    "local_verdict": "correct",
+    "subject_type": "courtside_person",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L09",
+    "clip": "D",
+    "first_frame": 63,
+    "last_frame": 63,
+    "observations": 1,
+    "baseline_track": 121,
+    "weak_track": 105,
+    "baseline_birth": [
+      63,
+      2820
+    ],
+    "weak_birth": [
+      60,
+      5450
+    ],
+    "preceding_weak_event": "D-062-T105",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L10",
+    "clip": "D",
+    "first_frame": 65,
+    "last_frame": 65,
+    "observations": 1,
+    "baseline_track": 127,
+    "weak_track": 105,
+    "baseline_birth": [
+      65,
+      5449
+    ],
+    "weak_birth": [
+      60,
+      5450
+    ],
+    "preceding_weak_event": "D-064-T105",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L11",
+    "clip": "D",
+    "first_frame": 67,
+    "last_frame": 68,
+    "observations": 2,
+    "baseline_track": 133,
+    "weak_track": 116,
+    "baseline_birth": [
+      67,
+      2741
+    ],
+    "weak_birth": [
+      63,
+      2662
+    ],
+    "preceding_weak_event": "D-066-T116",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L12",
+    "clip": "D",
+    "first_frame": 70,
+    "last_frame": 70,
+    "observations": 1,
+    "baseline_track": 136,
+    "weak_track": 116,
+    "baseline_birth": [
+      70,
+      5451
+    ],
+    "weak_birth": [
+      63,
+      2662
+    ],
+    "preceding_weak_event": "D-069-T116",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L13",
+    "clip": "D",
+    "first_frame": 72,
+    "last_frame": 74,
+    "observations": 3,
+    "baseline_track": 138,
+    "weak_track": 116,
+    "baseline_birth": [
+      72,
+      5530
+    ],
+    "weak_birth": [
+      63,
+      2662
+    ],
+    "preceding_weak_event": "D-071-T116",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L14",
+    "clip": "E",
+    "first_frame": 13,
+    "last_frame": 15,
+    "observations": 3,
+    "baseline_track": 18,
+    "weak_track": 5,
+    "baseline_birth": [
+      13,
+      5415
+    ],
+    "weak_birth": [
+      0,
+      2434
+    ],
+    "preceding_weak_event": "E-012-T5",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L15",
+    "clip": "E",
+    "first_frame": 14,
+    "last_frame": 17,
+    "observations": 4,
+    "baseline_track": 19,
+    "weak_track": 4,
+    "baseline_birth": [
+      14,
+      5429
+    ],
+    "weak_birth": [
+      0,
+      2458
+    ],
+    "preceding_weak_event": "E-013-T4",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L16",
+    "clip": "E",
+    "first_frame": 18,
+    "last_frame": 18,
+    "observations": 1,
+    "baseline_track": 26,
+    "weak_track": 7,
+    "baseline_birth": [
+      18,
+      2355
+    ],
+    "weak_birth": [
+      0,
+      5379
+    ],
+    "preceding_weak_event": "E-017-T7",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L17",
+    "clip": "E",
+    "first_frame": 31,
+    "last_frame": 31,
+    "observations": 1,
+    "baseline_track": 56,
+    "weak_track": 40,
+    "baseline_birth": [
+      31,
+      2445
+    ],
+    "weak_birth": [
+      23,
+      2442
+    ],
+    "preceding_weak_event": "E-030-T40",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L18",
+    "clip": "E",
+    "first_frame": 33,
+    "last_frame": 35,
+    "observations": 3,
+    "baseline_track": 60,
+    "weak_track": 40,
+    "baseline_birth": [
+      33,
+      2285
+    ],
+    "weak_birth": [
+      23,
+      2442
+    ],
+    "preceding_weak_event": "E-032-T40",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L19",
+    "clip": "E",
+    "first_frame": 40,
+    "last_frame": 40,
+    "observations": 1,
+    "baseline_track": 80,
+    "weak_track": 64,
+    "baseline_birth": [
+      40,
+      2524
+    ],
+    "weak_birth": [
+      36,
+      2445
+    ],
+    "preceding_weak_event": "E-039-T64",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L20",
+    "clip": "E",
+    "first_frame": 46,
+    "last_frame": 46,
+    "observations": 1,
+    "baseline_track": 107,
+    "weak_track": 85,
+    "baseline_birth": [
+      46,
+      2451
+    ],
+    "weak_birth": [
+      43,
+      2450
+    ],
+    "preceding_weak_event": "E-045-T85",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L21",
+    "clip": "E",
+    "first_frame": 55,
+    "last_frame": 59,
+    "observations": 5,
+    "baseline_track": 129,
+    "weak_track": 117,
+    "baseline_birth": [
+      55,
+      2361
+    ],
+    "weak_birth": [
+      51,
+      2521
+    ],
+    "preceding_weak_event": "E-054-T117",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L22",
+    "clip": "E",
+    "first_frame": 57,
+    "last_frame": 59,
+    "observations": 3,
+    "baseline_track": 131,
+    "weak_track": 121,
+    "baseline_birth": [
+      57,
+      2365
+    ],
+    "weak_birth": [
+      54,
+      2443
+    ],
+    "preceding_weak_event": "E-056-T121",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L23",
+    "clip": "E",
+    "first_frame": 61,
+    "last_frame": 72,
+    "observations": 12,
+    "baseline_track": 136,
+    "weak_track": 117,
+    "baseline_birth": [
+      61,
+      5420
+    ],
+    "weak_birth": [
+      51,
+      2521
+    ],
+    "preceding_weak_event": "E-060-T117",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L24",
+    "clip": "E",
+    "first_frame": 64,
+    "last_frame": 68,
+    "observations": 5,
+    "baseline_track": 139,
+    "weak_track": 125,
+    "baseline_birth": [
+      64,
+      2427
+    ],
+    "weak_birth": [
+      60,
+      2268
+    ],
+    "preceding_weak_event": "E-063-T125",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L25",
+    "clip": "F",
+    "first_frame": 12,
+    "last_frame": 20,
+    "observations": 9,
+    "baseline_track": 34,
+    "weak_track": 28,
+    "baseline_birth": [
+      12,
+      2538
+    ],
+    "weak_birth": [
+      7,
+      2374
+    ],
+    "preceding_weak_event": "F-011-T28",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L26",
+    "clip": "F",
+    "first_frame": 19,
+    "last_frame": 19,
+    "observations": 1,
+    "baseline_track": 48,
+    "weak_track": 39,
+    "baseline_birth": [
+      19,
+      2293
+    ],
+    "weak_birth": [
+      16,
+      2456
+    ],
+    "preceding_weak_event": "F-018-T39",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Debole iniziale coerente sull’atleta; il primo forte ingloba atleta e struttura arbitrale. Non conteggiato come recupero di identità corretto. Il debole successivo F-020-T39 prolunga chiaramente la struttura."
+  },
+  {
+    "id": "L27",
+    "clip": "F",
+    "first_frame": 35,
+    "last_frame": 35,
+    "observations": 1,
+    "baseline_track": 74,
+    "weak_track": 75,
+    "baseline_birth": [
+      29,
+      2466
+    ],
+    "weak_birth": [
+      30,
+      5432
+    ],
+    "preceding_weak_event": "F-034-T75",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Ponte coerente sull’atleta seduta, ma il successivo forte ingloba anche il libero in piedi: continuità di identità non verificabile."
+  },
+  {
+    "id": "L28",
+    "clip": "F",
+    "first_frame": 36,
+    "last_frame": 60,
+    "observations": 25,
+    "baseline_track": 89,
+    "weak_track": 42,
+    "baseline_birth": [
+      36,
+      2815
+    ],
+    "weak_birth": [
+      17,
+      2815
+    ],
+    "preceding_weak_event": "F-035-T42",
+    "local_verdict": "correct",
+    "subject_type": "courtside_person",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L29",
+    "clip": "F",
+    "first_frame": 37,
+    "last_frame": 44,
+    "observations": 8,
+    "baseline_track": 90,
+    "weak_track": 80,
+    "baseline_birth": [
+      37,
+      2449
+    ],
+    "weak_birth": [
+      33,
+      2450
+    ],
+    "preceding_weak_event": "F-036-T80",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L30",
+    "clip": "F",
+    "first_frame": 37,
+    "last_frame": 37,
+    "observations": 1,
+    "baseline_track": 93,
+    "weak_track": 78,
+    "baseline_birth": [
+      37,
+      2375
+    ],
+    "weak_birth": [
+      31,
+      2293
+    ],
+    "preceding_weak_event": "F-036-T78",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L31",
+    "clip": "F",
+    "first_frame": 39,
+    "last_frame": 41,
+    "observations": 3,
+    "baseline_track": 99,
+    "weak_track": 85,
+    "baseline_birth": [
+      39,
+      2461
+    ],
+    "weak_birth": [
+      36,
+      2383
+    ],
+    "preceding_weak_event": "F-038-T85",
+    "local_verdict": "incorrect",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "incorrect",
+    "review_note": "Scambio verificato libero bianco → compagna scura, abilitato dal ponte F-038-T85. Baseline crea T99 sul ritorno forte, variante conserva T85 del libero. Tre osservazioni forti, un solo episodio."
+  },
+  {
+    "id": "L32",
+    "clip": "F",
+    "first_frame": 48,
+    "last_frame": 50,
+    "observations": 3,
+    "baseline_track": 117,
+    "weak_track": 105,
+    "baseline_birth": [
+      48,
+      5373
+    ],
+    "weak_birth": [
+      44,
+      2428
+    ],
+    "preceding_weak_event": "F-047-T105",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L33",
+    "clip": "F",
+    "first_frame": 58,
+    "last_frame": 58,
+    "observations": 1,
+    "baseline_track": 133,
+    "weak_track": 114,
+    "baseline_birth": [
+      58,
+      2411
+    ],
+    "weak_birth": [
+      50,
+      2411
+    ],
+    "preceding_weak_event": "F-057-T114",
+    "local_verdict": "uncertain",
+    "subject_type": "uncertain",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L34",
+    "clip": "F",
+    "first_frame": 60,
+    "last_frame": 74,
+    "observations": 15,
+    "baseline_track": 135,
+    "weak_track": 123,
+    "baseline_birth": [
+      60,
+      2433
+    ],
+    "weak_birth": [
+      56,
+      2433
+    ],
+    "preceding_weak_event": "F-059-T123",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L35",
+    "clip": "F",
+    "first_frame": 62,
+    "last_frame": 74,
+    "observations": 13,
+    "baseline_track": 137,
+    "weak_track": 124,
+    "baseline_birth": [
+      62,
+      2510
+    ],
+    "weak_birth": [
+      56,
+      2511
+    ],
+    "preceding_weak_event": "F-061-T124",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L36",
+    "clip": "F",
+    "first_frame": 65,
+    "last_frame": 74,
+    "observations": 10,
+    "baseline_track": 140,
+    "weak_track": 111,
+    "baseline_birth": [
+      65,
+      2457
+    ],
+    "weak_birth": [
+      49,
+      2541
+    ],
+    "preceding_weak_event": "F-064-T111",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "correct",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  },
+  {
+    "id": "L37",
+    "clip": "F",
+    "first_frame": 72,
+    "last_frame": 74,
+    "observations": 3,
+    "baseline_track": 142,
+    "weak_track": 126,
+    "baseline_birth": [
+      72,
+      2282
+    ],
+    "weak_birth": [
+      60,
+      2442
+    ],
+    "preceding_weak_event": "F-071-T126",
+    "local_verdict": "uncertain",
+    "subject_type": "uncertain",
+    "scope": "Local bridge, not a global count of identity switches.",
+    "reviewed_continuity_verdict": "uncertain",
+    "review_note": "Controllati ultimo forte precedente, ponte debole, primo e ultimo forte della successione. Giudizio locale; non identità globale."
+  }
+]

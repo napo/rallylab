@@ -1,0 +1,151 @@
+{
+  "sha256": "fd4168d5fd0e60bfc9d35169ec68b35034b085e15edb1754e2b0bb72dc70f06f",
+  "scope": "Solo riquadri confermati. IoU >= 0.50. Null indica nessun abbinamento univoco. Nessuna metrica globale.",
+  "historical_conflict": "A-24 al primo istante, precedente A-22 nel workflow. Fonti conservate separatamente.",
+  "drafts": 57,
+  "observations": [
+    {
+      "t": 132,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.8907
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.8907
+      }
+    },
+    {
+      "t": 132,
+      "box": 6,
+      "player": "A-17",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.1249
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.1249
+      }
+    },
+    {
+      "t": 132.33333333333334,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.8973
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.8973
+      }
+    },
+    {
+      "t": 132.33333333333334,
+      "box": 6,
+      "player": "A-17",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.1875
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.1875
+      }
+    },
+    {
+      "t": 132.66666666666666,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.9112
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.9112
+      }
+    },
+    {
+      "t": 133,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.8823
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.8823
+      }
+    },
+    {
+      "t": 133,
+      "box": 6,
+      "player": "A-17",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.0216
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.0216
+      }
+    },
+    {
+      "t": 133.33333333333334,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.8949
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.8949
+      }
+    },
+    {
+      "t": 133.33333333333334,
+      "box": 4,
+      "player": "A-69",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.0
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.0
+      }
+    },
+    {
+      "t": 133.66666666666666,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.9623
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.9623
+      }
+    },
+    {
+      "t": 133.66666666666666,
+      "box": 4,
+      "player": "A-69",
+      "baseline": {
+        "track": 13,
+        "max_iou": 0.7532
+      },
+      "weak": {
+        "track": 12,
+        "max_iou": 0.7532
+      }
+    }
+  ]
+}

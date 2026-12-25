@@ -1,0 +1,9 @@
+{
+  "source": "https://huggingface.co/unileon-robotics/YOLO8-ONNX/resolve/66e5888954d3454da709847e77b36df31f756aa9/dynamic/yolov8n.onnx",
+  "revision": "66e5888954d3454da709847e77b36df31f756aa9",
+  "file": "yolov8n.onnx",
+  "sha256": "01d7aa04e4f6a21784ec5dee4b8377d4bd83bec2b85078c99815ec3d3093d49e",
+  "license": "AGPL-3.0",
+  "format": "FP32 ONNX opset 12, dynamic batch/height/width",
+  "direct_tract_compatibility": "Fails on symbolic batch. Use the generated static-960 model and its manifest."
+}

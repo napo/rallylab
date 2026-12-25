@@ -1,0 +1,442 @@
+{
+  "sha256": "e7190e96e5447ba19071ced47d4176bb362f648a356a2e9096e973ce1c251177",
+  "scope": "Solo riquadri confermati. IoU >= 0.50. Null indica nessun abbinamento univoco. Nessuna metrica globale.",
+  "drafts": 39,
+  "observations": [
+    {
+      "t": 132,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.8907,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.8907,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132,
+      "box": 2,
+      "player": "A-68",
+      "baseline": {
+        "track": 3,
+        "max_iou": 0.9001,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 3,
+        "max_iou": 0.9001,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132,
+      "box": 5,
+      "player": "A-8",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.0383,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.0383,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132,
+      "box": 6,
+      "player": "A-17",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.1249,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.1249,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132.33333333333334,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.8973,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.8973,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132.33333333333334,
+      "box": 2,
+      "player": "A-68",
+      "baseline": {
+        "track": 3,
+        "max_iou": 0.7781,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 3,
+        "max_iou": 0.7781,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132.33333333333334,
+      "box": 3,
+      "player": "A-2",
+      "baseline": {
+        "track": 5,
+        "max_iou": 0.5832,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 5,
+        "max_iou": 0.5832,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132.33333333333334,
+      "box": 6,
+      "player": "A-17",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.1875,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.1875,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132.66666666666666,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.9112,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.9112,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132.66666666666666,
+      "box": 2,
+      "player": "A-68",
+      "baseline": {
+        "track": 3,
+        "max_iou": 0.8058,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 3,
+        "max_iou": 0.8058,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132.66666666666666,
+      "box": 3,
+      "player": "A-2",
+      "baseline": {
+        "track": 5,
+        "max_iou": 0.632,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 5,
+        "max_iou": 0.632,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 132.66666666666666,
+      "box": 5,
+      "player": "A-8",
+      "baseline": {
+        "track": 11,
+        "max_iou": 0.5456,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 11,
+        "max_iou": 0.5456,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.8823,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.8823,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133,
+      "box": 2,
+      "player": "A-68",
+      "baseline": {
+        "track": 3,
+        "max_iou": 0.8619,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 3,
+        "max_iou": 0.8619,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133,
+      "box": 3,
+      "player": "A-2",
+      "baseline": {
+        "track": 5,
+        "max_iou": 0.6308,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 5,
+        "max_iou": 0.6308,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133,
+      "box": 5,
+      "player": "A-8",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.0179,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.0179,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133,
+      "box": 6,
+      "player": "A-17",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.0216,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.0216,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.33333333333334,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.8949,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.8949,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.33333333333334,
+      "box": 2,
+      "player": "A-68",
+      "baseline": {
+        "track": 3,
+        "max_iou": 0.8339,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 3,
+        "max_iou": 0.8339,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.33333333333334,
+      "box": 3,
+      "player": "A-2",
+      "baseline": {
+        "track": 5,
+        "max_iou": 0.7974,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 5,
+        "max_iou": 0.7974,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.33333333333334,
+      "box": 4,
+      "player": "A-69",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.0,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.0,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.33333333333334,
+      "box": 5,
+      "player": "A-8",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.1509,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.1509,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.33333333333334,
+      "box": 6,
+      "player": "A-17",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.0,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.0,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.66666666666666,
+      "box": 1,
+      "player": "A-24",
+      "baseline": {
+        "track": 4,
+        "max_iou": 0.9623,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 4,
+        "max_iou": 0.9623,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.66666666666666,
+      "box": 2,
+      "player": "A-68",
+      "baseline": {
+        "track": 3,
+        "max_iou": 0.7264,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 3,
+        "max_iou": 0.7264,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.66666666666666,
+      "box": 3,
+      "player": "A-2",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.0639,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 5,
+        "max_iou": 0.8463,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.66666666666666,
+      "box": 4,
+      "player": "A-69",
+      "baseline": {
+        "track": 13,
+        "max_iou": 0.7532,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": 12,
+        "max_iou": 0.7532,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.66666666666666,
+      "box": 5,
+      "player": "A-8",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.036,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.2965,
+        "ambiguous": false
+      }
+    },
+    {
+      "t": 133.66666666666666,
+      "box": 6,
+      "player": "A-17",
+      "baseline": {
+        "track": null,
+        "max_iou": 0.2167,
+        "ambiguous": false
+      },
+      "weak": {
+        "track": null,
+        "max_iou": 0.2167,
+        "ambiguous": false
+      }
+    }
+  ]
+}

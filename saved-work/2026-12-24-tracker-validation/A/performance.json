@@ -1,0 +1,65 @@
+{
+  "runs": [
+    {
+      "wall_seconds": 0.552058010998735,
+      "cpu_user_seconds": 0.16186800000000012,
+      "cpu_system_seconds": 0.3896820000000001,
+      "cpu_seconds": 0.5515500000000002,
+      "mode": "baseline",
+      "path": "run-0-baseline.json",
+      "tracker_and_audit_cpu_seconds": 0.000417076,
+      "tracker_and_audit_wall_seconds": 0.000443849
+    },
+    {
+      "wall_seconds": 1.1387978339989786,
+      "cpu_user_seconds": 0.43463099999999955,
+      "cpu_system_seconds": 0.6974079999999998,
+      "cpu_seconds": 1.1320389999999994,
+      "mode": "weak",
+      "path": "run-1-weak.json",
+      "tracker_and_audit_cpu_seconds": 0.032159406,
+      "tracker_and_audit_wall_seconds": 0.032341627
+    },
+    {
+      "wall_seconds": 0.9237847229996987,
+      "cpu_user_seconds": 0.30153300000000094,
+      "cpu_system_seconds": 0.621038,
+      "cpu_seconds": 0.9225710000000009,
+      "mode": "weak",
+      "path": "run-2-weak.json",
+      "tracker_and_audit_cpu_seconds": 0.022455407,
+      "tracker_and_audit_wall_seconds": 0.022570159
+    },
+    {
+      "wall_seconds": 0.651832175999516,
+      "cpu_user_seconds": 0.21396700000000024,
+      "cpu_system_seconds": 0.43693300000000024,
+      "cpu_seconds": 0.6509000000000005,
+      "mode": "baseline",
+      "path": "run-3-baseline.json",
+      "tracker_and_audit_cpu_seconds": 0.000694414,
+      "tracker_and_audit_wall_seconds": 0.000769715
+    },
+    {
+      "wall_seconds": 0.6702824170006352,
+      "cpu_user_seconds": 0.24983099999999858,
+      "cpu_system_seconds": 0.4197160000000002,
+      "cpu_seconds": 0.6695469999999988,
+      "mode": "baseline",
+      "path": "run-4-baseline.json",
+      "tracker_and_audit_cpu_seconds": 0.000916011,
+      "tracker_and_audit_wall_seconds": 0.000974865
+    },
+    {
+      "wall_seconds": 0.9364315820002957,
+      "cpu_user_seconds": 0.26883300000000077,
+      "cpu_system_seconds": 0.6665879999999991,
+      "cpu_seconds": 0.9354209999999998,
+      "mode": "weak",
+      "path": "run-5-weak.json",
+      "tracker_and_audit_cpu_seconds": 0.020044325,
+      "tracker_and_audit_wall_seconds": 0.020124988
+    }
+  ],
+  "scope": "Replay CPU and wall time include tensor reading, diagnostic double parsing/NMS, association, assertions/audit and JSON output. Embedded process CPU clock isolates association plus its audit/validation, not optimized production-only tracking."
+}

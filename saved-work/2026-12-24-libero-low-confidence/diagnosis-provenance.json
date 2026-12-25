@@ -1,0 +1,11 @@
+{
+  "archive": "/home/napo/Downloads/rallylab-diagnosi-libero-01.zip",
+  "sha256": "f7403f0c7a076f91c70ab0c615ac4a1bd676d016624969b8b264e838e50616c2",
+  "files": {
+    "diagnostic.json": "7095d19d2637bef4cdaacd4cb77c06500ab5b5eadead66c18e1416d757ec4cb7",
+    "frame-04-raw.npz": "f04cab918d430e13932d91190dd80fa814ae3f7ab6a65f169ba0932bbcf36daf",
+    "diagnose-portable.py": "5d9df1c7313128f8406dbdc983031ae658382f0356940c98aa5dfd5e968ae32f",
+    "requirements.txt": "430d47eaac6432128c1e3ec54bc3ba507e57233b911ecc77f5aeb99b13b01407",
+    "README.md": "51ac3d2611a1f9ac3dc94b10ef69a723c2547c0a9790499e147ed0e6511cdbc8"
+  }
+}

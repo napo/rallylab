@@ -1,0 +1,380 @@
+{
+  "date": "2026-12-24",
+  "source": "saved-work/2026-12-23-formazioni/rallylab-tracking-formazioni-recuperate.json",
+  "source_sha256": "3bfc6709b2b920ad7109617a41d5105beffaedff2fed50f6a54a7a4f8865ce13",
+  "analyzed_times": [
+    132,
+    132.33333333333334,
+    132.66666666666666,
+    133,
+    133.33333333333334,
+    133.66666666666666
+  ],
+  "frames": [
+    {
+      "t": 132,
+      "people": 9,
+      "confirmed_identities": 1,
+      "proposals": [],
+      "calibrated": true
+    },
+    {
+      "t": 132.33333333333334,
+      "people": 10,
+      "confirmed_identities": 0,
+      "proposals": [
+        {
+          "person": "T4",
+          "identity": "wf-near-22",
+          "placement": null
+        }
+      ],
+      "calibrated": false
+    },
+    {
+      "t": 132.66666666666666,
+      "people": 10,
+      "confirmed_identities": 0,
+      "proposals": [
+        {
+          "person": "T4",
+          "identity": "wf-near-22",
+          "placement": null
+        }
+      ],
+      "calibrated": false
+    },
+    {
+      "t": 133,
+      "people": 7,
+      "confirmed_identities": 0,
+      "proposals": [
+        {
+          "person": "T4",
+          "identity": "wf-near-22",
+          "placement": null
+        }
+      ],
+      "calibrated": false
+    },
+    {
+      "t": 133.33333333333334,
+      "people": 5,
+      "confirmed_identities": 0,
+      "proposals": [
+        {
+          "person": "T4",
+          "identity": "wf-near-22",
+          "placement": null
+        }
+      ],
+      "calibrated": false
+    },
+    {
+      "t": 133.66666666666666,
+      "people": 6,
+      "confirmed_identities": 0,
+      "proposals": [
+        {
+          "person": "T4",
+          "identity": "wf-near-22",
+          "placement": null
+        }
+      ],
+      "calibrated": false
+    }
+  ],
+  "original_workflow_frame_preserved": true,
+  "raw_frames_preserved": true,
+  "legacy_registry_preserved": true,
+  "source_unchanged": true,
+  "round_trip_equal": true,
+  "model_modified": false,
+  "training_performed": false,
+  "browser_visual_verified": false,
+  "verification": "DOM handlers, deterministic tracker tests, HTTP assets",
+  "queue_priority": [
+    {
+      "kind": "conflict",
+      "t": 132,
+      "person": "T4"
+    },
+    {
+      "kind": "conflict",
+      "t": 132,
+      "person": "T4"
+    },
+    {
+      "kind": "conflict",
+      "t": 133,
+      "person": "T4"
+    },
+    {
+      "kind": "conflict",
+      "t": 133.66666666666666,
+      "person": "T4"
+    },
+    {
+      "kind": "unknown",
+      "t": 132,
+      "person": "T3",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132,
+      "person": "T5",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132,
+      "person": "T6",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132,
+      "person": "T7",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132,
+      "person": "T8",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.33333333333334,
+      "person": "T2",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.33333333333334,
+      "person": "T1",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.33333333333334,
+      "person": "T3",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.33333333333334,
+      "person": "T5",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.33333333333334,
+      "person": "T6",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.33333333333334,
+      "person": "T7",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.33333333333334,
+      "person": "T10",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.33333333333334,
+      "person": "T8",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.33333333333334,
+      "person": "T9",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.66666666666666,
+      "person": "T2",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.66666666666666,
+      "person": "T1",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.66666666666666,
+      "person": "T3",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.66666666666666,
+      "person": "T6",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.66666666666666,
+      "person": "T5",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.66666666666666,
+      "person": "T7",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.66666666666666,
+      "person": "T9",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.66666666666666,
+      "person": "T8",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 132.66666666666666,
+      "person": "T11",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133,
+      "person": "T3",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133,
+      "person": "T2",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133,
+      "person": "T1",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133,
+      "person": "T6",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133,
+      "person": "T5",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133,
+      "person": "T7",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133.33333333333334,
+      "person": "T2",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133.33333333333334,
+      "person": "T1",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133.33333333333334,
+      "person": "T3",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133.33333333333334,
+      "person": "T5",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133.66666666666666,
+      "person": "T1",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133.66666666666666,
+      "person": "T3",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133.66666666666666,
+      "person": "T2",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133.66666666666666,
+      "person": "T12",
+      "identity": null
+    },
+    {
+      "kind": "unknown",
+      "t": 133.66666666666666,
+      "person": "T13",
+      "identity": null
+    },
+    {
+      "kind": "proposal",
+      "t": 132.33333333333334,
+      "person": "T4",
+      "identity": "wf-near-22"
+    },
+    {
+      "kind": "proposal",
+      "t": 132.66666666666666,
+      "person": "T4",
+      "identity": "wf-near-22"
+    },
+    {
+      "kind": "proposal",
+      "t": 133,
+      "person": "T4",
+      "identity": "wf-near-22"
+    },
+    {
+      "kind": "proposal",
+      "t": 133.33333333333334,
+      "person": "T4",
+      "identity": "wf-near-22"
+    },
+    {
+      "kind": "proposal",
+      "t": 133.66666666666666,
+      "person": "T4",
+      "identity": "wf-near-22"
+    }
+  ],
+  "tests_passed": 108,
+  "http_resources": 49,
+  "javascript_modules": 27,
+  "build_verified": true
+}

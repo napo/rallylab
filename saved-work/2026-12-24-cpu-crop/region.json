@@ -1,0 +1,46 @@
+{
+  "schema": "rallylab-experimental-region/1",
+  "original_size": [
+    960,
+    540
+  ],
+  "xywh": [
+    160,
+    160,
+    800,
+    380
+  ],
+  "xyxy": [
+    160,
+    160,
+    960,
+    540
+  ],
+  "fixed_across_all_six_frames": true,
+  "chosen_before_crop_inference": true,
+  "rationale": "Conservative visual crop: retains all visible court athletes and visible service floor with margin; keeps original right/bottom frame boundaries. Excludes ceiling and left benches. Not calibrated, not automatic court segmentation.",
+  "coverage_warning": "Outside the region is NOT ANALYZED. People outside are neither absent nor rejected as nonplayers.",
+  "baseline_retained": true,
+  "baseline_input": [
+    1,
+    3,
+    480,
+    640
+  ],
+  "focus_confirmed_by_user": "White-shirted libero on the right, missing around clip 1.333 s.",
+  "focus_windows_xyxy": {
+    "libero": [
+      590,
+      225,
+      675,
+      345
+    ],
+    "rete": [
+      245,
+      205,
+      565,
+      335
+    ]
+  },
+  "parent_engine_sha256": "e6520ec2922af5f09bc1b84cf0764ce865bc918effdf60014a12abbbb720ec91"
+}

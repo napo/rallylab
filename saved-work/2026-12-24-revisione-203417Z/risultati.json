@@ -1,0 +1,301 @@
+{
+  "dataset": "785c49e1421f3d7cf482bd969bf58dd28d7429694810b3678d56a4122e9248a5",
+  "coverage": [
+    133.66666666666666
+  ],
+  "results": {
+    "baseline": {
+      "counts": {
+        "complete_frames": 1,
+        "visible": 11,
+        "misses": 7,
+        "false_positives": 2,
+        "matched_transitions": 0,
+        "id_switches": 0,
+        "track_transfers": 0,
+        "loss_onsets": 0,
+        "ambiguous_matches": 0
+      },
+      "frames": [
+        {
+          "t": 133.66666666666666,
+          "pts": 133.81666666666666,
+          "matches": {
+            "A-24": 4,
+            "A-68": 3,
+            "A-2": null,
+            "A-69": 13,
+            "A-8": null,
+            "A-17": null,
+            "B-1": null,
+            "B-6": null,
+            "B-5": 12,
+            "B-3": null,
+            "B-4": null
+          },
+          "ambiguous_matches": [],
+          "misses": [
+            {
+              "box": [
+                667,
+                349,
+                729,
+                449
+              ],
+              "state": "player",
+              "id": "A-2",
+              "reviewed_at": "2026-12-24T20:27:08.984Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                670,
+                315,
+                717,
+                399
+              ],
+              "state": "player",
+              "id": "A-8",
+              "reviewed_at": "2026-12-24T20:20:49.265Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                871,
+                308,
+                899,
+                390
+              ],
+              "state": "player",
+              "id": "A-17",
+              "reviewed_at": "2026-12-24T20:18:01.579Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                408,
+                322,
+                451,
+                382
+              ],
+              "state": "player",
+              "id": "B-1",
+              "reviewed_at": "2026-12-24T20:23:59.825Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                521,
+                317,
+                547,
+                388
+              ],
+              "state": "player",
+              "id": "B-6",
+              "reviewed_at": "2026-12-24T20:26:36.396Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                605,
+                314,
+                629,
+                359
+              ],
+              "state": "player",
+              "id": "B-3",
+              "reviewed_at": "2026-12-24T20:25:42.641Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                648,
+                315,
+                673,
+                365
+              ],
+              "state": "player",
+              "id": "B-4",
+              "reviewed_at": "2026-12-24T20:27:22.426Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            }
+          ],
+          "false_positives": [
+            {
+              "bbox": [
+                0.22321681678295135,
+                0.4465140402317047,
+                0.24354438483715057,
+                0.5598329305648804
+              ],
+              "class_id": 0,
+              "confidence": 0.7647905349731445,
+              "track_id": 1
+            },
+            {
+              "bbox": [
+                0.47625017166137695,
+                0.4580767750740051,
+                0.5300358533859253,
+                0.7172293663024902
+              ],
+              "class_id": 0,
+              "confidence": 0.5729934573173523,
+              "track_id": 2
+            }
+          ],
+          "id_switches": [],
+          "track_transfers": [],
+          "loss_onsets": []
+        }
+      ]
+    },
+    "weak": {
+      "counts": {
+        "complete_frames": 1,
+        "visible": 11,
+        "misses": 6,
+        "false_positives": 2,
+        "matched_transitions": 0,
+        "id_switches": 0,
+        "track_transfers": 0,
+        "loss_onsets": 0,
+        "ambiguous_matches": 0
+      },
+      "frames": [
+        {
+          "t": 133.66666666666666,
+          "pts": 133.81666666666666,
+          "matches": {
+            "A-24": 4,
+            "A-68": 3,
+            "A-2": 5,
+            "A-69": 12,
+            "A-8": null,
+            "A-17": null,
+            "B-1": null,
+            "B-6": null,
+            "B-5": 7,
+            "B-3": null,
+            "B-4": null
+          },
+          "ambiguous_matches": [],
+          "misses": [
+            {
+              "box": [
+                670,
+                315,
+                717,
+                399
+              ],
+              "state": "player",
+              "id": "A-8",
+              "reviewed_at": "2026-12-24T20:20:49.265Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                871,
+                308,
+                899,
+                390
+              ],
+              "state": "player",
+              "id": "A-17",
+              "reviewed_at": "2026-12-24T20:18:01.579Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                408,
+                322,
+                451,
+                382
+              ],
+              "state": "player",
+              "id": "B-1",
+              "reviewed_at": "2026-12-24T20:23:59.825Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                521,
+                317,
+                547,
+                388
+              ],
+              "state": "player",
+              "id": "B-6",
+              "reviewed_at": "2026-12-24T20:26:36.396Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                605,
+                314,
+                629,
+                359
+              ],
+              "state": "player",
+              "id": "B-3",
+              "reviewed_at": "2026-12-24T20:25:42.641Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                648,
+                315,
+                673,
+                365
+              ],
+              "state": "player",
+              "id": "B-4",
+              "reviewed_at": "2026-12-24T20:27:22.426Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            }
+          ],
+          "false_positives": [
+            {
+              "bbox": [
+                0.22321681678295135,
+                0.4465140402317047,
+                0.24354438483715057,
+                0.5598329305648804
+              ],
+              "class_id": 0,
+              "confidence": 0.7647905349731445,
+              "track_id": 1
+            },
+            {
+              "bbox": [
+                0.47625017166137695,
+                0.4580767750740051,
+                0.5300358533859253,
+                0.7172293663024902
+              ],
+              "class_id": 0,
+              "confidence": 0.5729934573173523,
+              "track_id": 2
+            }
+          ],
+          "id_switches": [],
+          "track_transfers": [],
+          "loss_onsets": []
+        }
+      ]
+    }
+  }
+}

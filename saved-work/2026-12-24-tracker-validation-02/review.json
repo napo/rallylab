@@ -1,0 +1,3213 @@
+[
+  {
+    "id": "D-003-T8",
+    "clip": "D",
+    "frame": 3,
+    "t": 3601.0,
+    "before": 2,
+    "after": 4,
+    "next_strong": null,
+    "event": {
+      "anchor": 2733,
+      "bbox": [
+        0.1521894931793213,
+        0.5492438673973083,
+        0.18274450302124023,
+        0.6432579755783081
+      ],
+      "confidence": 0.29421013593673706,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7522768378257751,
+      "last_strong_t": 3600.6666666666665,
+      "predicted_foot": [
+        0.16755980253219604,
+        0.6392647624015808
+      ],
+      "track_id": 8
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona in arancione seduta alla panchina: stessa posizione/corpo distinguibile, non recupero di atleta in campo.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "D-003-T12",
+    "clip": "D",
+    "frame": 3,
+    "t": 3601.0,
+    "before": 2,
+    "after": 4,
+    "next_strong": null,
+    "event": {
+      "anchor": 2730,
+      "bbox": [
+        0.11368189007043839,
+        0.537432849407196,
+        0.1515365093946457,
+        0.6403135657310486
+      ],
+      "confidence": 0.20914682745933533,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.979073703289032,
+      "last_strong_t": 3600.6666666666665,
+      "predicted_foot": [
+        0.13282686471939087,
+        0.639812707901001
+      ],
+      "track_id": 12
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona seduta in nero presso la sedia: continuità locale distinguibile, non atleta in campo.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "D-004-T14",
+    "clip": "D",
+    "frame": 4,
+    "t": 3601.3333333333335,
+    "before": 3,
+    "after": 5,
+    "next_strong": null,
+    "event": {
+      "anchor": 2355,
+      "bbox": [
+        0.43393173813819885,
+        0.4573950171470642,
+        0.4516898989677429,
+        0.5433736443519592
+      ],
+      "confidence": 0.06999629735946655,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.43381720781326294,
+      "last_strong_t": 3601.0,
+      "predicted_foot": [
+        0.43765634298324585,
+        0.5485078692436218
+      ],
+      "track_id": 14
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Atlete che si raggruppano: contorno non separa in modo certo la singola persona.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-007-T5",
+    "clip": "D",
+    "frame": 7,
+    "t": 3602.3333333333335,
+    "before": 6,
+    "after": 8,
+    "next_strong": 8,
+    "event": {
+      "anchor": 2283,
+      "bbox": [
+        0.5346928834915161,
+        0.44379934668540955,
+        0.5592039823532104,
+        0.5609068870544434
+      ],
+      "confidence": 0.2699567675590515,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.410270094871521,
+      "last_strong_t": 3602.0,
+      "predicted_foot": [
+        0.548009991645813,
+        0.5878964066505432
+      ],
+      "track_id": 5
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Incrocio di atlete presso il seggiolone: contorno sul gruppo, identità individuale dubbia.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-008-T17",
+    "clip": "D",
+    "frame": 8,
+    "t": 3602.6666666666665,
+    "before": 7,
+    "after": 9,
+    "next_strong": null,
+    "event": {
+      "anchor": 2733,
+      "bbox": [
+        0.15065748989582062,
+        0.5482270121574402,
+        0.18359796702861786,
+        0.6472027897834778
+      ],
+      "confidence": 0.2748502194881439,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9280484914779663,
+      "last_strong_t": 3602.3333333333335,
+      "predicted_foot": [
+        0.16836291551589966,
+        0.6430505514144897
+      ],
+      "track_id": 17
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona seduta in arancione alla panchina: stessa persona riconoscibile localmente.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "D-011-T13",
+    "clip": "D",
+    "frame": 11,
+    "t": 3603.6666666666665,
+    "before": 10,
+    "after": 12,
+    "next_strong": null,
+    "event": {
+      "anchor": 2368,
+      "bbox": [
+        0.5971063375473022,
+        0.44328561425209045,
+        0.6222203969955444,
+        0.5800289511680603
+      ],
+      "confidence": 0.12768688797950745,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.3252500891685486,
+      "last_strong_t": 3603.3333333333335,
+      "predicted_foot": [
+        0.631882905960083,
+        0.5925158262252808
+      ],
+      "track_id": 13
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Incrocio fra libero in bianco e compagne: riquadro sul gruppo, possibile cambio di corrispondenza non risolvibile qui.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-012-T25",
+    "clip": "D",
+    "frame": 12,
+    "t": 3604.0,
+    "before": 11,
+    "after": 13,
+    "next_strong": 13,
+    "event": {
+      "anchor": 2528,
+      "bbox": [
+        0.5811337828636169,
+        0.43610382080078125,
+        0.6362587213516235,
+        0.5889200568199158
+      ],
+      "confidence": 0.26482290029525757,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.33981698751449585,
+      "last_strong_t": 3603.6666666666665,
+      "predicted_foot": [
+        0.5798123478889465,
+        0.5977602601051331
+      ],
+      "track_id": 25
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Contorno largo su più atlete che camminano insieme: identità individuale non separabile.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-019-T27",
+    "clip": "D",
+    "frame": 19,
+    "t": 3606.3333333333335,
+    "before": 18,
+    "after": 20,
+    "next_strong": null,
+    "event": {
+      "anchor": 5447,
+      "bbox": [
+        0.1640387326478958,
+        0.5413790941238403,
+        0.19470342993736267,
+        0.6384052038192749
+      ],
+      "confidence": 0.2816978693008423,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5642597079277039,
+      "last_strong_t": 3606.0,
+      "predicted_foot": [
+        0.17203402519226074,
+        0.6336790323257446
+      ],
+      "track_id": 27
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona in arancione seduta: stesso corpo nei tre istanti, nessun recupero di atleta in campo.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "D-019-T39",
+    "clip": "D",
+    "frame": 19,
+    "t": 3606.3333333333335,
+    "before": 18,
+    "after": 20,
+    "next_strong": null,
+    "event": {
+      "anchor": 5374,
+      "bbox": [
+        0.3400726914405823,
+        0.44342371821403503,
+        0.37045520544052124,
+        0.5569934248924255
+      ],
+      "confidence": 0.24851733446121216,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.36696144938468933,
+      "last_strong_t": 3606.0,
+      "predicted_foot": [
+        0.3758135437965393,
+        0.5535033941268921
+      ],
+      "track_id": 39
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta a destra del gruppo sul fondo: percorso breve distinguibile mentre si avvicina al gruppo.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-021-T15",
+    "clip": "D",
+    "frame": 21,
+    "t": 3607.0,
+    "before": 20,
+    "after": 22,
+    "next_strong": 22,
+    "event": {
+      "anchor": 5450,
+      "bbox": [
+        0.24049678444862366,
+        0.5069976449012756,
+        0.29364800453186035,
+        0.6751203536987305
+      ],
+      "confidence": 0.2925231456756592,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5851913094520569,
+      "last_strong_t": 3606.6666666666665,
+      "predicted_foot": [
+        0.2718139886856079,
+        0.7020857930183411
+      ],
+      "track_id": 15
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona in giacca arancione in primo piano: percorso continuo distinguibile, ritorno forte coerente.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "D-029-T49",
+    "clip": "D",
+    "frame": 29,
+    "t": 3609.6666666666665,
+    "before": 28,
+    "after": 30,
+    "next_strong": null,
+    "event": {
+      "anchor": 2331,
+      "bbox": [
+        0.13925233483314514,
+        0.4697941243648529,
+        0.16299496591091156,
+        0.5553808212280273
+      ],
+      "confidence": 0.11851465702056885,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5867416858673096,
+      "last_strong_t": 3609.3333333333335,
+      "predicted_foot": [
+        0.15581685304641724,
+        0.5645123720169067
+      ],
+      "track_id": 49
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Persone in nero vicine alla panchina e parzialmente occluse: identità singola non verificabile.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "D-032-T51",
+    "clip": "D",
+    "frame": 32,
+    "t": 3610.6666666666665,
+    "before": 31,
+    "after": 33,
+    "next_strong": null,
+    "event": {
+      "anchor": 2414,
+      "bbox": [
+        0.1649996042251587,
+        0.4679419696331024,
+        0.19562765955924988,
+        0.539020299911499
+      ],
+      "confidence": 0.1543254852294922,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7279210686683655,
+      "last_strong_t": 3610.3333333333335,
+      "predicted_foot": [
+        0.1812540888786316,
+        0.5452266931533813
+      ],
+      "track_id": 51
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Debole parziale vicino a un forte sullo stesso gruppo/persona: possibile duplicato o frammentazione.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "D-033-T52",
+    "clip": "D",
+    "frame": 33,
+    "t": 3611.0,
+    "before": 32,
+    "after": 34,
+    "next_strong": 34,
+    "event": {
+      "anchor": 5687,
+      "bbox": [
+        0.1409895420074463,
+        0.6508368849754333,
+        0.217574805021286,
+        0.8721991777420044
+      ],
+      "confidence": 0.26125913858413696,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9523701071739197,
+      "last_strong_t": 3610.6666666666665,
+      "predicted_foot": [
+        0.18409031629562378,
+        0.871574342250824
+      ],
+      "track_id": 52
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta in uniforme si china alla panchina: stesso corpo nei tre istanti, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-038-T52",
+    "clip": "D",
+    "frame": 38,
+    "t": 3612.6666666666665,
+    "before": 37,
+    "after": 39,
+    "next_strong": null,
+    "event": {
+      "anchor": 5608,
+      "bbox": [
+        0.18730463087558746,
+        0.6355786919593811,
+        0.23581624031066895,
+        0.8557209372520447
+      ],
+      "confidence": 0.26736265420913696,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.4656950831413269,
+      "last_strong_t": 3612.3333333333335,
+      "predicted_foot": [
+        0.2045840322971344,
+        0.8581267595291138
+      ],
+      "track_id": 52
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Stessa atleta in uniforme si rialza con la borraccia: percorso e corpo distinguibili.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-045-T63",
+    "clip": "D",
+    "frame": 45,
+    "t": 3615.0,
+    "before": 44,
+    "after": 46,
+    "next_strong": 46,
+    "event": {
+      "anchor": 2504,
+      "bbox": [
+        0.2907469868659973,
+        0.4787673056125641,
+        0.31685036420822144,
+        0.6129039525985718
+      ],
+      "confidence": 0.17905429005622864,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.630628228187561,
+      "last_strong_t": 3614.6666666666665,
+      "predicted_foot": [
+        0.3030089735984802,
+        0.613908588886261
+      ],
+      "track_id": 63
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Libero in bianco a destra della fila: persona distinta e ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-048-T61",
+    "clip": "D",
+    "frame": 48,
+    "t": 3616.0,
+    "before": 47,
+    "after": 49,
+    "next_strong": 49,
+    "event": {
+      "anchor": 2578,
+      "bbox": [
+        0.2070346176624298,
+        0.46692684292793274,
+        0.24839699268341064,
+        0.6460751891136169
+      ],
+      "confidence": 0.26818233728408813,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7243963479995728,
+      "last_strong_t": 3615.6666666666665,
+      "predicted_foot": [
+        0.22941209375858307,
+        0.6451336741447449
+      ],
+      "track_id": 61
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona in giacca arancione procede lungo la panchina: continuità locale distinguibile.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "D-048-T68",
+    "clip": "D",
+    "frame": 48,
+    "t": 3616.0,
+    "before": 47,
+    "after": 49,
+    "next_strong": 49,
+    "event": {
+      "anchor": 5346,
+      "bbox": [
+        0.6409090161323547,
+        0.3504789471626282,
+        0.675554096698761,
+        0.5181957483291626
+      ],
+      "confidence": 0.1796979308128357,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9685530066490173,
+      "last_strong_t": 3615.6666666666665,
+      "predicted_foot": [
+        0.6571827530860901,
+        0.5183992981910706
+      ],
+      "track_id": 68
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Arbitro sul seggiolone: stessa persona ferma, ma il contorno include la struttura.",
+    "subject_type": "official"
+  },
+  {
+    "id": "D-052-T68",
+    "clip": "D",
+    "frame": 52,
+    "t": 3617.3333333333335,
+    "before": 51,
+    "after": 53,
+    "next_strong": null,
+    "event": {
+      "anchor": 5306,
+      "bbox": [
+        0.6414185762405396,
+        0.35658374428749084,
+        0.6785814762115479,
+        0.5181766748428345
+      ],
+      "confidence": 0.21712404489517212,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9547921419143677,
+      "last_strong_t": 3617.0,
+      "predicted_foot": [
+        0.6607404351234436,
+        0.5163058042526245
+      ],
+      "track_id": 68
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Arbitro si china sul seggiolone: stessa persona riconoscibile, contorno ancora esteso sulla struttura.",
+    "subject_type": "official"
+  },
+  {
+    "id": "D-054-T61",
+    "clip": "D",
+    "frame": 54,
+    "t": 3618.0,
+    "before": 53,
+    "after": 55,
+    "next_strong": null,
+    "event": {
+      "anchor": 2498,
+      "bbox": [
+        0.21890076994895935,
+        0.4445110857486725,
+        0.2456749975681305,
+        0.625195324420929
+      ],
+      "confidence": 0.215580552816391,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.8950927257537842,
+      "last_strong_t": 3617.6666666666665,
+      "predicted_foot": [
+        0.232839897274971,
+        0.6353415846824646
+      ],
+      "track_id": 61
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Persona in arancione e atleta di schiena sovrapposte: il contorno comprende entrambe, possibile cambio di corrispondenza.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "D-055-T85",
+    "clip": "D",
+    "frame": 55,
+    "t": 3618.3333333333335,
+    "before": 54,
+    "after": 56,
+    "next_strong": 56,
+    "event": {
+      "anchor": 5447,
+      "bbox": [
+        0.17592783272266388,
+        0.5236284732818604,
+        0.20799636840820312,
+        0.6532024145126343
+      ],
+      "confidence": 0.25315019488334656,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7171044945716858,
+      "last_strong_t": 3618.0,
+      "predicted_foot": [
+        0.19509685039520264,
+        0.6581074595451355
+      ],
+      "track_id": 85
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona in nero lungo la panchina: stesso corpo distinguibile, ritorno forte coerente.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "D-057-T85",
+    "clip": "D",
+    "frame": 57,
+    "t": 3619.0,
+    "before": 56,
+    "after": 58,
+    "next_strong": null,
+    "event": {
+      "anchor": 2574,
+      "bbox": [
+        0.16526219248771667,
+        0.5218310952186584,
+        0.2040460854768753,
+        0.6541412472724915
+      ],
+      "confidence": 0.1114652156829834,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.6557347178459167,
+      "last_strong_t": 3618.6666666666665,
+      "predicted_foot": [
+        0.1868390440940857,
+        0.6646184921264648
+      ],
+      "track_id": 85
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Stessa persona in nero si gira verso la panchina: percorso breve distinguibile.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "D-062-T105",
+    "clip": "D",
+    "frame": 62,
+    "t": 3620.6666666666665,
+    "before": 61,
+    "after": 63,
+    "next_strong": 63,
+    "event": {
+      "anchor": 5450,
+      "bbox": [
+        0.24901612102985382,
+        0.5010275840759277,
+        0.29053929448127747,
+        0.7215198278427124
+      ],
+      "confidence": 0.21567437052726746,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7472814321517944,
+      "last_strong_t": 3620.3333333333335,
+      "predicted_foot": [
+        0.26653844118118286,
+        0.7256105542182922
+      ],
+      "track_id": 105
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Atlete molto vicine davanti alla panchina: contorno non separa con certezza una sola persona.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-064-T105",
+    "clip": "D",
+    "frame": 64,
+    "t": 3621.3333333333335,
+    "before": 63,
+    "after": 65,
+    "next_strong": 65,
+    "event": {
+      "anchor": 2899,
+      "bbox": [
+        0.2256750613451004,
+        0.5351274609565735,
+        0.2679041028022766,
+        0.7459577918052673
+      ],
+      "confidence": 0.14702671766281128,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.42937037348747253,
+      "last_strong_t": 3621.0,
+      "predicted_foot": [
+        0.2585313320159912,
+        0.7250751256942749
+      ],
+      "track_id": 105
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Incrocio/raggruppamento di atlete in primo piano: corrispondenza individuale dubbia.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-066-T116",
+    "clip": "D",
+    "frame": 66,
+    "t": 3622.0,
+    "before": 65,
+    "after": 67,
+    "next_strong": 67,
+    "event": {
+      "anchor": 2741,
+      "bbox": [
+        0.2585502564907074,
+        0.48404234647750854,
+        0.29077666997909546,
+        0.7289456129074097
+      ],
+      "confidence": 0.2609124779701233,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7136802673339844,
+      "last_strong_t": 3621.6666666666665,
+      "predicted_foot": [
+        0.2697482109069824,
+        0.68529212474823
+      ],
+      "track_id": 116
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Due atlete affiancate nel contorno stretto: identità individuale non risolvibile con certezza.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-069-T116",
+    "clip": "D",
+    "frame": 69,
+    "t": 3623.0,
+    "before": 68,
+    "after": 70,
+    "next_strong": 70,
+    "event": {
+      "anchor": 2823,
+      "bbox": [
+        0.26990142464637756,
+        0.5238288044929504,
+        0.3060734272003174,
+        0.7306404709815979
+      ],
+      "confidence": 0.19568142294883728,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.4579496681690216,
+      "last_strong_t": 3622.6666666666665,
+      "predicted_foot": [
+        0.27881744503974915,
+        0.7254286408424377
+      ],
+      "track_id": 116
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Atlete ravvicinate davanti alla panchina: corpi parzialmente sovrapposti, singola identità dubbia.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "D-071-T116",
+    "clip": "D",
+    "frame": 71,
+    "t": 3623.6666666666665,
+    "before": 70,
+    "after": 72,
+    "next_strong": 72,
+    "event": {
+      "anchor": 2902,
+      "bbox": [
+        0.2561418116092682,
+        0.533426821231842,
+        0.2951689660549164,
+        0.7559071183204651
+      ],
+      "confidence": 0.2799525856971741,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.735353410243988,
+      "last_strong_t": 3623.3333333333335,
+      "predicted_foot": [
+        0.2772732973098755,
+        0.7535752058029175
+      ],
+      "track_id": 116
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Stesso gruppo in primo piano: contorno non separa in modo certo una sola atleta.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-012-T5",
+    "clip": "E",
+    "frame": 12,
+    "t": 5404.0,
+    "before": 11,
+    "after": 13,
+    "next_strong": 13,
+    "event": {
+      "anchor": 2511,
+      "bbox": [
+        0.38400405645370483,
+        0.47564858198165894,
+        0.40799030661582947,
+        0.5720992088317871
+      ],
+      "confidence": 0.1941646933555603,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5390644073486328,
+      "last_strong_t": 5403.666666666667,
+      "predicted_foot": [
+        0.39369189739227295,
+        0.5771907567977905
+      ],
+      "track_id": 5
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta sul fondo a destra del gruppo: continuità locale distinguibile e ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-013-T4",
+    "clip": "E",
+    "frame": 13,
+    "t": 5404.333333333333,
+    "before": 12,
+    "after": 14,
+    "next_strong": 14,
+    "event": {
+      "anchor": 2458,
+      "bbox": [
+        0.7251943349838257,
+        0.45548832416534424,
+        0.7453016042709351,
+        0.5906888246536255
+      ],
+      "confidence": 0.20555880665779114,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.3397664427757263,
+      "last_strong_t": 5404.0,
+      "predicted_foot": [
+        0.7534991502761841,
+        0.6020499467849731
+      ],
+      "track_id": 4
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta alta dietro il libero: stesso corpo nei tre istanti, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-017-T7",
+    "clip": "E",
+    "frame": 17,
+    "t": 5405.666666666667,
+    "before": 16,
+    "after": 18,
+    "next_strong": 18,
+    "event": {
+      "anchor": 2357,
+      "bbox": [
+        0.4544757902622223,
+        0.43761512637138367,
+        0.48000431060791016,
+        0.5570630431175232
+      ],
+      "confidence": 0.24125885963439941,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.4971146881580353,
+      "last_strong_t": 5405.333333333333,
+      "predicted_foot": [
+        0.4746420383453369,
+        0.5550963282585144
+      ],
+      "track_id": 7
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta sul fondo in movimento: stessa persona distinguibile prima/durante/dopo.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-019-T21",
+    "clip": "E",
+    "frame": 19,
+    "t": 5406.333333333333,
+    "before": 18,
+    "after": 20,
+    "next_strong": null,
+    "event": {
+      "anchor": 5488,
+      "bbox": [
+        0.18083830177783966,
+        0.5650217533111572,
+        0.242713063955307,
+        0.7872036695480347
+      ],
+      "confidence": 0.11091217398643494,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7612848877906799,
+      "last_strong_t": 5406.0,
+      "predicted_foot": [
+        0.20755651593208313,
+        0.7927741408348083
+      ],
+      "track_id": 21
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Persone sedute alla panchina: contorno ampio sul gruppo e sulla seduta, identità individuale non certa.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "E-020-T25",
+    "clip": "E",
+    "frame": 20,
+    "t": 5406.666666666667,
+    "before": 19,
+    "after": 21,
+    "next_strong": null,
+    "event": {
+      "anchor": 2598,
+      "bbox": [
+        0.47456711530685425,
+        0.47484326362609863,
+        0.5004298090934753,
+        0.5995808243751526
+      ],
+      "confidence": 0.0524173378944397,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.2829718589782715,
+      "last_strong_t": 5406.333333333333,
+      "predicted_foot": [
+        0.4652244448661804,
+        0.5778853893280029
+      ],
+      "track_id": 25
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Atleta passa dietro il soggetto in nero: rimane un frammento occluso, corrispondenza non verificabile.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-022-T32",
+    "clip": "E",
+    "frame": 22,
+    "t": 5407.333333333333,
+    "before": 21,
+    "after": 23,
+    "next_strong": null,
+    "event": {
+      "anchor": 2192,
+      "bbox": [
+        0.3944172263145447,
+        0.41614022850990295,
+        0.4154365658760071,
+        0.5407002568244934
+      ],
+      "confidence": 0.06155189871788025,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.875563383102417,
+      "last_strong_t": 5407.0,
+      "predicted_foot": [
+        0.40125447511672974,
+        0.5109617114067078
+      ],
+      "track_id": 32
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta presso la rete durante il salto: percorso breve distinguibile dai soggetti davanti.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-024-T38",
+    "clip": "E",
+    "frame": 24,
+    "t": 5408.0,
+    "before": 23,
+    "after": 25,
+    "next_strong": null,
+    "event": {
+      "anchor": 2132,
+      "bbox": [
+        0.6453023552894592,
+        0.34798744320869446,
+        0.6766510605812073,
+        0.5189847350120544
+      ],
+      "confidence": 0.18379640579223633,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9556116461753845,
+      "last_strong_t": 5407.666666666667,
+      "predicted_foot": [
+        0.6645222306251526,
+        0.5182480216026306
+      ],
+      "track_id": 38
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Arbitro fermo sul seggiolone: stessa persona riconoscibile, contorno include la struttura.",
+    "subject_type": "official"
+  },
+  {
+    "id": "E-030-T40",
+    "clip": "E",
+    "frame": 30,
+    "t": 5410.0,
+    "before": 29,
+    "after": 31,
+    "next_strong": 31,
+    "event": {
+      "anchor": 2365,
+      "bbox": [
+        0.5529497861862183,
+        0.42803531885147095,
+        0.5809050798416138,
+        0.5635567307472229
+      ],
+      "confidence": 0.26344066858291626,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.684218168258667,
+      "last_strong_t": 5409.666666666667,
+      "predicted_foot": [
+        0.575447678565979,
+        0.5893258452415466
+      ],
+      "track_id": 40
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Raggruppamento di atlete: contorno si estende a più corpi, singola identità non certa.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-032-T51",
+    "clip": "E",
+    "frame": 32,
+    "t": 5410.666666666667,
+    "before": 31,
+    "after": 33,
+    "next_strong": null,
+    "event": {
+      "anchor": 2814,
+      "bbox": [
+        0.16815948486328125,
+        0.5358685255050659,
+        0.20379099249839783,
+        0.6501970291137695
+      ],
+      "confidence": 0.2997457683086395,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.8725383877754211,
+      "last_strong_t": 5410.333333333333,
+      "predicted_foot": [
+        0.1857772022485733,
+        0.6758379936218262
+      ],
+      "track_id": 51
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Persone in nero sedute vicine: contorno e occlusione non separano la singola persona.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "E-032-T40",
+    "clip": "E",
+    "frame": 32,
+    "t": 5410.666666666667,
+    "before": 31,
+    "after": 33,
+    "next_strong": 33,
+    "event": {
+      "anchor": 2365,
+      "bbox": [
+        0.552808403968811,
+        0.42687955498695374,
+        0.5783958435058594,
+        0.5688826441764832
+      ],
+      "confidence": 0.17582792043685913,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.895550012588501,
+      "last_strong_t": 5410.333333333333,
+      "predicted_foot": [
+        0.5643097758293152,
+        0.5628424882888794
+      ],
+      "track_id": 40
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Gruppo di atlete in contatto: riquadro largo e corrispondenza individuale dubbia.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-033-T52",
+    "clip": "E",
+    "frame": 33,
+    "t": 5411.0,
+    "before": 32,
+    "after": 34,
+    "next_strong": null,
+    "event": {
+      "anchor": 2442,
+      "bbox": [
+        0.5134311318397522,
+        0.45822957158088684,
+        0.5415659546852112,
+        0.5791304111480713
+      ],
+      "confidence": 0.24320510029792786,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7293006777763367,
+      "last_strong_t": 5410.666666666667,
+      "predicted_foot": [
+        0.5343068838119507,
+        0.5766192674636841
+      ],
+      "track_id": 52
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Gruppo di atlete in contatto: il contorno include parti di più corpi, singola identità dubbia.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-039-T64",
+    "clip": "E",
+    "frame": 39,
+    "t": 5413.0,
+    "before": 38,
+    "after": 40,
+    "next_strong": 40,
+    "event": {
+      "anchor": 5422,
+      "bbox": [
+        0.5523676872253418,
+        0.4473106265068054,
+        0.5705161094665527,
+        0.5597614049911499
+      ],
+      "confidence": 0.26526206731796265,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.3950403928756714,
+      "last_strong_t": 5412.666666666667,
+      "predicted_foot": [
+        0.5677989721298218,
+        0.5899930596351624
+      ],
+      "track_id": 64
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta al centro fra libero e compagna: stessa persona distinguibile, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-039-T63",
+    "clip": "E",
+    "frame": 39,
+    "t": 5413.0,
+    "before": 38,
+    "after": 40,
+    "next_strong": null,
+    "event": {
+      "anchor": 5529,
+      "bbox": [
+        0.1852283477783203,
+        0.5763670206069946,
+        0.2752784192562103,
+        0.7634255290031433
+      ],
+      "confidence": 0.21772035956382751,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9454023241996765,
+      "last_strong_t": 5412.666666666667,
+      "predicted_foot": [
+        0.21210750937461853,
+        0.7779980301856995
+      ],
+      "track_id": 63
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Persone sedute vicine: contorno ampio sul gruppo/seduta, non separabile una sola persona.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "E-040-T69",
+    "clip": "E",
+    "frame": 40,
+    "t": 5413.333333333333,
+    "before": 39,
+    "after": 41,
+    "next_strong": null,
+    "event": {
+      "anchor": 2600,
+      "bbox": [
+        0.49708881974220276,
+        0.49697011709213257,
+        0.51801598072052,
+        0.5951455235481262
+      ],
+      "confidence": 0.21726754307746887,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.3249344527721405,
+      "last_strong_t": 5413.0,
+      "predicted_foot": [
+        0.5280439853668213,
+        0.6066445112228394
+      ],
+      "track_id": 69
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Libero in bianco in primo piano: stesso corpo nei tre istanti, baseline senza riquadro dedicato.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-044-T82",
+    "clip": "E",
+    "frame": 44,
+    "t": 5414.666666666667,
+    "before": 43,
+    "after": 45,
+    "next_strong": null,
+    "event": {
+      "anchor": 5371,
+      "bbox": [
+        0.28515735268592834,
+        0.4172236919403076,
+        0.30718761682510376,
+        0.5785936117172241
+      ],
+      "confidence": 0.06938663125038147,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5464715957641602,
+      "last_strong_t": 5414.333333333333,
+      "predicted_foot": [
+        0.2998340129852295,
+        0.601323664188385
+      ],
+      "track_id": 82
+    },
+    "verdict": "incorrect",
+    "baseline_visible_loss": false,
+    "identity_switch": false,
+    "note": "Il debole prolunga il riquadro sul palo rosso; la persona visibile è alla sua sinistra. Peggioramento: estensione di un forte già difettoso sulla struttura.",
+    "subject_type": "structure",
+    "regression_type": "extends_structure_false_positive"
+  },
+  {
+    "id": "E-045-T85",
+    "clip": "E",
+    "frame": 45,
+    "t": 5415.0,
+    "before": 44,
+    "after": 46,
+    "next_strong": 46,
+    "event": {
+      "anchor": 2451,
+      "bbox": [
+        0.6294139623641968,
+        0.415497750043869,
+        0.6488195657730103,
+        0.5714080929756165
+      ],
+      "confidence": 0.2597120404243469,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.6365559101104736,
+      "last_strong_t": 5414.666666666667,
+      "predicted_foot": [
+        0.6432029008865356,
+        0.6043592095375061
+      ],
+      "track_id": 85
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta a sinistra del seggiolone: stessa persona distinguibile e ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-048-T95",
+    "clip": "E",
+    "frame": 48,
+    "t": 5416.0,
+    "before": 47,
+    "after": 49,
+    "next_strong": null,
+    "event": {
+      "anchor": 5426,
+      "bbox": [
+        0.6354767680168152,
+        0.3809448182582855,
+        0.6765106916427612,
+        0.591305136680603
+      ],
+      "confidence": 0.11822587251663208,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5846849083900452,
+      "last_strong_t": 5415.666666666667,
+      "predicted_foot": [
+        0.6425076723098755,
+        0.5868105888366699
+      ],
+      "track_id": 95
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Traccia iniziale comprende arbitro/seggiolone e atleta davanti: cambia estensione su più soggetti.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "E-052-T114",
+    "clip": "E",
+    "frame": 52,
+    "t": 5417.333333333333,
+    "before": 51,
+    "after": 53,
+    "next_strong": null,
+    "event": {
+      "anchor": 2333,
+      "bbox": [
+        0.15019014477729797,
+        0.47333824634552,
+        0.17169396579265594,
+        0.5333830714225769
+      ],
+      "confidence": 0.29004794359207153,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.8598276376724243,
+      "last_strong_t": 5417.0,
+      "predicted_foot": [
+        0.15252333879470825,
+        0.5197088122367859
+      ],
+      "track_id": 114
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona alla panchina si china in avanti: percorso/corpo distinguibili, contorno parziale.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "E-053-T116",
+    "clip": "E",
+    "frame": 53,
+    "t": 5417.666666666667,
+    "before": 52,
+    "after": 54,
+    "next_strong": null,
+    "event": {
+      "anchor": 2440,
+      "bbox": [
+        0.5009125471115112,
+        0.4340895712375641,
+        0.525863528251648,
+        0.5585985779762268
+      ],
+      "confidence": 0.29332196712493896,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.6024026870727539,
+      "last_strong_t": 5417.333333333333,
+      "predicted_foot": [
+        0.5157569050788879,
+        0.5582587718963623
+      ],
+      "track_id": 116
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta a sinistra della coppia: continuità locale distinguibile mentre si sposta.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-054-T117",
+    "clip": "E",
+    "frame": 54,
+    "t": 5418.0,
+    "before": 53,
+    "after": 55,
+    "next_strong": 55,
+    "event": {
+      "anchor": 2521,
+      "bbox": [
+        0.5063643455505371,
+        0.4683443605899811,
+        0.5348431468009949,
+        0.5544248223304749
+      ],
+      "confidence": 0.07847005128860474,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.3775103986263275,
+      "last_strong_t": 5417.666666666667,
+      "predicted_foot": [
+        0.53872150182724,
+        0.5550989508628845
+      ],
+      "track_id": 117
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Due atlete si incrociano: contorno largo e corrispondenza individuale dubbia.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-055-T102",
+    "clip": "E",
+    "frame": 55,
+    "t": 5418.333333333333,
+    "before": 54,
+    "after": 56,
+    "next_strong": null,
+    "event": {
+      "anchor": 2365,
+      "bbox": [
+        0.5594280362129211,
+        0.44105643033981323,
+        0.5786625742912292,
+        0.5199296474456787
+      ],
+      "confidence": 0.2596889138221741,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7788467407226562,
+      "last_strong_t": 5418.0,
+      "predicted_foot": [
+        0.5685650110244751,
+        0.52376389503479
+      ],
+      "track_id": 102
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta isolata sul fondo a destra: stessa persona distinguibile nei tre istanti.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-056-T121",
+    "clip": "E",
+    "frame": 56,
+    "t": 5418.666666666667,
+    "before": 55,
+    "after": 57,
+    "next_strong": 57,
+    "event": {
+      "anchor": 5382,
+      "bbox": [
+        0.550375759601593,
+        0.4393681287765503,
+        0.5791963338851929,
+        0.5401983857154846
+      ],
+      "confidence": 0.1803104281425476,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.28814950585365295,
+      "last_strong_t": 5418.333333333333,
+      "predicted_foot": [
+        0.5580869913101196,
+        0.5505920648574829
+      ],
+      "track_id": 121
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Incrocio di due atlete con uniforme simile: contorno comprende entrambe, identità individuale non certa.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-060-T117",
+    "clip": "E",
+    "frame": 60,
+    "t": 5420.0,
+    "before": 59,
+    "after": 61,
+    "next_strong": 61,
+    "event": {
+      "anchor": 5420,
+      "bbox": [
+        0.5058075189590454,
+        0.43765929341316223,
+        0.5315338373184204,
+        0.5567036271095276
+      ],
+      "confidence": 0.2031438648700714,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.6772711277008057,
+      "last_strong_t": 5419.666666666667,
+      "predicted_foot": [
+        0.5240721106529236,
+        0.5587852001190186
+      ],
+      "track_id": 117
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta al centro in primo piano: stesso corpo nei tre istanti, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-062-T120",
+    "clip": "E",
+    "frame": 62,
+    "t": 5420.666666666667,
+    "before": 61,
+    "after": 63,
+    "next_strong": null,
+    "event": {
+      "anchor": 2425,
+      "bbox": [
+        0.3103591501712799,
+        0.4553737938404083,
+        0.33008360862731934,
+        0.5528439879417419
+      ],
+      "confidence": 0.2941513955593109,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.6588736772537231,
+      "last_strong_t": 5420.333333333333,
+      "predicted_foot": [
+        0.3162069022655487,
+        0.5567711591720581
+      ],
+      "track_id": 120
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta sul fondo vicino al palo: traiettoria breve distinguibile, contorno debole parziale.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-063-T125",
+    "clip": "E",
+    "frame": 63,
+    "t": 5421.0,
+    "before": 62,
+    "after": 64,
+    "next_strong": 64,
+    "event": {
+      "anchor": 2427,
+      "bbox": [
+        0.3342544436454773,
+        0.4467264711856842,
+        0.35467520356178284,
+        0.5361776351928711
+      ],
+      "confidence": 0.26796406507492065,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.6962239742279053,
+      "last_strong_t": 5420.666666666667,
+      "predicted_foot": [
+        0.3385865092277527,
+        0.5452129244804382
+      ],
+      "track_id": 125
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta in bianco isolata sul fondo: stessa persona nei tre istanti, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-067-T128",
+    "clip": "E",
+    "frame": 67,
+    "t": 5422.333333333333,
+    "before": 66,
+    "after": 68,
+    "next_strong": null,
+    "event": {
+      "anchor": 2198,
+      "bbox": [
+        0.46644219756126404,
+        0.4290437400341034,
+        0.48399725556373596,
+        0.506403923034668
+      ],
+      "confidence": 0.1746072769165039,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7380877137184143,
+      "last_strong_t": 5422.0,
+      "predicted_foot": [
+        0.47351890802383423,
+        0.5144898295402527
+      ],
+      "track_id": 128
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Atleta oltre la rete occlusa dal soggetto davanti: contorno stretto su frammenti, identità non certa.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-069-T125",
+    "clip": "E",
+    "frame": 69,
+    "t": 5423.0,
+    "before": 68,
+    "after": 70,
+    "next_strong": null,
+    "event": {
+      "anchor": 2427,
+      "bbox": [
+        0.34148168563842773,
+        0.473319411277771,
+        0.35693007707595825,
+        0.5377962589263916
+      ],
+      "confidence": 0.2760894298553467,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7022324800491333,
+      "last_strong_t": 5422.666666666667,
+      "predicted_foot": [
+        0.3476406931877136,
+        0.538857638835907
+      ],
+      "track_id": 125
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta in bianco sul fondo durante movimento/salto: continuità locale distinguibile.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "E-071-T133",
+    "clip": "E",
+    "frame": 71,
+    "t": 5423.666666666667,
+    "before": 70,
+    "after": 72,
+    "next_strong": null,
+    "event": {
+      "anchor": 2332,
+      "bbox": [
+        0.14715711772441864,
+        0.4770931601524353,
+        0.1664358377456665,
+        0.5310936570167542
+      ],
+      "confidence": 0.22564581036567688,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7353014349937439,
+      "last_strong_t": 5423.333333333333,
+      "predicted_foot": [
+        0.1556505560874939,
+        0.537625789642334
+      ],
+      "track_id": 133
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona alla panchina si gira: stessa persona riconoscibile localmente; non contata come atleta in campo.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "E-073-T117",
+    "clip": "E",
+    "frame": 73,
+    "t": 5424.333333333333,
+    "before": 72,
+    "after": 74,
+    "next_strong": null,
+    "event": {
+      "anchor": 2442,
+      "bbox": [
+        0.5098975300788879,
+        0.451840877532959,
+        0.5359352827072144,
+        0.5528632402420044
+      ],
+      "confidence": 0.21498724818229675,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.727641761302948,
+      "last_strong_t": 5424.0,
+      "predicted_foot": [
+        0.5232932567596436,
+        0.5556966662406921
+      ],
+      "track_id": 117
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta centrale di schiena: percorso breve distinguibile, baseline senza riquadro dedicato.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-010-T26",
+    "clip": "F",
+    "frame": 10,
+    "t": 7203.333333333333,
+    "before": 9,
+    "after": 11,
+    "next_strong": null,
+    "event": {
+      "anchor": 2815,
+      "bbox": [
+        0.1709560602903366,
+        0.5561501383781433,
+        0.21523718535900116,
+        0.7029832601547241
+      ],
+      "confidence": 0.20896261930465698,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.8064240217208862,
+      "last_strong_t": 7203.0,
+      "predicted_foot": [
+        0.1977003514766693,
+        0.7059729099273682
+      ],
+      "track_id": 26
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona seduta alla panchina: stesso corpo nei tre istanti; non recupero di atleta in campo.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "F-011-T28",
+    "clip": "F",
+    "frame": 11,
+    "t": 7203.666666666667,
+    "before": 10,
+    "after": 12,
+    "next_strong": 12,
+    "event": {
+      "anchor": 2458,
+      "bbox": [
+        0.7031054496765137,
+        0.45578792691230774,
+        0.7375820875167847,
+        0.5797237753868103
+      ],
+      "confidence": 0.0785839855670929,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.36598849296569824,
+      "last_strong_t": 7203.333333333333,
+      "predicted_foot": [
+        0.718196451663971,
+        0.5803835988044739
+      ],
+      "track_id": 28
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta di schiena vicino al seggiolone: continuità chiara e ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-014-T10",
+    "clip": "F",
+    "frame": 14,
+    "t": 7204.666666666667,
+    "before": 13,
+    "after": 15,
+    "next_strong": null,
+    "event": {
+      "anchor": 2368,
+      "bbox": [
+        0.5902061462402344,
+        0.4432913362979889,
+        0.6153692007064819,
+        0.5328691005706787
+      ],
+      "confidence": 0.2332589030265808,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.8148981332778931,
+      "last_strong_t": 7204.333333333333,
+      "predicted_foot": [
+        0.6007237434387207,
+        0.5356600284576416
+      ],
+      "track_id": 10
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta dietro il libero: stessa persona distinguibile, riquadro debole parziale.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-018-T39",
+    "clip": "F",
+    "frame": 18,
+    "t": 7206.0,
+    "before": 17,
+    "after": 19,
+    "next_strong": 19,
+    "event": {
+      "anchor": 2454,
+      "bbox": [
+        0.655269980430603,
+        0.4485142230987549,
+        0.6967039108276367,
+        0.5466251969337463
+      ],
+      "confidence": 0.2572207450866699,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.26396065950393677,
+      "last_strong_t": 7205.666666666667,
+      "predicted_foot": [
+        0.6865665912628174,
+        0.5411880016326904
+      ],
+      "track_id": 39
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta in ricezione presso il seggiolone: stesso corpo in movimento nei tre istanti; il ritorno ha contorno impreciso.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-019-T38",
+    "clip": "F",
+    "frame": 19,
+    "t": 7206.333333333333,
+    "before": 18,
+    "after": 20,
+    "next_strong": null,
+    "event": {
+      "anchor": 2411,
+      "bbox": [
+        0.1379399597644806,
+        0.48668915033340454,
+        0.16397884488105774,
+        0.5639917850494385
+      ],
+      "confidence": 0.22426724433898926,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9761828780174255,
+      "last_strong_t": 7206.0,
+      "predicted_foot": [
+        0.15112453699111938,
+        0.5628295540809631
+      ],
+      "track_id": 38
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Persone in nero vicine alla panchina: contorno comprende il gruppo, singola identità dubbia.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "F-020-T39",
+    "clip": "F",
+    "frame": 20,
+    "t": 7206.666666666667,
+    "before": 19,
+    "after": 21,
+    "next_strong": null,
+    "event": {
+      "anchor": 2292,
+      "bbox": [
+        0.648300051689148,
+        0.38246268033981323,
+        0.6780575513839722,
+        0.5110169053077698
+      ],
+      "confidence": 0.2549545168876648,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7794492244720459,
+      "last_strong_t": 7206.333333333333,
+      "predicted_foot": [
+        0.6486568450927734,
+        0.5059018135070801
+      ],
+      "track_id": 39
+    },
+    "verdict": "incorrect",
+    "baseline_visible_loss": false,
+    "identity_switch": false,
+    "note": "Contesto F-T39: T39 segue correttamente l’atleta fino a 7206,000; il forte a 7206,333 ingloba la struttura arbitrale, poi il debole a 7206,667 prolunga il riquadro sulla struttura mentre l’atleta si è spostata a sinistra. La baseline crea una traccia distinta al forte e non la prolunga al debole. Non è uno scambio verificato fra due atlete.",
+    "subject_type": "structure",
+    "regression_type": "extends_person_to_structure_drift"
+  },
+  {
+    "id": "F-021-T28",
+    "clip": "F",
+    "frame": 21,
+    "t": 7207.0,
+    "before": 20,
+    "after": 22,
+    "next_strong": null,
+    "event": {
+      "anchor": 2539,
+      "bbox": [
+        0.7093757390975952,
+        0.5032573342323303,
+        0.7718833684921265,
+        0.5809113383293152
+      ],
+      "confidence": 0.21502742171287537,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5310418009757996,
+      "last_strong_t": 7206.666666666667,
+      "predicted_foot": [
+        0.7232390642166138,
+        0.5840085744857788
+      ],
+      "track_id": 28
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta si tuffa sul pavimento: stesso corpo nei tre istanti, riaggancio su una posa diversa e isolata.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-022-T48",
+    "clip": "F",
+    "frame": 22,
+    "t": 7207.333333333333,
+    "before": 21,
+    "after": 23,
+    "next_strong": null,
+    "event": {
+      "anchor": 2359,
+      "bbox": [
+        0.4907376170158386,
+        0.4703225791454315,
+        0.5081290006637573,
+        0.5316087603569031
+      ],
+      "confidence": 0.23672053217887878,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.6457091569900513,
+      "last_strong_t": 7207.0,
+      "predicted_foot": [
+        0.49478214979171753,
+        0.5305711627006531
+      ],
+      "track_id": 48
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta oltre la rete: stesso corpo distinguibile prima/durante, poi occluso dalla compagna davanti.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-023-T50",
+    "clip": "F",
+    "frame": 23,
+    "t": 7207.666666666667,
+    "before": 22,
+    "after": 24,
+    "next_strong": null,
+    "event": {
+      "anchor": 2813,
+      "bbox": [
+        0.143660306930542,
+        0.5463507175445557,
+        0.1775001585483551,
+        0.6539921164512634
+      ],
+      "confidence": 0.271381139755249,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9552443027496338,
+      "last_strong_t": 7207.333333333333,
+      "predicted_foot": [
+        0.15974532067775726,
+        0.6528955698013306
+      ],
+      "track_id": 50
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona in arancione seduta alla panchina: stessa persona riconoscibile localmente.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "F-024-T54",
+    "clip": "F",
+    "frame": 24,
+    "t": 7208.0,
+    "before": 23,
+    "after": 25,
+    "next_strong": null,
+    "event": {
+      "anchor": 5382,
+      "bbox": [
+        0.5537761449813843,
+        0.4402253031730652,
+        0.5805598497390747,
+        0.5396377444267273
+      ],
+      "confidence": 0.19716745615005493,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5059536099433899,
+      "last_strong_t": 7207.666666666667,
+      "predicted_foot": [
+        0.5655560493469238,
+        0.5374897718429565
+      ],
+      "track_id": 54
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Due atlete sul fondo vicine/sovrapposte: contorno non separa in modo certo una sola persona.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-025-T45",
+    "clip": "F",
+    "frame": 25,
+    "t": 7208.333333333333,
+    "before": 24,
+    "after": 26,
+    "next_strong": null,
+    "event": {
+      "anchor": 5418,
+      "bbox": [
+        0.45110827684402466,
+        0.4453708231449127,
+        0.47137823700904846,
+        0.5323614478111267
+      ],
+      "confidence": 0.05250045657157898,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.714620053768158,
+      "last_strong_t": 7208.0,
+      "predicted_foot": [
+        0.46376949548721313,
+        0.5240153074264526
+      ],
+      "track_id": 45
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta isolata oltre la rete al centro: percorso breve distinguibile nei tre istanti.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-026-T60",
+    "clip": "F",
+    "frame": 26,
+    "t": 7208.666666666667,
+    "before": 25,
+    "after": 27,
+    "next_strong": null,
+    "event": {
+      "anchor": 2132,
+      "bbox": [
+        0.6465367078781128,
+        0.3614841103553772,
+        0.6753234267234802,
+        0.5141948461532593
+      ],
+      "confidence": 0.08757057785987854,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.8430497646331787,
+      "last_strong_t": 7208.333333333333,
+      "predicted_foot": [
+        0.6591853499412537,
+        0.4930577874183655
+      ],
+      "track_id": 60
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Contorno esteso su arbitro/seggiolone e atleta davanti: identità individuale non risolvibile.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "F-028-T66",
+    "clip": "F",
+    "frame": 28,
+    "t": 7209.333333333333,
+    "before": 27,
+    "after": 29,
+    "next_strong": null,
+    "event": {
+      "anchor": 2294,
+      "bbox": [
+        0.668513298034668,
+        0.42407259345054626,
+        0.6915580630302429,
+        0.5273656249046326
+      ],
+      "confidence": 0.277978777885437,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5803294777870178,
+      "last_strong_t": 7209.0,
+      "predicted_foot": [
+        0.6863993406295776,
+        0.5466046333312988
+      ],
+      "track_id": 66
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta di schiena vicino al seggiolone: stessa persona nei tre istanti, distinta dall’arbitro.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-031-T59",
+    "clip": "F",
+    "frame": 31,
+    "t": 7210.333333333333,
+    "before": 30,
+    "after": 32,
+    "next_strong": null,
+    "event": {
+      "anchor": 2451,
+      "bbox": [
+        0.630212664604187,
+        0.4641350507736206,
+        0.6493951082229614,
+        0.5414043664932251
+      ],
+      "confidence": 0.08611533045768738,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.48479974269866943,
+      "last_strong_t": 7210.0,
+      "predicted_foot": [
+        0.6359233260154724,
+        0.5401960015296936
+      ],
+      "track_id": 59
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta presso la rete: stesso corpo prima e al caso, poi parzialmente occluso.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-034-T61",
+    "clip": "F",
+    "frame": 34,
+    "t": 7211.333333333333,
+    "before": 33,
+    "after": 35,
+    "next_strong": null,
+    "event": {
+      "anchor": 2570,
+      "bbox": [
+        0.11741383373737335,
+        0.5362292528152466,
+        0.14514875411987305,
+        0.640446126461029
+      ],
+      "confidence": 0.17962917685508728,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9540959000587463,
+      "last_strong_t": 7211.0,
+      "predicted_foot": [
+        0.1311434954404831,
+        0.641968846321106
+      ],
+      "track_id": 61
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Persone sedute in nero presso la panchina: gruppo e contorno non separano la singola identità.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "F-034-T75",
+    "clip": "F",
+    "frame": 34,
+    "t": 7211.333333333333,
+    "before": 33,
+    "after": 35,
+    "next_strong": 35,
+    "event": {
+      "anchor": 2464,
+      "bbox": [
+        0.7896677851676941,
+        0.4944022297859192,
+        0.825110137462616,
+        0.5739478468894958
+      ],
+      "confidence": 0.15130183100700378,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.807191789150238,
+      "last_strong_t": 7211.0,
+      "predicted_foot": [
+        0.8069965839385986,
+        0.5802294611930847
+      ],
+      "track_id": 75
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta seduta a terra dopo il tuffo: stessa persona distinta dal libero in piedi, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-035-T42",
+    "clip": "F",
+    "frame": 35,
+    "t": 7211.666666666667,
+    "before": 34,
+    "after": 36,
+    "next_strong": 36,
+    "event": {
+      "anchor": 2815,
+      "bbox": [
+        0.17063403129577637,
+        0.5541190505027771,
+        0.2233809530735016,
+        0.6970816850662231
+      ],
+      "confidence": 0.24502837657928467,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.771134614944458,
+      "last_strong_t": 7211.333333333333,
+      "predicted_foot": [
+        0.1844978630542755,
+        0.6937092542648315
+      ],
+      "track_id": 42
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona seduta alla panchina in primo piano: stesso corpo visibile, ritorno forte coerente.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "F-036-T80",
+    "clip": "F",
+    "frame": 36,
+    "t": 7212.0,
+    "before": 35,
+    "after": 37,
+    "next_strong": 37,
+    "event": {
+      "anchor": 2370,
+      "bbox": [
+        0.6177385449409485,
+        0.4512096047401428,
+        0.6376749277114868,
+        0.542305588722229
+      ],
+      "confidence": 0.29397353529930115,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7253982424736023,
+      "last_strong_t": 7211.666666666667,
+      "predicted_foot": [
+        0.625498354434967,
+        0.550592303276062
+      ],
+      "track_id": 80
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta a sinistra del seggiolone: stesso corpo nei tre istanti, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-036-T78",
+    "clip": "F",
+    "frame": 36,
+    "t": 7212.0,
+    "before": 35,
+    "after": 37,
+    "next_strong": 37,
+    "event": {
+      "anchor": 2374,
+      "bbox": [
+        0.667904257774353,
+        0.43012678623199463,
+        0.6943294405937195,
+        0.5479823350906372
+      ],
+      "confidence": 0.286996066570282,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5691513419151306,
+      "last_strong_t": 7211.666666666667,
+      "predicted_foot": [
+        0.6674480438232422,
+        0.5229818820953369
+      ],
+      "track_id": 78
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta a destra del seggiolone: continuità locale distinguibile, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-036-T79",
+    "clip": "F",
+    "frame": 36,
+    "t": 7212.0,
+    "before": 35,
+    "after": 37,
+    "next_strong": null,
+    "event": {
+      "anchor": 2282,
+      "bbox": [
+        0.5141347646713257,
+        0.4344804584980011,
+        0.5395121574401855,
+        0.5341797471046448
+      ],
+      "confidence": 0.277778685092926,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5796455144882202,
+      "last_strong_t": 7211.666666666667,
+      "predicted_foot": [
+        0.5313684940338135,
+        0.5312488675117493
+      ],
+      "track_id": 79
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta oltre la rete dietro al soggetto davanti: stessa persona distinguibile prima/durante, contorno parziale.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-036-T63",
+    "clip": "F",
+    "frame": 36,
+    "t": 7212.0,
+    "before": 35,
+    "after": 37,
+    "next_strong": null,
+    "event": {
+      "anchor": 5446,
+      "bbox": [
+        0.14296875894069672,
+        0.5412630438804626,
+        0.17610058188438416,
+        0.6638657450675964
+      ],
+      "confidence": 0.19440993666648865,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.8488607406616211,
+      "last_strong_t": 7211.666666666667,
+      "predicted_foot": [
+        0.16041329503059387,
+        0.6636504530906677
+      ],
+      "track_id": 63
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona in arancione seduta alla panchina: stessa persona riconoscibile localmente.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "F-036-T75",
+    "clip": "F",
+    "frame": 36,
+    "t": 7212.0,
+    "before": 35,
+    "after": 37,
+    "next_strong": null,
+    "event": {
+      "anchor": 2546,
+      "bbox": [
+        0.8006314039230347,
+        0.49700629711151123,
+        0.8355935215950012,
+        0.5806047916412354
+      ],
+      "confidence": 0.16582977771759033,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.49667462706565857,
+      "last_strong_t": 7211.666666666667,
+      "predicted_foot": [
+        0.8185881972312927,
+        0.590360164642334
+      ],
+      "track_id": 75
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta seduta a terra: stessa persona isolata dal libero in piedi.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-038-T85",
+    "clip": "F",
+    "frame": 38,
+    "t": 7212.666666666667,
+    "before": 37,
+    "after": 39,
+    "next_strong": 39,
+    "event": {
+      "anchor": 5470,
+      "bbox": [
+        0.7437576055526733,
+        0.5078081488609314,
+        0.7828925848007202,
+        0.5908239483833313
+      ],
+      "confidence": 0.11090752482414246,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.28886306285858154,
+      "last_strong_t": 7212.333333333333,
+      "predicted_foot": [
+        0.7706911563873291,
+        0.5993309020996094
+      ],
+      "track_id": 85
+    },
+    "verdict": "incorrect",
+    "baseline_visible_loss": null,
+    "identity_switch": true,
+    "note": "Contesto F-T85: T85 nasce sul libero in bianco a 7212,000 e resta sulle sue gambe a 7212,333. Il debole 7212,667 è ambiguo fra libero e compagna. Al ritorno forte 7213,000–7213,667 T85 identifica la compagna in maglia scura, mentre il libero è visibile accanto. Scambio di persona verificato nella continuità abilitata dal ponte debole; baseline T87 termina e il forte scuro nasce come T99. Un solo episodio, non tre scambi per i tre forti.",
+    "subject_type": "athlete",
+    "needs_extended_review": false,
+    "local_weak_region_verdict": "uncertain",
+    "regression_type": "person_switch_bridge"
+  },
+  {
+    "id": "F-040-T90",
+    "clip": "F",
+    "frame": 40,
+    "t": 7213.333333333333,
+    "before": 39,
+    "after": 41,
+    "next_strong": null,
+    "event": {
+      "anchor": 2520,
+      "bbox": [
+        0.4930890202522278,
+        0.4633832275867462,
+        0.5126544237136841,
+        0.5414045453071594
+      ],
+      "confidence": 0.1901206374168396,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.6025988459587097,
+      "last_strong_t": 7213.0,
+      "predicted_foot": [
+        0.5044845342636108,
+        0.5493804812431335
+      ],
+      "track_id": 90
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta al centro oltre la rete: stesso corpo nei tre istanti, contorno debole parziale.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-042-T85",
+    "clip": "F",
+    "frame": 42,
+    "t": 7214.0,
+    "before": 41,
+    "after": 43,
+    "next_strong": null,
+    "event": {
+      "anchor": 2541,
+      "bbox": [
+        0.7602895498275757,
+        0.44505995512008667,
+        0.7851312756538391,
+        0.5785475969314575
+      ],
+      "confidence": 0.19554930925369263,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.6641359329223633,
+      "last_strong_t": 7213.666666666667,
+      "predicted_foot": [
+        0.778320848941803,
+        0.58181232213974
+      ],
+      "track_id": 85
+    },
+    "verdict": "incorrect",
+    "baseline_visible_loss": false,
+    "identity_switch": false,
+    "note": "Il debole segue localmente la compagna scura, ma mantiene T85 ereditato dal libero in bianco: conseguenza dello scambio già verificato a F-038, non un secondo nuovo scambio. Altri corpi sovrapposti rendono incerto il contorno.",
+    "subject_type": "athlete",
+    "needs_extended_review": false,
+    "regression_type": "inherits_wrong_person_lineage",
+    "inherits_switch_from": "F-038-T85"
+  },
+  {
+    "id": "F-044-T99",
+    "clip": "F",
+    "frame": 44,
+    "t": 7214.666666666667,
+    "before": 43,
+    "after": 45,
+    "next_strong": null,
+    "event": {
+      "anchor": 2353,
+      "bbox": [
+        0.40841665863990784,
+        0.45203831791877747,
+        0.4214191436767578,
+        0.5199978351593018
+      ],
+      "confidence": 0.2796984910964966,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.379928320646286,
+      "last_strong_t": 7214.333333333333,
+      "predicted_foot": [
+        0.41412442922592163,
+        0.5219059586524963
+      ],
+      "track_id": 99
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta sul fondo a sinistra del libero: continuità locale distinguibile.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-044-T101",
+    "clip": "F",
+    "frame": 44,
+    "t": 7214.666666666667,
+    "before": 43,
+    "after": 45,
+    "next_strong": null,
+    "event": {
+      "anchor": 2423,
+      "bbox": [
+        0.29009345173835754,
+        0.42846569418907166,
+        0.3047947287559509,
+        0.5480937361717224
+      ],
+      "confidence": 0.16797363758087158,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9135911464691162,
+      "last_strong_t": 7214.333333333333,
+      "predicted_foot": [
+        0.29772043228149414,
+        0.5508007407188416
+      ],
+      "track_id": 101
+    },
+    "verdict": "incorrect",
+    "baseline_visible_loss": false,
+    "identity_switch": false,
+    "note": "Il debole prolunga il riquadro sul palo rosso, senza racchiudere un’atleta. Falso positivo già presente nel forte precedente.",
+    "subject_type": "structure",
+    "regression_type": "extends_structure_false_positive"
+  },
+  {
+    "id": "F-045-T103",
+    "clip": "F",
+    "frame": 45,
+    "t": 7215.0,
+    "before": 44,
+    "after": 46,
+    "next_strong": null,
+    "event": {
+      "anchor": 2434,
+      "bbox": [
+        0.42253512144088745,
+        0.44846293330192566,
+        0.4406915605068207,
+        0.5250461101531982
+      ],
+      "confidence": 0.22880017757415771,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.6313244104385376,
+      "last_strong_t": 7214.666666666667,
+      "predicted_foot": [
+        0.4310321807861328,
+        0.5284028649330139
+      ],
+      "track_id": 103
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta in bianco sul fondo: stessa persona durante il movimento, distinta dalla compagna a sinistra.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-047-T105",
+    "clip": "F",
+    "frame": 47,
+    "t": 7215.666666666667,
+    "before": 46,
+    "after": 48,
+    "next_strong": 48,
+    "event": {
+      "anchor": 2347,
+      "bbox": [
+        0.33294788002967834,
+        0.4485900104045868,
+        0.3462965488433838,
+        0.5350024104118347
+      ],
+      "confidence": 0.15618515014648438,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.4949597716331482,
+      "last_strong_t": 7215.333333333333,
+      "predicted_foot": [
+        0.33675479888916016,
+        0.5400963425636292
+      ],
+      "track_id": 105
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta isolata sul fondo vicino al servizio: stesso corpo nei tre istanti, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-049-T91",
+    "clip": "F",
+    "frame": 49,
+    "t": 7216.333333333333,
+    "before": 48,
+    "after": 50,
+    "next_strong": null,
+    "event": {
+      "anchor": 2813,
+      "bbox": [
+        0.14370755851268768,
+        0.5426141619682312,
+        0.18035337328910828,
+        0.6717657446861267
+      ],
+      "confidence": 0.27028512954711914,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.8476986885070801,
+      "last_strong_t": 7216.0,
+      "predicted_foot": [
+        0.16353380680084229,
+        0.686229944229126
+      ],
+      "track_id": 91
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona in arancione seduta alla panchina: stessa persona riconoscibile localmente.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "F-053-T108",
+    "clip": "F",
+    "frame": 53,
+    "t": 7217.666666666667,
+    "before": 52,
+    "after": 54,
+    "next_strong": null,
+    "event": {
+      "anchor": 2352,
+      "bbox": [
+        0.3945944905281067,
+        0.46544021368026733,
+        0.4167401194572449,
+        0.5350412130355835
+      ],
+      "confidence": 0.10285982489585876,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.418956995010376,
+      "last_strong_t": 7217.333333333333,
+      "predicted_foot": [
+        0.40951433777809143,
+        0.5403648614883423
+      ],
+      "track_id": 108
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta in bianco china verso il pavimento: stessa persona distinta dalle compagne vicine.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-054-T113",
+    "clip": "F",
+    "frame": 54,
+    "t": 7218.0,
+    "before": 53,
+    "after": 55,
+    "next_strong": null,
+    "event": {
+      "anchor": 2349,
+      "bbox": [
+        0.3641692101955414,
+        0.4471718668937683,
+        0.3783561587333679,
+        0.5311662554740906
+      ],
+      "confidence": 0.2973632216453552,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7794429659843445,
+      "last_strong_t": 7217.666666666667,
+      "predicted_foot": [
+        0.36950546503067017,
+        0.5368984341621399
+      ],
+      "track_id": 113
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta isolata sul fondo vicino al servizio: stesso corpo nei tre istanti, riquadro parziale.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-054-T117",
+    "clip": "F",
+    "frame": 54,
+    "t": 7218.0,
+    "before": 53,
+    "after": 55,
+    "next_strong": null,
+    "event": {
+      "anchor": 2812,
+      "bbox": [
+        0.14406462013721466,
+        0.5494325160980225,
+        0.177893728017807,
+        0.6544432044029236
+      ],
+      "confidence": 0.29068100452423096,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9807819128036499,
+      "last_strong_t": 7217.666666666667,
+      "predicted_foot": [
+        0.16091731190681458,
+        0.6543207764625549
+      ],
+      "track_id": 117
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona in arancione seduta alla panchina: stessa persona nei tre istanti.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "F-057-T114",
+    "clip": "F",
+    "frame": 57,
+    "t": 7219.0,
+    "before": 56,
+    "after": 58,
+    "next_strong": 58,
+    "event": {
+      "anchor": 2412,
+      "bbox": [
+        0.13700266182422638,
+        0.4879764914512634,
+        0.16385412216186523,
+        0.5640169978141785
+      ],
+      "confidence": 0.27619171142578125,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.989750862121582,
+      "last_strong_t": 7218.666666666667,
+      "predicted_foot": [
+        0.1503898799419403,
+        0.5634481906890869
+      ],
+      "track_id": 114
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Persone in nero vicine dietro la panchina: contorno sul gruppo, identità individuale non separabile.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "F-059-T123",
+    "clip": "F",
+    "frame": 59,
+    "t": 7219.666666666667,
+    "before": 58,
+    "after": 60,
+    "next_strong": 60,
+    "event": {
+      "anchor": 2432,
+      "bbox": [
+        0.3974274694919586,
+        0.4472503662109375,
+        0.420950710773468,
+        0.5658687949180603
+      ],
+      "confidence": 0.12433713674545288,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7924503684043884,
+      "last_strong_t": 7219.333333333333,
+      "predicted_foot": [
+        0.409997820854187,
+        0.5587923526763916
+      ],
+      "track_id": 123
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Atleta nel gruppo oltre la rete: corpo parzialmente occluso e corrispondenza individuale dubbia.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-060-T125",
+    "clip": "F",
+    "frame": 60,
+    "t": 7220.0,
+    "before": 59,
+    "after": 61,
+    "next_strong": null,
+    "event": {
+      "anchor": 2812,
+      "bbox": [
+        0.1435406506061554,
+        0.553963303565979,
+        0.17830431461334229,
+        0.6571839451789856
+      ],
+      "confidence": 0.2614847421646118,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9266233444213867,
+      "last_strong_t": 7219.666666666667,
+      "predicted_foot": [
+        0.16093644499778748,
+        0.6552366614341736
+      ],
+      "track_id": 125
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona in arancione seduta: stessa persona visibile prima e durante, non atleta in campo.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "F-061-T42",
+    "clip": "F",
+    "frame": 61,
+    "t": 7220.333333333333,
+    "before": 60,
+    "after": 62,
+    "next_strong": null,
+    "event": {
+      "anchor": 5488,
+      "bbox": [
+        0.17365619540214539,
+        0.5487399697303772,
+        0.2272021472454071,
+        0.6912117600440979
+      ],
+      "confidence": 0.2840670943260193,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9369086623191833,
+      "last_strong_t": 7220.0,
+      "predicted_foot": [
+        0.1996535062789917,
+        0.6921164989471436
+      ],
+      "track_id": 42
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Persona seduta alla panchina in primo piano: stesso corpo nei tre istanti.",
+    "subject_type": "courtside_person"
+  },
+  {
+    "id": "F-061-T124",
+    "clip": "F",
+    "frame": 61,
+    "t": 7220.333333333333,
+    "before": 60,
+    "after": 62,
+    "next_strong": 62,
+    "event": {
+      "anchor": 2430,
+      "bbox": [
+        0.368560791015625,
+        0.45900261402130127,
+        0.39284223318099976,
+        0.5882062315940857
+      ],
+      "confidence": 0.24645256996154785,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.7329426407814026,
+      "last_strong_t": 7220.0,
+      "predicted_foot": [
+        0.37978026270866394,
+        0.5830401182174683
+      ],
+      "track_id": 124
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Atleta sul fondo a sinistra del gruppo: stessa persona distinguibile, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-063-T127",
+    "clip": "F",
+    "frame": 63,
+    "t": 7221.0,
+    "before": 62,
+    "after": 64,
+    "next_strong": null,
+    "event": {
+      "anchor": 2411,
+      "bbox": [
+        0.13752782344818115,
+        0.4901829957962036,
+        0.16075730323791504,
+        0.5639495849609375
+      ],
+      "confidence": 0.2848007082939148,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.8861793279647827,
+      "last_strong_t": 7220.666666666667,
+      "predicted_foot": [
+        0.15002161264419556,
+        0.5643103122711182
+      ],
+      "track_id": 127
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Contorno sulle persone in nero vicine alla panchina: singola identità non verificabile.",
+    "subject_type": "uncertain"
+  },
+  {
+    "id": "F-064-T128",
+    "clip": "F",
+    "frame": 64,
+    "t": 7221.333333333333,
+    "before": 63,
+    "after": 65,
+    "next_strong": null,
+    "event": {
+      "anchor": 5411,
+      "bbox": [
+        0.2799068093299866,
+        0.42313969135284424,
+        0.3061729073524475,
+        0.5820366144180298
+      ],
+      "confidence": 0.2898291349411011,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.8025419116020203,
+      "last_strong_t": 7221.0,
+      "predicted_foot": [
+        0.29224511981010437,
+        0.5780859589576721
+      ],
+      "track_id": 128
+    },
+    "verdict": "incorrect",
+    "baseline_visible_loss": false,
+    "identity_switch": false,
+    "note": "Il debole prolunga il riquadro sul palo/struttura, senza un’atleta separabile nel contorno. Peggioramento rispetto alla perdita esplicita.",
+    "subject_type": "structure",
+    "regression_type": "extends_structure_false_positive"
+  },
+  {
+    "id": "F-064-T111",
+    "clip": "F",
+    "frame": 64,
+    "t": 7221.333333333333,
+    "before": 63,
+    "after": 65,
+    "next_strong": 65,
+    "event": {
+      "anchor": 2537,
+      "bbox": [
+        0.7074594497680664,
+        0.47050154209136963,
+        0.7349902987480164,
+        0.5685055255889893
+      ],
+      "confidence": 0.2316383421421051,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.9227866530418396,
+      "last_strong_t": 7221.0,
+      "predicted_foot": [
+        0.7185641527175903,
+        0.5746364593505859
+      ],
+      "track_id": 111
+    },
+    "verdict": "correct",
+    "baseline_visible_loss": true,
+    "identity_switch": false,
+    "note": "Libero in bianco piegato in avanti: stesso corpo nei tre istanti, ritorno forte coerente.",
+    "subject_type": "athlete"
+  },
+  {
+    "id": "F-071-T126",
+    "clip": "F",
+    "frame": 71,
+    "t": 7223.666666666667,
+    "before": 70,
+    "after": 72,
+    "next_strong": 72,
+    "event": {
+      "anchor": 2362,
+      "bbox": [
+        0.5182316899299622,
+        0.45551061630249023,
+        0.5389450788497925,
+        0.5370425581932068
+      ],
+      "confidence": 0.2381500005722046,
+      "evidence": "weak_causal_reassociation",
+      "identity_confirmed": false,
+      "last_bbox_iou": 0.5506734848022461,
+      "last_strong_t": 7223.333333333333,
+      "predicted_foot": [
+        0.524305522441864,
+        0.5456177592277527
+      ],
+      "track_id": 126
+    },
+    "verdict": "uncertain",
+    "baseline_visible_loss": null,
+    "identity_switch": null,
+    "note": "Persona parzialmente occlusa dal gruppo in primo piano: continuità plausibile ma identità non verificabile in modo affidabile.",
+    "subject_type": "uncertain"
+  }
+]

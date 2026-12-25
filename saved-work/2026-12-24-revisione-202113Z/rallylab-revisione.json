@@ -1,0 +1,2486 @@
+{
+  "schema": "rallylab-mini-review/1",
+  "dataset": "785c49e1421f3d7cf482bd969bf58dd28d7429694810b3678d56a4122e9248a5",
+  "exported_at": "2026-12-24T20:21:13.060Z",
+  "frames": [
+    {
+      "complete": false,
+      "t": 132,
+      "source_frame": 7929,
+      "items": [
+        {
+          "box": [
+            1045,
+            308,
+            1078,
+            439
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:16:35.186Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            911,
+            329,
+            956,
+            416
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:19:30.604Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            676,
+            335,
+            774,
+            464
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            814,
+            352,
+            862,
+            432
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            692,
+            315,
+            714,
+            364
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:20:34.768Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            831,
+            313,
+            855,
+            361
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:13:27.030Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            350,
+            326,
+            367,
+            378
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            541,
+            330,
+            564,
+            382
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            570,
+            314,
+            598,
+            404
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            607,
+            320,
+            627,
+            358
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            643,
+            313,
+            663,
+            356
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            264,
+            324,
+            295,
+            406
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "historical_detection",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            610,
+            333,
+            677,
+            516
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "historical_detection",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            133,
+            335,
+            168,
+            411
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "historical_detection",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 132.33333333333334,
+      "source_frame": 7949,
+      "items": [
+        {
+          "box": [
+            1045,
+            308,
+            1078,
+            439
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:16:32.544Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            911,
+            329,
+            956,
+            416
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:19:37.556Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            682,
+            335,
+            779,
+            464
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:20:06.716Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            814,
+            352,
+            862,
+            432
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            686,
+            315,
+            716,
+            398
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            837,
+            308,
+            866,
+            392
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:13:23.186Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            358,
+            326,
+            372,
+            379
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            541,
+            330,
+            564,
+            382
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            570,
+            314,
+            598,
+            404
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            609,
+            320,
+            629,
+            358
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            644,
+            313,
+            664,
+            356
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 132.66666666666666,
+      "source_frame": 7969,
+      "items": [
+        {
+          "box": [
+            1045,
+            308,
+            1078,
+            439
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:16:29.812Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            911,
+            329,
+            956,
+            416
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:19:40.758Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            696,
+            335,
+            781,
+            464
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:20:09.883Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            813,
+            347,
+            861,
+            432
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            680,
+            315,
+            710,
+            398
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:20:41.611Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            843,
+            308,
+            872,
+            392
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            541,
+            330,
+            564,
+            382
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            570,
+            314,
+            598,
+            404
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            611,
+            320,
+            631,
+            357
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            648,
+            313,
+            668,
+            356
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 133,
+      "source_frame": 7989,
+      "items": [
+        {
+          "box": [
+            1041,
+            313,
+            1084,
+            439
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:16:26.934Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            906,
+            325,
+            951,
+            416
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:19:43.932Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            684,
+            337,
+            773,
+            461
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:20:13.492Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            807,
+            349,
+            850,
+            428
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            674,
+            315,
+            705,
+            398
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:20:44.336Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            849,
+            308,
+            876,
+            392
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:13:14.969Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            385,
+            316,
+            402,
+            371
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            541,
+            328,
+            565,
+            382
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            565,
+            319,
+            598,
+            403
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            611,
+            320,
+            632,
+            357
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            648,
+            313,
+            672,
+            359
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 133.33333333333334,
+      "source_frame": 8009,
+      "items": [
+        {
+          "box": [
+            1043,
+            316,
+            1093,
+            439
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:16:21.231Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            901,
+            324,
+            942,
+            415
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:19:47.096Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            671,
+            335,
+            743,
+            449
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:20:16.046Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            826,
+            343,
+            865,
+            428
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:19:08.514Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            671,
+            314,
+            703,
+            399
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:20:47.020Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            857,
+            308,
+            886,
+            392
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:17:59.349Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            395,
+            317,
+            416,
+            374
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            541,
+            315,
+            565,
+            380
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            554,
+            326,
+            593,
+            405
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            607,
+            315,
+            630,
+            360
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            650,
+            314,
+            674,
+            365
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 133.66666666666666,
+      "source_frame": 8029,
+      "items": [
+        {
+          "box": [
+            1067,
+            314,
+            1103,
+            432
+          ],
+          "state": "player",
+          "id": "A-24",
+          "reviewed_at": "2026-12-24T20:16:23.888Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            905,
+            324,
+            946,
+            415
+          ],
+          "state": "player",
+          "id": "A-68",
+          "reviewed_at": "2026-12-24T20:19:49.253Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            667,
+            349,
+            729,
+            449
+          ],
+          "state": "player",
+          "id": "A-2",
+          "reviewed_at": "2026-12-24T20:20:18.534Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            848,
+            346,
+            896,
+            431
+          ],
+          "state": "player",
+          "id": "A-69",
+          "reviewed_at": "2026-12-24T20:19:10.460Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            670,
+            315,
+            717,
+            399
+          ],
+          "state": "player",
+          "id": "A-8",
+          "reviewed_at": "2026-12-24T20:20:49.265Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            871,
+            308,
+            899,
+            390
+          ],
+          "state": "player",
+          "id": "A-17",
+          "reviewed_at": "2026-12-24T20:18:01.579Z",
+          "origin": "assistant_visual_draft",
+          "source": "human_review"
+        },
+        {
+          "box": [
+            408,
+            322,
+            451,
+            382
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            521,
+            317,
+            547,
+            388
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            539,
+            323,
+            564,
+            408
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            605,
+            314,
+            629,
+            359
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            648,
+            315,
+            673,
+            365
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 610,
+      "source_frame": 36609,
+      "items": [
+        {
+          "box": [
+            1244,
+            322,
+            1280,
+            413
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            881,
+            302,
+            908,
+            389
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            815,
+            322,
+            859,
+            439
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            721,
+            325,
+            776,
+            464
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            642,
+            328,
+            680,
+            433
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            542,
+            328,
+            589,
+            438
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            411,
+            320,
+            440,
+            384
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            573,
+            315,
+            592,
+            361
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            590,
+            318,
+            609,
+            390
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            605,
+            317,
+            626,
+            395
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            626,
+            314,
+            648,
+            391
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 610.3333333333334,
+      "source_frame": 36629,
+      "items": [
+        {
+          "box": [
+            1219,
+            311,
+            1259,
+            412
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            881,
+            302,
+            908,
+            389
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            816,
+            322,
+            860,
+            439
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            701,
+            325,
+            756,
+            464
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            616,
+            328,
+            667,
+            433
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            533,
+            328,
+            595,
+            438
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            398,
+            320,
+            421,
+            384
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            575,
+            315,
+            595,
+            374
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            588,
+            318,
+            610,
+            396
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            607,
+            317,
+            630,
+            395
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            629,
+            314,
+            649,
+            356
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 610.6666666666666,
+      "source_frame": 36649,
+      "items": [
+        {
+          "box": [
+            1202,
+            316,
+            1229,
+            412
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            883,
+            302,
+            912,
+            389
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            825,
+            322,
+            867,
+            439
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            706,
+            325,
+            743,
+            464
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            591,
+            328,
+            648,
+            433
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            544,
+            321,
+            567,
+            438
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            384,
+            320,
+            412,
+            384
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            580,
+            315,
+            607,
+            396
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 611,
+      "source_frame": 36669,
+      "items": [
+        {
+          "box": [
+            1166,
+            320,
+            1213,
+            414
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            888,
+            302,
+            917,
+            389
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            840,
+            316,
+            883,
+            434
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            701,
+            325,
+            738,
+            464
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            587,
+            328,
+            632,
+            435
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            533,
+            314,
+            551,
+            339
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            382,
+            323,
+            396,
+            381
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            580,
+            315,
+            607,
+            396
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 611.3333333333334,
+      "source_frame": 36689,
+      "items": [
+        {
+          "box": [
+            1138,
+            320,
+            1181,
+            414
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            890,
+            302,
+            917,
+            389
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            854,
+            316,
+            916,
+            431
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            695,
+            325,
+            733,
+            463
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            579,
+            328,
+            624,
+            435
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            515,
+            328,
+            539,
+            439
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            357,
+            319,
+            374,
+            381
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            582,
+            315,
+            606,
+            396
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 611.6666666666666,
+      "source_frame": 36709,
+      "items": [
+        {
+          "box": [
+            1117,
+            318,
+            1144,
+            414
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            887,
+            302,
+            912,
+            389
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            894,
+            311,
+            930,
+            431
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            693,
+            325,
+            731,
+            463
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            587,
+            323,
+            632,
+            435
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            511,
+            328,
+            535,
+            439
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            346,
+            319,
+            371,
+            381
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            582,
+            315,
+            606,
+            396
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 1650,
+      "source_frame": 99009,
+      "items": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            703,
+            332,
+            744,
+            419
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            620,
+            319,
+            677,
+            432
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            666,
+            315,
+            690,
+            407
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            682,
+            314,
+            707,
+            399
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            713,
+            307,
+            735,
+            341
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            533,
+            309,
+            553,
+            391
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            547,
+            298,
+            567,
+            390
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            561,
+            305,
+            581,
+            383
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 1650.3333333333333,
+      "source_frame": 99029,
+      "items": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            714,
+            329,
+            754,
+            419
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            654,
+            319,
+            687,
+            432
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            687,
+            315,
+            714,
+            398
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            712,
+            307,
+            736,
+            386
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            533,
+            309,
+            553,
+            391
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            547,
+            298,
+            567,
+            390
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            561,
+            305,
+            581,
+            346
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 1650.6666666666667,
+      "source_frame": 99049,
+      "items": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            730,
+            329,
+            774,
+            419
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            670,
+            319,
+            725,
+            432
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            691,
+            315,
+            719,
+            398
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            717,
+            307,
+            741,
+            398
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            529,
+            309,
+            549,
+            391
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            545,
+            303,
+            565,
+            378
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            565,
+            305,
+            585,
+            342
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 1651,
+      "source_frame": 99069,
+      "items": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            747,
+            325,
+            785,
+            417
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            702,
+            317,
+            737,
+            432
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            691,
+            315,
+            719,
+            398
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            729,
+            307,
+            761,
+            398
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            527,
+            314,
+            545,
+            391
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            541,
+            315,
+            559,
+            349
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            564,
+            315,
+            585,
+            342
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 1651.3333333333333,
+      "source_frame": 99089,
+      "items": [
+        {
+          "box": [
+            819,
+            313,
+            867,
+            424
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            763,
+            325,
+            800,
+            420
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            717,
+            317,
+            763,
+            435
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            701,
+            315,
+            726,
+            398
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            720,
+            315,
+            741,
+            396
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            746,
+            307,
+            776,
+            398
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            522,
+            314,
+            540,
+            391
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            540,
+            315,
+            558,
+            366
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            566,
+            315,
+            587,
+            342
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "t": 1651.6666666666667,
+      "source_frame": 99109,
+      "items": [
+        {
+          "box": [
+            819,
+            313,
+            867,
+            424
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            772,
+            325,
+            819,
+            420
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            742,
+            317,
+            775,
+            435
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            704,
+            315,
+            729,
+            398
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            730,
+            315,
+            751,
+            396
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            762,
+            307,
+            792,
+            398
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            522,
+            314,
+            540,
+            391
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            540,
+            315,
+            558,
+            389
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        },
+        {
+          "box": [
+            566,
+            315,
+            587,
+            342
+          ],
+          "state": "draft",
+          "id": "",
+          "reviewed_at": null,
+          "origin": "assistant_visual_draft",
+          "source": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

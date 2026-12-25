@@ -1,0 +1,29 @@
+   Compiling rallylab-cpu-crop-probe v0.5.0 (/home/napo/Documents/development/rallylab/saved-work/2026-12-24-cpu-crop/native)
+    Finished `release` profile [optimized] target(s) in 2.71s
+     Running unittests src/lib.rs (/home/napo/dev/rallylab/engine/target/release/deps/rallylab_cpu_crop_probe-ab25a7477fb49166)
+
+running 9 tests
+test roi_tests::maps_crop_corners_and_known_box_to_original ... ok
+test roi_tests::validates_coverage_including_image_edges_and_rejects_overflow ... ok
+test tests::invalid_clip_fails_before_model_access ... ok
+test tests::letterbox_maps_to_original_coordinates ... ok
+test tests::rejects_bad_hash_and_contract ... ok
+test tests::nms_removes_duplicates_not_distinct_people ... ok
+test tests::single_class_contract_at_alternate_resolution ... ok
+test tests::rejects_wrong_model_contract ... ok
+test tests::tracker_preserves_id_only_for_recent_overlap ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/home/napo/dev/rallylab/engine/target/release/deps/rallylab_cpu_crop_probe-21584fd3902eb18a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rallylab_cpu_crop_probe
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

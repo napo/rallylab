@@ -1,0 +1,21 @@
+{
+  "existing_files_verified": 320,
+  "changed_existing_files": [],
+  "preexisting_git_diff_byte_identical": true,
+  "original_engine_app_model_video_and_previous_experiments_preserved": true,
+  "diagnosis_extracted_byte_identical": true,
+  "gallery_links_valid": 15,
+  "weak_created_ids": 0,
+  "accepted_weak_identity_confirmations": 0,
+  "critical_anchor_5426_reassociated_to_T6": true,
+  "next_strong_observation_T6": true,
+  "rear_candidate_not_assigned_to_T6": true,
+  "raw_cache_integrity_verified": true,
+  "rust_tests_passed": 18,
+  "remaining_quality_risks": [
+    "T7 weak frame 4 includes multiple overlapping people",
+    "T5 weak frame 5 partly occluded, identity uncertain",
+    "T8 weak frame 3 lacks subsequent strong confirmation"
+  ],
+  "deployment": "unchanged baseline; experiment only"
+}

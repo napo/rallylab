@@ -1,0 +1,19 @@
+{
+  "atol": 0.001,
+  "engine_source_sha256": "e6520ec2922af5f09bc1b84cf0764ce865bc918effdf60014a12abbbb720ec91",
+  "engine_version": "0.5.0",
+  "manifest_sha256": "bbec2ee94c288727a95e288af9f4c7ec7ed84e9fc05158ed70417ae4a8fa592e",
+  "maximum_absolute_error": 0.0013427734375,
+  "model_id": "yolov8n-coco-unileon-static-960x544",
+  "model_sha256": "6b372eb29a708dee925ce944b92a41088b24d5724efcde8a4d1cc44dbb9b880c",
+  "model_version": "66e5888954d3454da709847e77b36df31f756aa9-fixed",
+  "output_shape": [
+    1,
+    84,
+    10710
+  ],
+  "reference_runtime": "ONNX Runtime 1.26.0, CPUExecutionProvider, deterministic input i%251 /250",
+  "rtol": 0.001,
+  "runtime": "tract-onnx 0.23.12 CPU",
+  "verified": true
+}

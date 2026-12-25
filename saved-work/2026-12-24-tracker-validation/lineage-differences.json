@@ -1,0 +1,5131 @@
+[
+  {
+    "clip": "A",
+    "frame": 6,
+    "t": 602.0,
+    "anchor": 2409,
+    "baseline_track": 24,
+    "weak_track": 15,
+    "baseline_birth": [
+      6,
+      2409
+    ],
+    "weak_birth": [
+      2,
+      2409
+    ],
+    "bbox": [
+      0.10443852096796036,
+      0.46421128511428833,
+      0.13016745448112488,
+      0.558458685874939
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 7,
+    "t": 602.3333333333334,
+    "anchor": 2409,
+    "baseline_track": 24,
+    "weak_track": 15,
+    "baseline_birth": [
+      6,
+      2409
+    ],
+    "weak_birth": [
+      2,
+      2409
+    ],
+    "bbox": [
+      0.10417293012142181,
+      0.4645298421382904,
+      0.13016380369663239,
+      0.5572836399078369
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 8,
+    "t": 602.6666666666666,
+    "anchor": 2409,
+    "baseline_track": 24,
+    "weak_track": 15,
+    "baseline_birth": [
+      6,
+      2409
+    ],
+    "weak_birth": [
+      2,
+      2409
+    ],
+    "bbox": [
+      0.10436568409204483,
+      0.4645051658153534,
+      0.12992091476917267,
+      0.5581492185592651
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 12,
+    "t": 604.0,
+    "anchor": 2367,
+    "baseline_track": 38,
+    "weak_track": 34,
+    "baseline_birth": [
+      12,
+      2367
+    ],
+    "weak_birth": [
+      9,
+      2447
+    ],
+    "bbox": [
+      0.5862259864807129,
+      0.42509397864341736,
+      0.6100628972053528,
+      0.5386539697647095
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 12,
+    "t": 604.0,
+    "anchor": 2375,
+    "baseline_track": 40,
+    "weak_track": 32,
+    "baseline_birth": [
+      12,
+      2375
+    ],
+    "weak_birth": [
+      9,
+      2455
+    ],
+    "bbox": [
+      0.6848387718200684,
+      0.4325302243232727,
+      0.7049334645271301,
+      0.5411418676376343
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 13,
+    "t": 604.3333333333334,
+    "anchor": 2448,
+    "baseline_track": 38,
+    "weak_track": 34,
+    "baseline_birth": [
+      12,
+      2367
+    ],
+    "weak_birth": [
+      9,
+      2447
+    ],
+    "bbox": [
+      0.5926483273506165,
+      0.42691412568092346,
+      0.6168624758720398,
+      0.5399059653282166
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 13,
+    "t": 604.3333333333334,
+    "anchor": 2455,
+    "baseline_track": 40,
+    "weak_track": 32,
+    "baseline_birth": [
+      12,
+      2375
+    ],
+    "weak_birth": [
+      9,
+      2455
+    ],
+    "bbox": [
+      0.6824900507926941,
+      0.43012627959251404,
+      0.7088141441345215,
+      0.5433573126792908
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 14,
+    "t": 604.6666666666666,
+    "anchor": 2448,
+    "baseline_track": 38,
+    "weak_track": 34,
+    "baseline_birth": [
+      12,
+      2367
+    ],
+    "weak_birth": [
+      9,
+      2447
+    ],
+    "bbox": [
+      0.602499783039093,
+      0.4312995374202728,
+      0.6227512359619141,
+      0.5432683825492859
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 14,
+    "t": 604.6666666666666,
+    "anchor": 2295,
+    "baseline_track": 40,
+    "weak_track": 32,
+    "baseline_birth": [
+      12,
+      2375
+    ],
+    "weak_birth": [
+      9,
+      2455
+    ],
+    "bbox": [
+      0.6794212460517883,
+      0.4294019043445587,
+      0.7015829086303711,
+      0.5503877997398376
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 15,
+    "t": 605.0,
+    "anchor": 2524,
+    "baseline_track": 44,
+    "weak_track": 26,
+    "baseline_birth": [
+      15,
+      2524
+    ],
+    "weak_birth": [
+      7,
+      2523
+    ],
+    "bbox": [
+      0.5330734252929688,
+      0.4570269286632538,
+      0.5633920431137085,
+      0.5877822041511536
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 15,
+    "t": 605.0,
+    "anchor": 2289,
+    "baseline_track": 38,
+    "weak_track": 34,
+    "baseline_birth": [
+      12,
+      2367
+    ],
+    "weak_birth": [
+      9,
+      2447
+    ],
+    "bbox": [
+      0.6104685664176941,
+      0.43025240302085876,
+      0.6304507255554199,
+      0.5455818772315979
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 16,
+    "t": 605.3333333333334,
+    "anchor": 2450,
+    "baseline_track": 38,
+    "weak_track": 34,
+    "baseline_birth": [
+      12,
+      2367
+    ],
+    "weak_birth": [
+      9,
+      2447
+    ],
+    "bbox": [
+      0.6139912009239197,
+      0.42897456884384155,
+      0.6427114009857178,
+      0.5501276850700378
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 16,
+    "t": 605.3333333333334,
+    "anchor": 2525,
+    "baseline_track": 44,
+    "weak_track": 26,
+    "baseline_birth": [
+      15,
+      2524
+    ],
+    "weak_birth": [
+      7,
+      2523
+    ],
+    "bbox": [
+      0.5394669771194458,
+      0.448289155960083,
+      0.5782024264335632,
+      0.5851467847824097
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 17,
+    "t": 605.6666666666666,
+    "anchor": 2445,
+    "baseline_track": 44,
+    "weak_track": 26,
+    "baseline_birth": [
+      15,
+      2524
+    ],
+    "weak_birth": [
+      7,
+      2523
+    ],
+    "bbox": [
+      0.5629470944404602,
+      0.4434574544429779,
+      0.5872870683670044,
+      0.5851134657859802
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 18,
+    "t": 606.0,
+    "anchor": 2446,
+    "baseline_track": 44,
+    "weak_track": 26,
+    "baseline_birth": [
+      15,
+      2524
+    ],
+    "weak_birth": [
+      7,
+      2523
+    ],
+    "bbox": [
+      0.5750284194946289,
+      0.4367058575153351,
+      0.599821925163269,
+      0.584747314453125
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 24,
+    "t": 608.0,
+    "anchor": 2451,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6344400644302368,
+      0.4551963806152344,
+      0.66448974609375,
+      0.6054103374481201
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 25,
+    "t": 608.3333333333334,
+    "anchor": 2451,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6347598433494568,
+      0.44762521982192993,
+      0.6643014550209045,
+      0.606768786907196
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 26,
+    "t": 608.6666666666666,
+    "anchor": 2451,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6349183917045593,
+      0.43361255526542664,
+      0.6656913757324219,
+      0.6071321368217468
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 27,
+    "t": 609.0,
+    "anchor": 2452,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6344372034072876,
+      0.4238898456096649,
+      0.6667423248291016,
+      0.6079119443893433
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 28,
+    "t": 609.3333333333334,
+    "anchor": 2451,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.634671688079834,
+      0.4372583031654358,
+      0.6662190556526184,
+      0.6058743596076965
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 29,
+    "t": 609.6666666666666,
+    "anchor": 2451,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6343566179275513,
+      0.44255828857421875,
+      0.6679935455322266,
+      0.6062857508659363
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 29,
+    "t": 609.6666666666666,
+    "anchor": 5439,
+    "baseline_track": 80,
+    "weak_track": 66,
+    "baseline_birth": [
+      29,
+      5439
+    ],
+    "weak_birth": [
+      25,
+      2477
+    ],
+    "bbox": [
+      0.9782770276069641,
+      0.4568699300289154,
+      0.9997106790542603,
+      0.5744669437408447
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 30,
+    "t": 610.0,
+    "anchor": 2451,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6350111365318298,
+      0.44718363881111145,
+      0.6712162494659424,
+      0.6074678301811218
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 30,
+    "t": 610.0,
+    "anchor": 2558,
+    "baseline_track": 80,
+    "weak_track": 66,
+    "baseline_birth": [
+      29,
+      5439
+    ],
+    "weak_birth": [
+      25,
+      2477
+    ],
+    "bbox": [
+      0.97002112865448,
+      0.44666290283203125,
+      0.9993264079093933,
+      0.5705361366271973
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 31,
+    "t": 610.3333333333334,
+    "anchor": 5438,
+    "baseline_track": 80,
+    "weak_track": 66,
+    "baseline_birth": [
+      29,
+      5439
+    ],
+    "weak_birth": [
+      25,
+      2477
+    ],
+    "bbox": [
+      0.9545037150382996,
+      0.4388725161552429,
+      0.9833886027336121,
+      0.5731404423713684
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 31,
+    "t": 610.3333333333334,
+    "anchor": 5426,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6329087018966675,
+      0.37726712226867676,
+      0.6759493350982666,
+      0.6062841415405273
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 32,
+    "t": 610.6666666666666,
+    "anchor": 2532,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6475397944450378,
+      0.4395866394042969,
+      0.6803708076477051,
+      0.6039420366287231
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 33,
+    "t": 611.0,
+    "anchor": 2453,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6536440849304199,
+      0.43232405185699463,
+      0.6892822980880737,
+      0.5941897630691528
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 34,
+    "t": 611.3333333333334,
+    "anchor": 5467,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6654943227767944,
+      0.4449397623538971,
+      0.716832160949707,
+      0.5959429144859314
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "A",
+    "frame": 35,
+    "t": 611.6666666666666,
+    "anchor": 2456,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "bbox": [
+      0.6971890330314636,
+      0.4229680299758911,
+      0.7235310673713684,
+      0.591428816318512
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 4,
+    "t": 2399.3333333333335,
+    "anchor": 5406,
+    "baseline_track": 13,
+    "weak_track": 4,
+    "baseline_birth": [
+      4,
+      5406
+    ],
+    "weak_birth": [
+      0,
+      2413
+    ],
+    "bbox": [
+      0.15320351719856262,
+      0.4671937823295593,
+      0.1738753616809845,
+      0.5444813966751099
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 29,
+    "t": 2407.6666666666665,
+    "anchor": 2361,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.5067768692970276,
+      0.4369940161705017,
+      0.5336238145828247,
+      0.5614833235740662
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 29,
+    "t": 2407.6666666666665,
+    "anchor": 2443,
+    "baseline_track": 62,
+    "weak_track": 46,
+    "baseline_birth": [
+      29,
+      2443
+    ],
+    "weak_birth": [
+      25,
+      2603
+    ],
+    "bbox": [
+      0.5332161784172058,
+      0.4569271504878998,
+      0.5538729429244995,
+      0.5631144046783447
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 30,
+    "t": 2408.0,
+    "anchor": 2361,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.5095478892326355,
+      0.432327538728714,
+      0.5337046384811401,
+      0.5592820644378662
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 30,
+    "t": 2408.0,
+    "anchor": 2523,
+    "baseline_track": 62,
+    "weak_track": 46,
+    "baseline_birth": [
+      29,
+      2443
+    ],
+    "weak_birth": [
+      25,
+      2603
+    ],
+    "bbox": [
+      0.532471239566803,
+      0.443190336227417,
+      0.5544690489768982,
+      0.5657926797866821
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 31,
+    "t": 2408.3333333333335,
+    "anchor": 2363,
+    "baseline_track": 62,
+    "weak_track": 46,
+    "baseline_birth": [
+      29,
+      2443
+    ],
+    "weak_birth": [
+      25,
+      2603
+    ],
+    "bbox": [
+      0.5323691368103027,
+      0.4548896849155426,
+      0.5546408891677856,
+      0.5565818548202515
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 31,
+    "t": 2408.3333333333335,
+    "anchor": 2281,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.5039564967155457,
+      0.4401225745677948,
+      0.52687007188797,
+      0.5569350123405457
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 32,
+    "t": 2408.6666666666665,
+    "anchor": 2362,
+    "baseline_track": 62,
+    "weak_track": 46,
+    "baseline_birth": [
+      29,
+      2443
+    ],
+    "weak_birth": [
+      25,
+      2603
+    ],
+    "bbox": [
+      0.5189529657363892,
+      0.43349865078926086,
+      0.5498723983764648,
+      0.5532194375991821
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 32,
+    "t": 2408.6666666666665,
+    "anchor": 2360,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.49737605452537537,
+      0.4391431212425232,
+      0.5207948684692383,
+      0.5596004128456116
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 33,
+    "t": 2409.0,
+    "anchor": 2360,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.49677473306655884,
+      0.4369744062423706,
+      0.5217411518096924,
+      0.5600218176841736
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 34,
+    "t": 2409.3333333333335,
+    "anchor": 2360,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.498014360666275,
+      0.43788230419158936,
+      0.5236486196517944,
+      0.5597831010818481
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 35,
+    "t": 2409.6666666666665,
+    "anchor": 2440,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.49965086579322815,
+      0.43877002596855164,
+      0.5266558527946472,
+      0.5604363083839417
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 36,
+    "t": 2410.0,
+    "anchor": 2521,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.5037012100219727,
+      0.437421590089798,
+      0.5315256118774414,
+      0.559508204460144
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 37,
+    "t": 2410.3333333333335,
+    "anchor": 2361,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.5063455104827881,
+      0.4376481771469116,
+      0.5324286818504333,
+      0.5591299533843994
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 38,
+    "t": 2410.6666666666665,
+    "anchor": 2361,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.5075005292892456,
+      0.4349372088909149,
+      0.5361348390579224,
+      0.5586081743240356
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 39,
+    "t": 2411.0,
+    "anchor": 2441,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.5072911977767944,
+      0.43271374702453613,
+      0.5354393124580383,
+      0.5599735975265503
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 40,
+    "t": 2411.3333333333335,
+    "anchor": 2442,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "bbox": [
+      0.5166203379631042,
+      0.4412495791912079,
+      0.5379258990287781,
+      0.5518537759780884
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 47,
+    "t": 2413.6666666666665,
+    "anchor": 2439,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.47420352697372437,
+      0.4497241675853729,
+      0.4977565407752991,
+      0.5614966750144958
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 48,
+    "t": 2414.0,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.46829548478126526,
+      0.44498324394226074,
+      0.4952644407749176,
+      0.5641471147537231
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 49,
+    "t": 2414.3333333333335,
+    "anchor": 2438,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.4600171148777008,
+      0.4460466206073761,
+      0.48909178376197815,
+      0.5631393194198608
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 50,
+    "t": 2414.6666666666665,
+    "anchor": 2517,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.4623529314994812,
+      0.4454774558544159,
+      0.48913630843162537,
+      0.5631619095802307
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 51,
+    "t": 2415.0,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5124295353889465,
+      0.4352182149887085,
+      0.5355461835861206,
+      0.5546448826789856
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 51,
+    "t": 2415.0,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.46304330229759216,
+      0.4474432170391083,
+      0.48921307921409607,
+      0.5636155009269714
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 51,
+    "t": 2415.0,
+    "anchor": 2347,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.3392663896083832,
+      0.4638034403324127,
+      0.35479316115379333,
+      0.5391512513160706
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 52,
+    "t": 2415.3333333333335,
+    "anchor": 2361,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5098632574081421,
+      0.43267279863357544,
+      0.5347248911857605,
+      0.5534515976905823
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 52,
+    "t": 2415.3333333333335,
+    "anchor": 2438,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.4610474109649658,
+      0.4480561912059784,
+      0.48818230628967285,
+      0.5619972348213196
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 52,
+    "t": 2415.3333333333335,
+    "anchor": 2347,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.33958718180656433,
+      0.46384286880493164,
+      0.3556726574897766,
+      0.5377299785614014
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 53,
+    "t": 2415.6666666666665,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5085904002189636,
+      0.43316659331321716,
+      0.5319762229919434,
+      0.554366409778595
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 53,
+    "t": 2415.6666666666665,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34063294529914856,
+      0.4569830894470215,
+      0.360429584980011,
+      0.5430350303649902
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 53,
+    "t": 2415.6666666666665,
+    "anchor": 2358,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.46538251638412476,
+      0.4491100609302521,
+      0.4929053783416748,
+      0.5634046196937561
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 54,
+    "t": 2416.0,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.4697754383087158,
+      0.4431791603565216,
+      0.4942973554134369,
+      0.5629308223724365
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 54,
+    "t": 2416.0,
+    "anchor": 2361,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5102860331535339,
+      0.4355408549308777,
+      0.5357373356819153,
+      0.5549033284187317
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 54,
+    "t": 2416.0,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34387102723121643,
+      0.4677567481994629,
+      0.3616708219051361,
+      0.5396330952644348
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 55,
+    "t": 2416.3333333333335,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.4716782569885254,
+      0.44790294766426086,
+      0.49642667174339294,
+      0.564882218837738
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 55,
+    "t": 2416.3333333333335,
+    "anchor": 2442,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5125278234481812,
+      0.43281224370002747,
+      0.5378499627113342,
+      0.5558043718338013
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 55,
+    "t": 2416.3333333333335,
+    "anchor": 2428,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.3440602719783783,
+      0.46923014521598816,
+      0.3626198172569275,
+      0.5420867800712585
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 56,
+    "t": 2416.6666666666665,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.47128742933273315,
+      0.4476182758808136,
+      0.4964236319065094,
+      0.564670979976654
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 56,
+    "t": 2416.6666666666665,
+    "anchor": 2362,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5128023028373718,
+      0.43329256772994995,
+      0.5386285781860352,
+      0.5538213849067688
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 56,
+    "t": 2416.6666666666665,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34489279985427856,
+      0.47020450234413147,
+      0.3667731285095215,
+      0.5396668910980225
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 57,
+    "t": 2417.0,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.4730392098426819,
+      0.4455990195274353,
+      0.49673381447792053,
+      0.5650259852409363
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 57,
+    "t": 2417.0,
+    "anchor": 2364,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.5447359085083008,
+      0.4446435570716858,
+      0.5662508010864258,
+      0.5473432540893555
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 57,
+    "t": 2417.0,
+    "anchor": 2362,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.516341507434845,
+      0.43264415860176086,
+      0.543908953666687,
+      0.5514848232269287
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 57,
+    "t": 2417.0,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.3469668924808502,
+      0.4706992208957672,
+      0.36544084548950195,
+      0.5402260422706604
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 58,
+    "t": 2417.3333333333335,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.47182902693748474,
+      0.4408963620662689,
+      0.4976377487182617,
+      0.5648025274276733
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 58,
+    "t": 2417.3333333333335,
+    "anchor": 2364,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.546350359916687,
+      0.4472198486328125,
+      0.5678454041481018,
+      0.5505762696266174
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 58,
+    "t": 2417.3333333333335,
+    "anchor": 2362,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5170468688011169,
+      0.4336457848548889,
+      0.5430203080177307,
+      0.5522388219833374
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 58,
+    "t": 2417.3333333333335,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.3449334502220154,
+      0.47146061062812805,
+      0.3644627034664154,
+      0.5413945317268372
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 59,
+    "t": 2417.6666666666665,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.4727015495300293,
+      0.4375075399875641,
+      0.4977055490016937,
+      0.5647042393684387
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 59,
+    "t": 2417.6666666666665,
+    "anchor": 2444,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.5486575365066528,
+      0.45290255546569824,
+      0.5680203437805176,
+      0.5499047040939331
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 59,
+    "t": 2417.6666666666665,
+    "anchor": 2362,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5142539739608765,
+      0.4318408668041229,
+      0.5424303412437439,
+      0.5533531904220581
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 59,
+    "t": 2417.6666666666665,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34487059712409973,
+      0.47367721796035767,
+      0.3645283877849579,
+      0.541243851184845
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 60,
+    "t": 2418.0,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.47212091088294983,
+      0.44409042596817017,
+      0.49825119972229004,
+      0.5647366046905518
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 60,
+    "t": 2418.0,
+    "anchor": 2362,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5120092630386353,
+      0.4341598451137543,
+      0.5397040247917175,
+      0.5544670820236206
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 60,
+    "t": 2418.0,
+    "anchor": 2524,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.5494804382324219,
+      0.46056807041168213,
+      0.567950427532196,
+      0.5517207384109497
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 60,
+    "t": 2418.0,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34668242931365967,
+      0.4745313823223114,
+      0.3643280863761902,
+      0.5403779745101929
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 61,
+    "t": 2418.3333333333335,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.4734596610069275,
+      0.4466540813446045,
+      0.49882999062538147,
+      0.564019501209259
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 61,
+    "t": 2418.3333333333335,
+    "anchor": 2362,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.512689471244812,
+      0.4327045977115631,
+      0.5387789607048035,
+      0.553970992565155
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 61,
+    "t": 2418.3333333333335,
+    "anchor": 2444,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.5498980283737183,
+      0.46187683939933777,
+      0.5673514604568481,
+      0.5494166612625122
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 61,
+    "t": 2418.3333333333335,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34719979763031006,
+      0.47536909580230713,
+      0.3639371991157532,
+      0.5403442978858948
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 62,
+    "t": 2418.6666666666665,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.47469544410705566,
+      0.44871985912323,
+      0.49795499444007874,
+      0.5631631016731262
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 62,
+    "t": 2418.6666666666665,
+    "anchor": 2362,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5108563899993896,
+      0.4325504004955292,
+      0.53719562292099,
+      0.5527442097663879
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 62,
+    "t": 2418.6666666666665,
+    "anchor": 5422,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.5473573803901672,
+      0.444333553314209,
+      0.5687904357910156,
+      0.5514883399009705
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 62,
+    "t": 2418.6666666666665,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.3466328978538513,
+      0.4720640480518341,
+      0.3638528287410736,
+      0.5397509932518005
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 63,
+    "t": 2419.0,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.47497111558914185,
+      0.45028796792030334,
+      0.4975201487541199,
+      0.5631642937660217
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 63,
+    "t": 2419.0,
+    "anchor": 5422,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.546644389629364,
+      0.4433412253856659,
+      0.5688197016716003,
+      0.5515021681785583
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 63,
+    "t": 2419.0,
+    "anchor": 2362,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5102720260620117,
+      0.43195801973342896,
+      0.537072479724884,
+      0.5528520345687866
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 63,
+    "t": 2419.0,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.3468427062034607,
+      0.46911975741386414,
+      0.36410173773765564,
+      0.5398063063621521
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 64,
+    "t": 2419.3333333333335,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.47492656111717224,
+      0.4478068947792053,
+      0.4976634979248047,
+      0.5628831386566162
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 64,
+    "t": 2419.3333333333335,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5100428462028503,
+      0.43313896656036377,
+      0.5361514091491699,
+      0.553798496723175
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 64,
+    "t": 2419.3333333333335,
+    "anchor": 5422,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.5465801954269409,
+      0.4449629783630371,
+      0.569503664970398,
+      0.5521268248558044
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 64,
+    "t": 2419.3333333333335,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.3475046157836914,
+      0.4707889258861542,
+      0.36415958404541016,
+      0.5410314202308655
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 65,
+    "t": 2419.6666666666665,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.4739867150783539,
+      0.44553884863853455,
+      0.49479740858078003,
+      0.5647739171981812
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 65,
+    "t": 2419.6666666666665,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.509803056716919,
+      0.43283572793006897,
+      0.5357906818389893,
+      0.5544463396072388
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 65,
+    "t": 2419.6666666666665,
+    "anchor": 2364,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.546340823173523,
+      0.44540542364120483,
+      0.5657811164855957,
+      0.5454432964324951
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 65,
+    "t": 2419.6666666666665,
+    "anchor": 2896,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "bbox": [
+      0.17652909457683563,
+      0.5667997002601624,
+      0.22789795696735382,
+      0.7043459415435791
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 65,
+    "t": 2419.6666666666665,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34803953766822815,
+      0.4739023447036743,
+      0.3642781376838684,
+      0.5407840609550476
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 66,
+    "t": 2420.0,
+    "anchor": 2518,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "bbox": [
+      0.4683694839477539,
+      0.44334089756011963,
+      0.49210435152053833,
+      0.564426839351654
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 66,
+    "t": 2420.0,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5086921453475952,
+      0.4331743121147156,
+      0.5354608297348022,
+      0.5544226765632629
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 66,
+    "t": 2420.0,
+    "anchor": 2896,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "bbox": [
+      0.17543360590934753,
+      0.566009521484375,
+      0.22695457935333252,
+      0.7097288370132446
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 66,
+    "t": 2420.0,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.3482842445373535,
+      0.4750988483428955,
+      0.36476826667785645,
+      0.5399724245071411
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 66,
+    "t": 2420.0,
+    "anchor": 2364,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.5438942909240723,
+      0.44377127289772034,
+      0.5652836561203003,
+      0.5450528264045715
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 67,
+    "t": 2420.3333333333335,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5092525482177734,
+      0.43327951431274414,
+      0.5351055264472961,
+      0.5546589493751526
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 67,
+    "t": 2420.3333333333335,
+    "anchor": 2816,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "bbox": [
+      0.17542798817157745,
+      0.5647456049919128,
+      0.22283050417900085,
+      0.7000761032104492
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 67,
+    "t": 2420.3333333333335,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34854060411453247,
+      0.4753185212612152,
+      0.3644869923591614,
+      0.5401620268821716
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 67,
+    "t": 2420.3333333333335,
+    "anchor": 2364,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.5431123971939087,
+      0.44256770610809326,
+      0.5655399560928345,
+      0.5483575463294983
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 68,
+    "t": 2420.6666666666665,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5096355676651001,
+      0.4337860941886902,
+      0.5351057052612305,
+      0.5543456077575684
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 68,
+    "t": 2420.6666666666665,
+    "anchor": 2816,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "bbox": [
+      0.17530274391174316,
+      0.5654834508895874,
+      0.2230362892150879,
+      0.6968622803688049
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 68,
+    "t": 2420.6666666666665,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34828224778175354,
+      0.4752684235572815,
+      0.364719957113266,
+      0.5406262874603271
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 68,
+    "t": 2420.6666666666665,
+    "anchor": 2444,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.53846275806427,
+      0.4462259113788605,
+      0.5654011964797974,
+      0.5498625040054321
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 69,
+    "t": 2421.0,
+    "anchor": 2442,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5104784965515137,
+      0.43394359946250916,
+      0.5361868143081665,
+      0.5551103949546814
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 69,
+    "t": 2421.0,
+    "anchor": 2816,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "bbox": [
+      0.17380312085151672,
+      0.5659912824630737,
+      0.22446632385253906,
+      0.7012724876403809
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 69,
+    "t": 2421.0,
+    "anchor": 2364,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.538838267326355,
+      0.4461614787578583,
+      0.5645712614059448,
+      0.550789475440979
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 69,
+    "t": 2421.0,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34798622131347656,
+      0.4760136604309082,
+      0.3650887608528137,
+      0.5403738617897034
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 70,
+    "t": 2421.3333333333335,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5097218751907349,
+      0.4347981810569763,
+      0.5357059240341187,
+      0.554032564163208
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 70,
+    "t": 2421.3333333333335,
+    "anchor": 2816,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "bbox": [
+      0.17564591765403748,
+      0.5654553174972534,
+      0.2253618687391281,
+      0.7015426754951477
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 70,
+    "t": 2421.3333333333335,
+    "anchor": 2364,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "bbox": [
+      0.5368427634239197,
+      0.44630295038223267,
+      0.5624437928199768,
+      0.5491389036178589
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 70,
+    "t": 2421.3333333333335,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34876078367233276,
+      0.4773496985435486,
+      0.3653019070625305,
+      0.53926682472229
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 71,
+    "t": 2421.6666666666665,
+    "anchor": 2816,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "bbox": [
+      0.17527559399604797,
+      0.564990222454071,
+      0.22525450587272644,
+      0.7011495232582092
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 71,
+    "t": 2421.6666666666665,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5106415748596191,
+      0.43626531958580017,
+      0.5351341962814331,
+      0.5540747046470642
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 71,
+    "t": 2421.6666666666665,
+    "anchor": 2428,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.344288170337677,
+      0.4684200584888458,
+      0.36312800645828247,
+      0.5418168902397156
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 72,
+    "t": 2422.0,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.511538028717041,
+      0.4358189105987549,
+      0.5339186787605286,
+      0.5529361367225647
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 72,
+    "t": 2422.0,
+    "anchor": 2816,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "bbox": [
+      0.1758759468793869,
+      0.5647936463356018,
+      0.2255464494228363,
+      0.7010126113891602
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 72,
+    "t": 2422.0,
+    "anchor": 2348,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34155067801475525,
+      0.46337154507637024,
+      0.3633154332637787,
+      0.543979287147522
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 73,
+    "t": 2422.3333333333335,
+    "anchor": 2441,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5107518434524536,
+      0.4338167905807495,
+      0.5351406335830688,
+      0.5536009669303894
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 73,
+    "t": 2422.3333333333335,
+    "anchor": 2428,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.34547823667526245,
+      0.46897295117378235,
+      0.3715745806694031,
+      0.5440016984939575
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 73,
+    "t": 2422.3333333333335,
+    "anchor": 2816,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "bbox": [
+      0.1768563687801361,
+      0.5649721026420593,
+      0.22525382041931152,
+      0.700928270816803
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 74,
+    "t": 2422.6666666666665,
+    "anchor": 2442,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "bbox": [
+      0.5123794674873352,
+      0.43120819330215454,
+      0.535753071308136,
+      0.5552988648414612
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 74,
+    "t": 2422.6666666666665,
+    "anchor": 2816,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "bbox": [
+      0.17650949954986572,
+      0.5646911859512329,
+      0.22471129894256592,
+      0.7007781863212585
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "B",
+    "frame": 74,
+    "t": 2422.6666666666665,
+    "anchor": 2429,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "bbox": [
+      0.36035600304603577,
+      0.46786415576934814,
+      0.38093528151512146,
+      0.5383329391479492
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 15,
+    "t": 4803.0,
+    "anchor": 2364,
+    "baseline_track": 38,
+    "weak_track": 32,
+    "baseline_birth": [
+      15,
+      2364
+    ],
+    "weak_birth": [
+      12,
+      2445
+    ],
+    "bbox": [
+      0.5503694415092468,
+      0.4523896872997284,
+      0.5678035616874695,
+      0.5321753621101379
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 16,
+    "t": 4803.333333333333,
+    "anchor": 2444,
+    "baseline_track": 38,
+    "weak_track": 32,
+    "baseline_birth": [
+      15,
+      2364
+    ],
+    "weak_birth": [
+      12,
+      2445
+    ],
+    "bbox": [
+      0.5503037571907043,
+      0.4499537944793701,
+      0.5678925514221191,
+      0.53545743227005
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 26,
+    "t": 4806.666666666667,
+    "anchor": 2674,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.40463122725486755,
+      0.4701569080352783,
+      0.44796237349510193,
+      0.661358654499054
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 27,
+    "t": 4807.0,
+    "anchor": 5497,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4070400297641754,
+      0.4603290855884552,
+      0.45234376192092896,
+      0.6676297783851624
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 28,
+    "t": 4807.333333333333,
+    "anchor": 5497,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4080162048339844,
+      0.4431860148906708,
+      0.45322495698928833,
+      0.6659660339355469
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 29,
+    "t": 4807.666666666667,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.40891972184181213,
+      0.45075559616088867,
+      0.45677241683006287,
+      0.6585664749145508
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 30,
+    "t": 4808.0,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.41033071279525757,
+      0.4525812864303589,
+      0.4528648853302002,
+      0.6657212972640991
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 31,
+    "t": 4808.333333333333,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4090268611907959,
+      0.4565204083919525,
+      0.4561966359615326,
+      0.6667039394378662
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 32,
+    "t": 4808.666666666667,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.410742849111557,
+      0.4532597064971924,
+      0.45321226119995117,
+      0.6655318140983582
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 33,
+    "t": 4809.0,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.41046684980392456,
+      0.45077481865882874,
+      0.453197181224823,
+      0.6668738722801208
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 34,
+    "t": 4809.333333333333,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4108647406101227,
+      0.4489261209964752,
+      0.45239943265914917,
+      0.6653037071228027
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 35,
+    "t": 4809.666666666667,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4117504060268402,
+      0.4381605386734009,
+      0.4526170790195465,
+      0.6674248576164246
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 36,
+    "t": 4810.0,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.41207218170166016,
+      0.4444773495197296,
+      0.4526049494743347,
+      0.666447103023529
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 37,
+    "t": 4810.333333333333,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4097084403038025,
+      0.4477955996990204,
+      0.452770859003067,
+      0.6656204462051392
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 38,
+    "t": 4810.666666666667,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4124717712402344,
+      0.4446849822998047,
+      0.4512951970100403,
+      0.6678237915039062
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 39,
+    "t": 4811.0,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.41234785318374634,
+      0.4416712522506714,
+      0.4509323537349701,
+      0.6677142381668091
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 40,
+    "t": 4811.333333333333,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4124673902988434,
+      0.44053640961647034,
+      0.45167675614356995,
+      0.6666016578674316
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 41,
+    "t": 4811.666666666667,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.40247517824172974,
+      0.4418579936027527,
+      0.45521849393844604,
+      0.6669787168502808
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 42,
+    "t": 4812.0,
+    "anchor": 5497,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4081684947013855,
+      0.451484352350235,
+      0.454679012298584,
+      0.6663686037063599
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 43,
+    "t": 4812.333333333333,
+    "anchor": 5417,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.40381497144699097,
+      0.44915449619293213,
+      0.4512713551521301,
+      0.6650362014770508
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 44,
+    "t": 4812.666666666667,
+    "anchor": 5497,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4095085561275482,
+      0.4452788531780243,
+      0.4613499045372009,
+      0.6626353859901428
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 45,
+    "t": 4813.0,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4163306653499603,
+      0.4375744163990021,
+      0.45990148186683655,
+      0.657160758972168
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 46,
+    "t": 4813.333333333333,
+    "anchor": 5497,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.41532212495803833,
+      0.446926087141037,
+      0.45982351899147034,
+      0.6559117436408997
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 47,
+    "t": 4813.666666666667,
+    "anchor": 5497,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4134051203727722,
+      0.47277942299842834,
+      0.4536104202270508,
+      0.6588525772094727
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 48,
+    "t": 4814.0,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4083545207977295,
+      0.4402914345264435,
+      0.45414289832115173,
+      0.6571800112724304
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 49,
+    "t": 4814.333333333333,
+    "anchor": 5417,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.40168827772140503,
+      0.4452149271965027,
+      0.45117291808128357,
+      0.6584800481796265
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 50,
+    "t": 4814.666666666667,
+    "anchor": 5456,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.39979249238967896,
+      0.4450158476829529,
+      0.4500606656074524,
+      0.6563788652420044
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 51,
+    "t": 4815.0,
+    "anchor": 5496,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.40084075927734375,
+      0.43864673376083374,
+      0.45066967606544495,
+      0.6567226648330688
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 52,
+    "t": 4815.333333333333,
+    "anchor": 5497,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.40453654527664185,
+      0.4359590411186218,
+      0.4505273699760437,
+      0.6574035882949829
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 53,
+    "t": 4815.666666666667,
+    "anchor": 5457,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.408648818731308,
+      0.43515899777412415,
+      0.4519279897212982,
+      0.6568898558616638
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 54,
+    "t": 4816.0,
+    "anchor": 5457,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4120505452156067,
+      0.4344199597835541,
+      0.45480212569236755,
+      0.6553390622138977
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 55,
+    "t": 4816.333333333333,
+    "anchor": 5417,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.41375359892845154,
+      0.43481123447418213,
+      0.4613392949104309,
+      0.6532087326049805
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 56,
+    "t": 4816.666666666667,
+    "anchor": 5457,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.41452184319496155,
+      0.4366653561592102,
+      0.4632418155670166,
+      0.6558427810668945
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 57,
+    "t": 4817.0,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.412128210067749,
+      0.43743202090263367,
+      0.45348992943763733,
+      0.6535409092903137
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 58,
+    "t": 4817.333333333333,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4138638973236084,
+      0.4368654489517212,
+      0.45333534479141235,
+      0.6547195315361023
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 58,
+    "t": 4817.333333333333,
+    "anchor": 2523,
+    "baseline_track": 95,
+    "weak_track": 80,
+    "baseline_birth": [
+      58,
+      2523
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5393939018249512,
+      0.4515896141529083,
+      0.5600599050521851,
+      0.5724095702171326
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 59,
+    "t": 4817.666666666667,
+    "anchor": 2594,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4059390127658844,
+      0.44125044345855713,
+      0.45232802629470825,
+      0.6558834314346313
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 59,
+    "t": 4817.666666666667,
+    "anchor": 2535,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6738386154174805,
+      0.44512659311294556,
+      0.701795756816864,
+      0.583552360534668
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 59,
+    "t": 4817.666666666667,
+    "anchor": 2524,
+    "baseline_track": 95,
+    "weak_track": 80,
+    "baseline_birth": [
+      58,
+      2523
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5393287539482117,
+      0.4473428428173065,
+      0.5620068311691284,
+      0.5709798336029053
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 60,
+    "t": 4818.0,
+    "anchor": 5457,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.4023509919643402,
+      0.43863439559936523,
+      0.44909247756004333,
+      0.6546839475631714
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 60,
+    "t": 4818.0,
+    "anchor": 2455,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6792842149734497,
+      0.44616004824638367,
+      0.7049842476844788,
+      0.5800740718841553
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 60,
+    "t": 4818.0,
+    "anchor": 2364,
+    "baseline_track": 95,
+    "weak_track": 80,
+    "baseline_birth": [
+      58,
+      2523
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5416451692581177,
+      0.44213417172431946,
+      0.5627582669258118,
+      0.5673532485961914
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 61,
+    "t": 4818.333333333333,
+    "anchor": 5456,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.3993043303489685,
+      0.4409903585910797,
+      0.449829638004303,
+      0.6571977138519287
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 61,
+    "t": 4818.333333333333,
+    "anchor": 2535,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6818102598190308,
+      0.4418650269508362,
+      0.7117633819580078,
+      0.5848813652992249
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 61,
+    "t": 4818.333333333333,
+    "anchor": 2364,
+    "baseline_track": 95,
+    "weak_track": 80,
+    "baseline_birth": [
+      58,
+      2523
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5426551699638367,
+      0.431451678276062,
+      0.5707198977470398,
+      0.5546175837516785
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 62,
+    "t": 4818.666666666667,
+    "anchor": 2534,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6754381656646729,
+      0.4433010518550873,
+      0.7020280361175537,
+      0.5897626876831055
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 62,
+    "t": 4818.666666666667,
+    "anchor": 5456,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.40058010816574097,
+      0.4471449851989746,
+      0.4509735107421875,
+      0.6547686457633972
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 63,
+    "t": 4819.0,
+    "anchor": 5497,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.40206432342529297,
+      0.45127296447753906,
+      0.4495777189731598,
+      0.6555368900299072
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 63,
+    "t": 4819.0,
+    "anchor": 2534,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6731775999069214,
+      0.4450637698173523,
+      0.6997418403625488,
+      0.5929977297782898
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 63,
+    "t": 4819.0,
+    "anchor": 2442,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5103257298469543,
+      0.43108436465263367,
+      0.5643994212150574,
+      0.5665349364280701
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 64,
+    "t": 4819.333333333333,
+    "anchor": 5456,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.3978457450866699,
+      0.44915771484375,
+      0.4492315351963043,
+      0.654539167881012
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 64,
+    "t": 4819.333333333333,
+    "anchor": 2534,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6725632548332214,
+      0.44209349155426025,
+      0.6985999345779419,
+      0.593325138092041
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 64,
+    "t": 4819.333333333333,
+    "anchor": 5421,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.524976372718811,
+      0.4415135681629181,
+      0.5625856518745422,
+      0.5678468346595764
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 65,
+    "t": 4819.666666666667,
+    "anchor": 5456,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.39654263854026794,
+      0.4485085904598236,
+      0.44513997435569763,
+      0.6605748534202576
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 65,
+    "t": 4819.666666666667,
+    "anchor": 5421,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5246376991271973,
+      0.4404374063014984,
+      0.5574342608451843,
+      0.5662849545478821
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 65,
+    "t": 4819.666666666667,
+    "anchor": 2455,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.674985408782959,
+      0.43062397837638855,
+      0.7077971696853638,
+      0.5776300430297852
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 65,
+    "t": 4819.666666666667,
+    "anchor": 2436,
+    "baseline_track": 106,
+    "weak_track": 99,
+    "baseline_birth": [
+      65,
+      2436
+    ],
+    "weak_birth": [
+      62,
+      2355
+    ],
+    "bbox": [
+      0.44787320494651794,
+      0.46231743693351746,
+      0.4676501154899597,
+      0.5381317734718323
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 66,
+    "t": 4820.0,
+    "anchor": 5456,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.39783746004104614,
+      0.4571197032928467,
+      0.4448796212673187,
+      0.6711612343788147
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 66,
+    "t": 4820.0,
+    "anchor": 2533,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6578879952430725,
+      0.4493632912635803,
+      0.6990206241607666,
+      0.5937604308128357
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 66,
+    "t": 4820.0,
+    "anchor": 2442,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5235781669616699,
+      0.4401981830596924,
+      0.5515802502632141,
+      0.5679245591163635
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 67,
+    "t": 4820.333333333333,
+    "anchor": 5457,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.39636245369911194,
+      0.4475344717502594,
+      0.4470345973968506,
+      0.67039555311203
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 67,
+    "t": 4820.333333333333,
+    "anchor": 2443,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5254007577896118,
+      0.44692203402519226,
+      0.5522327423095703,
+      0.5675044655799866
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 67,
+    "t": 4820.333333333333,
+    "anchor": 2614,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6707510948181152,
+      0.5092438459396362,
+      0.6949626207351685,
+      0.5928667783737183
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 68,
+    "t": 4820.666666666667,
+    "anchor": 5456,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.3963644206523895,
+      0.44580110907554626,
+      0.4475652575492859,
+      0.6714242100715637
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 68,
+    "t": 4820.666666666667,
+    "anchor": 2534,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6618996858596802,
+      0.4455982744693756,
+      0.6879420876502991,
+      0.5932683944702148
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 68,
+    "t": 4820.666666666667,
+    "anchor": 2443,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5313574075698853,
+      0.4375530779361725,
+      0.5550265312194824,
+      0.5680140852928162
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 69,
+    "t": 4821.0,
+    "anchor": 5456,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.3935396075248718,
+      0.4493129253387451,
+      0.4458281397819519,
+      0.6783195734024048
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 69,
+    "t": 4821.0,
+    "anchor": 2453,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6605506539344788,
+      0.4564346373081207,
+      0.6842709183692932,
+      0.5928477048873901
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 69,
+    "t": 4821.0,
+    "anchor": 2443,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5329506993293762,
+      0.4452180564403534,
+      0.5561129450798035,
+      0.5691250562667847
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 70,
+    "t": 4821.333333333333,
+    "anchor": 5536,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.39441433548927307,
+      0.46217092871665955,
+      0.43953466415405273,
+      0.684999942779541
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 70,
+    "t": 4821.333333333333,
+    "anchor": 2443,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5301434397697449,
+      0.4379097819328308,
+      0.5555809736251831,
+      0.5695127844810486
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 70,
+    "t": 4821.333333333333,
+    "anchor": 2533,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6612612009048462,
+      0.4613640606403351,
+      0.6827961206436157,
+      0.5889933109283447
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 71,
+    "t": 4821.666666666667,
+    "anchor": 5536,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.3930428624153137,
+      0.4619961977005005,
+      0.43845415115356445,
+      0.6852104067802429
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 71,
+    "t": 4821.666666666667,
+    "anchor": 2443,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.533784031867981,
+      0.4419809877872467,
+      0.5563750267028809,
+      0.568741500377655
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 71,
+    "t": 4821.666666666667,
+    "anchor": 2613,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.661126434803009,
+      0.47035717964172363,
+      0.6826294660568237,
+      0.5847423076629639
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 72,
+    "t": 4822.0,
+    "anchor": 5536,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.39084309339523315,
+      0.46168339252471924,
+      0.43884173035621643,
+      0.6859555840492249
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 72,
+    "t": 4822.0,
+    "anchor": 2613,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6603249311447144,
+      0.4608300030231476,
+      0.6833313703536987,
+      0.5886132717132568
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 72,
+    "t": 4822.0,
+    "anchor": 2443,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5333535671234131,
+      0.4485429525375366,
+      0.5574102997779846,
+      0.5685826539993286
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 73,
+    "t": 4822.333333333333,
+    "anchor": 5456,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.38797441124916077,
+      0.4478800594806671,
+      0.4441159665584564,
+      0.6832895874977112
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 73,
+    "t": 4822.333333333333,
+    "anchor": 2533,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6603863835334778,
+      0.45862993597984314,
+      0.6836714744567871,
+      0.5884749293327332
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 73,
+    "t": 4822.333333333333,
+    "anchor": 2443,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5335432291030884,
+      0.44640520215034485,
+      0.5602880120277405,
+      0.569091260433197
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 74,
+    "t": 4822.666666666667,
+    "anchor": 2593,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "bbox": [
+      0.39217424392700195,
+      0.4423286020755768,
+      0.440791517496109,
+      0.6802313923835754
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 74,
+    "t": 4822.666666666667,
+    "anchor": 2613,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "bbox": [
+      0.6595481634140015,
+      0.4614114463329315,
+      0.6826839447021484,
+      0.5889216065406799
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  },
+  {
+    "clip": "C",
+    "frame": 74,
+    "t": 4822.666666666667,
+    "anchor": 2443,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "bbox": [
+      0.5337320566177368,
+      0.4590965211391449,
+      0.556439220905304,
+      0.569491982460022
+    ],
+    "classification": "unreviewed_lineage_difference_not_automatically_ID_switch"
+  }
+]

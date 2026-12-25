@@ -1,0 +1,261 @@
+{
+  "dataset": "785c49e1421f3d7cf482bd969bf58dd28d7429694810b3678d56a4122e9248a5",
+  "coverage": [
+    611.6666666666666
+  ],
+  "results": {
+    "baseline": {
+      "counts": {
+        "complete_frames": 1,
+        "visible": 10,
+        "misses": 5,
+        "false_positives": 2,
+        "matched_transitions": 0,
+        "id_switches": 0,
+        "track_transfers": 0,
+        "loss_onsets": 0,
+        "ambiguous_matches": 0
+      },
+      "frames": [
+        {
+          "t": 611.6666666666666,
+          "pts": 611.8166666666666,
+          "matches": {
+            "A-69": 16,
+            "A-24": null,
+            "A-68": 4,
+            "A-8": 12,
+            "A-17": 17
+          },
+          "ambiguous_matches": [],
+          "misses": [
+            {
+              "box": [
+                887,
+                302,
+                912,
+                389
+              ],
+              "state": "player",
+              "id": "A-24",
+              "reviewed_at": "2026-12-24T20:30:55.271Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                346,
+                319,
+                371,
+                381
+              ],
+              "state": "unknown",
+              "id": "",
+              "reviewed_at": "2026-12-24T20:33:38.934Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                582,
+                315,
+                606,
+                396
+              ],
+              "state": "unknown",
+              "id": "",
+              "reviewed_at": "2026-12-24T20:33:42.647Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                623,
+                317,
+                648,
+                395
+              ],
+              "state": "unknown",
+              "id": "",
+              "reviewed_at": "2026-12-24T20:33:45.777Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                642,
+                314,
+                662,
+                392
+              ],
+              "state": "unknown",
+              "id": "",
+              "reviewed_at": "2026-12-24T20:34:02.473Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            }
+          ],
+          "false_positives": [
+            {
+              "bbox": [
+                0.2231554090976715,
+                0.44650787115097046,
+                0.2438480406999588,
+                0.5502596497535706
+              ],
+              "class_id": 0,
+              "confidence": 0.7519892454147339,
+              "track_id": 1
+            },
+            {
+              "bbox": [
+                0.41197681427001953,
+                0.4548560380935669,
+                0.4485665261745453,
+                0.6554360389709473
+              ],
+              "class_id": 0,
+              "confidence": 0.5889168381690979,
+              "track_id": 2
+            }
+          ],
+          "id_switches": [],
+          "track_transfers": [],
+          "loss_onsets": []
+        }
+      ]
+    },
+    "weak": {
+      "counts": {
+        "complete_frames": 1,
+        "visible": 10,
+        "misses": 5,
+        "false_positives": 3,
+        "matched_transitions": 0,
+        "id_switches": 0,
+        "track_transfers": 0,
+        "loss_onsets": 0,
+        "ambiguous_matches": 0
+      },
+      "frames": [
+        {
+          "t": 611.6666666666666,
+          "pts": 611.8166666666666,
+          "matches": {
+            "A-69": 16,
+            "A-24": null,
+            "A-68": 4,
+            "A-8": 12,
+            "A-17": 17
+          },
+          "ambiguous_matches": [],
+          "misses": [
+            {
+              "box": [
+                887,
+                302,
+                912,
+                389
+              ],
+              "state": "player",
+              "id": "A-24",
+              "reviewed_at": "2026-12-24T20:30:55.271Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                346,
+                319,
+                371,
+                381
+              ],
+              "state": "unknown",
+              "id": "",
+              "reviewed_at": "2026-12-24T20:33:38.934Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                582,
+                315,
+                606,
+                396
+              ],
+              "state": "unknown",
+              "id": "",
+              "reviewed_at": "2026-12-24T20:33:42.647Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                623,
+                317,
+                648,
+                395
+              ],
+              "state": "unknown",
+              "id": "",
+              "reviewed_at": "2026-12-24T20:33:45.777Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            },
+            {
+              "box": [
+                642,
+                314,
+                662,
+                392
+              ],
+              "state": "unknown",
+              "id": "",
+              "reviewed_at": "2026-12-24T20:34:02.473Z",
+              "origin": "assistant_visual_draft",
+              "source": "human_review"
+            }
+          ],
+          "false_positives": [
+            {
+              "bbox": [
+                0.2231554090976715,
+                0.44650787115097046,
+                0.2438480406999588,
+                0.5502596497535706
+              ],
+              "class_id": 0,
+              "confidence": 0.7519892454147339,
+              "track_id": 1
+            },
+            {
+              "bbox": [
+                0.41197681427001953,
+                0.4548560380935669,
+                0.4485665261745453,
+                0.6554360389709473
+              ],
+              "class_id": 0,
+              "confidence": 0.5889168381690979,
+              "track_id": 2
+            },
+            {
+              "bbox": [
+                0.10369644314050674,
+                0.46637657284736633,
+                0.13110914826393127,
+                0.5565050840377808
+              ],
+              "class_id": 0,
+              "confidence": 0.2903135418891907,
+              "track_id": 10
+            }
+          ],
+          "id_switches": [],
+          "track_transfers": [],
+          "loss_onsets": []
+        }
+      ]
+    }
+  }
+}

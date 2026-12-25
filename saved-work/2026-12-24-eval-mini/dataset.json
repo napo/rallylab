@@ -1,0 +1,2624 @@
+{
+  "schema": "rallylab-mini/1",
+  "split": "evaluation",
+  "history": {
+    "files": {
+      "compresso.mp4": "0075ad7770605788385f129a6018d40d3696765361a9e7e13ecfbbd75755599b",
+      "rallylab-tracker-validation": "00528562ae2b068ca797ede2a216f349053cfd8289ada1f5f875bc8e389cc366",
+      "yolov8n.onnx": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+      "rallylab-detections-reviewed.json": "055c744068fdcbe88b7988ac0491bdfeeebf8ddeb420083c7266920930766725",
+      "rallylab-tracking-formazioni-recuperate.json": "3bfc6709b2b920ad7109617a41d5105beffaedff2fed50f6a54a7a4f8865ce13",
+      "focus-review.md": "b86ee77c5ae3ed070e643c78fc0dbb877fe7b36ef9c098b9adb43e3cf79aac8c"
+    },
+    "players": [
+      {
+        "id": "near-1",
+        "team": "near",
+        "rotation_slot": 1,
+        "starter_jersey": 68,
+        "jersey": 68,
+        "is_libero": false
+      },
+      {
+        "id": "near-2",
+        "team": "near",
+        "rotation_slot": 2,
+        "starter_jersey": 17,
+        "jersey": 17,
+        "is_libero": false
+      },
+      {
+        "id": "near-3",
+        "team": "near",
+        "rotation_slot": 3,
+        "starter_jersey": 8,
+        "jersey": 8,
+        "is_libero": false
+      },
+      {
+        "id": "near-4",
+        "team": "near",
+        "rotation_slot": 4,
+        "starter_jersey": 2,
+        "jersey": 2,
+        "is_libero": false
+      },
+      {
+        "id": "near-5",
+        "team": "near",
+        "rotation_slot": 5,
+        "starter_jersey": 15,
+        "jersey": 15,
+        "is_libero": false
+      },
+      {
+        "id": "near-6",
+        "team": "near",
+        "rotation_slot": 6,
+        "starter_jersey": 24,
+        "jersey": 24,
+        "is_libero": false
+      },
+      {
+        "id": "far-1",
+        "team": "far",
+        "rotation_slot": 1,
+        "starter_jersey": 13,
+        "jersey": 13,
+        "is_libero": false
+      },
+      {
+        "id": "far-2",
+        "team": "far",
+        "rotation_slot": 2,
+        "starter_jersey": 9,
+        "jersey": 9,
+        "is_libero": false
+      },
+      {
+        "id": "far-3",
+        "team": "far",
+        "rotation_slot": 3,
+        "starter_jersey": 8,
+        "jersey": 8,
+        "is_libero": false
+      },
+      {
+        "id": "far-4",
+        "team": "far",
+        "rotation_slot": 4,
+        "starter_jersey": 6,
+        "jersey": 6,
+        "is_libero": false
+      },
+      {
+        "id": "far-5",
+        "team": "far",
+        "rotation_slot": 5,
+        "starter_jersey": 3,
+        "jersey": 3,
+        "is_libero": false
+      },
+      {
+        "id": "far-6",
+        "team": "far",
+        "rotation_slot": 6,
+        "starter_jersey": 10,
+        "jersey": 10,
+        "is_libero": false
+      }
+    ],
+    "human": [
+      {
+        "frame": 0,
+        "athlete_id": "near-1",
+        "track_id": 3,
+        "bbox": [
+          0.71401536,
+          0.4531022,
+          0.7467014,
+          0.5782188
+        ],
+        "source": "human"
+      },
+      {
+        "frame": 0,
+        "athlete_id": "near-6",
+        "track_id": 4,
+        "bbox": [
+          0.8171215,
+          0.42217687,
+          0.8428833,
+          0.60394144
+        ],
+        "source": "human"
+      },
+      {
+        "frame": 0,
+        "athlete_id": "near-4",
+        "track_id": 5,
+        "bbox": [
+          0.5476834,
+          0.46832815,
+          0.5996747,
+          0.6425035
+        ],
+        "source": "human"
+      }
+    ],
+    "discarded_iou": 14,
+    "workflow_people": [
+      {
+        "id": "T1",
+        "track": 1,
+        "bbox": [
+          0.2065733,
+          0.44959658,
+          0.23030034,
+          0.5639829
+        ],
+        "point": [
+          0.21843681999999998,
+          0.5639829
+        ],
+        "identity": null,
+        "identity_source": "unknown",
+        "source": "existing_detection",
+        "non_player": true
+      },
+      {
+        "id": "T2",
+        "track": 2,
+        "bbox": [
+          0.47667846,
+          0.46273652,
+          0.5292217,
+          0.7160139
+        ],
+        "point": [
+          0.50295008,
+          0.7160139
+        ],
+        "identity": null,
+        "identity_source": "unknown",
+        "source": "existing_detection",
+        "non_player": true
+      },
+      {
+        "id": "T4",
+        "track": 4,
+        "bbox": [
+          0.8171215,
+          0.42217687,
+          0.8428833,
+          0.60394144
+        ],
+        "point": [
+          0.8300023999999999,
+          0.60394144
+        ],
+        "identity": "wf-near-22",
+        "identity_source": "human",
+        "source": "existing_detection",
+        "placement": {
+          "image": [
+            0.8272931616358031,
+            0.5760506062249988
+          ],
+          "world": [
+            6.992236339781263,
+            1.3513952033506662
+          ],
+          "source": "human_map",
+          "matrix": [
+            -8.772687415394612,
+            17.915141859731634,
+            -7.779318324885365,
+            12.246011200838932,
+            19.944917443250603,
+            -22.531957240454744,
+            0.05032364733281047,
+            -2.9792864690157095,
+            1
+          ]
+        }
+      },
+      {
+        "id": "T9",
+        "track": 9,
+        "bbox": [
+          0.1039776,
+          0.4658086,
+          0.13095134,
+          0.57107466
+        ],
+        "point": [
+          0.11746447,
+          0.57107466
+        ],
+        "identity": null,
+        "identity_source": "unknown",
+        "source": "existing_detection",
+        "non_player": true
+      }
+    ],
+    "identities": [
+      {
+        "id": "wf-near-22",
+        "team": "near",
+        "jersey": 22,
+        "role": "unknown"
+      }
+    ],
+    "conflicts": [
+      {
+        "kind": "historical_binding",
+        "t": 132,
+        "person": "T4",
+        "athlete_id": "near-6",
+        "old_jersey": 24,
+        "current_jersey": 22,
+        "status": "needs_review",
+        "id": "recovery:055c744068fdcbe88b7988ac0491bdfeeebf8ddeb420083c7266920930766725:T4",
+        "workflow": {
+          "id": "T4"
+        },
+        "legacy": {
+          "jersey": 24
+        }
+      },
+      {
+        "id": "draft_reference:132:T4:near-1",
+        "kind": "draft_reference",
+        "t": 132,
+        "person": "T4",
+        "workflow": {
+          "id": "T4",
+          "track": 4,
+          "bbox": [
+            0.8171215,
+            0.42217687,
+            0.8428833,
+            0.60394144
+          ],
+          "point": [
+            0.8300023999999999,
+            0.60394144
+          ],
+          "identity": "wf-near-22",
+          "identity_source": "human",
+          "source": "existing_detection",
+          "placement": {
+            "image": [
+              0.8272931616358031,
+              0.5760506062249988
+            ],
+            "world": [
+              6.992236339781263,
+              1.3513952033506662
+            ],
+            "source": "human_map",
+            "matrix": [
+              -8.772687415394612,
+              17.915141859731634,
+              -7.779318324885365,
+              12.246011200838932,
+              19.944917443250603,
+              -22.531957240454744,
+              0.05032364733281047,
+              -2.9792864690157095,
+              1
+            ]
+          }
+        },
+        "legacy": {
+          "athlete_id": "near-1",
+          "visibility": "visible",
+          "bbox": [
+            0.8135416666666667,
+            0.42407407407407405,
+            0.8479166666666667,
+            0.6148148148148148
+          ],
+          "source": "manual_visual_draft"
+        },
+        "status": "needs_review"
+      }
+    ],
+    "references": [
+      {
+        "frame": 0,
+        "complete": false,
+        "labels": [
+          {
+            "athlete_id": "near-1",
+            "visibility": "visible",
+            "bbox": [
+              0.8135416666666667,
+              0.42407407407407405,
+              0.8479166666666667,
+              0.6148148148148148
+            ],
+            "source": "manual_visual_draft"
+          },
+          {
+            "athlete_id": "near-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-1",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "complete": false,
+        "labels": [
+          {
+            "athlete_id": "near-1",
+            "visibility": "visible",
+            "bbox": [
+              0.8145833333333333,
+              0.42962962962962964,
+              0.8458333333333333,
+              0.6129629629629629
+            ],
+            "source": "manual_visual_draft"
+          },
+          {
+            "athlete_id": "near-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-1",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "complete": false,
+        "labels": [
+          {
+            "athlete_id": "near-1",
+            "visibility": "visible",
+            "bbox": [
+              0.8229166666666666,
+              0.43333333333333335,
+              0.859375,
+              0.6055555555555555
+            ],
+            "source": "manual_visual_draft"
+          },
+          {
+            "athlete_id": "near-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-1",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          }
+        ]
+      }
+    ],
+    "libero_note": "È la giocatrice in bianco nella metà destra, indicata dall'utente come persa\nintorno a 1,333 s. [Tutti i dettagli del libero](figures/libero-sei-istanti.png).",
+    "libero_scope": "Segnalazione utente riportata in focus-review.md, clip ricodificata. Nessuna maglia o geometria verificata."
+  },
+  "frames": [
+    {
+      "start": 132,
+      "i": 0,
+      "t": 132.0,
+      "pts": 132.15,
+      "source_frame": 7929,
+      "path": "frames/132-1.png",
+      "sha256": "ec3e30d3cd9268eeb6cbd652ec69e9f6dababb99964958c807b3aba1cb7c0df5",
+      "candidates": [
+        {
+          "box": [
+            1045,
+            308,
+            1078,
+            439
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Bozza near-1 provvisoria, senza maglia confermata.",
+            "Export umano precedente · near-6 / A #24",
+            "Workflow umano · A #22. Conflitto con #24 aperto. Controlla prima di scegliere."
+          ]
+        },
+        {
+          "box": [
+            911,
+            329,
+            956,
+            416
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Export umano precedente · near-1 / A #68"
+          ]
+        },
+        {
+          "box": [
+            676,
+            335,
+            774,
+            464
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Export umano precedente · near-4 / A #2"
+          ]
+        },
+        {
+          "box": [
+            814,
+            352,
+            862,
+            432
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Libero in bianco segnalato dall’utente nella clip. Verificare posizione e contorno sull’originale."
+          ]
+        },
+        {
+          "box": [
+            692,
+            315,
+            714,
+            364
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            831,
+            313,
+            855,
+            361
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            350,
+            326,
+            367,
+            378
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            541,
+            330,
+            564,
+            382
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            570,
+            314,
+            598,
+            404
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            607,
+            320,
+            627,
+            358
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            643,
+            313,
+            663,
+            356
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            264,
+            324,
+            295,
+            406
+          ],
+          "origin": "historical_detection",
+          "notes": [
+            "Esclusione storica · T1 · non in gioco"
+          ]
+        },
+        {
+          "box": [
+            610,
+            333,
+            677,
+            516
+          ],
+          "origin": "historical_detection",
+          "notes": [
+            "Esclusione storica · T2 · non in gioco"
+          ]
+        },
+        {
+          "box": [
+            133,
+            335,
+            168,
+            411
+          ],
+          "origin": "historical_detection",
+          "notes": [
+            "Esclusione storica · T9 · non in gioco"
+          ]
+        }
+      ]
+    },
+    {
+      "start": 132,
+      "i": 1,
+      "t": 132.33333333333334,
+      "pts": 132.48333333333335,
+      "source_frame": 7949,
+      "path": "frames/132-2.png",
+      "sha256": "9eef8f4df5cce0267278e16a58e0f415c99e1765aaad2025d98c30ad82492e94",
+      "candidates": [
+        {
+          "box": [
+            1045,
+            308,
+            1078,
+            439
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            911,
+            329,
+            956,
+            416
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            682,
+            335,
+            779,
+            464
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            814,
+            352,
+            862,
+            432
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Libero in bianco segnalato dall’utente nella clip. Verificare posizione e contorno sull’originale."
+          ]
+        },
+        {
+          "box": [
+            686,
+            315,
+            716,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            837,
+            308,
+            866,
+            392
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            358,
+            326,
+            372,
+            379
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            541,
+            330,
+            564,
+            382
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            570,
+            314,
+            598,
+            404
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            609,
+            320,
+            629,
+            358
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            644,
+            313,
+            664,
+            356
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 132,
+      "i": 2,
+      "t": 132.66666666666666,
+      "pts": 132.81666666666666,
+      "source_frame": 7969,
+      "path": "frames/132-3.png",
+      "sha256": "41cde8b3c5d38257f5ff1421f6281ee8a7ccdce754214991c7ed81f9822b29dc",
+      "candidates": [
+        {
+          "box": [
+            1045,
+            308,
+            1078,
+            439
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            911,
+            329,
+            956,
+            416
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            696,
+            335,
+            781,
+            464
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            813,
+            347,
+            861,
+            432
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Libero in bianco segnalato dall’utente nella clip. Verificare posizione e contorno sull’originale."
+          ]
+        },
+        {
+          "box": [
+            680,
+            315,
+            710,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            843,
+            308,
+            872,
+            392
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            541,
+            330,
+            564,
+            382
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            570,
+            314,
+            598,
+            404
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            611,
+            320,
+            631,
+            357
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            648,
+            313,
+            668,
+            356
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 132,
+      "i": 3,
+      "t": 133.0,
+      "pts": 133.15,
+      "source_frame": 7989,
+      "path": "frames/132-4.png",
+      "sha256": "5f834b2b464a7d941abf1b9a41b49545bed523d5cc262eb1c02d95a5ab8d2508",
+      "candidates": [
+        {
+          "box": [
+            1041,
+            313,
+            1084,
+            439
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Bozza near-1 provvisoria, senza maglia confermata."
+          ]
+        },
+        {
+          "box": [
+            906,
+            325,
+            951,
+            416
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            684,
+            337,
+            773,
+            461
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            807,
+            349,
+            850,
+            428
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Libero in bianco segnalato dall’utente nella clip. Verificare posizione e contorno sull’originale."
+          ]
+        },
+        {
+          "box": [
+            674,
+            315,
+            705,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            849,
+            308,
+            876,
+            392
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            385,
+            316,
+            402,
+            371
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            541,
+            328,
+            565,
+            382
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            565,
+            319,
+            598,
+            403
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            611,
+            320,
+            632,
+            357
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            648,
+            313,
+            672,
+            359
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 132,
+      "i": 4,
+      "t": 133.33333333333334,
+      "pts": 133.48333333333335,
+      "source_frame": 8009,
+      "path": "frames/132-5.png",
+      "sha256": "1295e10717565c3135dca2779946ee1083b350c712520d3485a7eb3d2001210c",
+      "candidates": [
+        {
+          "box": [
+            1043,
+            316,
+            1093,
+            439
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            901,
+            324,
+            942,
+            415
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            671,
+            335,
+            743,
+            449
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            826,
+            343,
+            865,
+            428
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Libero in bianco segnalato dall’utente nella clip. Verificare posizione e contorno sull’originale."
+          ]
+        },
+        {
+          "box": [
+            671,
+            314,
+            703,
+            399
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            857,
+            308,
+            886,
+            392
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            395,
+            317,
+            416,
+            374
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            541,
+            315,
+            565,
+            380
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            554,
+            326,
+            593,
+            405
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            607,
+            315,
+            630,
+            360
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            650,
+            314,
+            674,
+            365
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 132,
+      "i": 5,
+      "t": 133.66666666666666,
+      "pts": 133.81666666666666,
+      "source_frame": 8029,
+      "path": "frames/132-6.png",
+      "sha256": "ffe923f3e6f9e6b573de5a1717d910fe25fb743e51226cb92f156c2a2480c55c",
+      "candidates": [
+        {
+          "box": [
+            1067,
+            314,
+            1103,
+            432
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Bozza near-1 provvisoria, senza maglia confermata."
+          ]
+        },
+        {
+          "box": [
+            905,
+            324,
+            946,
+            415
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            667,
+            349,
+            729,
+            449
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            848,
+            346,
+            896,
+            431
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": [
+            "Libero in bianco segnalato dall’utente nella clip. Verificare posizione e contorno sull’originale."
+          ]
+        },
+        {
+          "box": [
+            670,
+            315,
+            717,
+            399
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            871,
+            308,
+            899,
+            390
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            408,
+            322,
+            451,
+            382
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            521,
+            317,
+            547,
+            388
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            539,
+            323,
+            564,
+            408
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            605,
+            314,
+            629,
+            359
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            648,
+            315,
+            673,
+            365
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 610,
+      "i": 0,
+      "t": 610.0,
+      "pts": 610.15,
+      "source_frame": 36609,
+      "path": "frames/610-1.png",
+      "sha256": "cb03960ed5d3f599b79f872f01f649469bc9682dbcd6f3338c19684b008f2d2c",
+      "candidates": [
+        {
+          "box": [
+            1244,
+            322,
+            1280,
+            413
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            881,
+            302,
+            908,
+            389
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            815,
+            322,
+            859,
+            439
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            721,
+            325,
+            776,
+            464
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            642,
+            328,
+            680,
+            433
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            542,
+            328,
+            589,
+            438
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            411,
+            320,
+            440,
+            384
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            573,
+            315,
+            592,
+            361
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            590,
+            318,
+            609,
+            390
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            605,
+            317,
+            626,
+            395
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            626,
+            314,
+            648,
+            391
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 610,
+      "i": 1,
+      "t": 610.3333333333334,
+      "pts": 610.4833333333333,
+      "source_frame": 36629,
+      "path": "frames/610-2.png",
+      "sha256": "1493eebf71f8a587f637e5698197ac5726cf5c1a2a500ac6548a7414b85d98b3",
+      "candidates": [
+        {
+          "box": [
+            1219,
+            311,
+            1259,
+            412
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            881,
+            302,
+            908,
+            389
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            816,
+            322,
+            860,
+            439
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            701,
+            325,
+            756,
+            464
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            616,
+            328,
+            667,
+            433
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            533,
+            328,
+            595,
+            438
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            398,
+            320,
+            421,
+            384
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            575,
+            315,
+            595,
+            374
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            588,
+            318,
+            610,
+            396
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            607,
+            317,
+            630,
+            395
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            629,
+            314,
+            649,
+            356
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 610,
+      "i": 2,
+      "t": 610.6666666666666,
+      "pts": 610.8166666666666,
+      "source_frame": 36649,
+      "path": "frames/610-3.png",
+      "sha256": "b455ae6c00a675d7cc1af38aa141c903230f2fe2f2d4da0d121e5c89e727d9a6",
+      "candidates": [
+        {
+          "box": [
+            1202,
+            316,
+            1229,
+            412
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            883,
+            302,
+            912,
+            389
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            825,
+            322,
+            867,
+            439
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            706,
+            325,
+            743,
+            464
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            591,
+            328,
+            648,
+            433
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            544,
+            321,
+            567,
+            438
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            384,
+            320,
+            412,
+            384
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            580,
+            315,
+            607,
+            396
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 610,
+      "i": 3,
+      "t": 611.0,
+      "pts": 611.15,
+      "source_frame": 36669,
+      "path": "frames/610-4.png",
+      "sha256": "978e3e76c33d480ef90cd6e4487a9ed1f40b60f7ad0dbf32c7f330f11eec8b71",
+      "candidates": [
+        {
+          "box": [
+            1166,
+            320,
+            1213,
+            414
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            888,
+            302,
+            917,
+            389
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            840,
+            316,
+            883,
+            434
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            701,
+            325,
+            738,
+            464
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            587,
+            328,
+            632,
+            435
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            533,
+            314,
+            551,
+            339
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            382,
+            323,
+            396,
+            381
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            580,
+            315,
+            607,
+            396
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 610,
+      "i": 4,
+      "t": 611.3333333333334,
+      "pts": 611.4833333333333,
+      "source_frame": 36689,
+      "path": "frames/610-5.png",
+      "sha256": "e4754ccfbef2d7d53c0d18986eadd64971a72fd6385eae1e481317fa116feea0",
+      "candidates": [
+        {
+          "box": [
+            1138,
+            320,
+            1181,
+            414
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            890,
+            302,
+            917,
+            389
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            854,
+            316,
+            916,
+            431
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            695,
+            325,
+            733,
+            463
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            579,
+            328,
+            624,
+            435
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            515,
+            328,
+            539,
+            439
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            357,
+            319,
+            374,
+            381
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            582,
+            315,
+            606,
+            396
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 610,
+      "i": 5,
+      "t": 611.6666666666666,
+      "pts": 611.8166666666666,
+      "source_frame": 36709,
+      "path": "frames/610-6.png",
+      "sha256": "91936563cddf707f87baf2368b64bd0f74e79d0b3986941149806a820ed0d213",
+      "candidates": [
+        {
+          "box": [
+            1117,
+            318,
+            1144,
+            414
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            887,
+            302,
+            912,
+            389
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            894,
+            311,
+            930,
+            431
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            693,
+            325,
+            731,
+            463
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            587,
+            323,
+            632,
+            435
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            511,
+            328,
+            535,
+            439
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            346,
+            319,
+            371,
+            381
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            582,
+            315,
+            606,
+            396
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            623,
+            317,
+            648,
+            395
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            642,
+            314,
+            662,
+            392
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 1650,
+      "i": 0,
+      "t": 1650.0,
+      "pts": 1650.15,
+      "source_frame": 99009,
+      "path": "frames/1650-1.png",
+      "sha256": "41d64ea1cf05be1c2c13a72dd763f580c8bb8ca558874742e662c587f4549936",
+      "candidates": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            703,
+            332,
+            744,
+            419
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            620,
+            319,
+            677,
+            432
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            666,
+            315,
+            690,
+            407
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            682,
+            314,
+            707,
+            399
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            713,
+            307,
+            735,
+            341
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            533,
+            309,
+            553,
+            391
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            547,
+            298,
+            567,
+            390
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            561,
+            305,
+            581,
+            383
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 1650,
+      "i": 1,
+      "t": 1650.3333333333333,
+      "pts": 1650.4833333333333,
+      "source_frame": 99029,
+      "path": "frames/1650-2.png",
+      "sha256": "067c0b827650afaaebf92f901446f437efdfa71469986af24aa5f533c35ca583",
+      "candidates": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            714,
+            329,
+            754,
+            419
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            654,
+            319,
+            687,
+            432
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            687,
+            315,
+            714,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            712,
+            307,
+            736,
+            386
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            533,
+            309,
+            553,
+            391
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            547,
+            298,
+            567,
+            390
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            561,
+            305,
+            581,
+            346
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 1650,
+      "i": 2,
+      "t": 1650.6666666666667,
+      "pts": 1650.8166666666668,
+      "source_frame": 99049,
+      "path": "frames/1650-3.png",
+      "sha256": "f4f59f6b2f385397afb58e504610ba0e045e4e9c14400a3f73371805f308be5b",
+      "candidates": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            730,
+            329,
+            774,
+            419
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            670,
+            319,
+            725,
+            432
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            691,
+            315,
+            719,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            717,
+            307,
+            741,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            529,
+            309,
+            549,
+            391
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            545,
+            303,
+            565,
+            378
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            565,
+            305,
+            585,
+            342
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 1650,
+      "i": 3,
+      "t": 1651.0,
+      "pts": 1651.15,
+      "source_frame": 99069,
+      "path": "frames/1650-4.png",
+      "sha256": "cc31cdeb2f359d0179272cc49c012c23c13f9bd12e8e4cb98a20ee3fbea2aefd",
+      "candidates": [
+        {
+          "box": [
+            825,
+            313,
+            869,
+            424
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            747,
+            325,
+            785,
+            417
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            702,
+            317,
+            737,
+            432
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            691,
+            315,
+            719,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            729,
+            307,
+            761,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            527,
+            314,
+            545,
+            391
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            541,
+            315,
+            559,
+            349
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            564,
+            315,
+            585,
+            342
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 1650,
+      "i": 4,
+      "t": 1651.3333333333333,
+      "pts": 1651.4833333333333,
+      "source_frame": 99089,
+      "path": "frames/1650-5.png",
+      "sha256": "0fb7190f03fc47481455aa481bfb37243e7f20e535ad40c697445845dc9855a0",
+      "candidates": [
+        {
+          "box": [
+            819,
+            313,
+            867,
+            424
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            763,
+            325,
+            800,
+            420
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            717,
+            317,
+            763,
+            435
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            701,
+            315,
+            726,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            720,
+            315,
+            741,
+            396
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            746,
+            307,
+            776,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            522,
+            314,
+            540,
+            391
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            540,
+            315,
+            558,
+            366
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            566,
+            315,
+            587,
+            342
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    },
+    {
+      "start": 1650,
+      "i": 5,
+      "t": 1651.6666666666667,
+      "pts": 1651.8166666666668,
+      "source_frame": 99109,
+      "path": "frames/1650-6.png",
+      "sha256": "22858cafff79ecbde89d4b117e9ba8a8f982cf7b924c253bbc7435e8f324abf1",
+      "candidates": [
+        {
+          "box": [
+            819,
+            313,
+            867,
+            424
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            772,
+            325,
+            819,
+            420
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            742,
+            317,
+            775,
+            435
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            704,
+            315,
+            729,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            730,
+            315,
+            751,
+            396
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            762,
+            307,
+            792,
+            398
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            522,
+            314,
+            540,
+            391
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            540,
+            315,
+            558,
+            389
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        },
+        {
+          "box": [
+            566,
+            315,
+            587,
+            342
+          ],
+          "origin": "assistant_visual_draft",
+          "notes": []
+        }
+      ]
+    }
+  ],
+  "predictions_sha256": "8c0e79ca6a01cb20c1dd197baaa4a81553beae496d8a5dd9b4a8c7d75629d16f",
+  "id": "785c49e1421f3d7cf482bd969bf58dd28d7429694810b3678d56a4122e9248a5"
+}

@@ -1,0 +1,16 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_type": "video",
+      "width": 1280,
+      "height": 480,
+      "r_frame_rate": "3/1",
+      "nb_frames": "225"
+    }
+  ],
+  "format": {
+    "duration": "75.000000"
+  }
+}

@@ -1,8 +1,10 @@
 # Campione, identità e valutazione
 
 Il percorso locale parte da `npm ci`, `npm run dev`, poi
-http://127.0.0.1:1420/tracking.html → **Prova con il video di esempio**.
-Non richiede questa chat, Python o una GPU.
+http://127.0.0.1:1420/tracking-legacy.html → **Prova con il video di esempio**.
+Non richiede questa chat, Python o una GPU. Questa procedura riguarda gli strumenti
+tecnici precedenti; `tracking.html` contiene il nuovo percorso foto e mappa.
+Le annotazioni del nuovo percorso non completano i riferimenti delle metriche.
 
 ## Stato dei dati
 
@@ -41,7 +43,8 @@ al gioco e possono perdere atlete. L’originale completo non è incluso.
 6. Esportare il JSON. Per riaprire l’esempio: riaprire prima il campione incluso,
    poi importare il proprio JSON; l’offset 132 s viene mantenuto per quello stesso
    video. Per altri video aprire l’originale e importare il risultato corrispondente.
-   Le modifiche non esportate si perdono; non c’è autosalvataggio o annullamento.
+   È disponibile un salvataggio locale con annullamento nella pagina aperta;
+   conservare comunque il JSON esportato come copia esplicita.
 
 Il tracking delle identità è conservativo: associazioni IoU recenti e univoche;
 la calibrazione importata può respingere salti incompatibili col campo. Le proposte
@@ -120,3 +123,64 @@ Con il campione incluso l’export viene intenzionalmente rifiutato.
 
 `npm run reference:prepare` rigenera PNG e bozza iniziale inclusa: sovrascrive
 quel campione, non i JSON esportati dall’utente. Annotare in una copia di lavoro.
+
+## Workflow foto e mappa: lettura e regressione
+
+`web/review-data.mjs` fornisce la lettura comune a riepilogo, valutazione ed
+export del dataset. Un fotogramma lavorato usa le identità del workflow e le
+esclusioni locali; le posizioni restano confermate soltanto con la matrice di
+calibrazione corrente. La valutazione raw continua a misurare i risultati
+originali; quella corrected rispetta le esclusioni. Entrambe allegano il report
+`workflow`, senza trasformare le conferme in riferimenti indipendenti. Lo snapshot
+del dataset conserva report e provenienza; una bozza `manual_visual_draft` non
+abilita il training neppure con `complete: true`.
+
+Gli export JSON delle due interfacce conservano l'intero documento e aggiungono
+nel workflow i conflitti, mantenendo quelli storici. La schermata mostra anche
+formazioni precedenti e conflitti, senza riscrivere riferimenti o osservazioni.
+
+`tests/fixtures/rallylab-tracking.json` è la copia del file fornito il 23 dicembre
+2026 da Downloads. Contiene sei fotogrammi originali, un fotogramma lavorato,
+T4 confermata come #22, tre non giocatori e calibrazione confermata. Le dodici
+maglie in `athletes.players` sono tutte `null` e le osservazioni sono vuote: questo
+file non contiene i numeri della formazione del precedente export. Servirebbe
+quel precedente JSON o il suo salvataggio locale per recuperarli.
+
+`tests/review-data.test.mjs` verifica il doppio export attraverso gli handler DOM,
+la conservazione ricorsiva di tutti i campi originali, le letture coerenti e
+l'immutabilità della sorgente. Per provare un'altra copia dello stesso caso:
+
+```sh
+RALLYLAB_TRACKING_CASE=/home/napo/Downloads/rallylab-tracking.json npm test
+```
+
+La verifica UI usa DOM e canvas simulati; non certifica layout o decodifica video
+in un browser reale.
+
+### Recupero delle sole formazioni
+
+Aprire `tracking.html` e importare prima il nuovo `rallylab-tracking.json`.
+Espandere **Formazioni salvate e conflitti**, poi scegliere il precedente JSON
+con **Recupera solo le formazioni da un export precedente**. L'anteprima elenca
+le dodici posizioni e confronta i numeri prima/dopo; non modifica il documento.
+Il pulsante **Recupera le formazioni mostrate** applica i soli valori recuperabili:
+i valori già presenti e le conferme locali in conflitto restano attuali. Video e
+set devono coincidere. Le vecchie associazioni sono lette soltanto per segnalare
+possibili conflitti sullo stesso track e timestamp, ad esempio #24 contro #22;
+non vengono copiate, né viene equiparata automaticamente l'identità delle due
+maglie.
+
+Il recupero registra nome e SHA-256 del file, provenienza disponibile, anteprima,
+conflitti e correzione annullabile. Conserva riferimenti, calibrazione, esclusioni,
+bozze, posizioni e associazioni del nuovo lavoro. Per controllare la persistenza,
+attendere **Salvato su questo dispositivo**, esportare una copia, ricaricare la
+pagina e premere **Riprendi il salvataggio locale**. Verificare formazione,
+T4/#22, esclusioni T1/T2/T9 e conflitti; quindi importare anche la copia esportata
+per verificare il recupero indipendente dal salvataggio del browser.
+
+`tests/lineup-recovery.test.mjs` usa entrambi gli export reali, conservati in
+`tests/fixtures/`, per verificare anteprima, isolamento delle associazioni,
+riapertura locale e doppio export. Recupera le dodici maglie della formazione
+e ignora tutte le 17 osservazioni storiche. Il conflitto T4/#24 contro T4/#22
+a 132 secondi resta `needs_review` anche dopo la riapertura. Gli originali in
+Downloads restano invariati.

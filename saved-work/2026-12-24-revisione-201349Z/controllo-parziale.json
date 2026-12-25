@@ -1,0 +1,42 @@
+{
+  "sha256": "1929ba54bafd3e07391714c5362b63af4a039c5ac578bff47fbc0830a663bc4c",
+  "scope": "Solo riquadri confermati. IoU >= 0.50. Null indica nessun abbinamento univoco. Nessuna metrica globale.",
+  "drafts": 63,
+  "observations": [
+    {
+      "t": 132,
+      "box": 6,
+      "player": "A-17",
+      "baseline": null,
+      "weak": null
+    },
+    {
+      "t": 132.33333333333334,
+      "box": 6,
+      "player": "A-17",
+      "baseline": null,
+      "weak": null
+    },
+    {
+      "t": 133,
+      "box": 6,
+      "player": "A-17",
+      "baseline": null,
+      "weak": null
+    },
+    {
+      "t": 133.33333333333334,
+      "box": 4,
+      "player": "A-69",
+      "baseline": null,
+      "weak": null
+    },
+    {
+      "t": 133.66666666666666,
+      "box": 4,
+      "player": "A-69",
+      "baseline": 13,
+      "weak": 12
+    }
+  ]
+}

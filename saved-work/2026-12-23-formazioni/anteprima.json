@@ -1,0 +1,286 @@
+{
+  "source": {
+    "file": "rallylab-detections-reviewed.json",
+    "sha256": "055c744068fdcbe88b7988ac0491bdfeeebf8ddeb420083c7266920930766725",
+    "provenance": null
+  },
+  "set": 1,
+  "rows": [
+    {
+      "id": "near-1",
+      "team": "near",
+      "slot": 1,
+      "before": {
+        "id": "near-1",
+        "team": "near",
+        "rotation_slot": 1,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "near-1",
+        "team": "near",
+        "rotation_slot": 1,
+        "starter_jersey": 68,
+        "jersey": 68,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "near-2",
+      "team": "near",
+      "slot": 2,
+      "before": {
+        "id": "near-2",
+        "team": "near",
+        "rotation_slot": 2,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "near-2",
+        "team": "near",
+        "rotation_slot": 2,
+        "starter_jersey": 17,
+        "jersey": 17,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "near-3",
+      "team": "near",
+      "slot": 3,
+      "before": {
+        "id": "near-3",
+        "team": "near",
+        "rotation_slot": 3,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "near-3",
+        "team": "near",
+        "rotation_slot": 3,
+        "starter_jersey": 8,
+        "jersey": 8,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "near-4",
+      "team": "near",
+      "slot": 4,
+      "before": {
+        "id": "near-4",
+        "team": "near",
+        "rotation_slot": 4,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "near-4",
+        "team": "near",
+        "rotation_slot": 4,
+        "starter_jersey": 2,
+        "jersey": 2,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "near-5",
+      "team": "near",
+      "slot": 5,
+      "before": {
+        "id": "near-5",
+        "team": "near",
+        "rotation_slot": 5,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "near-5",
+        "team": "near",
+        "rotation_slot": 5,
+        "starter_jersey": 15,
+        "jersey": 15,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "near-6",
+      "team": "near",
+      "slot": 6,
+      "before": {
+        "id": "near-6",
+        "team": "near",
+        "rotation_slot": 6,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "near-6",
+        "team": "near",
+        "rotation_slot": 6,
+        "starter_jersey": 24,
+        "jersey": 24,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "far-1",
+      "team": "far",
+      "slot": 1,
+      "before": {
+        "id": "far-1",
+        "team": "far",
+        "rotation_slot": 1,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "far-1",
+        "team": "far",
+        "rotation_slot": 1,
+        "starter_jersey": 13,
+        "jersey": 13,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "far-2",
+      "team": "far",
+      "slot": 2,
+      "before": {
+        "id": "far-2",
+        "team": "far",
+        "rotation_slot": 2,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "far-2",
+        "team": "far",
+        "rotation_slot": 2,
+        "starter_jersey": 9,
+        "jersey": 9,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "far-3",
+      "team": "far",
+      "slot": 3,
+      "before": {
+        "id": "far-3",
+        "team": "far",
+        "rotation_slot": 3,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "far-3",
+        "team": "far",
+        "rotation_slot": 3,
+        "starter_jersey": 8,
+        "jersey": 8,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "far-4",
+      "team": "far",
+      "slot": 4,
+      "before": {
+        "id": "far-4",
+        "team": "far",
+        "rotation_slot": 4,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "far-4",
+        "team": "far",
+        "rotation_slot": 4,
+        "starter_jersey": 6,
+        "jersey": 6,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "far-5",
+      "team": "far",
+      "slot": 5,
+      "before": {
+        "id": "far-5",
+        "team": "far",
+        "rotation_slot": 5,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "far-5",
+        "team": "far",
+        "rotation_slot": 5,
+        "starter_jersey": 3,
+        "jersey": 3,
+        "is_libero": false
+      },
+      "status": "recover"
+    },
+    {
+      "id": "far-6",
+      "team": "far",
+      "slot": 6,
+      "before": {
+        "id": "far-6",
+        "team": "far",
+        "rotation_slot": 6,
+        "starter_jersey": null,
+        "jersey": null,
+        "is_libero": false
+      },
+      "after": {
+        "id": "far-6",
+        "team": "far",
+        "rotation_slot": 6,
+        "starter_jersey": 10,
+        "jersey": 10,
+        "is_libero": false
+      },
+      "status": "recover"
+    }
+  ],
+  "conflicts": [
+    {
+      "kind": "historical_binding",
+      "t": 132,
+      "person": "T4",
+      "athlete_id": "near-6",
+      "old_jersey": 24,
+      "current_jersey": 22,
+      "status": "needs_review"
+    }
+  ],
+  "ignored_observations": 17
+}

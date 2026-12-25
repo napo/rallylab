@@ -1,0 +1,6 @@
+{
+  "tested_prefix_frames": 5,
+  "frame_05_tensor_not_present": true,
+  "prefix_observations_and_audit_identical_without_future": true,
+  "interpolated_observations": 0
+}

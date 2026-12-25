@@ -1,0 +1,234 @@
+{
+  "schema": "rallylab-cpu-detector-comparison/1",
+  "scope": "Fresh Rust release process wall time; includes model load/graph optimization, ffprobe, FFmpeg resampling/scaling, inference, NMS, IoU tracking and JSON serialization; excludes Cargo/build, download, conversion, parity and visualization. OS page cache warmed. Not isolated network inference time or real-time video FPS.",
+  "cache": {
+    "hit": true,
+    "key": "1f17cc26872c030ebdc54ab3c9f6eae45fc8d58e9d1a97e95a9266ff3b8bfd01"
+  },
+  "inputs": {
+    "protocol": "cpu-detector-release/1",
+    "binary_sha256": "8260e90cb810d76299a8beed5b6acaccc40baedca5f17a4e18444f98dff364a5",
+    "video_sha256": "d6119f0032e27a548c89d69bb7d8c1ceabec5efdeac785ff7b3207f5e5d1f835",
+    "models": {
+      "baseline": {
+        "sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+        "manifest_sha256": "486533e0e4f56d6dc51cf3b689c537ec02056ef515be9ceade0ccc6cb3ab76b0"
+      },
+      "960": {
+        "sha256": "6b372eb29a708dee925ce944b92a41088b24d5724efcde8a4d1cc44dbb9b880c",
+        "manifest_sha256": "bbec2ee94c288727a95e288af9f4c7ec7ed84e9fc05158ed70417ae4a8fa592e"
+      }
+    },
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1370P",
+    "platform": "Linux-7.3.0-15-generic-x86_64-with-glibc2.44",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "ffmpeg": "ffmpeg version 8.1.2-2ubuntu2 Copyright (c) 2000-2026 the FFmpeg developers",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "parameters": {
+      "start": 0,
+      "end": 2,
+      "fps": 3,
+      "confidence": 0.3,
+      "nms_iou": 0.45
+    },
+    "environment": {
+      "OMP_NUM_THREADS": null,
+      "RAYON_NUM_THREADS": null,
+      "TRACT_NUM_THREADS": null
+    },
+    "order": [
+      "baseline",
+      "960",
+      "960",
+      "baseline",
+      "baseline",
+      "960"
+    ],
+    "warmups_per_configuration": 1
+  },
+  "runs": [
+    {
+      "configuration": "baseline",
+      "phase": "warmup",
+      "seconds": 1.3345886430001883,
+      "path": "release-runs/warmup-0-baseline.json",
+      "sha256": "9e2e53285b17a82a65c8e5c3a20091c884f5d0fa8aa0363617a623508a3c1768",
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ]
+    },
+    {
+      "configuration": "960",
+      "phase": "warmup",
+      "seconds": 1.4146765469999991,
+      "path": "release-runs/warmup-1-960.json",
+      "sha256": "6a637defc1bba228b5cbb58faeeb3aa27bd2896ede4e66dc7e5068a79ffbb79e",
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ]
+    },
+    {
+      "configuration": "baseline",
+      "phase": "timed",
+      "seconds": 0.8752989820000039,
+      "path": "release-runs/timed-0-baseline.json",
+      "sha256": "9e2e53285b17a82a65c8e5c3a20091c884f5d0fa8aa0363617a623508a3c1768",
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ]
+    },
+    {
+      "configuration": "960",
+      "phase": "timed",
+      "seconds": 1.1854559399998834,
+      "path": "release-runs/timed-1-960.json",
+      "sha256": "6a637defc1bba228b5cbb58faeeb3aa27bd2896ede4e66dc7e5068a79ffbb79e",
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ]
+    },
+    {
+      "configuration": "960",
+      "phase": "timed",
+      "seconds": 1.5252554940002483,
+      "path": "release-runs/timed-2-960.json",
+      "sha256": "6a637defc1bba228b5cbb58faeeb3aa27bd2896ede4e66dc7e5068a79ffbb79e",
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ]
+    },
+    {
+      "configuration": "baseline",
+      "phase": "timed",
+      "seconds": 0.9918296749997353,
+      "path": "release-runs/timed-3-baseline.json",
+      "sha256": "9e2e53285b17a82a65c8e5c3a20091c884f5d0fa8aa0363617a623508a3c1768",
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ]
+    },
+    {
+      "configuration": "baseline",
+      "phase": "timed",
+      "seconds": 1.0640413400001307,
+      "path": "release-runs/timed-4-baseline.json",
+      "sha256": "9e2e53285b17a82a65c8e5c3a20091c884f5d0fa8aa0363617a623508a3c1768",
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ]
+    },
+    {
+      "configuration": "960",
+      "phase": "timed",
+      "seconds": 1.6685518990002493,
+      "path": "release-runs/timed-5-960.json",
+      "sha256": "6a637defc1bba228b5cbb58faeeb3aa27bd2896ede4e66dc7e5068a79ffbb79e",
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ]
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "seconds": [
+        0.8752989820000039,
+        0.9918296749997353,
+        1.0640413400001307
+      ],
+      "median_seconds": 0.9918296749997353,
+      "median_seconds_per_sampled_frame": 0.16530494583328922,
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ],
+      "detections": "release-runs/timed-0-baseline.json"
+    },
+    "960": {
+      "seconds": [
+        1.1854559399998834,
+        1.5252554940002483,
+        1.6685518990002493
+      ],
+      "median_seconds": 1.5252554940002483,
+      "median_seconds_per_sampled_frame": 0.2542092490000414,
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ],
+      "detections": "release-runs/timed-1-960.json"
+    }
+  },
+  "request_seconds": 0.2887615170002391,
+  "accuracy": null,
+  "quality_winner": null,
+  "limitation": "Only six frames from one two-second compressed clip; no complete independent person annotations."
+}

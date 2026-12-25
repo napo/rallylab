@@ -1,0 +1,80 @@
+{
+  "schema": "rallylab-selection/1",
+  "scope": "compresso.mp4, singola camera fissa, sei intervalli già studiati",
+  "courtMetres": [
+    9,
+    18
+  ],
+  "marginMetres": 3,
+  "station": {
+    "enabled": true,
+    "xyxy": [
+      813,
+      239,
+      864,
+      310
+    ],
+    "coverage": 0.75,
+    "source": "Stima visiva dell’assistente sul fotogramma originale a 610 s, postazione sopra il palo. Non confermata dall’utente."
+  },
+  "edgeTolerancePx": 2,
+  "linkCoverage": 0.5,
+  "rules": "Piedi stimati al centro inferiore. Fuori dalla fascia resta candidabile. Postazione esclusa solo se contiene il centro e copre la frazione richiesta, senza piedi plausibili nel campo esteso. Frammenti al bordo interno conservati come evidenze incerte da verificare. Nessuna assegnazione automatica.",
+  "size": [
+    1280,
+    720
+  ],
+  "calibration": {
+    "points": [
+      [
+        0.6301491772679837,
+        0.7428029421322603
+      ],
+      [
+        0.919933620474272,
+        0.5648777365037972
+      ],
+      [
+        0.48774350352163093,
+        0.4757356094750019
+      ],
+      [
+        0.1812370346930983,
+        0.5229796253749169
+      ]
+    ],
+    "matrix": [
+      -8.772687415394612,
+      17.915141859731634,
+      -7.779318324885365,
+      12.246011200838932,
+      19.944917443250603,
+      -22.531957240454744,
+      0.05032364733281047,
+      -2.9792864690157095,
+      1
+    ],
+    "source": "human_confirmed",
+    "frame_t": 132
+  },
+  "calibrationFile": "rallylab-tracking-formazioni-recuperate.json",
+  "calibrationSHA256": "3bfc6709b2b920ad7109617a41d5105beffaedff2fed50f6a54a7a4f8865ce13",
+  "videoSHA256": "0075ad7770605788385f129a6018d40d3696765361a9e7e13ecfbbd75755599b",
+  "regions": {
+    "full": [],
+    "wide": [
+      213,
+      213,
+      1067,
+      507
+    ],
+    "net": [
+      288,
+      112,
+      640,
+      480
+    ]
+  },
+  "fusionIoU": 0.45,
+  "modelSHA256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a"
+}

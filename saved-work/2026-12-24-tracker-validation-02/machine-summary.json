@@ -1,0 +1,170 @@
+{
+  "protocol": {
+    "schema": "rallylab-frozen-tracker-validation/2",
+    "source": {
+      "path": "/home/napo/Desktop/compresso.mp4",
+      "sha256": "0075ad7770605788385f129a6018d40d3696765361a9e7e13ecfbbd75755599b",
+      "width": 1280,
+      "height": 720,
+      "duration": 8004.5,
+      "frame_rate": 60,
+      "used_only_locally": true
+    },
+    "frozen_tracker_sha256": "2f8f4ca4b4c186e0b4c2ccf9a38a4330201c8a74e586e3e2cf1c510efbab3caa",
+    "frozen_reference_experiment": "saved-work/2026-12-24-tracker-validation",
+    "fps": 3,
+    "strong_threshold": 0.3,
+    "weak_threshold": 0.05,
+    "model": "models/yolov8n.onnx",
+    "clips": [
+      {
+        "id": "D",
+        "start": 3600,
+        "end": 3625,
+        "duration": 25,
+        "selection_reason": "Azione e passaggi in primo piano: ingressi dal bordo inferiore e movimento verso la panchina, con occlusioni."
+      },
+      {
+        "id": "E",
+        "start": 5400,
+        "end": 5425,
+        "duration": 25,
+        "selection_reason": "Azione, incroci e raggruppamento delle atlete presso la rete, con soggetto in primo piano."
+      },
+      {
+        "id": "F",
+        "start": 7200,
+        "end": 7225,
+        "duration": 25,
+        "selection_reason": "Azione e separazione/raggruppamento di atlete con uniforme simile, occlusioni presso la rete."
+      }
+    ],
+    "selection_before_tracker_outputs": true,
+    "selection_basis": "Contact sheet of original video at 3000/3600/5400/6200/7200 seconds, selected before any tracker output for these intervals.",
+    "scope": "Same local original recording, three disjoint further intervals; not independent matches.",
+    "parameters_not_tuned": true,
+    "batch": 2,
+    "regression_reference_experiment": "saved-work/2026-12-24-libero-low-confidence",
+    "previous_intervals_preserved": [
+      [
+        600,
+        625
+      ],
+      [
+        2398,
+        2423
+      ],
+      [
+        4798,
+        4823
+      ]
+    ]
+  },
+  "tracker_source_byte_identical": true,
+  "reference_replay_frames_and_audit_identical_excluding_timers": true,
+  "clips": [
+    {
+      "clip": {
+        "id": "D",
+        "start": 3600,
+        "end": 3625,
+        "duration": 25,
+        "selection_reason": "Azione e passaggi in primo piano: ingressi dal bordo inferiore e movimento verso la panchina, con occlusioni."
+      },
+      "frames": 75,
+      "inference_cache_hit": true,
+      "shared_inference": {
+        "wall_seconds": 9.551595863998955,
+        "cpu_user_seconds": 13.449404000000001,
+        "cpu_system_seconds": 0.44958600000000004,
+        "cpu_seconds": 13.898990000000001
+      },
+      "performance": {
+        "baseline": {
+          "cpu_seconds": 0.7100650000000011,
+          "wall_seconds": 0.7104722189997119,
+          "tracker_and_audit_cpu_seconds": 0.000746606,
+          "tracker_and_audit_wall_seconds": 0.000810982,
+          "path": "D/run-0-baseline.json"
+        },
+        "weak": {
+          "cpu_seconds": 0.9562719999999993,
+          "wall_seconds": 0.9567548560007708,
+          "tracker_and_audit_cpu_seconds": 0.019587562,
+          "tracker_and_audit_wall_seconds": 0.019667124,
+          "path": "D/run-1-weak.json"
+        }
+      },
+      "weak_observations": 26
+    },
+    {
+      "clip": {
+        "id": "E",
+        "start": 5400,
+        "end": 5425,
+        "duration": 25,
+        "selection_reason": "Azione, incroci e raggruppamento delle atlete presso la rete, con soggetto in primo piano."
+      },
+      "frames": 75,
+      "inference_cache_hit": true,
+      "shared_inference": {
+        "wall_seconds": 10.58445786700031,
+        "cpu_user_seconds": 14.199496999999997,
+        "cpu_system_seconds": 0.5328520000000001,
+        "cpu_seconds": 14.732348999999996
+      },
+      "performance": {
+        "baseline": {
+          "cpu_seconds": 0.9463730000000004,
+          "wall_seconds": 0.9469467700000678,
+          "tracker_and_audit_cpu_seconds": 0.001058473,
+          "tracker_and_audit_wall_seconds": 0.001131911,
+          "path": "E/run-0-baseline.json"
+        },
+        "weak": {
+          "cpu_seconds": 1.4416779999999996,
+          "wall_seconds": 1.4422924919999787,
+          "tracker_and_audit_cpu_seconds": 0.032642244,
+          "tracker_and_audit_wall_seconds": 0.032748554,
+          "path": "E/run-1-weak.json"
+        }
+      },
+      "weak_observations": 29
+    },
+    {
+      "clip": {
+        "id": "F",
+        "start": 7200,
+        "end": 7225,
+        "duration": 25,
+        "selection_reason": "Azione e separazione/raggruppamento di atlete con uniforme simile, occlusioni presso la rete."
+      },
+      "frames": 75,
+      "inference_cache_hit": true,
+      "shared_inference": {
+        "wall_seconds": 12.091942977000144,
+        "cpu_user_seconds": 16.035400000000003,
+        "cpu_system_seconds": 0.5346880000000009,
+        "cpu_seconds": 16.570088000000005
+      },
+      "performance": {
+        "baseline": {
+          "cpu_seconds": 0.8744670000000028,
+          "wall_seconds": 0.8750296779999189,
+          "tracker_and_audit_cpu_seconds": 0.001089289,
+          "tracker_and_audit_wall_seconds": 0.001152022,
+          "path": "F/run-0-baseline.json"
+        },
+        "weak": {
+          "cpu_seconds": 1.262512000000001,
+          "wall_seconds": 1.2632965899992996,
+          "tracker_and_audit_cpu_seconds": 0.021048407,
+          "tracker_and_audit_wall_seconds": 0.021140621,
+          "path": "F/run-1-weak.json"
+        }
+      },
+      "weak_observations": 42
+    }
+  ],
+  "warning": "Machine counts are diagnostics, not correct recoveries or identity-switch ground truth."
+}

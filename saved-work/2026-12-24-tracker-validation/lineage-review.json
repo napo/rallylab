@@ -1,0 +1,442 @@
+[
+  {
+    "id": "L01",
+    "clip": "A",
+    "first_frame": 6,
+    "last_frame": 8,
+    "observations": 3,
+    "baseline_track": 24,
+    "weak_track": 15,
+    "baseline_birth": [
+      6,
+      2409
+    ],
+    "weak_birth": [
+      2,
+      2409
+    ],
+    "preceding_weak_event": "A-005-T15",
+    "local_verdict": "uncertain",
+    "subject_type": "uncertain",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L02",
+    "clip": "A",
+    "first_frame": 12,
+    "last_frame": 16,
+    "observations": 5,
+    "baseline_track": 38,
+    "weak_track": 34,
+    "baseline_birth": [
+      12,
+      2367
+    ],
+    "weak_birth": [
+      9,
+      2447
+    ],
+    "preceding_weak_event": "A-011-T34",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L03",
+    "clip": "A",
+    "first_frame": 12,
+    "last_frame": 14,
+    "observations": 3,
+    "baseline_track": 40,
+    "weak_track": 32,
+    "baseline_birth": [
+      12,
+      2375
+    ],
+    "weak_birth": [
+      9,
+      2455
+    ],
+    "preceding_weak_event": "A-011-T32",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L04",
+    "clip": "A",
+    "first_frame": 15,
+    "last_frame": 18,
+    "observations": 4,
+    "baseline_track": 44,
+    "weak_track": 26,
+    "baseline_birth": [
+      15,
+      2524
+    ],
+    "weak_birth": [
+      7,
+      2523
+    ],
+    "preceding_weak_event": "A-014-T26",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L05",
+    "clip": "A",
+    "first_frame": 24,
+    "last_frame": 35,
+    "observations": 12,
+    "baseline_track": 66,
+    "weak_track": 49,
+    "baseline_birth": [
+      24,
+      2451
+    ],
+    "weak_birth": [
+      19,
+      5465
+    ],
+    "preceding_weak_event": "A-023-T49",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L06",
+    "clip": "A",
+    "first_frame": 29,
+    "last_frame": 31,
+    "observations": 3,
+    "baseline_track": 80,
+    "weak_track": 66,
+    "baseline_birth": [
+      29,
+      5439
+    ],
+    "weak_birth": [
+      25,
+      2477
+    ],
+    "preceding_weak_event": "A-028-T66",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L07",
+    "clip": "B",
+    "first_frame": 4,
+    "last_frame": 4,
+    "observations": 1,
+    "baseline_track": 13,
+    "weak_track": 4,
+    "baseline_birth": [
+      4,
+      5406
+    ],
+    "weak_birth": [
+      0,
+      2413
+    ],
+    "preceding_weak_event": "B-003-T4",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L08",
+    "clip": "B",
+    "first_frame": 29,
+    "last_frame": 40,
+    "observations": 12,
+    "baseline_track": 61,
+    "weak_track": 51,
+    "baseline_birth": [
+      29,
+      2361
+    ],
+    "weak_birth": [
+      26,
+      2440
+    ],
+    "preceding_weak_event": "B-028-T51",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L09",
+    "clip": "B",
+    "first_frame": 29,
+    "last_frame": 32,
+    "observations": 4,
+    "baseline_track": 62,
+    "weak_track": 46,
+    "baseline_birth": [
+      29,
+      2443
+    ],
+    "weak_birth": [
+      25,
+      2603
+    ],
+    "preceding_weak_event": "B-028-T46",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L10",
+    "clip": "B",
+    "first_frame": 47,
+    "last_frame": 66,
+    "observations": 20,
+    "baseline_track": 90,
+    "weak_track": 76,
+    "baseline_birth": [
+      47,
+      2439
+    ],
+    "weak_birth": [
+      40,
+      2440
+    ],
+    "preceding_weak_event": "B-046-T76",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L11",
+    "clip": "B",
+    "first_frame": 51,
+    "last_frame": 74,
+    "observations": 24,
+    "baseline_track": 94,
+    "weak_track": 81,
+    "baseline_birth": [
+      51,
+      2441
+    ],
+    "weak_birth": [
+      45,
+      2441
+    ],
+    "preceding_weak_event": "B-050-T81",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L12",
+    "clip": "B",
+    "first_frame": 51,
+    "last_frame": 74,
+    "observations": 24,
+    "baseline_track": 95,
+    "weak_track": 85,
+    "baseline_birth": [
+      51,
+      2347
+    ],
+    "weak_birth": [
+      46,
+      2347
+    ],
+    "preceding_weak_event": "B-050-T85",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L13",
+    "clip": "B",
+    "first_frame": 57,
+    "last_frame": 70,
+    "observations": 14,
+    "baseline_track": 98,
+    "weak_track": 87,
+    "baseline_birth": [
+      57,
+      2364
+    ],
+    "weak_birth": [
+      47,
+      2363
+    ],
+    "preceding_weak_event": "B-056-T87",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L14",
+    "clip": "B",
+    "first_frame": 65,
+    "last_frame": 74,
+    "observations": 10,
+    "baseline_track": 101,
+    "weak_track": 93,
+    "baseline_birth": [
+      65,
+      2896
+    ],
+    "weak_birth": [
+      61,
+      2815
+    ],
+    "preceding_weak_event": "B-064-T93",
+    "local_verdict": "correct",
+    "subject_type": "courtside_person",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L15",
+    "clip": "C",
+    "first_frame": 15,
+    "last_frame": 16,
+    "observations": 2,
+    "baseline_track": 38,
+    "weak_track": 32,
+    "baseline_birth": [
+      15,
+      2364
+    ],
+    "weak_birth": [
+      12,
+      2445
+    ],
+    "preceding_weak_event": "C-014-T32",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L16",
+    "clip": "C",
+    "first_frame": 26,
+    "last_frame": 74,
+    "observations": 49,
+    "baseline_track": 60,
+    "weak_track": 1,
+    "baseline_birth": [
+      26,
+      2674
+    ],
+    "weak_birth": [
+      0,
+      5451
+    ],
+    "preceding_weak_event": "C-025-T1",
+    "local_verdict": "correct",
+    "subject_type": "courtside_person",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L17",
+    "clip": "C",
+    "first_frame": 58,
+    "last_frame": 61,
+    "observations": 4,
+    "baseline_track": 95,
+    "weak_track": 80,
+    "baseline_birth": [
+      58,
+      2523
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "preceding_weak_event": "C-057-T80",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L18",
+    "clip": "C",
+    "first_frame": 59,
+    "last_frame": 74,
+    "observations": 16,
+    "baseline_track": 96,
+    "weak_track": 88,
+    "baseline_birth": [
+      59,
+      2535
+    ],
+    "weak_birth": [
+      54,
+      5386
+    ],
+    "preceding_weak_event": "C-058-T88",
+    "local_verdict": "correct",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L19",
+    "clip": "C",
+    "first_frame": 63,
+    "last_frame": 74,
+    "observations": 12,
+    "baseline_track": 104,
+    "weak_track": 80,
+    "baseline_birth": [
+      63,
+      2442
+    ],
+    "weak_birth": [
+      47,
+      2516
+    ],
+    "preceding_weak_event": "C-062-T80",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  },
+  {
+    "id": "L20",
+    "clip": "C",
+    "first_frame": 65,
+    "last_frame": 65,
+    "observations": 1,
+    "baseline_track": 106,
+    "weak_track": 99,
+    "baseline_birth": [
+      65,
+      2436
+    ],
+    "weak_birth": [
+      62,
+      2355
+    ],
+    "preceding_weak_event": "C-064-T99",
+    "local_verdict": "uncertain",
+    "subject_type": "athlete",
+    "scope": "Local return after reviewed weak bridge; no global identity-switch ground truth.",
+    "manually_inspected_first_and_last_strong_returns": true
+  }
+]

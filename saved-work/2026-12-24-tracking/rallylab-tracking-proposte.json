@@ -1,0 +1,4712 @@
+{
+  "schema": "rallylab-detections/1",
+  "video_name": "compresso.mp4",
+  "video_size": 400557951,
+  "width": 1280,
+  "height": 720,
+  "has_audio": false,
+  "model_sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+  "start": 132,
+  "end": 134,
+  "fps": 3,
+  "frames": [
+    {
+      "t": 132,
+      "detections": [
+        {
+          "track_id": 1,
+          "bbox": [
+            0.2065733,
+            0.44959658,
+            0.23030034,
+            0.5639829
+          ],
+          "confidence": 0.8097929,
+          "class_id": 0
+        },
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47667846,
+            0.46273652,
+            0.5292217,
+            0.7160139
+          ],
+          "confidence": 0.79719627,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.71401536,
+            0.4531022,
+            0.7467014,
+            0.5782188
+          ],
+          "confidence": 0.7425225,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.8171215,
+            0.42217687,
+            0.8428833,
+            0.60394144
+          ],
+          "confidence": 0.67402303,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.5476834,
+            0.46832815,
+            0.5996747,
+            0.6425035
+          ],
+          "confidence": 0.65416145,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.6383835,
+            0.46710333,
+            0.67361677,
+            0.5959577
+          ],
+          "confidence": 0.49508515,
+          "class_id": 0
+        },
+        {
+          "track_id": 7,
+          "bbox": [
+            0.4447958,
+            0.44658458,
+            0.46727696,
+            0.5622978
+          ],
+          "confidence": 0.45129156,
+          "class_id": 0
+        },
+        {
+          "track_id": 8,
+          "bbox": [
+            0.4231049,
+            0.4647082,
+            0.4374453,
+            0.5287451
+          ],
+          "confidence": 0.41593617,
+          "class_id": 0
+        },
+        {
+          "track_id": 9,
+          "bbox": [
+            0.1039776,
+            0.4658086,
+            0.13095134,
+            0.57107466
+          ],
+          "confidence": 0.30354273,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 132.33333333333334,
+      "detections": [
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47559243,
+            0.46271616,
+            0.5290796,
+            0.715732
+          ],
+          "confidence": 0.81428075,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.2078332,
+            0.44573134,
+            0.23298053,
+            0.5640476
+          ],
+          "confidence": 0.7707218,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.81592625,
+            0.4247206,
+            0.84329957,
+            0.60370475
+          ],
+          "confidence": 0.7080105,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.71693105,
+            0.45462063,
+            0.74479663,
+            0.5783031
+          ],
+          "confidence": 0.6481241,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.5501167,
+            0.48085445,
+            0.5988701,
+            0.6432702
+          ],
+          "confidence": 0.64642584,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.6403309,
+            0.49831682,
+            0.67460495,
+            0.5976251
+          ],
+          "confidence": 0.6014685,
+          "class_id": 0
+        },
+        {
+          "track_id": 7,
+          "bbox": [
+            0.44456396,
+            0.46352336,
+            0.46775562,
+            0.5643429
+          ],
+          "confidence": 0.43408817,
+          "class_id": 0
+        },
+        {
+          "track_id": 10,
+          "bbox": [
+            0.27999943,
+            0.42399368,
+            0.30534658,
+            0.5990067
+          ],
+          "confidence": 0.41716552,
+          "class_id": 0
+        },
+        {
+          "track_id": 8,
+          "bbox": [
+            0.4229383,
+            0.46556345,
+            0.43734288,
+            0.5290034
+          ],
+          "confidence": 0.38281673,
+          "class_id": 0
+        },
+        {
+          "track_id": 9,
+          "bbox": [
+            0.10408499,
+            0.46719122,
+            0.12923591,
+            0.5721259
+          ],
+          "confidence": 0.31219155,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 132.66666666666666,
+      "detections": [
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47432643,
+            0.46297613,
+            0.5298807,
+            0.71558195
+          ],
+          "confidence": 0.8142183,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.21415,
+            0.44742373,
+            0.23527494,
+            0.5609804
+          ],
+          "confidence": 0.77314955,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.8169465,
+            0.4286961,
+            0.8428605,
+            0.60224694
+          ],
+          "confidence": 0.7703879,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.71459603,
+            0.45977047,
+            0.7436235,
+            0.5778845
+          ],
+          "confidence": 0.6510619,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.6423782,
+            0.5149159,
+            0.6729885,
+            0.5974788
+          ],
+          "confidence": 0.5778075,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.5590615,
+            0.47438702,
+            0.60439426,
+            0.64024717
+          ],
+          "confidence": 0.5485438,
+          "class_id": 0
+        },
+        {
+          "track_id": 7,
+          "bbox": [
+            0.4453663,
+            0.4672933,
+            0.46696168,
+            0.5639752
+          ],
+          "confidence": 0.41148636,
+          "class_id": 0
+        },
+        {
+          "track_id": 9,
+          "bbox": [
+            0.10370095,
+            0.46621984,
+            0.1286563,
+            0.57214516
+          ],
+          "confidence": 0.3262682,
+          "class_id": 0
+        },
+        {
+          "track_id": 8,
+          "bbox": [
+            0.42310706,
+            0.46599877,
+            0.43713027,
+            0.52846825
+          ],
+          "confidence": 0.32294893,
+          "class_id": 0
+        },
+        {
+          "track_id": 11,
+          "bbox": [
+            0.5350251,
+            0.46689105,
+            0.5535989,
+            0.54625016
+          ],
+          "confidence": 0.3118894,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 133,
+      "detections": [
+        {
+          "track_id": 3,
+          "bbox": [
+            0.71056384,
+            0.45147833,
+            0.741161,
+            0.57664126
+          ],
+          "confidence": 0.7902893,
+          "class_id": 0
+        },
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47552413,
+            0.46022877,
+            0.5297388,
+            0.71646625
+          ],
+          "confidence": 0.78977144,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.21848421,
+            0.449026,
+            0.23824854,
+            0.5577703
+          ],
+          "confidence": 0.781549,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.81521213,
+            0.43322313,
+            0.84623784,
+            0.6032252
+          ],
+          "confidence": 0.75802076,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.6295856,
+            0.4884046,
+            0.6656563,
+            0.5943856
+          ],
+          "confidence": 0.7311552,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.5488742,
+            0.47899243,
+            0.599466,
+            0.6283081
+          ],
+          "confidence": 0.68547815,
+          "class_id": 0
+        },
+        {
+          "track_id": 7,
+          "bbox": [
+            0.4435996,
+            0.4643101,
+            0.46547803,
+            0.5627689
+          ],
+          "confidence": 0.32893127,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 133.33333333333334,
+      "detections": [
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47394085,
+            0.45741352,
+            0.5279461,
+            0.71646714
+          ],
+          "confidence": 0.7776154,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.21973777,
+            0.4447325,
+            0.24176154,
+            0.56009555
+          ],
+          "confidence": 0.7628099,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.81393754,
+            0.43788952,
+            0.8541012,
+            0.59666306
+          ],
+          "confidence": 0.7245609,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.7075943,
+            0.45360744,
+            0.7358808,
+            0.5729583
+          ],
+          "confidence": 0.70451415,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.5325829,
+            0.47299635,
+            0.581032,
+            0.6247099
+          ],
+          "confidence": 0.62753403,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 133.66666666666666,
+      "detections": [
+        {
+          "track_id": 4,
+          "bbox": [
+            0.83330137,
+            0.43443713,
+            0.8621744,
+            0.5996615
+          ],
+          "confidence": 0.7751336,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.22321682,
+            0.44651404,
+            0.24354438,
+            0.55983293
+          ],
+          "confidence": 0.7647909,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.71050054,
+            0.4547598,
+            0.73512423,
+            0.57942617
+          ],
+          "confidence": 0.6427195,
+          "class_id": 0
+        },
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47625017,
+            0.45807675,
+            0.53003585,
+            0.7172295
+          ],
+          "confidence": 0.5729931,
+          "class_id": 0
+        },
+        {
+          "track_id": 12,
+          "bbox": [
+            0.42212218,
+            0.46115053,
+            0.44222277,
+            0.56732637
+          ],
+          "confidence": 0.4908318,
+          "class_id": 0
+        },
+        {
+          "track_id": 13,
+          "bbox": [
+            0.6671858,
+            0.48616892,
+            0.6991647,
+            0.5904334
+          ],
+          "confidence": 0.4542356,
+          "class_id": 0
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "COCO detections include spectators/referees; not twelve confirmed players.",
+    "IoU IDs are provisional and can switch after occlusion. No jersey recognition.",
+    "Generic sports-ball class is not a validated volleyball detector. No actions, contacts or 3D inferred.",
+    "Timestamps refer to resampled video frames, not exact contact times. Audio presence is inspected, not analyzed."
+  ],
+  "raw_frames": [
+    {
+      "t": 132,
+      "detections": [
+        {
+          "track_id": 1,
+          "bbox": [
+            0.2065733,
+            0.44959658,
+            0.23030034,
+            0.5639829
+          ],
+          "confidence": 0.8097929,
+          "class_id": 0
+        },
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47667846,
+            0.46273652,
+            0.5292217,
+            0.7160139
+          ],
+          "confidence": 0.79719627,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.71401536,
+            0.4531022,
+            0.7467014,
+            0.5782188
+          ],
+          "confidence": 0.7425225,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.8171215,
+            0.42217687,
+            0.8428833,
+            0.60394144
+          ],
+          "confidence": 0.67402303,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.5476834,
+            0.46832815,
+            0.5996747,
+            0.6425035
+          ],
+          "confidence": 0.65416145,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.6383835,
+            0.46710333,
+            0.67361677,
+            0.5959577
+          ],
+          "confidence": 0.49508515,
+          "class_id": 0
+        },
+        {
+          "track_id": 7,
+          "bbox": [
+            0.4447958,
+            0.44658458,
+            0.46727696,
+            0.5622978
+          ],
+          "confidence": 0.45129156,
+          "class_id": 0
+        },
+        {
+          "track_id": 8,
+          "bbox": [
+            0.4231049,
+            0.4647082,
+            0.4374453,
+            0.5287451
+          ],
+          "confidence": 0.41593617,
+          "class_id": 0
+        },
+        {
+          "track_id": 9,
+          "bbox": [
+            0.1039776,
+            0.4658086,
+            0.13095134,
+            0.57107466
+          ],
+          "confidence": 0.30354273,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 132.33333333333334,
+      "detections": [
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47559243,
+            0.46271616,
+            0.5290796,
+            0.715732
+          ],
+          "confidence": 0.81428075,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.2078332,
+            0.44573134,
+            0.23298053,
+            0.5640476
+          ],
+          "confidence": 0.7707218,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.81592625,
+            0.4247206,
+            0.84329957,
+            0.60370475
+          ],
+          "confidence": 0.7080105,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.71693105,
+            0.45462063,
+            0.74479663,
+            0.5783031
+          ],
+          "confidence": 0.6481241,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.5501167,
+            0.48085445,
+            0.5988701,
+            0.6432702
+          ],
+          "confidence": 0.64642584,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.6403309,
+            0.49831682,
+            0.67460495,
+            0.5976251
+          ],
+          "confidence": 0.6014685,
+          "class_id": 0
+        },
+        {
+          "track_id": 7,
+          "bbox": [
+            0.44456396,
+            0.46352336,
+            0.46775562,
+            0.5643429
+          ],
+          "confidence": 0.43408817,
+          "class_id": 0
+        },
+        {
+          "track_id": 10,
+          "bbox": [
+            0.27999943,
+            0.42399368,
+            0.30534658,
+            0.5990067
+          ],
+          "confidence": 0.41716552,
+          "class_id": 0
+        },
+        {
+          "track_id": 8,
+          "bbox": [
+            0.4229383,
+            0.46556345,
+            0.43734288,
+            0.5290034
+          ],
+          "confidence": 0.38281673,
+          "class_id": 0
+        },
+        {
+          "track_id": 9,
+          "bbox": [
+            0.10408499,
+            0.46719122,
+            0.12923591,
+            0.5721259
+          ],
+          "confidence": 0.31219155,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 132.66666666666666,
+      "detections": [
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47432643,
+            0.46297613,
+            0.5298807,
+            0.71558195
+          ],
+          "confidence": 0.8142183,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.21415,
+            0.44742373,
+            0.23527494,
+            0.5609804
+          ],
+          "confidence": 0.77314955,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.8169465,
+            0.4286961,
+            0.8428605,
+            0.60224694
+          ],
+          "confidence": 0.7703879,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.71459603,
+            0.45977047,
+            0.7436235,
+            0.5778845
+          ],
+          "confidence": 0.6510619,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.6423782,
+            0.5149159,
+            0.6729885,
+            0.5974788
+          ],
+          "confidence": 0.5778075,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.5590615,
+            0.47438702,
+            0.60439426,
+            0.64024717
+          ],
+          "confidence": 0.5485438,
+          "class_id": 0
+        },
+        {
+          "track_id": 7,
+          "bbox": [
+            0.4453663,
+            0.4672933,
+            0.46696168,
+            0.5639752
+          ],
+          "confidence": 0.41148636,
+          "class_id": 0
+        },
+        {
+          "track_id": 9,
+          "bbox": [
+            0.10370095,
+            0.46621984,
+            0.1286563,
+            0.57214516
+          ],
+          "confidence": 0.3262682,
+          "class_id": 0
+        },
+        {
+          "track_id": 8,
+          "bbox": [
+            0.42310706,
+            0.46599877,
+            0.43713027,
+            0.52846825
+          ],
+          "confidence": 0.32294893,
+          "class_id": 0
+        },
+        {
+          "track_id": 11,
+          "bbox": [
+            0.5350251,
+            0.46689105,
+            0.5535989,
+            0.54625016
+          ],
+          "confidence": 0.3118894,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 133,
+      "detections": [
+        {
+          "track_id": 3,
+          "bbox": [
+            0.71056384,
+            0.45147833,
+            0.741161,
+            0.57664126
+          ],
+          "confidence": 0.7902893,
+          "class_id": 0
+        },
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47552413,
+            0.46022877,
+            0.5297388,
+            0.71646625
+          ],
+          "confidence": 0.78977144,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.21848421,
+            0.449026,
+            0.23824854,
+            0.5577703
+          ],
+          "confidence": 0.781549,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.81521213,
+            0.43322313,
+            0.84623784,
+            0.6032252
+          ],
+          "confidence": 0.75802076,
+          "class_id": 0
+        },
+        {
+          "track_id": 6,
+          "bbox": [
+            0.6295856,
+            0.4884046,
+            0.6656563,
+            0.5943856
+          ],
+          "confidence": 0.7311552,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.5488742,
+            0.47899243,
+            0.599466,
+            0.6283081
+          ],
+          "confidence": 0.68547815,
+          "class_id": 0
+        },
+        {
+          "track_id": 7,
+          "bbox": [
+            0.4435996,
+            0.4643101,
+            0.46547803,
+            0.5627689
+          ],
+          "confidence": 0.32893127,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 133.33333333333334,
+      "detections": [
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47394085,
+            0.45741352,
+            0.5279461,
+            0.71646714
+          ],
+          "confidence": 0.7776154,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.21973777,
+            0.4447325,
+            0.24176154,
+            0.56009555
+          ],
+          "confidence": 0.7628099,
+          "class_id": 0
+        },
+        {
+          "track_id": 4,
+          "bbox": [
+            0.81393754,
+            0.43788952,
+            0.8541012,
+            0.59666306
+          ],
+          "confidence": 0.7245609,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.7075943,
+            0.45360744,
+            0.7358808,
+            0.5729583
+          ],
+          "confidence": 0.70451415,
+          "class_id": 0
+        },
+        {
+          "track_id": 5,
+          "bbox": [
+            0.5325829,
+            0.47299635,
+            0.581032,
+            0.6247099
+          ],
+          "confidence": 0.62753403,
+          "class_id": 0
+        }
+      ]
+    },
+    {
+      "t": 133.66666666666666,
+      "detections": [
+        {
+          "track_id": 4,
+          "bbox": [
+            0.83330137,
+            0.43443713,
+            0.8621744,
+            0.5996615
+          ],
+          "confidence": 0.7751336,
+          "class_id": 0
+        },
+        {
+          "track_id": 1,
+          "bbox": [
+            0.22321682,
+            0.44651404,
+            0.24354438,
+            0.55983293
+          ],
+          "confidence": 0.7647909,
+          "class_id": 0
+        },
+        {
+          "track_id": 3,
+          "bbox": [
+            0.71050054,
+            0.4547598,
+            0.73512423,
+            0.57942617
+          ],
+          "confidence": 0.6427195,
+          "class_id": 0
+        },
+        {
+          "track_id": 2,
+          "bbox": [
+            0.47625017,
+            0.45807675,
+            0.53003585,
+            0.7172295
+          ],
+          "confidence": 0.5729931,
+          "class_id": 0
+        },
+        {
+          "track_id": 12,
+          "bbox": [
+            0.42212218,
+            0.46115053,
+            0.44222277,
+            0.56732637
+          ],
+          "confidence": 0.4908318,
+          "class_id": 0
+        },
+        {
+          "track_id": 13,
+          "bbox": [
+            0.6671858,
+            0.48616892,
+            0.6991647,
+            0.5904334
+          ],
+          "confidence": 0.4542356,
+          "class_id": 0
+        }
+      ]
+    }
+  ],
+  "identities": {},
+  "corrections": [
+    {
+      "time": null,
+      "frame_t": 132,
+      "action": "reference_annotation",
+      "before": {
+        "athlete_id": "near-1",
+        "visibility": "unreviewed",
+        "bbox": null,
+        "source": "unreviewed"
+      },
+      "after": {
+        "athlete_id": "near-1",
+        "visibility": "visible",
+        "bbox": [
+          0.8135416666666667,
+          0.42407407407407405,
+          0.8479166666666667,
+          0.6148148148148148
+        ],
+        "source": "manual_visual_draft"
+      }
+    },
+    {
+      "time": null,
+      "frame_t": 133,
+      "action": "reference_annotation",
+      "before": {
+        "athlete_id": "near-1",
+        "visibility": "unreviewed",
+        "bbox": null,
+        "source": "unreviewed"
+      },
+      "after": {
+        "athlete_id": "near-1",
+        "visibility": "visible",
+        "bbox": [
+          0.8145833333333333,
+          0.42962962962962964,
+          0.8458333333333333,
+          0.6129629629629629
+        ],
+        "source": "manual_visual_draft"
+      }
+    },
+    {
+      "time": null,
+      "frame_t": 133.66666666666666,
+      "action": "reference_annotation",
+      "before": {
+        "athlete_id": "near-1",
+        "visibility": "unreviewed",
+        "bbox": null,
+        "source": "unreviewed"
+      },
+      "after": {
+        "athlete_id": "near-1",
+        "visibility": "visible",
+        "bbox": [
+          0.8229166666666666,
+          0.43333333333333335,
+          0.859375,
+          0.6055555555555555
+        ],
+        "source": "manual_visual_draft"
+      }
+    },
+    {
+      "time": "2026-12-21T22:56:12.089Z",
+      "frame_t": 132,
+      "action": "workflow_calibration",
+      "before": null,
+      "after": {
+        "points": [
+          [
+            0.6301491772679837,
+            0.7428029421322603
+          ],
+          [
+            0.919933620474272,
+            0.5648777365037972
+          ],
+          [
+            0.48774350352163093,
+            0.4757356094750019
+          ],
+          [
+            0.1812370346930983,
+            0.5229796253749169
+          ]
+        ],
+        "matrix": [
+          -8.772687415394612,
+          17.915141859731634,
+          -7.779318324885365,
+          12.246011200838932,
+          19.944917443250603,
+          -22.531957240454744,
+          0.05032364733281047,
+          -2.9792864690157095,
+          1
+        ],
+        "source": "human_confirmed",
+        "frame_t": 132
+      }
+    },
+    {
+      "time": "2026-12-21T22:56:17.434Z",
+      "frame_t": 132,
+      "action": "workflow_non_player",
+      "before": {
+        "id": "T2",
+        "track": 2,
+        "bbox": [
+          0.47667846,
+          0.46273652,
+          0.5292217,
+          0.7160139
+        ],
+        "point": [
+          0.50295008,
+          0.7160139
+        ],
+        "identity": null,
+        "identity_source": "unknown",
+        "source": "existing_detection"
+      },
+      "after": {
+        "person": "T2",
+        "non_player": true
+      }
+    },
+    {
+      "time": "2026-12-21T22:56:21.817Z",
+      "frame_t": 132,
+      "action": "workflow_non_player",
+      "before": {
+        "id": "T1",
+        "track": 1,
+        "bbox": [
+          0.2065733,
+          0.44959658,
+          0.23030034,
+          0.5639829
+        ],
+        "point": [
+          0.21843681999999998,
+          0.5639829
+        ],
+        "identity": null,
+        "identity_source": "unknown",
+        "source": "existing_detection"
+      },
+      "after": {
+        "person": "T1",
+        "non_player": true
+      }
+    },
+    {
+      "time": "2026-12-21T22:56:25.483Z",
+      "frame_t": 132,
+      "action": "workflow_non_player",
+      "before": {
+        "id": "T9",
+        "track": 9,
+        "bbox": [
+          0.1039776,
+          0.4658086,
+          0.13095134,
+          0.57107466
+        ],
+        "point": [
+          0.11746447,
+          0.57107466
+        ],
+        "identity": null,
+        "identity_source": "unknown",
+        "source": "existing_detection"
+      },
+      "after": {
+        "person": "T9",
+        "non_player": true
+      }
+    },
+    {
+      "time": "2026-12-21T22:56:36.993Z",
+      "frame_t": 132,
+      "action": "workflow_identity",
+      "before": {
+        "identity": null,
+        "source": "unknown"
+      },
+      "after": {
+        "identity": "wf-near-22",
+        "team": "near",
+        "jersey": 22,
+        "role": "unknown"
+      }
+    },
+    {
+      "time": "2026-12-21T22:56:48.095Z",
+      "frame_t": 132,
+      "action": "workflow_identity",
+      "before": {
+        "identity": "wf-near-22",
+        "source": "human"
+      },
+      "after": {
+        "identity": "wf-near-22",
+        "team": "near",
+        "jersey": 22,
+        "role": "unknown"
+      }
+    },
+    {
+      "time": "2026-12-21T22:56:55.841Z",
+      "frame_t": 132,
+      "action": "workflow_position",
+      "before": null,
+      "after": {
+        "person": "T4",
+        "image": [
+          0.8272931616358031,
+          0.5760506062249988
+        ],
+        "world": [
+          6.992236339781263,
+          1.3513952033506662
+        ],
+        "source": "human_map",
+        "matrix": [
+          -8.772687415394612,
+          17.915141859731634,
+          -7.779318324885365,
+          12.246011200838932,
+          19.944917443250603,
+          -22.531957240454744,
+          0.05032364733281047,
+          -2.9792864690157095,
+          1
+        ]
+      }
+    },
+    {
+      "time": "2026-12-23T15:58:54.791Z",
+      "action": "recover_initial_lineup",
+      "before": [
+        {
+          "id": "near-1",
+          "team": "near",
+          "rotation_slot": 1,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-2",
+          "team": "near",
+          "rotation_slot": 2,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-3",
+          "team": "near",
+          "rotation_slot": 3,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-4",
+          "team": "near",
+          "rotation_slot": 4,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-5",
+          "team": "near",
+          "rotation_slot": 5,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-6",
+          "team": "near",
+          "rotation_slot": 6,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-1",
+          "team": "far",
+          "rotation_slot": 1,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-2",
+          "team": "far",
+          "rotation_slot": 2,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-3",
+          "team": "far",
+          "rotation_slot": 3,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-4",
+          "team": "far",
+          "rotation_slot": 4,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-5",
+          "team": "far",
+          "rotation_slot": 5,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-6",
+          "team": "far",
+          "rotation_slot": 6,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        }
+      ],
+      "after": [
+        {
+          "id": "near-1",
+          "team": "near",
+          "rotation_slot": 1,
+          "starter_jersey": 68,
+          "jersey": 68,
+          "is_libero": false
+        },
+        {
+          "id": "near-2",
+          "team": "near",
+          "rotation_slot": 2,
+          "starter_jersey": 17,
+          "jersey": 17,
+          "is_libero": false
+        },
+        {
+          "id": "near-3",
+          "team": "near",
+          "rotation_slot": 3,
+          "starter_jersey": 8,
+          "jersey": 8,
+          "is_libero": false
+        },
+        {
+          "id": "near-4",
+          "team": "near",
+          "rotation_slot": 4,
+          "starter_jersey": 2,
+          "jersey": 2,
+          "is_libero": false
+        },
+        {
+          "id": "near-5",
+          "team": "near",
+          "rotation_slot": 5,
+          "starter_jersey": 15,
+          "jersey": 15,
+          "is_libero": false
+        },
+        {
+          "id": "near-6",
+          "team": "near",
+          "rotation_slot": 6,
+          "starter_jersey": 24,
+          "jersey": 24,
+          "is_libero": false
+        },
+        {
+          "id": "far-1",
+          "team": "far",
+          "rotation_slot": 1,
+          "starter_jersey": 13,
+          "jersey": 13,
+          "is_libero": false
+        },
+        {
+          "id": "far-2",
+          "team": "far",
+          "rotation_slot": 2,
+          "starter_jersey": 9,
+          "jersey": 9,
+          "is_libero": false
+        },
+        {
+          "id": "far-3",
+          "team": "far",
+          "rotation_slot": 3,
+          "starter_jersey": 8,
+          "jersey": 8,
+          "is_libero": false
+        },
+        {
+          "id": "far-4",
+          "team": "far",
+          "rotation_slot": 4,
+          "starter_jersey": 6,
+          "jersey": 6,
+          "is_libero": false
+        },
+        {
+          "id": "far-5",
+          "team": "far",
+          "rotation_slot": 5,
+          "starter_jersey": 3,
+          "jersey": 3,
+          "is_libero": false
+        },
+        {
+          "id": "far-6",
+          "team": "far",
+          "rotation_slot": 6,
+          "starter_jersey": 10,
+          "jersey": 10,
+          "is_libero": false
+        }
+      ],
+      "source": {
+        "file": "rallylab-detections-reviewed.json",
+        "sha256": "055c744068fdcbe88b7988ac0491bdfeeebf8ddeb420083c7266920930766725",
+        "provenance": null
+      }
+    },
+    {
+      "time": "2026-12-23T23:21:35.589Z",
+      "frame_t": 132,
+      "action": "workflow_tracking_proposals",
+      "before": {
+        "version": 1,
+        "phase": "review",
+        "time": 132,
+        "selected": null,
+        "frames": [
+          {
+            "t": 132,
+            "source_frame": 0,
+            "people": [
+              {
+                "id": "T1",
+                "track": 1,
+                "bbox": [
+                  0.2065733,
+                  0.44959658,
+                  0.23030034,
+                  0.5639829
+                ],
+                "point": [
+                  0.21843681999999998,
+                  0.5639829
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection",
+                "non_player": true
+              },
+              {
+                "id": "T2",
+                "track": 2,
+                "bbox": [
+                  0.47667846,
+                  0.46273652,
+                  0.5292217,
+                  0.7160139
+                ],
+                "point": [
+                  0.50295008,
+                  0.7160139
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection",
+                "non_player": true
+              },
+              {
+                "id": "T3",
+                "track": 3,
+                "bbox": [
+                  0.71401536,
+                  0.4531022,
+                  0.7467014,
+                  0.5782188
+                ],
+                "point": [
+                  0.73035838,
+                  0.5782188
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T4",
+                "track": 4,
+                "bbox": [
+                  0.8171215,
+                  0.42217687,
+                  0.8428833,
+                  0.60394144
+                ],
+                "point": [
+                  0.8300023999999999,
+                  0.60394144
+                ],
+                "identity": "wf-near-22",
+                "identity_source": "human",
+                "source": "existing_detection",
+                "placement": {
+                  "image": [
+                    0.8272931616358031,
+                    0.5760506062249988
+                  ],
+                  "world": [
+                    6.992236339781263,
+                    1.3513952033506662
+                  ],
+                  "source": "human_map",
+                  "matrix": [
+                    -8.772687415394612,
+                    17.915141859731634,
+                    -7.779318324885365,
+                    12.246011200838932,
+                    19.944917443250603,
+                    -22.531957240454744,
+                    0.05032364733281047,
+                    -2.9792864690157095,
+                    1
+                  ]
+                }
+              },
+              {
+                "id": "T5",
+                "track": 5,
+                "bbox": [
+                  0.5476834,
+                  0.46832815,
+                  0.5996747,
+                  0.6425035
+                ],
+                "point": [
+                  0.57367905,
+                  0.6425035
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T6",
+                "track": 6,
+                "bbox": [
+                  0.6383835,
+                  0.46710333,
+                  0.67361677,
+                  0.5959577
+                ],
+                "point": [
+                  0.656000135,
+                  0.5959577
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T7",
+                "track": 7,
+                "bbox": [
+                  0.4447958,
+                  0.44658458,
+                  0.46727696,
+                  0.5622978
+                ],
+                "point": [
+                  0.45603638,
+                  0.5622978
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T8",
+                "track": 8,
+                "bbox": [
+                  0.4231049,
+                  0.4647082,
+                  0.4374453,
+                  0.5287451
+                ],
+                "point": [
+                  0.4302751,
+                  0.5287451
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T9",
+                "track": 9,
+                "bbox": [
+                  0.1039776,
+                  0.4658086,
+                  0.13095134,
+                  0.57107466
+                ],
+                "point": [
+                  0.11746447,
+                  0.57107466
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection",
+                "non_player": true
+              }
+            ],
+            "calibration": {
+              "points": [
+                [
+                  0.6301491772679837,
+                  0.7428029421322603
+                ],
+                [
+                  0.919933620474272,
+                  0.5648777365037972
+                ],
+                [
+                  0.48774350352163093,
+                  0.4757356094750019
+                ],
+                [
+                  0.1812370346930983,
+                  0.5229796253749169
+                ]
+              ],
+              "matrix": [
+                -8.772687415394612,
+                17.915141859731634,
+                -7.779318324885365,
+                12.246011200838932,
+                19.944917443250603,
+                -22.531957240454744,
+                0.05032364733281047,
+                -2.9792864690157095,
+                1
+              ],
+              "source": "human_confirmed",
+              "frame_t": 132
+            }
+          }
+        ],
+        "identities": [
+          {
+            "id": "wf-near-22",
+            "team": "near",
+            "jersey": 22,
+            "role": "unknown"
+          }
+        ],
+        "team_names": {
+          "near": "Squadra A",
+          "far": "Squadra B"
+        },
+        "camera": {
+          "zoom": 1,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "media": {
+          "kind": "demo",
+          "offset": 132
+        },
+        "identityDraft": {
+          "key": "132:T4",
+          "team": "near",
+          "jersey": "22",
+          "role": "unknown"
+        },
+        "conflicts": [
+          {
+            "kind": "historical_binding",
+            "t": 132,
+            "person": "T4",
+            "athlete_id": "near-6",
+            "old_jersey": 24,
+            "current_jersey": 22,
+            "status": "needs_review",
+            "id": "recovery:055c744068fdcbe88b7988ac0491bdfeeebf8ddeb420083c7266920930766725:T4",
+            "workflow": {
+              "id": "T4"
+            },
+            "legacy": {
+              "jersey": 24
+            }
+          },
+          {
+            "id": "draft_reference:132:T4:near-1",
+            "kind": "draft_reference",
+            "t": 132,
+            "person": "T4",
+            "workflow": {
+              "id": "T4",
+              "track": 4,
+              "bbox": [
+                0.8171215,
+                0.42217687,
+                0.8428833,
+                0.60394144
+              ],
+              "point": [
+                0.8300023999999999,
+                0.60394144
+              ],
+              "identity": "wf-near-22",
+              "identity_source": "human",
+              "source": "existing_detection",
+              "placement": {
+                "image": [
+                  0.8272931616358031,
+                  0.5760506062249988
+                ],
+                "world": [
+                  6.992236339781263,
+                  1.3513952033506662
+                ],
+                "source": "human_map",
+                "matrix": [
+                  -8.772687415394612,
+                  17.915141859731634,
+                  -7.779318324885365,
+                  12.246011200838932,
+                  19.944917443250603,
+                  -22.531957240454744,
+                  0.05032364733281047,
+                  -2.9792864690157095,
+                  1
+                ]
+              }
+            },
+            "legacy": {
+              "athlete_id": "near-1",
+              "visibility": "visible",
+              "bbox": [
+                0.8135416666666667,
+                0.42407407407407405,
+                0.8479166666666667,
+                0.6148148148148148
+              ],
+              "source": "manual_visual_draft"
+            },
+            "status": "needs_review"
+          }
+        ]
+      },
+      "after": {
+        "version": 1,
+        "phase": "review",
+        "time": 132,
+        "selected": null,
+        "frames": [
+          {
+            "t": 132,
+            "source_frame": 0,
+            "people": [
+              {
+                "id": "T1",
+                "track": 1,
+                "bbox": [
+                  0.2065733,
+                  0.44959658,
+                  0.23030034,
+                  0.5639829
+                ],
+                "point": [
+                  0.21843681999999998,
+                  0.5639829
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection",
+                "non_player": true
+              },
+              {
+                "id": "T2",
+                "track": 2,
+                "bbox": [
+                  0.47667846,
+                  0.46273652,
+                  0.5292217,
+                  0.7160139
+                ],
+                "point": [
+                  0.50295008,
+                  0.7160139
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection",
+                "non_player": true
+              },
+              {
+                "id": "T3",
+                "track": 3,
+                "bbox": [
+                  0.71401536,
+                  0.4531022,
+                  0.7467014,
+                  0.5782188
+                ],
+                "point": [
+                  0.73035838,
+                  0.5782188
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T4",
+                "track": 4,
+                "bbox": [
+                  0.8171215,
+                  0.42217687,
+                  0.8428833,
+                  0.60394144
+                ],
+                "point": [
+                  0.8300023999999999,
+                  0.60394144
+                ],
+                "identity": "wf-near-22",
+                "identity_source": "human",
+                "source": "existing_detection",
+                "placement": {
+                  "image": [
+                    0.8272931616358031,
+                    0.5760506062249988
+                  ],
+                  "world": [
+                    6.992236339781263,
+                    1.3513952033506662
+                  ],
+                  "source": "human_map",
+                  "matrix": [
+                    -8.772687415394612,
+                    17.915141859731634,
+                    -7.779318324885365,
+                    12.246011200838932,
+                    19.944917443250603,
+                    -22.531957240454744,
+                    0.05032364733281047,
+                    -2.9792864690157095,
+                    1
+                  ]
+                }
+              },
+              {
+                "id": "T5",
+                "track": 5,
+                "bbox": [
+                  0.5476834,
+                  0.46832815,
+                  0.5996747,
+                  0.6425035
+                ],
+                "point": [
+                  0.57367905,
+                  0.6425035
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T6",
+                "track": 6,
+                "bbox": [
+                  0.6383835,
+                  0.46710333,
+                  0.67361677,
+                  0.5959577
+                ],
+                "point": [
+                  0.656000135,
+                  0.5959577
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T7",
+                "track": 7,
+                "bbox": [
+                  0.4447958,
+                  0.44658458,
+                  0.46727696,
+                  0.5622978
+                ],
+                "point": [
+                  0.45603638,
+                  0.5622978
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T8",
+                "track": 8,
+                "bbox": [
+                  0.4231049,
+                  0.4647082,
+                  0.4374453,
+                  0.5287451
+                ],
+                "point": [
+                  0.4302751,
+                  0.5287451
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T9",
+                "track": 9,
+                "bbox": [
+                  0.1039776,
+                  0.4658086,
+                  0.13095134,
+                  0.57107466
+                ],
+                "point": [
+                  0.11746447,
+                  0.57107466
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection",
+                "non_player": true
+              }
+            ],
+            "calibration": {
+              "points": [
+                [
+                  0.6301491772679837,
+                  0.7428029421322603
+                ],
+                [
+                  0.919933620474272,
+                  0.5648777365037972
+                ],
+                [
+                  0.48774350352163093,
+                  0.4757356094750019
+                ],
+                [
+                  0.1812370346930983,
+                  0.5229796253749169
+                ]
+              ],
+              "matrix": [
+                -8.772687415394612,
+                17.915141859731634,
+                -7.779318324885365,
+                12.246011200838932,
+                19.944917443250603,
+                -22.531957240454744,
+                0.05032364733281047,
+                -2.9792864690157095,
+                1
+              ],
+              "source": "human_confirmed",
+              "frame_t": 132
+            }
+          },
+          {
+            "t": 132.33333333333334,
+            "source_frame": 1,
+            "people": [
+              {
+                "id": "T2",
+                "track": 2,
+                "bbox": [
+                  0.47559243,
+                  0.46271616,
+                  0.5290796,
+                  0.715732
+                ],
+                "point": [
+                  0.502336015,
+                  0.715732
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T1",
+                "track": 1,
+                "bbox": [
+                  0.2078332,
+                  0.44573134,
+                  0.23298053,
+                  0.5640476
+                ],
+                "point": [
+                  0.220406865,
+                  0.5640476
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T4",
+                "track": 4,
+                "bbox": [
+                  0.81592625,
+                  0.4247206,
+                  0.84329957,
+                  0.60370475
+                ],
+                "point": [
+                  0.82961291,
+                  0.60370475
+                ],
+                "identity": "wf-near-22",
+                "identity_source": "proposal",
+                "source": "existing_detection",
+                "tracking": {
+                  "method": "existing_iou_tracker",
+                  "source_frame": 1,
+                  "needs_confirmation": true
+                }
+              },
+              {
+                "id": "T3",
+                "track": 3,
+                "bbox": [
+                  0.71693105,
+                  0.45462063,
+                  0.74479663,
+                  0.5783031
+                ],
+                "point": [
+                  0.73086384,
+                  0.5783031
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T5",
+                "track": 5,
+                "bbox": [
+                  0.5501167,
+                  0.48085445,
+                  0.5988701,
+                  0.6432702
+                ],
+                "point": [
+                  0.5744933999999999,
+                  0.6432702
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T6",
+                "track": 6,
+                "bbox": [
+                  0.6403309,
+                  0.49831682,
+                  0.67460495,
+                  0.5976251
+                ],
+                "point": [
+                  0.657467925,
+                  0.5976251
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T7",
+                "track": 7,
+                "bbox": [
+                  0.44456396,
+                  0.46352336,
+                  0.46775562,
+                  0.5643429
+                ],
+                "point": [
+                  0.45615978999999995,
+                  0.5643429
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T10",
+                "track": 10,
+                "bbox": [
+                  0.27999943,
+                  0.42399368,
+                  0.30534658,
+                  0.5990067
+                ],
+                "point": [
+                  0.292673005,
+                  0.5990067
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T8",
+                "track": 8,
+                "bbox": [
+                  0.4229383,
+                  0.46556345,
+                  0.43734288,
+                  0.5290034
+                ],
+                "point": [
+                  0.43014059,
+                  0.5290034
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T9",
+                "track": 9,
+                "bbox": [
+                  0.10408499,
+                  0.46719122,
+                  0.12923591,
+                  0.5721259
+                ],
+                "point": [
+                  0.11666045,
+                  0.5721259
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              }
+            ]
+          },
+          {
+            "t": 132.66666666666666,
+            "source_frame": 2,
+            "people": [
+              {
+                "id": "T2",
+                "track": 2,
+                "bbox": [
+                  0.47432643,
+                  0.46297613,
+                  0.5298807,
+                  0.71558195
+                ],
+                "point": [
+                  0.502103565,
+                  0.71558195
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T1",
+                "track": 1,
+                "bbox": [
+                  0.21415,
+                  0.44742373,
+                  0.23527494,
+                  0.5609804
+                ],
+                "point": [
+                  0.22471247,
+                  0.5609804
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T4",
+                "track": 4,
+                "bbox": [
+                  0.8169465,
+                  0.4286961,
+                  0.8428605,
+                  0.60224694
+                ],
+                "point": [
+                  0.8299035,
+                  0.60224694
+                ],
+                "identity": "wf-near-22",
+                "identity_source": "proposal",
+                "source": "existing_detection",
+                "tracking": {
+                  "method": "existing_iou_tracker",
+                  "source_frame": 2,
+                  "needs_confirmation": true
+                }
+              },
+              {
+                "id": "T3",
+                "track": 3,
+                "bbox": [
+                  0.71459603,
+                  0.45977047,
+                  0.7436235,
+                  0.5778845
+                ],
+                "point": [
+                  0.729109765,
+                  0.5778845
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T6",
+                "track": 6,
+                "bbox": [
+                  0.6423782,
+                  0.5149159,
+                  0.6729885,
+                  0.5974788
+                ],
+                "point": [
+                  0.65768335,
+                  0.5974788
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T5",
+                "track": 5,
+                "bbox": [
+                  0.5590615,
+                  0.47438702,
+                  0.60439426,
+                  0.64024717
+                ],
+                "point": [
+                  0.58172788,
+                  0.64024717
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T7",
+                "track": 7,
+                "bbox": [
+                  0.4453663,
+                  0.4672933,
+                  0.46696168,
+                  0.5639752
+                ],
+                "point": [
+                  0.45616398999999996,
+                  0.5639752
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T9",
+                "track": 9,
+                "bbox": [
+                  0.10370095,
+                  0.46621984,
+                  0.1286563,
+                  0.57214516
+                ],
+                "point": [
+                  0.11617862500000001,
+                  0.57214516
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T8",
+                "track": 8,
+                "bbox": [
+                  0.42310706,
+                  0.46599877,
+                  0.43713027,
+                  0.52846825
+                ],
+                "point": [
+                  0.43011866499999996,
+                  0.52846825
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T11",
+                "track": 11,
+                "bbox": [
+                  0.5350251,
+                  0.46689105,
+                  0.5535989,
+                  0.54625016
+                ],
+                "point": [
+                  0.544312,
+                  0.54625016
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              }
+            ]
+          },
+          {
+            "t": 133,
+            "source_frame": 3,
+            "people": [
+              {
+                "id": "T3",
+                "track": 3,
+                "bbox": [
+                  0.71056384,
+                  0.45147833,
+                  0.741161,
+                  0.57664126
+                ],
+                "point": [
+                  0.7258624199999999,
+                  0.57664126
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T2",
+                "track": 2,
+                "bbox": [
+                  0.47552413,
+                  0.46022877,
+                  0.5297388,
+                  0.71646625
+                ],
+                "point": [
+                  0.502631465,
+                  0.71646625
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T1",
+                "track": 1,
+                "bbox": [
+                  0.21848421,
+                  0.449026,
+                  0.23824854,
+                  0.5577703
+                ],
+                "point": [
+                  0.228366375,
+                  0.5577703
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T4",
+                "track": 4,
+                "bbox": [
+                  0.81521213,
+                  0.43322313,
+                  0.84623784,
+                  0.6032252
+                ],
+                "point": [
+                  0.830724985,
+                  0.6032252
+                ],
+                "identity": "wf-near-22",
+                "identity_source": "proposal",
+                "source": "existing_detection",
+                "tracking": {
+                  "method": "existing_iou_tracker",
+                  "source_frame": 3,
+                  "needs_confirmation": true
+                }
+              },
+              {
+                "id": "T6",
+                "track": 6,
+                "bbox": [
+                  0.6295856,
+                  0.4884046,
+                  0.6656563,
+                  0.5943856
+                ],
+                "point": [
+                  0.64762095,
+                  0.5943856
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T5",
+                "track": 5,
+                "bbox": [
+                  0.5488742,
+                  0.47899243,
+                  0.599466,
+                  0.6283081
+                ],
+                "point": [
+                  0.5741701,
+                  0.6283081
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T7",
+                "track": 7,
+                "bbox": [
+                  0.4435996,
+                  0.4643101,
+                  0.46547803,
+                  0.5627689
+                ],
+                "point": [
+                  0.454538815,
+                  0.5627689
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              }
+            ]
+          },
+          {
+            "t": 133.33333333333334,
+            "source_frame": 4,
+            "people": [
+              {
+                "id": "T2",
+                "track": 2,
+                "bbox": [
+                  0.47394085,
+                  0.45741352,
+                  0.5279461,
+                  0.71646714
+                ],
+                "point": [
+                  0.500943475,
+                  0.71646714
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T1",
+                "track": 1,
+                "bbox": [
+                  0.21973777,
+                  0.4447325,
+                  0.24176154,
+                  0.56009555
+                ],
+                "point": [
+                  0.230749655,
+                  0.56009555
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T4",
+                "track": 4,
+                "bbox": [
+                  0.81393754,
+                  0.43788952,
+                  0.8541012,
+                  0.59666306
+                ],
+                "point": [
+                  0.83401937,
+                  0.59666306
+                ],
+                "identity": "wf-near-22",
+                "identity_source": "proposal",
+                "source": "existing_detection",
+                "tracking": {
+                  "method": "existing_iou_tracker",
+                  "source_frame": 4,
+                  "needs_confirmation": true
+                }
+              },
+              {
+                "id": "T3",
+                "track": 3,
+                "bbox": [
+                  0.7075943,
+                  0.45360744,
+                  0.7358808,
+                  0.5729583
+                ],
+                "point": [
+                  0.7217375500000001,
+                  0.5729583
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T5",
+                "track": 5,
+                "bbox": [
+                  0.5325829,
+                  0.47299635,
+                  0.581032,
+                  0.6247099
+                ],
+                "point": [
+                  0.55680745,
+                  0.6247099
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              }
+            ]
+          },
+          {
+            "t": 133.66666666666666,
+            "source_frame": 5,
+            "people": [
+              {
+                "id": "T4",
+                "track": 4,
+                "bbox": [
+                  0.83330137,
+                  0.43443713,
+                  0.8621744,
+                  0.5996615
+                ],
+                "point": [
+                  0.847737885,
+                  0.5996615
+                ],
+                "identity": "wf-near-22",
+                "identity_source": "proposal",
+                "source": "existing_detection",
+                "tracking": {
+                  "method": "existing_iou_tracker",
+                  "source_frame": 5,
+                  "needs_confirmation": true
+                }
+              },
+              {
+                "id": "T1",
+                "track": 1,
+                "bbox": [
+                  0.22321682,
+                  0.44651404,
+                  0.24354438,
+                  0.55983293
+                ],
+                "point": [
+                  0.2333806,
+                  0.55983293
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T3",
+                "track": 3,
+                "bbox": [
+                  0.71050054,
+                  0.4547598,
+                  0.73512423,
+                  0.57942617
+                ],
+                "point": [
+                  0.722812385,
+                  0.57942617
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T2",
+                "track": 2,
+                "bbox": [
+                  0.47625017,
+                  0.45807675,
+                  0.53003585,
+                  0.7172295
+                ],
+                "point": [
+                  0.50314301,
+                  0.7172295
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T12",
+                "track": 12,
+                "bbox": [
+                  0.42212218,
+                  0.46115053,
+                  0.44222277,
+                  0.56732637
+                ],
+                "point": [
+                  0.432172475,
+                  0.56732637
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              },
+              {
+                "id": "T13",
+                "track": 13,
+                "bbox": [
+                  0.6671858,
+                  0.48616892,
+                  0.6991647,
+                  0.5904334
+                ],
+                "point": [
+                  0.68317525,
+                  0.5904334
+                ],
+                "identity": null,
+                "identity_source": "unknown",
+                "source": "existing_detection"
+              }
+            ]
+          }
+        ],
+        "identities": [
+          {
+            "id": "wf-near-22",
+            "team": "near",
+            "jersey": 22,
+            "role": "unknown"
+          }
+        ],
+        "team_names": {
+          "near": "Squadra A",
+          "far": "Squadra B"
+        },
+        "camera": {
+          "zoom": 1,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        "media": {
+          "kind": "demo",
+          "offset": 132
+        },
+        "identityDraft": {
+          "key": "132:T4",
+          "team": "near",
+          "jersey": "22",
+          "role": "unknown"
+        },
+        "conflicts": [
+          {
+            "kind": "historical_binding",
+            "t": 132,
+            "person": "T4",
+            "athlete_id": "near-6",
+            "old_jersey": 24,
+            "current_jersey": 22,
+            "status": "needs_review",
+            "id": "recovery:055c744068fdcbe88b7988ac0491bdfeeebf8ddeb420083c7266920930766725:T4",
+            "workflow": {
+              "id": "T4"
+            },
+            "legacy": {
+              "jersey": 24
+            }
+          },
+          {
+            "id": "draft_reference:132:T4:near-1",
+            "kind": "draft_reference",
+            "t": 132,
+            "person": "T4",
+            "workflow": {
+              "id": "T4",
+              "track": 4,
+              "bbox": [
+                0.8171215,
+                0.42217687,
+                0.8428833,
+                0.60394144
+              ],
+              "point": [
+                0.8300023999999999,
+                0.60394144
+              ],
+              "identity": "wf-near-22",
+              "identity_source": "human",
+              "source": "existing_detection",
+              "placement": {
+                "image": [
+                  0.8272931616358031,
+                  0.5760506062249988
+                ],
+                "world": [
+                  6.992236339781263,
+                  1.3513952033506662
+                ],
+                "source": "human_map",
+                "matrix": [
+                  -8.772687415394612,
+                  17.915141859731634,
+                  -7.779318324885365,
+                  12.246011200838932,
+                  19.944917443250603,
+                  -22.531957240454744,
+                  0.05032364733281047,
+                  -2.9792864690157095,
+                  1
+                ]
+              }
+            },
+            "legacy": {
+              "athlete_id": "near-1",
+              "visibility": "visible",
+              "bbox": [
+                0.8135416666666667,
+                0.42407407407407405,
+                0.8479166666666667,
+                0.6148148148148148
+              ],
+              "source": "manual_visual_draft"
+            },
+            "status": "needs_review"
+          }
+        ],
+        "tracking": {
+          "version": 1,
+          "method": "existing_iou_tracker",
+          "analyzed_times": [
+            132,
+            132.33333333333334,
+            132.66666666666666,
+            133,
+            133.33333333333334,
+            133.66666666666666
+          ],
+          "issues": []
+        }
+      }
+    }
+  ],
+  "athletes": {
+    "schema": "rallylab-athletes/1",
+    "set": 1,
+    "players": [
+      {
+        "id": "near-1",
+        "team": "near",
+        "rotation_slot": 1,
+        "starter_jersey": 68,
+        "jersey": 68,
+        "is_libero": false
+      },
+      {
+        "id": "near-2",
+        "team": "near",
+        "rotation_slot": 2,
+        "starter_jersey": 17,
+        "jersey": 17,
+        "is_libero": false
+      },
+      {
+        "id": "near-3",
+        "team": "near",
+        "rotation_slot": 3,
+        "starter_jersey": 8,
+        "jersey": 8,
+        "is_libero": false
+      },
+      {
+        "id": "near-4",
+        "team": "near",
+        "rotation_slot": 4,
+        "starter_jersey": 2,
+        "jersey": 2,
+        "is_libero": false
+      },
+      {
+        "id": "near-5",
+        "team": "near",
+        "rotation_slot": 5,
+        "starter_jersey": 15,
+        "jersey": 15,
+        "is_libero": false
+      },
+      {
+        "id": "near-6",
+        "team": "near",
+        "rotation_slot": 6,
+        "starter_jersey": 24,
+        "jersey": 24,
+        "is_libero": false
+      },
+      {
+        "id": "far-1",
+        "team": "far",
+        "rotation_slot": 1,
+        "starter_jersey": 13,
+        "jersey": 13,
+        "is_libero": false
+      },
+      {
+        "id": "far-2",
+        "team": "far",
+        "rotation_slot": 2,
+        "starter_jersey": 9,
+        "jersey": 9,
+        "is_libero": false
+      },
+      {
+        "id": "far-3",
+        "team": "far",
+        "rotation_slot": 3,
+        "starter_jersey": 8,
+        "jersey": 8,
+        "is_libero": false
+      },
+      {
+        "id": "far-4",
+        "team": "far",
+        "rotation_slot": 4,
+        "starter_jersey": 6,
+        "jersey": 6,
+        "is_libero": false
+      },
+      {
+        "id": "far-5",
+        "team": "far",
+        "rotation_slot": 5,
+        "starter_jersey": 3,
+        "jersey": 3,
+        "is_libero": false
+      },
+      {
+        "id": "far-6",
+        "team": "far",
+        "rotation_slot": 6,
+        "starter_jersey": 10,
+        "jersey": 10,
+        "is_libero": false
+      }
+    ],
+    "references": [
+      {
+        "frame": 0,
+        "complete": false,
+        "labels": [
+          {
+            "athlete_id": "near-1",
+            "visibility": "visible",
+            "bbox": [
+              0.8135416666666667,
+              0.42407407407407405,
+              0.8479166666666667,
+              0.6148148148148148
+            ],
+            "source": "manual_visual_draft"
+          },
+          {
+            "athlete_id": "near-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-1",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          }
+        ]
+      },
+      {
+        "frame": 3,
+        "complete": false,
+        "labels": [
+          {
+            "athlete_id": "near-1",
+            "visibility": "visible",
+            "bbox": [
+              0.8145833333333333,
+              0.42962962962962964,
+              0.8458333333333333,
+              0.6129629629629629
+            ],
+            "source": "manual_visual_draft"
+          },
+          {
+            "athlete_id": "near-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-1",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          }
+        ]
+      },
+      {
+        "frame": 5,
+        "complete": false,
+        "labels": [
+          {
+            "athlete_id": "near-1",
+            "visibility": "visible",
+            "bbox": [
+              0.8229166666666666,
+              0.43333333333333335,
+              0.859375,
+              0.6055555555555555
+            ],
+            "source": "manual_visual_draft"
+          },
+          {
+            "athlete_id": "near-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "near-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-1",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-2",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-3",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-4",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-5",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          },
+          {
+            "athlete_id": "far-6",
+            "visibility": "unreviewed",
+            "bbox": null,
+            "source": "unreviewed"
+          }
+        ]
+      }
+    ],
+    "observations": [],
+    "calibration": null,
+    "notes": "Bozza parziale: near-1 è un identificatore temporaneo della giocatrice più a destra, non una posizione di rotazione verificata. Maglie e formazione da assegnare; altre undici identità non revisionate. Nessun riferimento completo e nessuna accuratezza globale misurata."
+  },
+  "review_wizard": {
+    "version": 1,
+    "decisions": [],
+    "appearance": [],
+    "unlocated": [],
+    "workflow": {
+      "version": 1,
+      "phase": "review",
+      "time": 132,
+      "selected": null,
+      "frames": [
+        {
+          "t": 132,
+          "source_frame": 0,
+          "people": [
+            {
+              "id": "T1",
+              "track": 1,
+              "bbox": [
+                0.2065733,
+                0.44959658,
+                0.23030034,
+                0.5639829
+              ],
+              "point": [
+                0.21843681999999998,
+                0.5639829
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection",
+              "non_player": true
+            },
+            {
+              "id": "T2",
+              "track": 2,
+              "bbox": [
+                0.47667846,
+                0.46273652,
+                0.5292217,
+                0.7160139
+              ],
+              "point": [
+                0.50295008,
+                0.7160139
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection",
+              "non_player": true
+            },
+            {
+              "id": "T3",
+              "track": 3,
+              "bbox": [
+                0.71401536,
+                0.4531022,
+                0.7467014,
+                0.5782188
+              ],
+              "point": [
+                0.73035838,
+                0.5782188
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T4",
+              "track": 4,
+              "bbox": [
+                0.8171215,
+                0.42217687,
+                0.8428833,
+                0.60394144
+              ],
+              "point": [
+                0.8300023999999999,
+                0.60394144
+              ],
+              "identity": "wf-near-22",
+              "identity_source": "human",
+              "source": "existing_detection",
+              "placement": {
+                "image": [
+                  0.8272931616358031,
+                  0.5760506062249988
+                ],
+                "world": [
+                  6.992236339781263,
+                  1.3513952033506662
+                ],
+                "source": "human_map",
+                "matrix": [
+                  -8.772687415394612,
+                  17.915141859731634,
+                  -7.779318324885365,
+                  12.246011200838932,
+                  19.944917443250603,
+                  -22.531957240454744,
+                  0.05032364733281047,
+                  -2.9792864690157095,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "T5",
+              "track": 5,
+              "bbox": [
+                0.5476834,
+                0.46832815,
+                0.5996747,
+                0.6425035
+              ],
+              "point": [
+                0.57367905,
+                0.6425035
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T6",
+              "track": 6,
+              "bbox": [
+                0.6383835,
+                0.46710333,
+                0.67361677,
+                0.5959577
+              ],
+              "point": [
+                0.656000135,
+                0.5959577
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T7",
+              "track": 7,
+              "bbox": [
+                0.4447958,
+                0.44658458,
+                0.46727696,
+                0.5622978
+              ],
+              "point": [
+                0.45603638,
+                0.5622978
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T8",
+              "track": 8,
+              "bbox": [
+                0.4231049,
+                0.4647082,
+                0.4374453,
+                0.5287451
+              ],
+              "point": [
+                0.4302751,
+                0.5287451
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T9",
+              "track": 9,
+              "bbox": [
+                0.1039776,
+                0.4658086,
+                0.13095134,
+                0.57107466
+              ],
+              "point": [
+                0.11746447,
+                0.57107466
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection",
+              "non_player": true
+            }
+          ],
+          "calibration": {
+            "points": [
+              [
+                0.6301491772679837,
+                0.7428029421322603
+              ],
+              [
+                0.919933620474272,
+                0.5648777365037972
+              ],
+              [
+                0.48774350352163093,
+                0.4757356094750019
+              ],
+              [
+                0.1812370346930983,
+                0.5229796253749169
+              ]
+            ],
+            "matrix": [
+              -8.772687415394612,
+              17.915141859731634,
+              -7.779318324885365,
+              12.246011200838932,
+              19.944917443250603,
+              -22.531957240454744,
+              0.05032364733281047,
+              -2.9792864690157095,
+              1
+            ],
+            "source": "human_confirmed",
+            "frame_t": 132
+          }
+        },
+        {
+          "t": 132.33333333333334,
+          "source_frame": 1,
+          "people": [
+            {
+              "id": "T2",
+              "track": 2,
+              "bbox": [
+                0.47559243,
+                0.46271616,
+                0.5290796,
+                0.715732
+              ],
+              "point": [
+                0.502336015,
+                0.715732
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T1",
+              "track": 1,
+              "bbox": [
+                0.2078332,
+                0.44573134,
+                0.23298053,
+                0.5640476
+              ],
+              "point": [
+                0.220406865,
+                0.5640476
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T4",
+              "track": 4,
+              "bbox": [
+                0.81592625,
+                0.4247206,
+                0.84329957,
+                0.60370475
+              ],
+              "point": [
+                0.82961291,
+                0.60370475
+              ],
+              "identity": "wf-near-22",
+              "identity_source": "proposal",
+              "source": "existing_detection",
+              "tracking": {
+                "method": "existing_iou_tracker",
+                "source_frame": 1,
+                "needs_confirmation": true
+              }
+            },
+            {
+              "id": "T3",
+              "track": 3,
+              "bbox": [
+                0.71693105,
+                0.45462063,
+                0.74479663,
+                0.5783031
+              ],
+              "point": [
+                0.73086384,
+                0.5783031
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T5",
+              "track": 5,
+              "bbox": [
+                0.5501167,
+                0.48085445,
+                0.5988701,
+                0.6432702
+              ],
+              "point": [
+                0.5744933999999999,
+                0.6432702
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T6",
+              "track": 6,
+              "bbox": [
+                0.6403309,
+                0.49831682,
+                0.67460495,
+                0.5976251
+              ],
+              "point": [
+                0.657467925,
+                0.5976251
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T7",
+              "track": 7,
+              "bbox": [
+                0.44456396,
+                0.46352336,
+                0.46775562,
+                0.5643429
+              ],
+              "point": [
+                0.45615978999999995,
+                0.5643429
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T10",
+              "track": 10,
+              "bbox": [
+                0.27999943,
+                0.42399368,
+                0.30534658,
+                0.5990067
+              ],
+              "point": [
+                0.292673005,
+                0.5990067
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T8",
+              "track": 8,
+              "bbox": [
+                0.4229383,
+                0.46556345,
+                0.43734288,
+                0.5290034
+              ],
+              "point": [
+                0.43014059,
+                0.5290034
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T9",
+              "track": 9,
+              "bbox": [
+                0.10408499,
+                0.46719122,
+                0.12923591,
+                0.5721259
+              ],
+              "point": [
+                0.11666045,
+                0.5721259
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            }
+          ]
+        },
+        {
+          "t": 132.66666666666666,
+          "source_frame": 2,
+          "people": [
+            {
+              "id": "T2",
+              "track": 2,
+              "bbox": [
+                0.47432643,
+                0.46297613,
+                0.5298807,
+                0.71558195
+              ],
+              "point": [
+                0.502103565,
+                0.71558195
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T1",
+              "track": 1,
+              "bbox": [
+                0.21415,
+                0.44742373,
+                0.23527494,
+                0.5609804
+              ],
+              "point": [
+                0.22471247,
+                0.5609804
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T4",
+              "track": 4,
+              "bbox": [
+                0.8169465,
+                0.4286961,
+                0.8428605,
+                0.60224694
+              ],
+              "point": [
+                0.8299035,
+                0.60224694
+              ],
+              "identity": "wf-near-22",
+              "identity_source": "proposal",
+              "source": "existing_detection",
+              "tracking": {
+                "method": "existing_iou_tracker",
+                "source_frame": 2,
+                "needs_confirmation": true
+              }
+            },
+            {
+              "id": "T3",
+              "track": 3,
+              "bbox": [
+                0.71459603,
+                0.45977047,
+                0.7436235,
+                0.5778845
+              ],
+              "point": [
+                0.729109765,
+                0.5778845
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T6",
+              "track": 6,
+              "bbox": [
+                0.6423782,
+                0.5149159,
+                0.6729885,
+                0.5974788
+              ],
+              "point": [
+                0.65768335,
+                0.5974788
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T5",
+              "track": 5,
+              "bbox": [
+                0.5590615,
+                0.47438702,
+                0.60439426,
+                0.64024717
+              ],
+              "point": [
+                0.58172788,
+                0.64024717
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T7",
+              "track": 7,
+              "bbox": [
+                0.4453663,
+                0.4672933,
+                0.46696168,
+                0.5639752
+              ],
+              "point": [
+                0.45616398999999996,
+                0.5639752
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T9",
+              "track": 9,
+              "bbox": [
+                0.10370095,
+                0.46621984,
+                0.1286563,
+                0.57214516
+              ],
+              "point": [
+                0.11617862500000001,
+                0.57214516
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T8",
+              "track": 8,
+              "bbox": [
+                0.42310706,
+                0.46599877,
+                0.43713027,
+                0.52846825
+              ],
+              "point": [
+                0.43011866499999996,
+                0.52846825
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T11",
+              "track": 11,
+              "bbox": [
+                0.5350251,
+                0.46689105,
+                0.5535989,
+                0.54625016
+              ],
+              "point": [
+                0.544312,
+                0.54625016
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            }
+          ]
+        },
+        {
+          "t": 133,
+          "source_frame": 3,
+          "people": [
+            {
+              "id": "T3",
+              "track": 3,
+              "bbox": [
+                0.71056384,
+                0.45147833,
+                0.741161,
+                0.57664126
+              ],
+              "point": [
+                0.7258624199999999,
+                0.57664126
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T2",
+              "track": 2,
+              "bbox": [
+                0.47552413,
+                0.46022877,
+                0.5297388,
+                0.71646625
+              ],
+              "point": [
+                0.502631465,
+                0.71646625
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T1",
+              "track": 1,
+              "bbox": [
+                0.21848421,
+                0.449026,
+                0.23824854,
+                0.5577703
+              ],
+              "point": [
+                0.228366375,
+                0.5577703
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T4",
+              "track": 4,
+              "bbox": [
+                0.81521213,
+                0.43322313,
+                0.84623784,
+                0.6032252
+              ],
+              "point": [
+                0.830724985,
+                0.6032252
+              ],
+              "identity": "wf-near-22",
+              "identity_source": "proposal",
+              "source": "existing_detection",
+              "tracking": {
+                "method": "existing_iou_tracker",
+                "source_frame": 3,
+                "needs_confirmation": true
+              }
+            },
+            {
+              "id": "T6",
+              "track": 6,
+              "bbox": [
+                0.6295856,
+                0.4884046,
+                0.6656563,
+                0.5943856
+              ],
+              "point": [
+                0.64762095,
+                0.5943856
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T5",
+              "track": 5,
+              "bbox": [
+                0.5488742,
+                0.47899243,
+                0.599466,
+                0.6283081
+              ],
+              "point": [
+                0.5741701,
+                0.6283081
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T7",
+              "track": 7,
+              "bbox": [
+                0.4435996,
+                0.4643101,
+                0.46547803,
+                0.5627689
+              ],
+              "point": [
+                0.454538815,
+                0.5627689
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            }
+          ]
+        },
+        {
+          "t": 133.33333333333334,
+          "source_frame": 4,
+          "people": [
+            {
+              "id": "T2",
+              "track": 2,
+              "bbox": [
+                0.47394085,
+                0.45741352,
+                0.5279461,
+                0.71646714
+              ],
+              "point": [
+                0.500943475,
+                0.71646714
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T1",
+              "track": 1,
+              "bbox": [
+                0.21973777,
+                0.4447325,
+                0.24176154,
+                0.56009555
+              ],
+              "point": [
+                0.230749655,
+                0.56009555
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T4",
+              "track": 4,
+              "bbox": [
+                0.81393754,
+                0.43788952,
+                0.8541012,
+                0.59666306
+              ],
+              "point": [
+                0.83401937,
+                0.59666306
+              ],
+              "identity": "wf-near-22",
+              "identity_source": "proposal",
+              "source": "existing_detection",
+              "tracking": {
+                "method": "existing_iou_tracker",
+                "source_frame": 4,
+                "needs_confirmation": true
+              }
+            },
+            {
+              "id": "T3",
+              "track": 3,
+              "bbox": [
+                0.7075943,
+                0.45360744,
+                0.7358808,
+                0.5729583
+              ],
+              "point": [
+                0.7217375500000001,
+                0.5729583
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T5",
+              "track": 5,
+              "bbox": [
+                0.5325829,
+                0.47299635,
+                0.581032,
+                0.6247099
+              ],
+              "point": [
+                0.55680745,
+                0.6247099
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            }
+          ]
+        },
+        {
+          "t": 133.66666666666666,
+          "source_frame": 5,
+          "people": [
+            {
+              "id": "T4",
+              "track": 4,
+              "bbox": [
+                0.83330137,
+                0.43443713,
+                0.8621744,
+                0.5996615
+              ],
+              "point": [
+                0.847737885,
+                0.5996615
+              ],
+              "identity": "wf-near-22",
+              "identity_source": "proposal",
+              "source": "existing_detection",
+              "tracking": {
+                "method": "existing_iou_tracker",
+                "source_frame": 5,
+                "needs_confirmation": true
+              }
+            },
+            {
+              "id": "T1",
+              "track": 1,
+              "bbox": [
+                0.22321682,
+                0.44651404,
+                0.24354438,
+                0.55983293
+              ],
+              "point": [
+                0.2333806,
+                0.55983293
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T3",
+              "track": 3,
+              "bbox": [
+                0.71050054,
+                0.4547598,
+                0.73512423,
+                0.57942617
+              ],
+              "point": [
+                0.722812385,
+                0.57942617
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T2",
+              "track": 2,
+              "bbox": [
+                0.47625017,
+                0.45807675,
+                0.53003585,
+                0.7172295
+              ],
+              "point": [
+                0.50314301,
+                0.7172295
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T12",
+              "track": 12,
+              "bbox": [
+                0.42212218,
+                0.46115053,
+                0.44222277,
+                0.56732637
+              ],
+              "point": [
+                0.432172475,
+                0.56732637
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            },
+            {
+              "id": "T13",
+              "track": 13,
+              "bbox": [
+                0.6671858,
+                0.48616892,
+                0.6991647,
+                0.5904334
+              ],
+              "point": [
+                0.68317525,
+                0.5904334
+              ],
+              "identity": null,
+              "identity_source": "unknown",
+              "source": "existing_detection"
+            }
+          ]
+        }
+      ],
+      "identities": [
+        {
+          "id": "wf-near-22",
+          "team": "near",
+          "jersey": 22,
+          "role": "unknown"
+        }
+      ],
+      "team_names": {
+        "near": "Squadra A",
+        "far": "Squadra B"
+      },
+      "camera": {
+        "zoom": 1,
+        "cx": 0.5,
+        "cy": 0.5
+      },
+      "media": {
+        "kind": "demo",
+        "offset": 132
+      },
+      "identityDraft": {
+        "key": "132:T4",
+        "team": "near",
+        "jersey": "22",
+        "role": "unknown"
+      },
+      "conflicts": [
+        {
+          "kind": "historical_binding",
+          "t": 132,
+          "person": "T4",
+          "athlete_id": "near-6",
+          "old_jersey": 24,
+          "current_jersey": 22,
+          "status": "needs_review",
+          "id": "recovery:055c744068fdcbe88b7988ac0491bdfeeebf8ddeb420083c7266920930766725:T4",
+          "workflow": {
+            "id": "T4"
+          },
+          "legacy": {
+            "jersey": 24
+          }
+        },
+        {
+          "id": "draft_reference:132:T4:near-1",
+          "kind": "draft_reference",
+          "t": 132,
+          "person": "T4",
+          "workflow": {
+            "id": "T4",
+            "track": 4,
+            "bbox": [
+              0.8171215,
+              0.42217687,
+              0.8428833,
+              0.60394144
+            ],
+            "point": [
+              0.8300023999999999,
+              0.60394144
+            ],
+            "identity": "wf-near-22",
+            "identity_source": "human",
+            "source": "existing_detection",
+            "placement": {
+              "image": [
+                0.8272931616358031,
+                0.5760506062249988
+              ],
+              "world": [
+                6.992236339781263,
+                1.3513952033506662
+              ],
+              "source": "human_map",
+              "matrix": [
+                -8.772687415394612,
+                17.915141859731634,
+                -7.779318324885365,
+                12.246011200838932,
+                19.944917443250603,
+                -22.531957240454744,
+                0.05032364733281047,
+                -2.9792864690157095,
+                1
+              ]
+            }
+          },
+          "legacy": {
+            "athlete_id": "near-1",
+            "visibility": "visible",
+            "bbox": [
+              0.8135416666666667,
+              0.42407407407407405,
+              0.8479166666666667,
+              0.6148148148148148
+            ],
+            "source": "manual_visual_draft"
+          },
+          "status": "needs_review"
+        },
+        {
+          "id": "draft_reference:133:T4:near-1",
+          "kind": "draft_reference",
+          "t": 133,
+          "person": "T4",
+          "workflow": {
+            "id": "T4",
+            "track": 4,
+            "bbox": [
+              0.81521213,
+              0.43322313,
+              0.84623784,
+              0.6032252
+            ],
+            "point": [
+              0.830724985,
+              0.6032252
+            ],
+            "identity": "wf-near-22",
+            "identity_source": "proposal",
+            "source": "existing_detection",
+            "tracking": {
+              "method": "existing_iou_tracker",
+              "source_frame": 3,
+              "needs_confirmation": true
+            }
+          },
+          "legacy": {
+            "athlete_id": "near-1",
+            "visibility": "visible",
+            "bbox": [
+              0.8145833333333333,
+              0.42962962962962964,
+              0.8458333333333333,
+              0.6129629629629629
+            ],
+            "source": "manual_visual_draft"
+          },
+          "status": "needs_review"
+        },
+        {
+          "id": "draft_reference:133.66666666666666:T4:near-1",
+          "kind": "draft_reference",
+          "t": 133.66666666666666,
+          "person": "T4",
+          "workflow": {
+            "id": "T4",
+            "track": 4,
+            "bbox": [
+              0.83330137,
+              0.43443713,
+              0.8621744,
+              0.5996615
+            ],
+            "point": [
+              0.847737885,
+              0.5996615
+            ],
+            "identity": "wf-near-22",
+            "identity_source": "proposal",
+            "source": "existing_detection",
+            "tracking": {
+              "method": "existing_iou_tracker",
+              "source_frame": 5,
+              "needs_confirmation": true
+            }
+          },
+          "legacy": {
+            "athlete_id": "near-1",
+            "visibility": "visible",
+            "bbox": [
+              0.8229166666666666,
+              0.43333333333333335,
+              0.859375,
+              0.6055555555555555
+            ],
+            "source": "manual_visual_draft"
+          },
+          "status": "needs_review"
+        }
+      ],
+      "tracking": {
+        "version": 1,
+        "method": "existing_iou_tracker",
+        "analyzed_times": [
+          132,
+          132.33333333333334,
+          132.66666666666666,
+          133,
+          133.33333333333334,
+          133.66666666666666
+        ],
+        "issues": []
+      }
+    }
+  },
+  "lineup_recoveries": [
+    {
+      "source": {
+        "file": "rallylab-detections-reviewed.json",
+        "sha256": "055c744068fdcbe88b7988ac0491bdfeeebf8ddeb420083c7266920930766725",
+        "provenance": null
+      },
+      "set": 1,
+      "rows": [
+        {
+          "id": "near-1",
+          "team": "near",
+          "slot": 1,
+          "before": {
+            "id": "near-1",
+            "team": "near",
+            "rotation_slot": 1,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "near-1",
+            "team": "near",
+            "rotation_slot": 1,
+            "starter_jersey": 68,
+            "jersey": 68,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "near-2",
+          "team": "near",
+          "slot": 2,
+          "before": {
+            "id": "near-2",
+            "team": "near",
+            "rotation_slot": 2,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "near-2",
+            "team": "near",
+            "rotation_slot": 2,
+            "starter_jersey": 17,
+            "jersey": 17,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "near-3",
+          "team": "near",
+          "slot": 3,
+          "before": {
+            "id": "near-3",
+            "team": "near",
+            "rotation_slot": 3,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "near-3",
+            "team": "near",
+            "rotation_slot": 3,
+            "starter_jersey": 8,
+            "jersey": 8,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "near-4",
+          "team": "near",
+          "slot": 4,
+          "before": {
+            "id": "near-4",
+            "team": "near",
+            "rotation_slot": 4,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "near-4",
+            "team": "near",
+            "rotation_slot": 4,
+            "starter_jersey": 2,
+            "jersey": 2,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "near-5",
+          "team": "near",
+          "slot": 5,
+          "before": {
+            "id": "near-5",
+            "team": "near",
+            "rotation_slot": 5,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "near-5",
+            "team": "near",
+            "rotation_slot": 5,
+            "starter_jersey": 15,
+            "jersey": 15,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "near-6",
+          "team": "near",
+          "slot": 6,
+          "before": {
+            "id": "near-6",
+            "team": "near",
+            "rotation_slot": 6,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "near-6",
+            "team": "near",
+            "rotation_slot": 6,
+            "starter_jersey": 24,
+            "jersey": 24,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "far-1",
+          "team": "far",
+          "slot": 1,
+          "before": {
+            "id": "far-1",
+            "team": "far",
+            "rotation_slot": 1,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "far-1",
+            "team": "far",
+            "rotation_slot": 1,
+            "starter_jersey": 13,
+            "jersey": 13,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "far-2",
+          "team": "far",
+          "slot": 2,
+          "before": {
+            "id": "far-2",
+            "team": "far",
+            "rotation_slot": 2,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "far-2",
+            "team": "far",
+            "rotation_slot": 2,
+            "starter_jersey": 9,
+            "jersey": 9,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "far-3",
+          "team": "far",
+          "slot": 3,
+          "before": {
+            "id": "far-3",
+            "team": "far",
+            "rotation_slot": 3,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "far-3",
+            "team": "far",
+            "rotation_slot": 3,
+            "starter_jersey": 8,
+            "jersey": 8,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "far-4",
+          "team": "far",
+          "slot": 4,
+          "before": {
+            "id": "far-4",
+            "team": "far",
+            "rotation_slot": 4,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "far-4",
+            "team": "far",
+            "rotation_slot": 4,
+            "starter_jersey": 6,
+            "jersey": 6,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "far-5",
+          "team": "far",
+          "slot": 5,
+          "before": {
+            "id": "far-5",
+            "team": "far",
+            "rotation_slot": 5,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "far-5",
+            "team": "far",
+            "rotation_slot": 5,
+            "starter_jersey": 3,
+            "jersey": 3,
+            "is_libero": false
+          },
+          "status": "recover"
+        },
+        {
+          "id": "far-6",
+          "team": "far",
+          "slot": 6,
+          "before": {
+            "id": "far-6",
+            "team": "far",
+            "rotation_slot": 6,
+            "starter_jersey": null,
+            "jersey": null,
+            "is_libero": false
+          },
+          "after": {
+            "id": "far-6",
+            "team": "far",
+            "rotation_slot": 6,
+            "starter_jersey": 10,
+            "jersey": 10,
+            "is_libero": false
+          },
+          "status": "recover"
+        }
+      ],
+      "conflicts": [
+        {
+          "kind": "historical_binding",
+          "t": 132,
+          "person": "T4",
+          "athlete_id": "near-6",
+          "old_jersey": 24,
+          "current_jersey": 22,
+          "status": "needs_review"
+        }
+      ],
+      "ignored_observations": 17,
+      "time": "2026-12-23T15:58:54.790Z",
+      "policy": "lineup_only_keep_current_confirmations"
+    }
+  ]
+}

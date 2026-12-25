@@ -1,0 +1,275 @@
+{
+  "schema": "rallylab-benchmark/1",
+  "dataset_manifest_sha256": "f3a76df09e570d8cb5f88dcd9c4e4a0bf6905654450788ff0d15f22493d895a1",
+  "reference_analysis_sha256": "147033e3695d1363395f9c38fb7c3177905366418887468b647602a4d235789e",
+  "group": "compresso-recording",
+  "source_sha256": "d6119f0032e27a548c89d69bb7d8c1ceabec5efdeac785ff7b3207f5e5d1f835",
+  "source_offset": 132,
+  "model": "/home/napo/Documents/development/rallylab/models/yolov8n.onnx",
+  "provenance": {
+    "ball_class": 32,
+    "class_count": 80,
+    "engine_revision": "unrecorded",
+    "engine_source_sha256": "e6520ec2922af5f09bc1b84cf0764ce865bc918effdf60014a12abbbb720ec91",
+    "engine_version": "0.5.0",
+    "input": [
+      1,
+      3,
+      480,
+      640
+    ],
+    "manifest_sha256": "486533e0e4f56d6dc51cf3b689c537ec02056ef515be9ceade0ccc6cb3ab76b0",
+    "model_id": "yolov8n-coco-unileon",
+    "model_license": "AGPL-3.0",
+    "model_sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+    "model_source": "https://huggingface.co/unileon-robotics/YOLO8-ONNX/resolve/main/yolov8n.onnx",
+    "model_version": "bundled-0.5.0",
+    "parameters": {
+      "confidence": 0.30000001192092896,
+      "end": 2,
+      "fps": 3,
+      "nms_iou": 0.45,
+      "start": 0,
+      "tracker_iou": 0.25,
+      "tracker_max_gap_seconds": 0.6
+    },
+    "person_class": 0,
+    "preprocess": "RGB float32 NCHW /255; centered letterbox padding 114; integer rounding",
+    "runtime": "tract-onnx 0.23.12 CPU"
+  },
+  "cache": {
+    "enabled": true,
+    "hit": true
+  },
+  "inference_seconds_including_cargo_startup_and_model_loading": 5.4547730660000004,
+  "scope": "Inference on included resized/reencoded clip. Original full-video detections are a separate historical run.",
+  "elapsed_seconds_including_cargo_startup_and_model_loading": 5.4547730660000004,
+  "request_elapsed_seconds": 0.22217895600000004,
+  "person_counts": [
+    9,
+    9,
+    9,
+    7,
+    5,
+    7
+  ],
+  "evaluation": {
+    "schema": "rallylab-evaluation/1",
+    "predictions": "raw",
+    "iou_threshold": 0.5,
+    "reviewed_frames": 0,
+    "skipped_frames": 3,
+    "visible": 0,
+    "matched": 0,
+    "misses": 0,
+    "false_positives": 0,
+    "id_switches": 0,
+    "precision": null,
+    "recall": null,
+    "frames": [],
+    "warning": "Solo riferimenti completi. Cambi ID tra osservazioni abbinate, anche dopo una lacuna; non è IDF1/MOTA. Riquadri copiati dalle proposte non sono annotazioni indipendenti.",
+    "workflow": {
+      "schema": "rallylab-workflow-report/1",
+      "team_names": {},
+      "initial_lineup": [
+        {
+          "id": "near-1",
+          "team": "near",
+          "rotation_slot": 1,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-2",
+          "team": "near",
+          "rotation_slot": 2,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-3",
+          "team": "near",
+          "rotation_slot": 3,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-4",
+          "team": "near",
+          "rotation_slot": 4,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-5",
+          "team": "near",
+          "rotation_slot": 5,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-6",
+          "team": "near",
+          "rotation_slot": 6,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-1",
+          "team": "far",
+          "rotation_slot": 1,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-2",
+          "team": "far",
+          "rotation_slot": 2,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-3",
+          "team": "far",
+          "rotation_slot": 3,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-4",
+          "team": "far",
+          "rotation_slot": 4,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-5",
+          "team": "far",
+          "rotation_slot": 5,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-6",
+          "team": "far",
+          "rotation_slot": 6,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        }
+      ],
+      "identities": [
+        {
+          "id": "near-1",
+          "team": "near",
+          "rotation_slot": 1,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-2",
+          "team": "near",
+          "rotation_slot": 2,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-3",
+          "team": "near",
+          "rotation_slot": 3,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-4",
+          "team": "near",
+          "rotation_slot": 4,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-5",
+          "team": "near",
+          "rotation_slot": 5,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "near-6",
+          "team": "near",
+          "rotation_slot": 6,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-1",
+          "team": "far",
+          "rotation_slot": 1,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-2",
+          "team": "far",
+          "rotation_slot": 2,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-3",
+          "team": "far",
+          "rotation_slot": 3,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-4",
+          "team": "far",
+          "rotation_slot": 4,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-5",
+          "team": "far",
+          "rotation_slot": 5,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        },
+        {
+          "id": "far-6",
+          "team": "far",
+          "rotation_slot": 6,
+          "starter_jersey": null,
+          "jersey": null,
+          "is_libero": false
+        }
+      ],
+      "frames": [],
+      "conflicts": [],
+      "warning": "Le conferme del workflow non sono riferimenti indipendenti di valutazione."
+    }
+  }
+}

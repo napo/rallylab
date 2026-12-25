@@ -5,7 +5,8 @@ import {readFile} from 'node:fs/promises';
 test('tracking page opens sample, annotates, binds, tracks and exports/reimports without losing originals',async()=>{
  const elements=new Map();let exported;
  class Element {
-  constructor(tag='div',id=''){this.tagName=tag;this.id=id;this.children=[];this.style={};this.value='';this.checked=['labels','referenceOverlay','detectionsOverlay'].includes(id);this.files=[];this.clientWidth=960;this.clientHeight=540;this.videoWidth=960;this.videoHeight=540;this.currentTime=0;}
+  constructor(tag='div',id=''){this.tagName=tag;this.id=id;this.children=[];this.style={};this.dataset={};this.value='';this.checked=['labels','referenceOverlay','detectionsOverlay'].includes(id);this.files=[];this.clientWidth=960;this.clientHeight=540;this.videoWidth=960;this.videoHeight=540;this.currentTime=0;this.readyState=2;this.width=640;this.height=360;this.classList={toggle:()=>true};}
+  setAttribute(name,value){this[name]=value;}
   append(...children){for(const c of children){this.children.push(c);if(c.id)elements.set(c.id,c);}if(this.tagName==='select'&&this.value===''&&this.children.length)this.value=this.children[0].value;}
   replaceChildren(...children){this.children=[];this.append(...children);}
   pause(){}
@@ -14,7 +15,7 @@ test('tracking page opens sample, annotates, binds, tracks and exports/reimports
   setPointerCapture(){}
   click(){if(this.tagName==='a')exported=this.href;else this.onclick?.();}
  }
- const html=await readFile(new URL('../web/tracking.html',import.meta.url),'utf8');for(const m of html.matchAll(/<([\w]+)[^>]*\bid="([^"]+)"/g))elements.set(m[2],new Element(m[1],m[2]));
+ const html=await readFile(new URL('../web/tracking-legacy.html',import.meta.url),'utf8');for(const m of html.matchAll(/<([\w]+)[^>]*\bid="([^"]+)"/g))elements.set(m[2],new Element(m[1],m[2]));
  const prior={document:globalThis.document,window:globalThis.window,ResizeObserver:globalThis.ResizeObserver,fetch:globalThis.fetch};
  globalThis.document={getElementById:id=>{if(!elements.has(id))throw Error('Missing element '+id);return elements.get(id);},createElement:tag=>new Element(tag)};globalThis.window={};globalThis.ResizeObserver=class{observe(){}};
  const nativeFetch=prior.fetch;globalThis.fetch=async url=>typeof url==='string'&&url.startsWith('examples/')?new Response(await readFile(new URL('../web/'+url,import.meta.url))):nativeFetch(url);
@@ -29,7 +30,7 @@ test('tracking page opens sample, annotates, binds, tracks and exports/reimports
   $('visibility').value='occluded';$('saveVisibility').onclick();
   $('add').onclick();$('overlay').onpointerdown({clientX:200,clientY:200,pointerId:1});$('overlay').onpointerup({clientX:250,clientY:350});
   $('export').onclick();assert.ok(exported?.startsWith('blob:'));const saved=await (await nativeFetch(exported)).json();assert.equal(saved.athletes.players.length,12);assert.equal(saved.athletes.references.find(r=>r.frame===1).labels.find(l=>l.athlete_id==='near-1').visibility,'occluded');assert.equal(saved.frames[1].detections.length,saved.raw_frames[1].detections.length+1);
-  $('import').files=[{text:async()=>JSON.stringify(saved)}];await $('import').onchange();assert.match($('status').textContent,/Risultati caricati/);assert.equal($('video').currentTime,0);
+  $('import').files=[{text:async()=>JSON.stringify(saved)}];await $('import').onchange();assert.match($('status').textContent,/Risultati caricati/);assert.ok(Math.abs($('video').currentTime-1/3)<1e-10);
   $('next').onclick();$('export').onclick();const reopened=await (await nativeFetch(exported)).json();assert.deepEqual(reopened.athletes,saved.athletes);assert.deepEqual(reopened.raw_frames,saved.raw_frames);
   globalThis.window.__TAURI__={};await import('../web/tracking-ui.mjs?desktop-guidance');assert.equal($('run').disabled,false);assert.match($('analysisMode').textContent,/app desktop/);assert.equal($('run').textContent,'Analizza lo scambio');
  }finally{Object.assign(globalThis,prior);}

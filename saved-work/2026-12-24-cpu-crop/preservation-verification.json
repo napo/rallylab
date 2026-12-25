@@ -1,0 +1,16 @@
+{
+  "existing_files_verified": 261,
+  "changed_existing_files": [],
+  "preexisting_git_diff_byte_identical": true,
+  "old_comparison_and_zip_preserved": true,
+  "native_original_engine_model_and_video_unchanged": true,
+  "gallery_links_valid": 18,
+  "fresh_runs_warmup_and_timed": 12,
+  "cache_hit_without_additional_run_files": true,
+  "critical_libero_case_clip_seconds": 1.3333333333333333,
+  "no_bbox_at_critical_libero_location": {
+    "baseline": true,
+    "960": true,
+    "ritaglio": true
+  }
+}

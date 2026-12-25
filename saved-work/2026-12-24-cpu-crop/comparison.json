@@ -1,0 +1,330 @@
+{
+  "schema": "rallylab-cpu-detector-comparison/2",
+  "inputs": {
+    "protocol": "cpu-detector-release-three-way/1",
+    "binary_sha256": "b9996fa9372e0b3d8b163ad3c8621d3c02297556271e23c6b7d632bacbe43aee",
+    "snapshot_sha256": "e79390223cba00f9b6d37ee05549fbfe3eb37db01c5575074b3a74641284ebf5",
+    "source_video_sha256": "d6119f0032e27a548c89d69bb7d8c1ceabec5efdeac785ff7b3207f5e5d1f835",
+    "models": {
+      "baseline": {
+        "sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+        "manifest_sha256": "486533e0e4f56d6dc51cf3b689c537ec02056ef515be9ceade0ccc6cb3ab76b0",
+        "roi": null
+      },
+      "960": {
+        "sha256": "6b372eb29a708dee925ce944b92a41088b24d5724efcde8a4d1cc44dbb9b880c",
+        "manifest_sha256": "bbec2ee94c288727a95e288af9f4c7ec7ed84e9fc05158ed70417ae4a8fa592e",
+        "roi": null
+      },
+      "ritaglio": {
+        "sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+        "manifest_sha256": "486533e0e4f56d6dc51cf3b689c537ec02056ef515be9ceade0ccc6cb3ab76b0",
+        "roi": [
+          160,
+          160,
+          800,
+          380
+        ]
+      }
+    },
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1370P",
+    "platform": "Linux-7.3.0-15-generic-x86_64-with-glibc2.44",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "ffmpeg": "ffmpeg version 8.1.2-2ubuntu2 Copyright (c) 2000-2026 the FFmpeg developers",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "parameters": {
+      "start": 0,
+      "end": 2,
+      "fps": 3,
+      "confidence": 0.3,
+      "nms_iou": 0.45
+    },
+    "environment": {
+      "OMP_NUM_THREADS": null,
+      "RAYON_NUM_THREADS": null,
+      "TRACT_NUM_THREADS": null
+    },
+    "order": [
+      "baseline",
+      "960",
+      "ritaglio",
+      "960",
+      "ritaglio",
+      "baseline",
+      "ritaglio",
+      "baseline",
+      "960"
+    ],
+    "warmups_per_configuration": 1
+  },
+  "runs": [
+    {
+      "configuration": "baseline",
+      "phase": "warmup",
+      "seconds": 1.0364794500001153,
+      "path": "release-runs/warmup-0-baseline.json",
+      "sha256": "4a6ad50d4bab1b3bcef620206ad62e0119d84b104a882bb380bc1bb1c288edcb",
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ]
+    },
+    {
+      "configuration": "960",
+      "phase": "warmup",
+      "seconds": 1.7562426699987554,
+      "path": "release-runs/warmup-1-960.json",
+      "sha256": "367017ccb5bebbacd3af1c5360aee3324d5daf73045f2104d2b95c07c5ec63c4",
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ]
+    },
+    {
+      "configuration": "ritaglio",
+      "phase": "warmup",
+      "seconds": 1.619265040000755,
+      "path": "release-runs/warmup-2-ritaglio.json",
+      "sha256": "934abdd899b0949a1085e1d175626e6cad12d5ca9f921d29ab126e8061b02c83",
+      "person_counts": [
+        9,
+        8,
+        8,
+        8,
+        8,
+        9
+      ]
+    },
+    {
+      "configuration": "baseline",
+      "phase": "timed",
+      "seconds": 1.1738108009994903,
+      "path": "release-runs/timed-0-baseline.json",
+      "sha256": "4a6ad50d4bab1b3bcef620206ad62e0119d84b104a882bb380bc1bb1c288edcb",
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ]
+    },
+    {
+      "configuration": "960",
+      "phase": "timed",
+      "seconds": 1.5098028390002582,
+      "path": "release-runs/timed-1-960.json",
+      "sha256": "367017ccb5bebbacd3af1c5360aee3324d5daf73045f2104d2b95c07c5ec63c4",
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ]
+    },
+    {
+      "configuration": "ritaglio",
+      "phase": "timed",
+      "seconds": 1.35008592000122,
+      "path": "release-runs/timed-2-ritaglio.json",
+      "sha256": "934abdd899b0949a1085e1d175626e6cad12d5ca9f921d29ab126e8061b02c83",
+      "person_counts": [
+        9,
+        8,
+        8,
+        8,
+        8,
+        9
+      ]
+    },
+    {
+      "configuration": "960",
+      "phase": "timed",
+      "seconds": 1.6098251389994402,
+      "path": "release-runs/timed-3-960.json",
+      "sha256": "367017ccb5bebbacd3af1c5360aee3324d5daf73045f2104d2b95c07c5ec63c4",
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ]
+    },
+    {
+      "configuration": "ritaglio",
+      "phase": "timed",
+      "seconds": 1.0689396380003018,
+      "path": "release-runs/timed-4-ritaglio.json",
+      "sha256": "934abdd899b0949a1085e1d175626e6cad12d5ca9f921d29ab126e8061b02c83",
+      "person_counts": [
+        9,
+        8,
+        8,
+        8,
+        8,
+        9
+      ]
+    },
+    {
+      "configuration": "baseline",
+      "phase": "timed",
+      "seconds": 1.0853165440003067,
+      "path": "release-runs/timed-5-baseline.json",
+      "sha256": "4a6ad50d4bab1b3bcef620206ad62e0119d84b104a882bb380bc1bb1c288edcb",
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ]
+    },
+    {
+      "configuration": "ritaglio",
+      "phase": "timed",
+      "seconds": 1.239670857999954,
+      "path": "release-runs/timed-6-ritaglio.json",
+      "sha256": "934abdd899b0949a1085e1d175626e6cad12d5ca9f921d29ab126e8061b02c83",
+      "person_counts": [
+        9,
+        8,
+        8,
+        8,
+        8,
+        9
+      ]
+    },
+    {
+      "configuration": "baseline",
+      "phase": "timed",
+      "seconds": 1.4313349650001328,
+      "path": "release-runs/timed-7-baseline.json",
+      "sha256": "4a6ad50d4bab1b3bcef620206ad62e0119d84b104a882bb380bc1bb1c288edcb",
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ]
+    },
+    {
+      "configuration": "960",
+      "phase": "timed",
+      "seconds": 1.7260631949993694,
+      "path": "release-runs/timed-8-960.json",
+      "sha256": "367017ccb5bebbacd3af1c5360aee3324d5daf73045f2104d2b95c07c5ec63c4",
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ]
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "seconds": [
+        1.1738108009994903,
+        1.0853165440003067,
+        1.4313349650001328
+      ],
+      "median_seconds": 1.1738108009994903,
+      "median_seconds_per_sampled_frame": 0.19563513349991504,
+      "person_counts": [
+        9,
+        9,
+        9,
+        7,
+        5,
+        7
+      ],
+      "detections": "release-runs/timed-0-baseline.json"
+    },
+    "960": {
+      "seconds": [
+        1.5098028390002582,
+        1.6098251389994402,
+        1.7260631949993694
+      ],
+      "median_seconds": 1.6098251389994402,
+      "median_seconds_per_sampled_frame": 0.26830418983324006,
+      "person_counts": [
+        9,
+        7,
+        10,
+        10,
+        7,
+        9
+      ],
+      "detections": "release-runs/timed-1-960.json"
+    },
+    "ritaglio": {
+      "seconds": [
+        1.35008592000122,
+        1.0689396380003018,
+        1.239670857999954
+      ],
+      "median_seconds": 1.239670857999954,
+      "median_seconds_per_sampled_frame": 0.206611809666659,
+      "person_counts": [
+        9,
+        8,
+        8,
+        8,
+        8,
+        9
+      ],
+      "detections": "release-runs/timed-2-ritaglio.json"
+    }
+  },
+  "cache": {
+    "hit": true,
+    "key": "40291e1da80e267bed5006ce39f0b07cf0a8f7d6c063b4e278c064dfd8bf169c"
+  },
+  "request_seconds": 0.3357975899998564,
+  "scope": "Fresh isolated Rust release processes. One warmup plus three timed runs per configuration. Includes model load/graph optimization, ffprobe, FFmpeg decode/resampling, crop if selected, resize, inference, NMS, coordinate mapping, existing IoU tracking and JSON. Excludes compilation, rendering and cache lookup from measured runs.",
+  "baseline_and_960_frames_identical_to_previous_cache": true,
+  "accuracy": null,
+  "quality_winner": null,
+  "baseline_retained": true,
+  "coverage_warning": "Crop outside region is not analyzed. Do not compare person counts as quality. No complete annotations."
+}

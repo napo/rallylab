@@ -1,0 +1,884 @@
+{
+  "schema": "rallylab-libero-raw-diagnostic/1",
+  "runtime": "1.26.0",
+  "provider": "CPUExecutionProvider",
+  "application_runtime": "tract Rust; this is a separate ONNX Runtime diagnostic, not a Rust execution",
+  "model_sha256": "fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+  "video_sha256": "d6119f0032e27a548c89d69bb7d8c1ceabec5efdeac785ff7b3207f5e5d1f835",
+  "numpy": "2.5.5",
+  "decoder": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-v",
+    "error",
+    "-noautorotate",
+    "-ss",
+    "0",
+    "-i",
+    "/workspace/scratch/rallylab-experiment/repo/web/examples/clip-132-134.mp4",
+    "-t",
+    "2",
+    "-map",
+    "0:v:0",
+    "-an",
+    "-sn",
+    "-vf",
+    "fps=3:start_time=0,scale=640:360",
+    "-pix_fmt",
+    "rgb24",
+    "-f",
+    "rawvideo",
+    "pipe:1"
+  ],
+  "candidate_search_region": "bbox center x=600..670, y=260..330 pixels; location-only diagnostic, not ground truth or identity recognition",
+  "observed_person_counts": [
+    9,
+    9,
+    9,
+    7,
+    5,
+    7
+  ],
+  "expected_comparison_counts": [
+    9,
+    9,
+    9,
+    7,
+    5,
+    7
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "clip_t": 0.0,
+      "person_count": 9,
+      "nearby_candidates": [
+        {
+          "anchor": 2533,
+          "person_score": 0.5129327774047852,
+          "best_class": 0,
+          "best_class_score": 0.5129327774047852,
+          "bbox_pixels": [
+            612.933,
+            253.959,
+            646.669,
+            321.392
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": true,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2613,
+          "person_score": 0.509648323059082,
+          "best_class": 0,
+          "best_class_score": 0.509648323059082,
+          "bbox_pixels": [
+            612.739,
+            254.703,
+            646.944,
+            321.41
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2533
+        },
+        {
+          "anchor": 2612,
+          "person_score": 0.4406168758869171,
+          "best_class": 0,
+          "best_class_score": 0.4406168758869171,
+          "bbox_pixels": [
+            612.411,
+            254.67,
+            646.321,
+            321.534
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2533
+        },
+        {
+          "anchor": 2532,
+          "person_score": 0.43048399686813354,
+          "best_class": 0,
+          "best_class_score": 0.43048399686813354,
+          "bbox_pixels": [
+            612.26,
+            253.049,
+            645.769,
+            321.421
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2533
+        },
+        {
+          "anchor": 2452,
+          "person_score": 0.3755599856376648,
+          "best_class": 0,
+          "best_class_score": 0.3755599856376648,
+          "bbox_pixels": [
+            611.43,
+            252.115,
+            645.54,
+            321.055
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2533
+        },
+        {
+          "anchor": 5426,
+          "person_score": 0.28450489044189453,
+          "best_class": 0,
+          "best_class_score": 0.28450489044189453,
+          "bbox_pixels": [
+            611.751,
+            254.025,
+            648.436,
+            321.983
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 5466,
+          "person_score": 0.2747002840042114,
+          "best_class": 0,
+          "best_class_score": 0.2747002840042114,
+          "bbox_pixels": [
+            612.474,
+            254.572,
+            648.292,
+            322.749
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2453,
+          "person_score": 0.22278490662574768,
+          "best_class": 0,
+          "best_class_score": 0.22278490662574768,
+          "bbox_pixels": [
+            613.141,
+            253.648,
+            645.812,
+            320.383
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        }
+      ]
+    },
+    {
+      "frame": 1,
+      "clip_t": 0.3333333333333333,
+      "person_count": 9,
+      "nearby_candidates": [
+        {
+          "anchor": 2692,
+          "person_score": 0.5051973462104797,
+          "best_class": 0,
+          "best_class_score": 0.5051973462104797,
+          "bbox_pixels": [
+            612.41,
+            270.924,
+            647.822,
+            322.775
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": true,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2613,
+          "person_score": 0.5031725764274597,
+          "best_class": 0,
+          "best_class_score": 0.5031725764274597,
+          "bbox_pixels": [
+            612.711,
+            269.871,
+            648.375,
+            322.394
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 2693,
+          "person_score": 0.4825831949710846,
+          "best_class": 0,
+          "best_class_score": 0.4825831949710846,
+          "bbox_pixels": [
+            613.044,
+            270.986,
+            648.498,
+            322.433
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 2532,
+          "person_score": 0.47944679856300354,
+          "best_class": 0,
+          "best_class_score": 0.47944679856300354,
+          "bbox_pixels": [
+            612.677,
+            268.983,
+            647.862,
+            322.46
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 2612,
+          "person_score": 0.4694995880126953,
+          "best_class": 0,
+          "best_class_score": 0.4694995880126953,
+          "bbox_pixels": [
+            612.302,
+            269.637,
+            647.649,
+            322.351
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 2533,
+          "person_score": 0.4335036277770996,
+          "best_class": 0,
+          "best_class_score": 0.4335036277770996,
+          "bbox_pixels": [
+            613.609,
+            268.984,
+            648.601,
+            322.552
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 5426,
+          "person_score": 0.3207026720046997,
+          "best_class": 0,
+          "best_class_score": 0.3207026720046997,
+          "bbox_pixels": [
+            611.001,
+            268.155,
+            648.371,
+            322.29
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 2611,
+          "person_score": 0.29277142882347107,
+          "best_class": 0,
+          "best_class_score": 0.29277142882347107,
+          "bbox_pixels": [
+            611.439,
+            269.353,
+            648.342,
+            322.467
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "clip_t": 0.6666666666666666,
+      "person_count": 9,
+      "nearby_candidates": [
+        {
+          "anchor": 2692,
+          "person_score": 0.5748046636581421,
+          "best_class": 0,
+          "best_class_score": 0.5748046636581421,
+          "bbox_pixels": [
+            616.655,
+            278.562,
+            646.042,
+            322.352
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": true,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2612,
+          "person_score": 0.518483579158783,
+          "best_class": 0,
+          "best_class_score": 0.518483579158783,
+          "bbox_pixels": [
+            617.083,
+            277.062,
+            645.93,
+            321.506
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 2693,
+          "person_score": 0.49752190709114075,
+          "best_class": 0,
+          "best_class_score": 0.49752190709114075,
+          "bbox_pixels": [
+            616.195,
+            277.357,
+            646.847,
+            322.215
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 5466,
+          "person_score": 0.43821555376052856,
+          "best_class": 0,
+          "best_class_score": 0.43821555376052856,
+          "bbox_pixels": [
+            615.404,
+            276.47,
+            647.075,
+            322.263
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 2613,
+          "person_score": 0.39827287197113037,
+          "best_class": 0,
+          "best_class_score": 0.39827287197113037,
+          "bbox_pixels": [
+            616.803,
+            275.697,
+            646.912,
+            321.891
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 2532,
+          "person_score": 0.3364262580871582,
+          "best_class": 0,
+          "best_class_score": 0.3364262580871582,
+          "bbox_pixels": [
+            617.261,
+            276.402,
+            645.581,
+            320.552
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2692
+        },
+        {
+          "anchor": 2611,
+          "person_score": 0.26275020837783813,
+          "best_class": 0,
+          "best_class_score": 0.26275020837783813,
+          "bbox_pixels": [
+            613.99,
+            274.225,
+            646.027,
+            321.877
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 5426,
+          "person_score": 0.221075177192688,
+          "best_class": 0,
+          "best_class_score": 0.221075177192688,
+          "bbox_pixels": [
+            613.351,
+            273.021,
+            648.046,
+            322.078
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "clip_t": 1.0,
+      "person_count": 7,
+      "nearby_candidates": [
+        {
+          "anchor": 2531,
+          "person_score": 0.7323516011238098,
+          "best_class": 0,
+          "best_class_score": 0.7323516011238098,
+          "bbox_pixels": [
+            604.308,
+            263.921,
+            639.024,
+            321.937
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": true,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2611,
+          "person_score": 0.610641360282898,
+          "best_class": 0,
+          "best_class_score": 0.610641360282898,
+          "bbox_pixels": [
+            604.764,
+            264.178,
+            638.232,
+            321.81
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2531
+        },
+        {
+          "anchor": 2612,
+          "person_score": 0.5717942714691162,
+          "best_class": 0,
+          "best_class_score": 0.5717942714691162,
+          "bbox_pixels": [
+            604.468,
+            263.198,
+            638.733,
+            321.373
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2531
+        },
+        {
+          "anchor": 2691,
+          "person_score": 0.5580130219459534,
+          "best_class": 0,
+          "best_class_score": 0.5580130219459534,
+          "bbox_pixels": [
+            605.048,
+            264.109,
+            638.4,
+            322.179
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2531
+        },
+        {
+          "anchor": 2532,
+          "person_score": 0.5488721132278442,
+          "best_class": 0,
+          "best_class_score": 0.5488721132278442,
+          "bbox_pixels": [
+            604.312,
+            263.605,
+            638.948,
+            321.14
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2531
+        },
+        {
+          "anchor": 5465,
+          "person_score": 0.5294438600540161,
+          "best_class": 0,
+          "best_class_score": 0.5294438600540161,
+          "bbox_pixels": [
+            603.53,
+            263.947,
+            637.828,
+            322.719
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2531
+        },
+        {
+          "anchor": 2692,
+          "person_score": 0.5284063816070557,
+          "best_class": 0,
+          "best_class_score": 0.5284063816070557,
+          "bbox_pixels": [
+            604.564,
+            264.035,
+            638.813,
+            321.264
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2531
+        },
+        {
+          "anchor": 2451,
+          "person_score": 0.5039857029914856,
+          "best_class": 0,
+          "best_class_score": 0.5039857029914856,
+          "bbox_pixels": [
+            604.709,
+            263.362,
+            637.977,
+            320.627
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2531
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "clip_t": 1.3333333333333333,
+      "person_count": 5,
+      "nearby_candidates": [
+        {
+          "anchor": 2374,
+          "person_score": 0.17004242539405823,
+          "best_class": 0,
+          "best_class_score": 0.17004242539405823,
+          "bbox_pixels": [
+            631.251,
+            224.815,
+            664.154,
+            297.193
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 5426,
+          "person_score": 0.09800782799720764,
+          "best_class": 0,
+          "best_class_score": 0.09800782799720764,
+          "bbox_pixels": [
+            623.144,
+            261.135,
+            663.365,
+            321.402
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2612,
+          "person_score": 0.09741002321243286,
+          "best_class": 0,
+          "best_class_score": 0.09741002321243286,
+          "bbox_pixels": [
+            624.423,
+            271.816,
+            649.221,
+            319.634
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2613,
+          "person_score": 0.09143272042274475,
+          "best_class": 0,
+          "best_class_score": 0.09143272042274475,
+          "bbox_pixels": [
+            625.244,
+            270.667,
+            661.517,
+            318.746
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 5427,
+          "person_score": 0.08410409092903137,
+          "best_class": 0,
+          "best_class_score": 0.08410409092903137,
+          "bbox_pixels": [
+            623.258,
+            246.673,
+            664.347,
+            316.192
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2532,
+          "person_score": 0.08190035820007324,
+          "best_class": 0,
+          "best_class_score": 0.08190035820007324,
+          "bbox_pixels": [
+            624.496,
+            270.46,
+            649.661,
+            319.384
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2693,
+          "person_score": 0.07943859696388245,
+          "best_class": 0,
+          "best_class_score": 0.07943859696388245,
+          "bbox_pixels": [
+            625.425,
+            272.05,
+            659.055,
+            319.148
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 5466,
+          "person_score": 0.052716225385665894,
+          "best_class": 0,
+          "best_class_score": 0.052716225385665894,
+          "bbox_pixels": [
+            623.662,
+            270.026,
+            661.705,
+            321.24
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        }
+      ],
+      "threshold_probes": [
+        {
+          "threshold": 0.3,
+          "person_count": 5,
+          "nearby_kept": []
+        },
+        {
+          "threshold": 0.25,
+          "person_count": 7,
+          "nearby_kept": []
+        },
+        {
+          "threshold": 0.2,
+          "person_count": 10,
+          "nearby_kept": []
+        },
+        {
+          "threshold": 0.15,
+          "person_count": 13,
+          "nearby_kept": []
+        },
+        {
+          "threshold": 0.1,
+          "person_count": 16,
+          "nearby_kept": []
+        },
+        {
+          "threshold": 0.05,
+          "person_count": 22,
+          "nearby_kept": [
+            {
+              "anchor": 5426,
+              "person_score": 0.09800782799720764,
+              "bbox_pixels": [
+                623.144,
+                261.135,
+                663.365,
+                321.402
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "clip_t": 1.6666666666666667,
+      "person_count": 7,
+      "nearby_candidates": [
+        {
+          "anchor": 2534,
+          "person_score": 0.4536050260066986,
+          "best_class": 0,
+          "best_class_score": 0.4536050260066986,
+          "bbox_pixels": [
+            641.027,
+            263.804,
+            670.608,
+            317.798
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": true,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2454,
+          "person_score": 0.41275840997695923,
+          "best_class": 0,
+          "best_class_score": 0.41275840997695923,
+          "bbox_pixels": [
+            640.512,
+            261.454,
+            670.724,
+            317.872
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2534
+        },
+        {
+          "anchor": 2614,
+          "person_score": 0.40924444794654846,
+          "best_class": 0,
+          "best_class_score": 0.40924444794654846,
+          "bbox_pixels": [
+            641.137,
+            266.53,
+            670.198,
+            317.726
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2534
+        },
+        {
+          "anchor": 2535,
+          "person_score": 0.30945253372192383,
+          "best_class": 0,
+          "best_class_score": 0.30945253372192383,
+          "bbox_pixels": [
+            640.803,
+            262.805,
+            671.484,
+            317.912
+          ],
+          "passes_0_3_person": true,
+          "kept_0_3": false,
+          "suppressed_by_anchor": 2534
+        },
+        {
+          "anchor": 5427,
+          "person_score": 0.28591567277908325,
+          "best_class": 0,
+          "best_class_score": 0.28591567277908325,
+          "bbox_pixels": [
+            641.427,
+            265.97,
+            670.591,
+            317.521
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 5467,
+          "person_score": 0.27166134119033813,
+          "best_class": 0,
+          "best_class_score": 0.27166134119033813,
+          "bbox_pixels": [
+            642.108,
+            267.776,
+            670.293,
+            317.656
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2455,
+          "person_score": 0.2588333785533905,
+          "best_class": 0,
+          "best_class_score": 0.2588333785533905,
+          "bbox_pixels": [
+            641.077,
+            258.725,
+            671.061,
+            318.193
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        },
+        {
+          "anchor": 2615,
+          "person_score": 0.25025713443756104,
+          "best_class": 0,
+          "best_class_score": 0.25025713443756104,
+          "bbox_pixels": [
+            641.357,
+            264.969,
+            671.147,
+            318.13
+          ],
+          "passes_0_3_person": false,
+          "kept_0_3": false,
+          "suppressed_by_anchor": null
+        }
+      ]
+    }
+  ],
+  "warning": "Any lower threshold is a diagnostic only, not a recommended deployment change. Nearby boxes may belong to another overlapping athlete.",
+  "target_interpretation": {
+    "frame": 4,
+    "clip_t": 1.3333333333333333,
+    "candidate_anchor": 5426,
+    "person_score": 0.09800782799720764,
+    "candidate_bbox": [
+      623.144,
+      261.135,
+      663.365,
+      321.402
+    ],
+    "selection": "manual visual association to white-shirted libero; not independently annotated ground truth",
+    "filter_at_0_3": "rejected before NMS because score is below threshold",
+    "threshold_at_0_05": "retained after NMS; 22 person boxes across image",
+    "neighbour_previous_score": 0.7323516011238098,
+    "neighbour_next_score": 0.4536050260066986,
+    "offline_interpolation_bbox_for_diagnostic_only": [
+      622.6675,
+      263.86249999999995,
+      654.816,
+      319.8675
+    ],
+    "iou_with_offline_interpolation": 0.7237935834602991,
+    "warning": "Interpolation here uses a later frame, so is offline support only, not a causal tracker or confirmed player position."
+  }
+}

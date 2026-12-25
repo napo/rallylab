@@ -1,0 +1,16 @@
+{
+ "version":"net-pass/1","created_utc":"2026-12-24T21:09:45Z",
+ "basis":"Fixed camera. Net poles at approximately x=380 and 830. Use a native 640x480 window centred at (608,352), from the physical net and with room above/below. No athlete boxes, IDs or error locations used to place it. Prior misses known. No tuning.",
+ "source":"compresso.mp4","sha256":"0075ad7770605788385f129a6018d40d3696765361a9e7e13ecfbbd75755599b",
+ "frozen_zip":"ef4a1f42df5db03ea96625dcb46daa59840e235c3c9f93f47c02f096d3116224",
+ "model":"fa2c856b0effedce4f49fffd121f438247a64c8f633bf0e6d5e5960e869ccc5a",
+ "binary":"b9996fa9372e0b3d8b163ad3c8621d3c02297556271e23c6b7d632bacbe43aee",
+ "fps":3,"duration":2,"evaluation":[132,610,1650],"additional":[360,900,1440],
+ "additional_selection":"Fixed time grid every 9 min starting minute 6, same original, no replacement. Provisional visible-player boxes by assistant before seeing new outputs. Separate from v1, no ID inference.",
+ "xywh":{"full":[],"wide":[213,213,1067,507],"net":[288,112,640,480]},
+ "wide_basis":"Previous 960x540 crop 160,160,800,380. Scale edges by 4/3 and round to nearest pixel; rerun on original.",
+ "input":[640,480],"confidence":0.30,"nms":0.45,"match":0.50,
+ "fusion":"Person detections only. Preserve all full-frame detections. In decreasing confidence order append mapped crop detections only if IoU < 0.45 with every retained box. Compare full, wide alone, full+wide, full+net. Every frame, no tracker feedback.",
+ "scoring":"Frozen one-to-one matcher per configuration. Gains and losses by annotation index relative to full. Unknown included for detection only. Unmatched predictions are FP. Residual duplicates are unmatched predictions with IoU >= 0.50 to a matched reference (subset of FP). Count cross-pass rejections separately. Also report raw concatenation duplicate counts. No tracking metrics.",
+ "timing":"One warmup per pass and panel on first clip, then 3 repetitions per clip in cyclic order. Paired full plus crop times plus fusion. CPU self+children and monotonic wall. Includes startup, decoding, existing engine processing and JSON I/O. Excludes scoring, annotation, rendering. Median of three panel totals."
+}

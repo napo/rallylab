@@ -1,0 +1,47 @@
+{
+  "selection": "All six original timestamps, fixed ROI and fixed focus windows; no selection by favorable detection outcome.",
+  "frames": [
+    {
+      "frame": 0,
+      "clip_seconds": 0.0,
+      "source_seconds": 132.0,
+      "figure": "figures/confronto-00.png",
+      "original_rgb_sha256": "a1513df8053bae86f0e751713da9d68dd5b987e150ca53028f580515929e3600"
+    },
+    {
+      "frame": 1,
+      "clip_seconds": 0.3333333333333333,
+      "source_seconds": 132.33333333333334,
+      "figure": "figures/confronto-01.png",
+      "original_rgb_sha256": "a85f397079cabbe378e6b942bc46226e491db910c6e7b490ae9d31d5ea96b0b1"
+    },
+    {
+      "frame": 2,
+      "clip_seconds": 0.6666666666666666,
+      "source_seconds": 132.66666666666666,
+      "figure": "figures/confronto-02.png",
+      "original_rgb_sha256": "71f9ad8df8c740607a0800174eaad56fec636106659d62f5f51b99ddb555c9b6"
+    },
+    {
+      "frame": 3,
+      "clip_seconds": 1.0,
+      "source_seconds": 133.0,
+      "figure": "figures/confronto-03.png",
+      "original_rgb_sha256": "c83350c3e2c2745b2984fe5b48d4440a601855ff96e5d68b47d336507927cd83"
+    },
+    {
+      "frame": 4,
+      "clip_seconds": 1.3333333333333333,
+      "source_seconds": 133.33333333333334,
+      "figure": "figures/confronto-04.png",
+      "original_rgb_sha256": "4bd41cd608c1bf5e1be39e19eda3dcb2895b058999d0fb1242c654e6abe2555c"
+    },
+    {
+      "frame": 5,
+      "clip_seconds": 1.6666666666666667,
+      "source_seconds": 133.66666666666666,
+      "figure": "figures/confronto-05.png",
+      "original_rgb_sha256": "f836e279b3604094b6688c5ce5778aedb9e47388fc764e71b2163c92d88e7640"
+    }
+  ]
+}

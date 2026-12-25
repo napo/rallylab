@@ -1,0 +1,8 @@
+    Finished `dev` profile [unoptimized] target(s) in 0.31s
+     Running `engine/target/debug/rallylab-engine /home/napo/Documents/development/rallylab/web/examples/clip-132-134.mp4 /home/napo/Documents/development/rallylab/models/yolov8n.onnx 0 2 3 /home/napo/Documents/development/rallylab/saved-work/2026-12-24-cpu-detector/rust-baseline/detections.clip.json`
+1 frames · 0.00s · 0%
+2 frames · 0.33s · 17%
+3 frames · 0.67s · 33%
+4 frames · 1.00s · 50%
+5 frames · 1.33s · 67%
+6 frames · 1.67s · 83%

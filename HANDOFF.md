@@ -1,6 +1,17 @@
 > **Uso corrente (napo, 25 dicembre 2026):** niente build finché non ha
 > qualcosa che gli piace; si usa `npm run desktop:dev` da main.
 >
+> **25 dicembre 2026 — palla automatica, niente silenzio:** entrando nel
+> passo Palla su desktop, VballNet genera da solo tutte le traiettorie
+> dell'intero video (blocchi sequenziali da 240 s, punti uniti sullo
+> stesso orologio progetto; annullare conserva i blocchi completati come
+> parziali dichiarati). Niente intervallo da scegliere. La barra dice
+> sempre se sta calcolando oppure no e perché (web, attesa video,
+> altra elaborazione, già complete), con fotogrammi, blocco e segmenti
+> trovati finora. Il percorso nativo del video già scelto viene
+> ricordato e riusato solo per stesso nome+dimensione: persona/palla non
+> riaprono la finestra di selezione che sembrava piantare il desktop.
+>
 > **25 dicembre 2026 — video non riproducibile in WebView:** part-02 è
 > H.264 High valido ma la WebKitGTK di napo non lo decodifica (metadati
 > ok, fotogrammi neri, proposte nere punteggio 14). Ora su desktop il

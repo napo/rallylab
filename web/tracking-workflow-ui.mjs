@@ -6,7 +6,7 @@ import {ensureAthletes} from './athletes.mjs';
 import {previewWindow,zoomPreview,personPreview} from './review-wizard.mjs';
 import {fieldOverlay,moveFieldCorner} from './court-setup.mjs';
 import {proposeCourt,netPosts,courtLines} from './court-proposal.mjs';
-import {parseBall,ballAt,ballTrail,ballLabel} from './ball.mjs';
+import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
 import {makeTimeReference} from './time-reference.mjs';
 import {describeVideoError} from './video-open.mjs';
@@ -22,6 +22,7 @@ let courtProposalFor=null;
 let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel=false,frameScanToken=0;
 let videoBroken=false,proxyAttemptedFor=null,proxyRunning=false;
 let explicitPersonSelection=false;
+let ballAutoKey=null,ballAutoAttempted=null,ballCancelRequested=false,ballRetryTimer=null;
 let lineupCandidate=null;
 let analysis=null,media=null,file=null,objectURL=null,storage=null,history=[],saveBlocked=false,drag=null,formKey=null,team='near',restorable=null,wheelTimer=null,mapDrag=null,suppressMapClick=false;
 try{storage=window.localStorage;}catch{}
@@ -246,7 +247,7 @@ $('wfExport').onclick=async()=>{
  const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='rallylab-tracking.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
-const instructions={video:'Apri un video dal computer oppure riprendi un lavoro.',frame:'Scegli una foto proposta oppure scorri con la barra sotto il video. Poi premi “Usa questo fotogramma”.',calibrate:'Non segnare gli angoli da zero: questa è la proposta rilevata. Trascina solo ciò che è fuori posto, con zoom, poi conferma.',person:'Genera le proposte RF-DETR, controllale ed escludi arbitri e panchina. Clicca una persona per selezionarla.',ball:'Genera la traiettoria: verde osservata, arancione stimata. Puoi anche saltarla e farla dopo.',identity:'Indica squadra e maglia, oppure scegli “Non riconoscibile” o “Non è un giocatore”.',map:'La persona resta selezionata nella foto. Usa la mappa a destra per posizionare il suo pallino, poi conferma.',review:'Scorri i fotogrammi, controlla foto e mappa e correggi le associazioni. Poi esporta il lavoro.'};
+const instructions={video:'Apri un video dal computer oppure riprendi un lavoro.',frame:'Scegli una foto proposta oppure scorri con la barra sotto il video. Poi premi “Usa questo fotogramma”.',calibrate:'Non segnare gli angoli da zero: questa è la proposta rilevata. Trascina solo ciò che è fuori posto, con zoom, poi conferma.',person:'Genera le proposte RF-DETR, controllale ed escludi arbitri e panchina. Clicca una persona per selezionarla.',ball:'Genero automaticamente tutte le traiettorie del video: verde osservata, arancione stimata. Puoi annullare o continuare.',identity:'Indica squadra e maglia, oppure scegli “Non riconoscibile” o “Non è un giocatore”.',map:'La persona resta selezionata nella foto. Usa la mappa a destra per posizionare il suo pallino, poi conferma.',review:'Scorri i fotogrammi, controlla foto e mappa e correggi le associazioni. Poi esporta il lavoro.'};
 function updateFooter(){
  const p=phase(),index=visibleStep(p);$('wfBack').hidden=index===0;$('wfUndo').disabled=!history.length;
  $('wfOtherFrame').hidden=!['person','ball','identity','map','review'].includes(p);$('wfOtherFrame').textContent=p==='review'?'Aggiungi fotogramma':'Altro fotogramma';$('wfNext').hidden=false;
@@ -299,6 +300,7 @@ function render(){
    const draft=positionDraft(analysis);$('wfMapPerson').textContent=identity?`${state.team_names[identity.team]} · #${identity.jersey}`:'Persona non riconoscibile';
    $('wfPositionStatus').textContent=draft&&(draft.world[0]<-3||draft.world[0]>12||draft.world[1]<-3||draft.world[1]>21)?'La proposta è fuori dalla pianta: correggila o scegli “Posizione sconosciuta”.':draft?.source==='foot_projection'?'Punto proposto dai piedi: controllalo e confermalo.':'Punto collegato alla foto: conferma quando corrisponde alla persona.';
   }
+  if(p==='ball')maybeRunBallAll();
   if(p==='review')renderReview();
   renderTracking();
   $('wfMapNames').textContent=`${state.team_names.near} / ${state.team_names.far}`;
@@ -701,7 +703,8 @@ for(const [id,model] of [['wfModelLocalRf','rfdetr-nano-quantized'],['wfModelLoc
 refreshModels();
 async function runJob(command,args,apply,infoEl,kind){
  if(!window.__TAURI__){message('Generazione disponibile nell’app desktop. Qui puoi importare il JSON.');return;}
- if(!analysis||activeFeedbackJob)return;
+ if(!analysis)return;
+ if(activeFeedbackJob){message('Un’altra elaborazione è in corso: aspetta che finisca o annullala, poi riprova.');return;}
  const cancels=[$('wfCancelJob'),$('wfCancelJob2')];cancels.forEach(b=>b.hidden=false);
  const runButtons=[$('wfRunPerson'),$('wfRunBall')];runButtons.forEach(b=>b.disabled=true);
  activeFeedbackJob=kind;
@@ -714,7 +717,7 @@ async function runJob(command,args,apply,infoEl,kind){
    feedbackBar.update(feedback);
    $(infoEl).textContent=feedback.stage+(feedback.detail?' '+feedback.detail:'');
   });
-  message('Seleziona di nuovo lo stesso video nella finestra che si apre.');
+  message('Uso il video già scelto; se serve, la finestra di sistema chiede di confermarlo una sola volta.');
   const out=await window.__TAURI__.core.invoke(command,args);
   if(out){
    feedbackBar.update(jobFeedback({job:kind,stage:'applying',fraction:0.98}));
@@ -738,7 +741,7 @@ $('wfRunPerson').onclick=()=>{
  // frame.t is project time; offset travels explicitly, engine decodes at
  // file time frame.t-offset and remaps results back to project time.
  const ref=makeTimeReference(media.offset);
- runJob('run_person_proposals',{...ref.jobArgs(frame.t,frame.t),step:1},out=>{
+ runJob('run_person_proposals',{...ref.jobArgs(frame.t,frame.t),step:1,videoName:analysis.video_name,videoSize:analysis.video_size},out=>{
   const proposals=parsePersonProposals(ref.checkResult(out,frame.t,frame.t)),pf=proposalsAt(proposals,frame.t);
   if(!pf)throw Error('Nessuna proposta per questo fotogramma.');
   let result;if(!action(()=>{result=applyPersonProposals(frame,pf);
@@ -746,13 +749,75 @@ $('wfRunPerson').onclick=()=>{
   $('wfPersonInfo').textContent=`Proposte RF-DETR generate nell’app: ${result.added} aggiunte, ${result.skipped} già presenti. Conferma ogni persona; arbitri e panchina vanno esclusi.`;
  },'wfPersonInfo','person');
 };
-$('wfRunBall').onclick=()=>{
- // Ball interval inputs are project seconds, same clock as frame times.
- const start=Number($('wfBallStart').value),end=Number($('wfBallEnd').value);
- const ref=makeTimeReference(media.offset);
- runJob('run_ball_trajectory',{...ref.jobArgs(start,end),netX:null,netTopY:null},out=>{
-  analysis.ball=parseBall(ref.checkResult(out,start,end));
-  $('wfBallInfo').textContent=`Palla generata nell’app: ${analysis.ball.observed} osservati, ${analysis.ball.estimated} stimati, ${analysis.ball.net_touch} possibile tocco nastro.`;
-  save();drawPhoto();
- },'wfBallInfo','ball');
-};
+function ballComplete(start,end){
+ const b=analysis?.ball;
+ return !!b&&(b.complete||(Number(b.start)<=start+.1&&Number(b.end)>=end-.1));
+}
+async function runBallAll({manual=false}={}){
+ if(!analysis||!matched())return;
+ if(!window.__TAURI__){const detail='Sul web non calcolo le traiettorie: apri l’app desktop oppure importa un JSON ball-grid dalle Avanzate.';$('wfBallInfo').textContent=detail;feedbackBar.finish({title:'VballNet · palla',stage:'Non sto calcolando le traiettorie.',fraction:null,detail,state:'error'});return;}
+ if(!Number.isFinite(video.duration)||video.duration<=0){const detail='Attendo la durata del video, poi genero automaticamente tutte le traiettorie.';$('wfBallInfo').textContent=detail;feedbackBar.start({title:'VballNet · palla',stage:'Non sto ancora calcolando: attendo il video…',fraction:null,detail},null);setTimeout(()=>{if(phase()==='ball')runBallAll({manual});},700);return;}
+ const start=media.offset,end=media.offset+video.duration;
+ const key=`${analysis.video_name}:${analysis.video_size}:${start}:${end.toFixed(3)}`;
+ if(ballComplete(start,end)&&!manual){const detail=`${ballSegments(analysis.ball.points)} segmenti · ${analysis.ball.observed} punti osservati · ${analysis.ball.estimated} stimati · ${analysis.ball.net_touch} possibile tocco nastro.`;$('wfBallInfo').textContent='Traiettorie già complete, non ricalcolo: '+detail;feedbackBar.finish({title:'VballNet · palla',stage:'Traiettorie già pronte per tutto il video.',fraction:1,detail,state:'done'});return;}
+ if(activeFeedbackJob){
+  $('wfBallInfo').textContent='Non sto ancora calcolando la palla: aspetto che finisca l’elaborazione in corso, poi parto automaticamente.';
+  clearTimeout(ballRetryTimer);ballRetryTimer=setTimeout(()=>{if(phase()==='ball')runBallAll({manual});},700);return;
+ }
+ if(!manual&&ballAutoAttempted===key)return;
+ ballAutoAttempted=key;ballCancelRequested=false;activeFeedbackJob='ball';
+ const chunks=ballChunks(start,end),ref=makeTimeReference(media.offset),parts=[];
+ const cancels=[$('wfCancelJob'),$('wfCancelJob2')];cancels.forEach(b=>b.hidden=false);
+ $('wfRunBall').disabled=true;$('wfRunPerson').disabled=true;
+ let unlisten=null,chunkIndex=0;
+ const cancelBall=async()=>{ballCancelRequested=true;await cancelNativeJob();};
+ feedbackBar.start({title:'VballNet · palla',stage:'Genero automaticamente tutte le traiettorie del video…',fraction:0,detail:`${chunks.length} ${chunks.length===1?'blocco':'blocchi'}, ${Math.round(video.duration)} secondi. Puoi continuare a usare l’app o annullare.`},cancelBall);
+ try{
+  unlisten=await window.__TAURI__.event.listen('job-progress',e=>{
+   if(e.payload.job!=='ball')return;
+   const local=Number.isFinite(e.payload.fraction)?e.payload.fraction:0;
+   const feedback=jobFeedback(e.payload);
+   feedbackBar.update({...feedback,fraction:(chunkIndex+local)/chunks.length,
+    detail:`Blocco ${chunkIndex+1} di ${chunks.length} · ${Math.round(chunks[chunkIndex].start-media.offset)}–${Math.round(chunks[chunkIndex].end-media.offset)} s${feedback.detail?' · '+feedback.detail:''} · segmenti trovati finora: ${analysis.ball?ballSegments(analysis.ball.points):0}`});
+   $('wfBallInfo').textContent=feedback.stage;
+  });
+  for(chunkIndex=0;chunkIndex<chunks.length;chunkIndex++){
+   if(ballCancelRequested)throw Error('Cancelled');
+   const chunk=chunks[chunkIndex];
+   const out=await window.__TAURI__.core.invoke('run_ball_trajectory',{
+    ...ref.jobArgs(chunk.start,chunk.end),netX:null,netTopY:null,
+    videoName:analysis.video_name,videoSize:analysis.video_size});
+   if(!out)throw Error('Cancelled');
+   parts.push(parseBall(ref.checkResult(out,chunk.start,chunk.end),{allowEmpty:true}));
+   // Show completed chunks immediately; a cancel keeps honest partial work.
+   if(parts.some(part=>part.points.length)){analysis.ball=mergeBall(parts,start,chunk.end);if(chunkIndex<chunks.length-1)analysis.ball.complete=false;}
+   save();drawPhoto();
+   feedbackBar.update({title:'VballNet · palla',stage:`Sto calcolando le traiettorie: blocco ${chunkIndex+1} di ${chunks.length} completato.`,fraction:(chunkIndex+1)/chunks.length,detail:`Segmenti trovati finora: ${analysis.ball?ballSegments(analysis.ball.points):0} · ${analysis.ball?.observed??0} punti osservati · ${analysis.ball?.estimated??0} stimati.`,state:'running'});
+   $('wfBallInfo').textContent=`Sto calcolando: ${analysis.ball?ballSegments(analysis.ball.points):0} segmenti trovati finora.`;
+  }
+  analysis.ball=mergeBall(parts,start,end);save();drawPhoto();
+  const detail=`${ballSegments(analysis.ball.points)} segmenti · ${analysis.ball.observed} punti osservati · ${analysis.ball.estimated} stimati · ${analysis.ball.net_touch} possibile tocco nastro, su tutto il video.`;
+  $('wfBallInfo').textContent='Traiettorie complete: '+detail;
+  feedbackBar.finish({title:'VballNet · palla',stage:'Tutte le traiettorie sono pronte.',fraction:1,detail,state:'done'});
+ }catch(e){
+  const cancelled=ballCancelRequested||/cancel/i.test(String(e));
+  if(parts.some(part=>part.points.length)){analysis.ball=mergeBall(parts,start,chunks[Math.max(0,parts.length-1)].end);analysis.ball.complete=false;save();drawPhoto();}
+  $('wfBallInfo').textContent=cancelled
+   ?`Generazione annullata${parts.length?' — conservo i blocchi già completati':''}. Premi “Genera tutte le traiettorie” per riprovare.`
+   :'Generazione palla non riuscita: '+String(e);
+  feedbackBar.finish({title:'VballNet · palla',stage:cancelled?'Generazione annullata.':'Generazione non riuscita.',fraction:parts.length/chunks.length,detail:$('wfBallInfo').textContent,state:cancelled?'cancelled':'error'});
+ }finally{
+  unlisten?.();cancels.forEach(b=>b.hidden=true);
+  $('wfRunBall').disabled=false;$('wfRunPerson').disabled=false;
+  if(activeFeedbackJob==='ball')activeFeedbackJob=null;
+ }
+}
+function maybeRunBallAll(){
+ if(phase()!=='ball'||!analysis||!matched())return;
+ // Defer out of render(): starting a job updates the feedback bar and
+ // must never make entering the step feel frozen.
+ const key=`${analysis.video_name}:${analysis.video_size}:${media.offset}:${Number.isFinite(video.duration)?video.duration.toFixed(3):''}`;
+ if(ballAutoKey===key)return;ballAutoKey=key;
+ setTimeout(()=>{if(phase()==='ball')runBallAll();},0);
+}
+$('wfRunBall').onclick=()=>{ballAutoAttempted=null;runBallAll({manual:true});};

@@ -1,7 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 use serde::Serialize;
 use std::process::Command;
-use std::sync::{Arc,atomic::{AtomicBool, Ordering}};
+use std::sync::{Arc,Mutex,atomic::{AtomicBool, Ordering}};
 use tauri::{Emitter, Manager};
 #[derive(Serialize)]
 struct EngineStatus {
@@ -50,7 +50,29 @@ async fn save_project(json: String) -> Result<bool, String> {
     }).await.map_err(|e| e.to_string())?
 }
 #[derive(Default)]
-struct JobState { running: Arc<AtomicBool>, cancel: Arc<AtomicBool> }
+struct JobState { running: Arc<AtomicBool>, cancel: Arc<AtomicBool>, video: Arc<Mutex<Option<std::path::PathBuf>>> }
+/// The wizard already chose the video once. Remember its native path
+/// (the browser file input hides it) so person/ball jobs never reopen a
+/// file dialog that can sit behind the window and look like a hang.
+/// A remembered path is reused only for the same name+size the wizard
+/// reports; a different video asks once and replaces it.
+fn remembered_video(state:&JobState,expected_name:Option<&str>,expected_size:Option<u64>)->Option<std::path::PathBuf>{
+ let path=state.video.lock().ok()?.clone()?;
+ if !path.is_file(){return None;}
+ if let Some(name)=expected_name{
+  if path.file_name().map(|n|n.to_string_lossy().into_owned()).as_deref()!=Some(name){return None;}
+ }
+ if let Some(size)=expected_size{
+  if std::fs::metadata(&path).map(|m|m.len()).ok()!=Some(size){return None;}
+ }
+ Some(path)
+}
+fn pick_video(state:&JobState,expected_name:Option<String>,expected_size:Option<u64>)->Option<std::path::PathBuf>{
+ if let Some(path)=remembered_video(state,expected_name.as_deref(),expected_size){return Some(path);}
+ let path=rfd::FileDialog::new().add_filter("Video (same file as in wizard)",&["mp4","mkv","mov","webm","avi","m4v","ts","mts"]).pick_file()?;
+ if let Ok(mut slot)=state.video.lock(){*slot=Some(path.clone());}
+ Some(path)
+}
 struct RunningGuard(Arc<AtomicBool>);
 impl Drop for RunningGuard {fn drop(&mut self){self.0.store(false,Ordering::SeqCst);}}
 #[tauri::command]
@@ -80,10 +102,12 @@ struct VideoProxy { name:String, size:u64, duration:f64, width:u32, height:u32, 
 /// playable H.264 proxy into the app-data video cache. The original file
 /// is never modified; an existing proxy for the same name+size is reused.
 #[tauri::command]
-async fn prepare_video_proxy(app:tauri::AppHandle)->Result<Option<VideoProxy>,String>{
+async fn prepare_video_proxy(app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<VideoProxy>,String>{
+ let remembered=state.video.clone();
  let cache=app.path().app_data_dir().map_err(|e|e.to_string())?.join("video-cache");
  tauri::async_runtime::spawn_blocking(move||{
   let Some(video)=rfd::FileDialog::new().add_filter("Video",&["mp4","mkv","mov","webm","avi","m4v","ts","mts"]).pick_file() else {return Ok(None)};
+  if let Ok(mut slot)=remembered.lock(){*slot=Some(video.clone());}
   if !available("ffprobe")||!available("ffmpeg") {return Err("FFmpeg/FFprobe non trovati nel PATH: installali e riprova.".into());}
   let probe=Command::new("ffprobe").args(["-v","error","-select_streams","v:0","-show_entries","stream=codec_name,width,height","-show_entries","format=format_name,duration,size","-of","json"]).arg(&video).output().map_err(|e|e.to_string())?;
   if !probe.status.success() {return Err(format!("FFprobe non riesce a leggere il file: {}",String::from_utf8_lossy(&probe.stderr).trim()));}
@@ -150,25 +174,27 @@ fn ready_model(app:&tauri::AppHandle,id:&str)->Result<std::path::PathBuf,String>
  if rallylab_engine::models::is_valid(&path,&spec){Ok(path)}else{Err(format!("Model {id} not ready: wait for first-start download or install it from a local file."))}
 }
 #[tauri::command]
-async fn run_person_proposals(start:f64,end:f64,step:f64,project_offset_seconds:f64,app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<serde_json::Value>,String>{
+async fn run_person_proposals(start:f64,end:f64,step:f64,project_offset_seconds:f64,video_name:Option<String>,video_size:Option<u64>,app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<serde_json::Value>,String>{
  if state.running.compare_exchange(false,true,Ordering::SeqCst,Ordering::SeqCst).is_err(){return Err("Job already running".into());}
  let guard=RunningGuard(state.running.clone());let cancel=state.cancel.clone();cancel.store(false,Ordering::SeqCst);
  let model=ready_model(&app,"rfdetr-nano-quantized")?;
+ let job_state=JobState{running:state.running.clone(),cancel:state.cancel.clone(),video:state.video.clone()};
  tauri::async_runtime::spawn_blocking(move||{
   let _guard=guard;
-  let Some(video)=rfd::FileDialog::new().add_filter("Video (same file as in wizard)",&["mp4","mkv","mov","webm","avi"]).pick_file() else {return Ok(None)};
+  let Some(video)=pick_video(&job_state,video_name,video_size) else {return Ok(None)};
   rallylab_engine::ort_models::run_person(&video,&model,start,end,step,0.3,rallylab_engine::ort_models::TimeReference::new(project_offset_seconds).map_err(|e|e.to_string())?,&cancel,
    |p|{let _=app.emit("job-progress",p);}).map(Some).map_err(|e|format!("{e:#}"))
  }).await.map_err(|e|e.to_string())?
 }
 #[tauri::command]
-async fn run_ball_trajectory(start:f64,end:f64,project_offset_seconds:f64,net_x:Option<f64>,net_top_y:Option<f64>,app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<serde_json::Value>,String>{
+async fn run_ball_trajectory(start:f64,end:f64,project_offset_seconds:f64,net_x:Option<f64>,net_top_y:Option<f64>,video_name:Option<String>,video_size:Option<u64>,app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<serde_json::Value>,String>{
  if state.running.compare_exchange(false,true,Ordering::SeqCst,Ordering::SeqCst).is_err(){return Err("Job already running".into());}
  let guard=RunningGuard(state.running.clone());let cancel=state.cancel.clone();cancel.store(false,Ordering::SeqCst);
  let model=ready_model(&app,"vballnet-gridv3")?;
+ let job_state=JobState{running:state.running.clone(),cancel:state.cancel.clone(),video:state.video.clone()};
  tauri::async_runtime::spawn_blocking(move||{
   let _guard=guard;
-  let Some(video)=rfd::FileDialog::new().add_filter("Video (same file as in wizard)",&["mp4","mkv","mov","webm","avi"]).pick_file() else {return Ok(None)};
+  let Some(video)=pick_video(&job_state,video_name,video_size) else {return Ok(None)};
   let net=match(net_x,net_top_y){(Some(x),Some(top_y))=>Some(rallylab_engine::ball_grid::NetLine{x:x as f32,top_y:top_y as f32}),_=>None};
   rallylab_engine::ort_models::run_ball(&video,&model,start,end,net,rallylab_engine::ort_models::TimeReference::new(project_offset_seconds).map_err(|e|e.to_string())?,&cancel,
    |p|{let _=app.emit("job-progress",p);}).map(Some).map_err(|e|format!("{e:#}"))
@@ -256,6 +282,18 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn remembered_video_only_for_same_name_and_size() {
+        let dir=std::env::temp_dir().join(format!("rallylab-remembered-{}",std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let video=dir.join("part-02.mp4");std::fs::write(&video,b"12345").unwrap();
+        let state=JobState::default();
+        *state.video.lock().unwrap()=Some(video.clone());
+        assert_eq!(remembered_video(&state,Some("part-02.mp4"),Some(5)),Some(video));
+        assert_eq!(remembered_video(&state,Some("other.mp4"),Some(5)),None);
+        assert_eq!(remembered_video(&state,Some("part-02.mp4"),Some(6)),None);
+        let _=std::fs::remove_dir_all(dir);
+    }
     #[test]
     fn no_false_readiness() {
         let s = engine_status();

@@ -65,7 +65,7 @@ export function jobFeedback(payload) {
     ? `${frames} di ${total} fotogrammi` : '';
   const stages = {
     preparing: 'Preparazione del modello…',
-    selecting: 'Seleziona lo stesso video nella finestra che si apre.',
+    selecting: 'Preparo il video già scelto…',
     decoding: 'Decodifica del video…',
     inference: job === 'ball' ? 'Decodifica e inferenza sui fotogrammi…'
       : job === 'person' ? 'Inferenza sulle persone…'

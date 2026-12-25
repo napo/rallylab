@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseBall, ballAt, ballTrail, ballLabel} from '../web/ball.mjs';
+import {parseBall, ballAt, ballTrail, ballLabel, ballChunks, mergeBall, ballSegments} from '../web/ball.mjs';
 
 const sample = {
   schema: 'rallylab-ball-grid/1',
@@ -38,4 +38,20 @@ test('trail and labels distinguish bridge and net touch', () => {
   assert.match(ballLabel(ball.points[1]), /stimata/);
   assert.match(ballLabel({...ball.points[1], net_touch: true}), /nastro/);
   assert.match(ballLabel(ball.points[0]), /osservata/);
+});
+
+test('whole-video ball generation chunks long videos and merges all points', () => {
+  assert.deepEqual(ballChunks(132, 432), [{start:132,end:372},{start:372,end:432}]);
+  const first=parseBall({...sample,start:0,end:240,filtered:[{t:1,x:.1,y:.2,estimated:true}]});
+  const second=parseBall({...sample,start:240,end:300,filtered:[{t:1,x:.2,y:.3,estimated:false},{t:241,x:.4,y:.5,estimated:false}]});
+  const merged=mergeBall([first,second],0,300);
+  assert.equal(merged.complete,true);
+  assert.equal(merged.start,0); assert.equal(merged.end,300);
+  assert.equal(merged.points.length,2);
+  assert.equal(merged.points[0].x,.2); // observed wins at a boundary
+});
+
+test('ballSegments counts continuous trajectories for progress feedback', () => {
+  assert.equal(ballSegments([{t:0},{t:.1},{t:.2},{t:1},{t:1.1},{t:3}]),3);
+  assert.equal(ballSegments([]),0);
 });

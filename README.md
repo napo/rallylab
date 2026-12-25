@@ -46,9 +46,12 @@ Il percorso segue sette passi, uno alla volta:
    finché non premi **Conferma campo**.
 4. **Persona.** Genera le proposte RF-DETR per il fotogramma, controllale ed
    escludi arbitri e panchina; clicca una persona per selezionarla.
-5. **Palla.** Genera la traiettoria VballNet sull'intervallo in tempo
-   progetto: verde osservata, arancione stimata, rosso possibile tocco del
-   nastro. Si può saltare e generare dopo.
+5. **Palla.** Entrando nel passo, l'app desktop genera automaticamente
+   tutte le traiettorie VballNet dell'intero video, in blocchi sequenziali
+   per i video lunghi: verde osservata, arancione stimata, rosso possibile
+   tocco del nastro. La barra dice sempre se sta calcolando oppure no, con
+   fotogrammi, blocco e segmenti trovati; si può annullare o continuare.
+   Sul web dichiara che non calcola e resta l'import JSON avanzato.
 6. **Identità.** Squadra e maglia, oppure **Non riconoscibile** o **Non è un
    giocatore**; poi segna la posizione sulla mappa e confermala.
 7. **Controlla.** Scorri i fotogrammi del lavoro, correggi associazioni e
@@ -247,7 +250,7 @@ DVW da napo/openvolleyscout: [README-DVW.md](README-DVW.md) e licenze vendorizza
 | YOLOv8n COCO incluso (`yolo-detect`) | **Integrato nell'app** | Motore tract CPU; perde atlete, può rilevare arbitri/pubblico |
 | Overlay palla e proposte persona nel wizard | **Integrato nell'app** | Generazione RF-DETR/VballNet dall'app desktop; import JSON resta come percorso avanzato |
 | RF-DETR nano quantized (`rf-detr`) | **Integrato nell'app + CLI** | Passo Persona: «Genera proposte RF-DETR»; CLI `person-rfdetr` resta per valutazione; proposte non confermate, arbitri/panchina esclusi dall'utente |
-| VballNetGridV3 (`vballnet-grid`) | **Integrato nell'app + CLI** | «Genera traiettoria palla» su intervallo scelto; CLI `ball-grid` resta; osservato/stimato/tocco nastro distinti |
+| VballNetGridV3 (`vballnet-grid`) | **Integrato nell'app + CLI** | generazione automatica di tutte le traiettorie dell'intero video entrando nel passo Palla; CLI `ball-grid` resta; osservato/stimato/tocco nastro distinti |
 | Adattatore `vball-external-2` | **Strumento CLI** | Conversione bidirezionale, associazioni importate come proposte |
 | Autocalibrazione campo, ReID, azioni, 3D automatico | **Sperimentale / non integrato** | Proposta da correggere e confermare; nessun ReID automatico; demo 3D manuale separata |
 

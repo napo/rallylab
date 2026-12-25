@@ -10,6 +10,7 @@ import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments,b
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
 import {makeTimeReference} from './time-reference.mjs';
 import {describeVideoError,verifiedDecodeFailure,createProxyAttemptTracker} from './video-open.mjs';
+import {createJobIsolation} from './job-isolation.mjs';
 import {createJobFeedback,modelFeedback,jobFeedback,courtFeedback,createEtaTracker,MODEL_NAMES} from './job-feedback.mjs';
 import {frameSampleTimes,grayscaleFromImage,isBlankSample,rankFrameSuggestions,frameScanFeedback,formatFrameTime,FRAME_SCAN_SECONDS} from './frame-suggestions.mjs';
 import {reviewReport} from './review-data.mjs';
@@ -72,6 +73,18 @@ function playMedia(){
 const message=text=>{$('wfMessage').textContent=text;};
 const feedbackBar=createJobFeedback({root:$('wfJobFeedback'),title:$('wfJobTitle'),stage:$('wfJobStage'),bar:$('wfJobBar'),percent:$('wfJobPercent'),detail:$('wfJobDetail'),live:$('wfJobLive'),cancel:$('wfJobCancel')});
 let activeFeedbackJob=null;
+// Person/ball jobs are bound to the exact project+video they started
+// from. Changing project/video cancels and invalidates them; any late
+// result is ignored instead of landing in the project now on screen.
+const jobIsolation=createJobIsolation();
+const currentVideo=()=>analysis?{name:analysis.video_name,size:analysis.video_size,offset:media?.offset??0}:null;
+const jobCurrent=job=>jobIsolation.isCurrent(job,analysis,currentVideo());
+function invalidateJobs(){
+ jobIsolation.invalidate();clearTimeout(personRetryTimer);clearTimeout(ballRetryTimer);
+ personAutoToken++;ballCancelRequested=true;
+ if(activeFeedbackJob==='person'||activeFeedbackJob==='ball')activeFeedbackJob=null;
+ cancelNativeJob().catch(()=>{});
+}
 function placeJobFeedback(p){
  const parent={video:$('wfSource'),frame:$('wfFrameTask'),calibrate:$('wfCourtTask'),person:$('wfPersonTask'),ball:$('wfBallTask'),identity:$('wfIdentityTask'),map:$('wfMapTask'),review:$('wfReviewTask')}[p];
  const root=$('wfJobFeedback');
@@ -104,7 +117,7 @@ function activate(input,nextMedia,{restore=false}={}){
  const next=structuredClone(input);initializeReview(next);ensureAthletes(next);workflow(next);
  let blocked=false;
  if(!restore&&storage)try{const old=storage.getItem(WORKFLOW_KEY);if(old&&JSON.stringify(JSON.parse(old).analysis)!==JSON.stringify(next))storage.setItem(WORKFLOW_KEY+'.previous',old);}catch{blocked=true;}
- videoJobToken++;blackProbe=null;trackingIssue=null;lineupCandidate=null;frameSuggestions=[];frameScanFor=null;frameScanCancel=true;frameScanToken++;$('wfLineupPreview').replaceChildren();$('wfLineupApply').hidden=true;
+ invalidateJobs();videoJobToken++;blackProbe=null;trackingIssue=null;lineupCandidate=null;frameSuggestions=[];frameScanFor=null;frameScanCancel=true;frameScanToken++;$('wfLineupPreview').replaceChildren();$('wfLineupApply').hidden=true;
  analysis=next;media={...nextMedia};w().media={...media};history=[];saveBlocked=blocked;formKey=null;
  // Choosing/opening a usable video completes the Video step: advance
  // automatically instead of asking for another click. Restored work keeps
@@ -131,7 +144,7 @@ function localVideo(){
  const a=newManualVideo(file,mediaDuration(),mediaWidth(),mediaHeight());workflow(a).phase='frame';activate(a,{kind:'local',offset:0});
 }
 $('wfVideoFile').onchange=()=>{
- const chosen=$('wfVideoFile').files[0];if(!chosen)return;file=chosen;media={kind:'local',offset:0};videoBroken=false;pendingNative=null;nativeFrame=null;frameScanFor=null;
+ const chosen=$('wfVideoFile').files[0];if(!chosen)return;invalidateJobs();file=chosen;media={kind:'local',offset:0};videoBroken=false;pendingNative=null;nativeFrame=null;frameScanFor=null;
  if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(file);video.src=objectURL;
  $('wfVideoName').textContent=file.name;$('wfFfmpegOpen').hidden=true;message('Carico il video…');render();
 };
@@ -220,7 +233,7 @@ async function pickDesktopVideo(){
    feedbackBar.finish({title:'Video senza copia intera',stage:'Scelta annullata: non è cambiato nulla.',fraction:null,detail:'Video, fotogrammi e proposte attuali sono rimasti come erano.',state:'cancelled'});
    message('Scelta annullata: non è cambiato nulla.');return;
   }
-  videoJobToken++;blackProbe=null;pendingNative=out;nativeFrame=null;videoBroken=false;frameScanFor=null;
+  invalidateJobs();videoJobToken++;blackProbe=null;pendingNative=out;nativeFrame=null;videoBroken=false;frameScanFor=null;
   frameCacheStatus={bytes:out.frame_cache_bytes,files:out.frame_cache_files,limit_bytes:out.frame_cache_limit_bytes,legacy_proxy_bytes:frameCacheStatus?.legacy_proxy_bytes??0};renderFrameCache();
   const same=analysis&&analysis.video_name===out.name&&analysis.video_size===out.size;
   if(!same)analysis=null;
@@ -486,7 +499,7 @@ function renderSavedContext(){
  for(const c of report.conflicts){const row=document.createElement('p');row.textContent=`${c.t===undefined?'':c.t.toFixed(3)+' s · '}${c.person??c.workflow.id} · ${kinds[c.kind]??c.kind}${c.old_jersey!==undefined?' · vecchia maglia '+(c.old_jersey??'?')+' / attuale '+(c.current_jersey??'?'):''}`;list.append(row);}
  $('wfConflictCount').textContent=`${report.conflicts.length} conflitti da controllare. Formazioni, conferme precedenti e bozze sono conservate nel JSON.`;
 }
-$('wfUndo').onclick=()=>{const before=history.pop();if(!before)return;analysis=before;formKey=null;message('Ultima modifica annullata.');if(w().time!==null)setMediaTime(w().time-media.offset);render();};
+$('wfUndo').onclick=()=>{const before=history.pop();if(!before)return;invalidateJobs();analysis=before;formKey=null;message('Ultima modifica annullata.');if(w().time!==null)setMediaTime(w().time-media.offset);render();};
 function identityDraft(){if(!analysis)return;w().identityDraft={key:formKey,team,jersey:$('wfJersey').value,role:$('wfRole').value};save();}
 $('wfJersey').oninput=identityDraft;$('wfRole').onchange=identityDraft;
 for(const [id,value] of [['wfTeamA','near'],['wfTeamB','far']])$(id).onclick=()=>{team=value;identityDraft();render();};
@@ -707,7 +720,7 @@ $('wfLineupImport').onchange=async()=>{
 };
 $('wfLineupApply').onclick=()=>{
  if(!lineupCandidate)return;
- if(action(()=>{analysis=recoverLineup(analysis,lineupCandidate.previous,lineupCandidate.source);})){lineupCandidate=null;$('wfLineupApply').hidden=true;message('Formazioni recuperate. Associazioni video attuali conservate. Esporta il lavoro come copia.');}
+ if(action(()=>{invalidateJobs();analysis=recoverLineup(analysis,lineupCandidate.previous,lineupCandidate.source);})){lineupCandidate=null;$('wfLineupApply').hidden=true;message('Formazioni recuperate. Associazioni video attuali conservate. Esporta il lavoro come copia.');}
 };
 
 function captureFrameImage(){
@@ -857,8 +870,8 @@ $('wfNetHeight').onchange=e=>{if(!analysis||!netEnabled())return;const netH=Numb
  if(lastMedianImage&&w().fieldDraft){try{w().fieldDraft.net=detectNet(lastMedianImage,calibrationDraft(analysis),netH);message(`Rete rilevata di nuovo per ${netH.toFixed(2).replace('.',',')} m: nastro e fondo telo 1 m sotto, confidenza ${w().fieldDraft.net.confidence}.`);}catch{message('Rete non rilevata per questa altezza: resta il rettangolo precedente da correggere con le maniglie R.');}}
  else message(`Altezza rete ${netH.toFixed(2).replace('.',',')} m confermata: il rettangolo osservato resta, correggilo con le maniglie R se serve.`);
  save();drawPhoto();};
-$('wfBallFile').onchange=async e=>{try{const f=e.target.files[0];if(!f||!analysis)return;analysis.ball=parseBall(JSON.parse(await f.text()));$('wfBallInfo').textContent=`Palla: ${analysis.ball.observed} osservati, ${analysis.ball.estimated} stimati, ${analysis.ball.net_touch} possibile tocco nastro.`;save();drawPhoto();}catch(err){$('wfBallInfo').textContent='Palla non caricata: '+err.message;}};
-$('wfPersonFile').onchange=async e=>{try{const file=e.target.files[0];if(!file||!analysis)return;const proposals=parsePersonProposals(JSON.parse(await file.text()));const frame=currentFrame(analysis);const pf=frame&&proposalsAt(proposals,frame.t);if(!pf)throw Error('Nessuna proposta vicino a questo fotogramma: genera le proposte per questo tempo o intervallo.');let result;if(!action(()=>{result=applyPersonProposals(frame,pf);record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;$('wfPersonInfo').textContent=`Proposte RF-DETR a ${pf.t.toFixed(3)} s: ${result.added} aggiunte, ${result.skipped} già presenti. Conferma ogni persona; arbitri e panchina vanno esclusi.`;}catch(err){$('wfPersonInfo').textContent='Proposte non caricate: '+err.message;}};
+$('wfBallFile').onchange=async e=>{try{const f=e.target.files[0];if(!f||!analysis)return;const owner=analysis,parsed=parseBall(JSON.parse(await f.text()));if(analysis!==owner)return;analysis.ball=parsed;$('wfBallInfo').textContent=`Palla: ${analysis.ball.observed} osservati, ${analysis.ball.estimated} stimati, ${analysis.ball.net_touch} possibile tocco nastro.`;save();drawPhoto();}catch(err){$('wfBallInfo').textContent='Palla non caricata: '+err.message;}};
+$('wfPersonFile').onchange=async e=>{try{const file=e.target.files[0];if(!file||!analysis)return;const owner=analysis,proposals=parsePersonProposals(JSON.parse(await file.text()));if(analysis!==owner)return;const frame=currentFrame(analysis);const pf=frame&&proposalsAt(proposals,frame.t);if(!pf)throw Error('Nessuna proposta vicino a questo fotogramma: genera le proposte per questo tempo o intervallo.');let result;if(!action(()=>{result=applyPersonProposals(frame,pf);record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;$('wfPersonInfo').textContent=`Proposte RF-DETR a ${pf.t.toFixed(3)} s: ${result.added} aggiunte, ${result.skipped} già presenti. Conferma ogni persona; arbitri e panchina vanno esclusi.`;}catch(err){$('wfPersonInfo').textContent='Proposte non caricate: '+err.message;}};
 // First-start model manager + in-app RF-DETR/VballNet. Desktop uses the
 // native engine; web runs the same models locally with ONNX Runtime Web
 // WASM CPU (download once, SHA-256 verified, Cache Storage, no server).
@@ -911,12 +924,13 @@ async function runJob(command,args,apply,infoEl,kind,browserRun=null){
  if(activeFeedbackJob){message('Un’altra elaborazione è in corso: aspetta che finisca o annullala, poi riprova.');return;}
  const cancels=[$('wfCancelJob'),$('wfCancelJob2')];cancels.forEach(b=>b.hidden=false);
  const runButtons=[$('wfRunPerson'),$('wfRunBall')];runButtons.forEach(b=>b.disabled=true);
- activeFeedbackJob=kind;
+ activeFeedbackJob=kind;const job=jobIsolation.begin(kind,analysis,currentVideo());
  browserAbort=new AbortController();
  feedbackBar.start(jobFeedback({job:kind,stage:'selecting',fraction:0}),cancelNativeJob);
  let unlisten;
  try{
   const showProgress=payload=>{
+   if(!jobCurrent(job))return;
    const feedback=jobFeedback(payload);
    feedbackBar.update(feedback);
    $(infoEl).textContent=feedback.stage+(feedback.detail?' '+feedback.detail:'');
@@ -933,20 +947,22 @@ async function runJob(command,args,apply,infoEl,kind,browserRun=null){
    out=await browserRun({onProgress:showProgress,signal:browserAbort.signal});
   }
   if(out){
+   if(!jobCurrent(job))return; // late result from another project/video: ignore
    feedbackBar.update(jobFeedback({job:kind,stage:'applying',fraction:0.98}));
    await new Promise(resolve=>setTimeout(resolve,0));
-   apply(out);
+   if(!jobIsolation.apply(job,analysis,currentVideo(),()=>apply(out)))return;
    feedbackBar.finish({...jobFeedback({job:kind,stage:'done',fraction:1}),detail:$(infoEl).textContent});
   }else{
    message('Operazione annullata.');
    feedbackBar.finish(jobFeedback({job:kind,stage:'cancelled',fraction:null}));
   }
  }catch(e){
+  if(!jobCurrent(job))return;
   const cancelled=/cancel/i.test(String(e));
   message(cancelled?'Operazione annullata.':'Generazione non riuscita: '+e);
   feedbackBar.finish({...jobFeedback({job:kind,stage:cancelled?'cancelled':'error',fraction:null}),detail:cancelled?'Nessun risultato è stato applicato.':String(e)});
  }
- finally{unlisten?.();browserAbort=null;cancels.forEach(b=>b.hidden=true);runButtons.forEach(b=>b.disabled=false);if(activeFeedbackJob===kind)activeFeedbackJob=null;}
+ finally{unlisten?.();const wasCurrent=jobCurrent(job);jobIsolation.finish(job);if(wasCurrent){browserAbort=null;cancels.forEach(b=>b.hidden=true);runButtons.forEach(b=>b.disabled=false);if(activeFeedbackJob===kind)activeFeedbackJob=null;}}
 }
 for(const id of ['wfCancelJob','wfCancelJob2'])$(id).onclick=cancelNativeJob;
 function runPersonProposals({manual=false}={}){
@@ -1019,7 +1035,7 @@ async function runBallAll({manual=false,restart=false}={}){
   return;
  }
  if(!manual&&ballAutoAttempted===key)return;
- ballAutoAttempted=key;ballCancelRequested=false;ballPauseRequested=false;activeFeedbackJob='ball';
+ ballAutoAttempted=key;ballCancelRequested=false;ballPauseRequested=false;activeFeedbackJob='ball';const job=jobIsolation.begin('ball',analysis,currentVideo());
  const ref=makeTimeReference(media.offset);
  const parts=plan.done.length&&analysis.ball?.points?.length
   ?[{points:analysis.ball.points,model_sha256:analysis.ball.model_sha256??null,time_reference:analysis.ball.time_reference??null}]:[];
@@ -1032,6 +1048,7 @@ async function runBallAll({manual=false,restart=false}={}){
  try{
   const eta=createEtaTracker(),totalFrames=Math.max(1,Math.round(mediaDuration()*30));
   const showBallProgress=payload=>{
+   if(!jobCurrent(job))return;
    const local=Number.isFinite(payload.fraction)?payload.fraction:0;
    const feedback=jobFeedback(payload);
    const chunkFrames=Math.max(1,Math.round((chunks[chunkIndex].end-chunks[chunkIndex].start)*30));
@@ -1054,6 +1071,7 @@ async function runBallAll({manual=false,restart=false}={}){
     :await runBrowserBall({sourceVideo:video,start:chunk.start,end:chunk.end,offset:media.offset,
       onProgress:progress=>showBallProgress({job:'ball',...progress}),signal:browserAbort.signal});
    if(!out)throw Error('Cancelled');
+   if(!jobCurrent(job))return; // late result from another project/video: ignore
    parts.push(parseBall(ref.checkResult(out,chunk.start,chunk.end),{allowEmpty:true}));
    doneChunks.push(chunkIndex);
    analysis.ball_progress=ballProgress(start,end,chunks,doneChunks,false);
@@ -1063,11 +1081,13 @@ async function runBallAll({manual=false,restart=false}={}){
    feedbackBar.update({title:'VballNet · palla',stage:`Sto calcolando le traiettorie: blocco ${chunkIndex+1} di ${chunks.length} completato.`,fraction:(chunkIndex+1)/chunks.length,detail:`Segmenti trovati finora: ${analysis.ball?ballSegments(analysis.ball.points):0} · ${analysis.ball?.observed??0} punti osservati · ${analysis.ball?.estimated??0} stimati.`,state:'running'});
    $('wfBallInfo').textContent=`Sto calcolando: ${analysis.ball?ballSegments(analysis.ball.points):0} segmenti trovati finora.`;
   }
+  if(!jobCurrent(job))return;
   analysis.ball=mergeBall(parts,start,end);analysis.ball_progress=ballProgress(start,end,chunks,doneChunks,false);save();drawPhoto();
   const detail=`${ballSegments(analysis.ball.points)} segmenti · ${analysis.ball.observed} punti osservati · ${analysis.ball.estimated} stimati · ${analysis.ball.net_touch} possibile tocco nastro, su tutto il video.${netEnabled()?'':' Ponti balistici senza vincolo rete (rete facoltativa spenta).'}`;
   $('wfBallInfo').textContent='Traiettorie complete: '+detail;setBallStatus(`✓ Fatto: ${detail} Le vedi sul video scorri con la barra (verde osservata, arancione stimata, rosso possibile tocco nastro), poi Continua: identità.`,'done');
   feedbackBar.finish({title:'VballNet · palla',stage:'Tutte le traiettorie sono pronte.',fraction:1,detail,state:'done'});
  }catch(e){
+  if(!jobCurrent(job))return;
   const cancelled=ballCancelRequested||ballPauseRequested||/cancel/i.test(String(e));
   analysis.ball_progress=ballProgress(start,end,chunks,doneChunks,ballPauseRequested);
   if(parts.some(part=>part.points.length)){analysis.ball=mergeBall(parts,start,chunks[Math.max(0,...doneChunks)].end);analysis.ball.complete=false;}
@@ -1083,9 +1103,10 @@ async function runBallAll({manual=false,restart=false}={}){
    setBallStatus((cancelled?'⏹ Annullato: ':'✗ Non riuscito: ')+$('wfBallInfo').textContent,cancelled?'paused':'error');feedbackBar.finish({title:'VballNet · palla',stage:cancelled?'Generazione annullata, blocchi salvati.':'Generazione non riuscita.',fraction:doneChunks.length/chunks.length,detail:$('wfBallInfo').textContent,state:cancelled?'cancelled':'error'});
   }
  }finally{
-  unlisten?.();browserAbort=null;cancels.forEach(b=>b.hidden=true);
-  if($('wfBallStatus')?.dataset.state!=='done')$('wfRunBall').disabled=false;$('wfRunPerson').disabled=false;
-  if(activeFeedbackJob==='ball')activeFeedbackJob=null;
+  unlisten?.();const wasCurrent=jobCurrent(job);jobIsolation.finish(job);
+  if(wasCurrent){browserAbort=null;cancels.forEach(b=>b.hidden=true);
+   if($('wfBallStatus')?.dataset.state!=='done')$('wfRunBall').disabled=false;$('wfRunPerson').disabled=false;
+   if(activeFeedbackJob==='ball')activeFeedbackJob=null;}
  }
 }
 function maybeRunBallAll(){

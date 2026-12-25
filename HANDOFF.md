@@ -1,3 +1,10 @@
+> **26 dicembre 2026 — isolamento elaborazioni:** job persone e palla
+> associati al progetto e al video di partenza (`web/job-isolation.mjs`);
+> cambio progetto/video li annulla e invalida, risultati tardivi ignorati
+> prima di applicare o salvare. Conversione già isolata con token video.
+> Regressione A/B: avvia su A, apri B prima della fine, completa A, B
+> resta invariato. Test JS 177/177. Niente build/tag/release.
+>
 > **26 dicembre 2026 — desktop senza copia video intera:** napo ha
 > chiesto di evitare la copia H.264 completa (spazio su disco; sul web
 > lo stesso file si vede). Ora desktop prova prima l'originale diretto

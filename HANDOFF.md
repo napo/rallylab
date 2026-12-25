@@ -1,3 +1,15 @@
+> **25 dicembre 2026 — tempi progetto/file e VballNet a blocchi (locale,
+> in attesa approvazione diff prima del push):** i comandi in-app RF-DETR e
+> VballNet ricevono tempi progetto e `projectOffsetSeconds` esplicito
+> (demo inclusa 132 s, file personale 0 s); il motore decodifica a tempo
+> file (`progetto - offset`) e rimappa ogni risultato a tempo progetto,
+> con metadati `time_reference` verificati dalla UI. Regressioni offset 0
+> e 132: il fotogramma richiesto riceve risultati del medesimo istante.
+> VballNet elabora in streaming a blocchi di 9 fotogrammi con memoria
+> limitata a una finestra del modello, stessa sequenza/soglie, coda finale
+> corta e fine video gestite, annullamento verificato. Modelli e soglie
+> invariati.
+>
 > **25 dicembre 2026 — manifest multimodello corretto (locale, in attesa di
 > approvazione diff prima del push):** contratti espliciti distinti
 > `yolo-detect`, `rf-detr`, `vballnet-grid` in `models/manifest.json`; niente

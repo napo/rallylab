@@ -6,12 +6,44 @@ use ort::session::{builder::GraphOptimizationLevel, Session};
 use ort::value::Tensor;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use std::{io::Read, path::Path, process::{Command, Stdio}, sync::atomic::{AtomicBool, Ordering}, time::Instant};
+use std::{collections::VecDeque, io::Read, path::Path, process::{Child, Command, Stdio}, sync::atomic::{AtomicBool, Ordering}, time::Instant};
 use crate::ball_grid::{bridge_segments, decode_output, filter_trajectory, BallPoint, FilterParams, NetLine, HEIGHT, SEQ, WIDTH};
 use crate::person_rfdetr::{decode_people, SIZE};
 
 #[derive(Clone, Serialize)]
 pub struct JobProgress { pub job: String, pub frames: usize, pub total: usize, pub fraction: f64 }
+
+/// Explicit clock conversion for in-app jobs. Project time is the wizard
+/// clock; file time is the selected video file clock. They differ when the
+/// selected file is a clip whose first frame is project time `offset`
+/// (bundled demo: offset 132 s). Invariant:
+/// `project = file + offset`, `file = project - offset`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct TimeReference { pub project_offset_seconds: f64 }
+impl TimeReference {
+    pub fn new(project_offset_seconds: f64) -> Result<Self> {
+        if !project_offset_seconds.is_finite() || project_offset_seconds < 0. {
+            bail!("Invalid project time offset");
+        }
+        Ok(Self { project_offset_seconds })
+    }
+    pub fn file_time(&self, project_time: f64) -> Result<f64> {
+        let t = project_time - self.project_offset_seconds;
+        if !t.is_finite() || t < -1e-9 { bail!("Project time {project_time} is before the selected video file (offset {})", self.project_offset_seconds); }
+        Ok(t.max(0.))
+    }
+    pub fn project_time(&self, file_time: f64) -> f64 { file_time + self.project_offset_seconds }
+    fn metadata(&self, project_start: f64, project_end: f64) -> Result<serde_json::Value> {
+        Ok(serde_json::json!({
+            "clock": "project",
+            "project_offset_seconds": self.project_offset_seconds,
+            "project_start": project_start, "project_end": project_end,
+            "file_start": self.file_time(project_start)?,
+            "file_end": self.file_time(project_end)?,
+            "conversion": "project_time = file_time + project_offset_seconds"
+        }))
+    }
+}
 
 fn session(model: &Path) -> Result<Session> {
     Ok(Session::builder()?.with_optimization_level(GraphOptimizationLevel::Level3)?
@@ -40,15 +72,55 @@ fn decode(video: &Path, start: f64, dur: f64, vf: String, frame_bytes: usize, ma
     Ok(frames)
 }
 
+/// Bounded-memory FFmpeg frame stream: at most one frame is materialised
+/// by the reader itself; callers keep only their model window.
+struct FrameStream { child: Child, stdout: std::process::ChildStdout, frame_bytes: usize }
+impl FrameStream {
+    fn open(video: &Path, start: f64, dur: f64, vf: String, frame_bytes: usize) -> Result<Self> {
+        let mut child = Command::new("ffmpeg")
+            .args(["-nostdin","-v","error","-noautorotate","-ss",&start.to_string(),"-i"]).arg(video)
+            .args(["-t",&dur.to_string(),"-map","0:v:0","-an","-sn","-vf",&vf,"-f","rawvideo","pipe:1"])
+            .stdout(Stdio::piped()).spawn().context("FFmpeg not found: install FFmpeg and add it to PATH")?;
+        let stdout = child.stdout.take().context("No decoder output")?;
+        Ok(Self { child, stdout, frame_bytes })
+    }
+    fn next_frame(&mut self, cancel: &AtomicBool) -> Result<Option<Vec<u8>>> {
+        if cancel.load(Ordering::Relaxed) { self.stop(); bail!("Cancelled"); }
+        let mut buf = vec![0u8; self.frame_bytes]; let mut count = 0;
+        while count < self.frame_bytes {
+            if cancel.load(Ordering::Relaxed) { self.stop(); bail!("Cancelled"); }
+            let n = self.stdout.read(&mut buf[count..])?;
+            if n == 0 { break; } count += n;
+        }
+        if count == 0 { self.stop(); return Ok(None); }
+        if count != self.frame_bytes { self.stop(); bail!("Decoder returned a truncated frame"); }
+        Ok(Some(buf))
+    }
+    fn stop(&mut self) { let _ = self.child.kill(); let _ = self.child.wait(); }
+}
+impl Drop for FrameStream { fn drop(&mut self) { self.stop(); } }
+
+/// Which output positions of one SEQ window are new, preserving the exact
+/// pre-streaming sequence: full non-overlapping windows, and a final short
+/// window reusing the last SEQ frames while emitting only its new tail.
+fn ball_window_new_count(total_seen: usize) -> usize {
+    let tail = total_seen % SEQ;
+    if tail == 0 { SEQ } else { tail.min(total_seen) }
+}
+
+/// `start`/`end` are project times; decoding uses file times and every
+/// returned frame time is remapped back to project time.
 pub fn run_person(video: &Path, model: &Path, start: f64, end: f64, step: f64, threshold: f32,
+    time_ref: TimeReference,
     cancel: &AtomicBool, mut progress: impl FnMut(JobProgress)) -> Result<serde_json::Value> {
+    let file_start = time_ref.file_time(start)?; let _file_end = time_ref.file_time(end)?;
     if start < 0. || end < start || end - start > 300. || !(0.1..=60.).contains(&step) {
         bail!("Select an interval of 0-300 seconds and a step of 0.1-60 seconds");
     }
     let expected = ((end - start) / step).floor() as usize + 1;
     if expected > 600 { bail!("Too many frames ({expected}): increase step (max 600)"); }
     let mut sess = session(model)?;
-    let frames = decode(video, start, end - start + step,
+    let frames = decode(video, file_start, end - start + step,
         format!("fps={},scale={SIZE}:{SIZE},format=rgb24", 1.0 / step), SIZE * SIZE * 3, expected, cancel)?;
     let t0 = Instant::now(); let mut out = vec![];
     for (i, frame) in frames.iter().enumerate() {
@@ -67,34 +139,75 @@ pub fn run_person(video: &Path, model: &Path, start: f64, end: f64, step: f64, t
     }
     Ok(serde_json::json!({"schema":"rallylab-person-proposals/1","model_id":"rfdetr-nano-quantized",
         "model_sha256":sha(model)?,"runtime":"ort (ONNX Runtime) CPU, 2 intra threads; GPU may accelerate the same model/path",
-        "video":video.display().to_string(),"start":start,"end":end,"step_seconds":step,"threshold":threshold,
+        "video":video.display().to_string(),"start":start,"end":end,"time_reference":time_ref.metadata(start,end)?,"step_seconds":step,"threshold":threshold,
         "frames":out,"inference_seconds":t0.elapsed().as_secs_f64(),
         "warnings":["Proposals only: confirm each person; referees and bench may be included.",
                     "Scores are model confidence, not validated accuracy."]}))
 }
 
+/// `start`/`end` are project times; decoding uses file times and every
+/// returned detection/filtered time is remapped back to project time.
+/// Frames are streamed in SEQ blocks: memory holds one model window
+/// (plus the small detection list), never the whole clip.
 pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<NetLine>,
+    time_ref: TimeReference,
     cancel: &AtomicBool, mut progress: impl FnMut(JobProgress)) -> Result<serde_json::Value> {
+    let file_start = time_ref.file_time(start)?; let _file_end = time_ref.file_time(end)?;
     if start < 0. || end <= start || end - start > 300. { bail!("Select a clip of 0-300 seconds"); }
     let fps = 30f64; let mut sess = session(model)?;
-    let frames = decode(video, start, end - start,
-        format!("fps={fps},scale={WIDTH}:{HEIGHT},format=gray"), WIDTH * HEIGHT, usize::MAX, cancel)?;
-    let t0 = Instant::now(); let mut detections = vec![]; let mut done = 0;
-    while done < frames.len() {
-        if cancel.load(Ordering::Relaxed) { bail!("Cancelled"); }
-        let new = SEQ.min(frames.len() - done); let block = (done + new).saturating_sub(SEQ);
+    let expected_total = ((end - start) * fps).round().max(1.) as usize;
+    let mut stream = FrameStream::open(video, file_start, end - start,
+        format!("fps={fps},scale={WIDTH}:{HEIGHT},format=gray"), WIDTH * HEIGHT)?;
+    let t0 = Instant::now(); let mut detections = vec![];
+    // Ring of the most recent SEQ frames: full windows are processed as
+    // soon as they fill; at end-of-video a short tail reuses this ring
+    // exactly like the previous whole-clip implementation.
+    let mut window: VecDeque<Vec<u8>> = VecDeque::with_capacity(SEQ);
+    let mut seen = 0usize; let mut emitted = 0usize;
+    let mut run_window = |sess: &mut Session, frames: &VecDeque<Vec<u8>>, new: usize,
+                          detections: &mut Vec<serde_json::Value>, emitted: &mut usize| -> Result<()> {
         let mut input = Vec::with_capacity(SEQ * WIDTH * HEIGHT);
-        for i in 0..SEQ { let idx = (block + i).min(frames.len() - 1);
-            input.extend(frames[idx].iter().map(|v| *v as f32 / 255.)); }
+        for i in 0..SEQ {
+            // Shorter-than-SEQ clip: repeat last frame, as before.
+            let frame = &frames[i.min(frames.len() - 1)];
+            input.extend(frame.iter().map(|v| *v as f32 / 255.));
+        }
         let outputs = sess.run(ort::inputs![Tensor::from_array(([1usize,SEQ,HEIGHT,WIDTH], input))?])?;
         let (_, data) = outputs[0].try_extract_tensor::<f32>()?;
         let points = decode_output(data).context("Unexpected GridV3 output shape")?;
         for p in &points[SEQ - new..] {
-            detections.push(serde_json::json!({"t":start + detections.len() as f64 / fps,"x":p.x,"y":p.y,"score":p.score}));
+            detections.push(serde_json::json!({"t":start + *emitted as f64 / fps,"x":p.x,"y":p.y,"score":p.score}));
+            *emitted += 1;
         }
-        done += new;
-        progress(JobProgress{job:"ball".into(),frames:done,total:frames.len(),fraction:done as f64/frames.len() as f64});
+        Ok(())
+    };
+    loop {
+        if cancel.load(Ordering::Relaxed) { bail!("Cancelled"); }
+        match stream.next_frame(cancel)? {
+            Some(frame) => {
+                seen += 1;
+                if window.len() == SEQ { window.pop_front(); }
+                window.push_back(frame);
+                if seen % SEQ == 0 {
+                    // Just filled a non-overlapping SEQ block.
+                    run_window(&mut sess, &window, SEQ, &mut detections, &mut emitted)?;
+                    progress(JobProgress{job:"ball".into(),frames:emitted,total:expected_total.max(emitted),
+                        fraction:(emitted as f64/expected_total as f64).min(1.)});
+                }
+            }
+            None => break,
+        }
     }
+    if seen == 0 { bail!("No frames decoded"); }
+    let tail = seen % SEQ;
+    if tail != 0 {
+        if cancel.load(Ordering::Relaxed) { bail!("Cancelled"); }
+        let new = ball_window_new_count(seen);
+        debug_assert_eq!(new, tail.min(seen));
+        run_window(&mut sess, &window, new, &mut detections, &mut emitted)?;
+    }
+    debug_assert_eq!(emitted, seen);
+    progress(JobProgress{job:"ball".into(),frames:emitted,total:emitted,fraction:1.});
     let raw: Vec<BallPoint> = detections.iter().map(|d| BallPoint{
         x:d["x"].as_f64().unwrap_or(0.) as f32, y:d["y"].as_f64().unwrap_or(0.) as f32,
         score:d["score"].as_f64().unwrap_or(0.) as f32}).collect();
@@ -105,7 +218,7 @@ pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<Ne
         None => serde_json::Value::Null }).collect();
     Ok(serde_json::json!({"schema":"rallylab-ball-grid/1","video":video.display().to_string(),
         "model_sha256":sha(model)?,"runtime":"ort (ONNX Runtime) CPU, 2 intra threads",
-        "start":start,"end":end,"fps":fps,"frames":detections.len(),
+        "start":start,"end":end,"time_reference":time_ref.metadata(start,end)?,"fps":fps,"frames":detections.len(),
         "frames_above_0_5":detections.iter().filter(|d|d["score"].as_f64().unwrap_or(0.)>=0.5).count(),
         "inference_seconds":t0.elapsed().as_secs_f64(),"detections":detections,"filtered":filtered_json,
         "filtered_kept":filtered.iter().filter(|p|p.is_some_and(|p|!p.estimated)).count(),
@@ -113,4 +226,31 @@ pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<Ne
         "bridged_estimated":bridged,
         "warnings":["Estimated points are interpolated/bridged, not observed.",
                     "Scores are model confidence, not validated accuracy."]}))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn project_file_conversion_offsets_0_and_132() {
+        for (offset, project) in [(0., 65.), (132., 197.)] {
+            let tr = TimeReference::new(offset).unwrap();
+            // Same physical instant: file 65 s in both cases.
+            assert_eq!(tr.file_time(project).unwrap(), 65.);
+            assert_eq!(tr.project_time(65.), project);
+            let meta = tr.metadata(project, project + 2.).unwrap();
+            assert_eq!(meta["clock"], "project");
+            assert_eq!(meta["file_start"], 65.);
+            assert_eq!(meta["project_start"], project);
+        }
+        assert!(TimeReference::new(132.).unwrap().file_time(100.).is_err());
+        assert!(TimeReference::new(-1.).is_err());
+    }
+    #[test]
+    fn ball_tail_window_emits_only_new_frames() {
+        assert_eq!(ball_window_new_count(18), SEQ);
+        assert_eq!(ball_window_new_count(20), 2); // short tail, ring reused
+        assert_eq!(ball_window_new_count(60), 6);
+        assert_eq!(ball_window_new_count(4), 4); // clip shorter than SEQ
+    }
 }

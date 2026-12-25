@@ -19,7 +19,8 @@ export function parsePersonProposals(json) {
   }).sort((a, b) => a.t - b.t);
   if (!frames.length) throw Error('Nessun fotogramma nelle proposte.');
   return { schema: json.schema, model_id: json.model_id ?? null, model_sha256: json.model_sha256 ?? null,
-    step_seconds: Number.isFinite(json.step_seconds) ? json.step_seconds : null, frames };
+    step_seconds: Number.isFinite(json.step_seconds) ? json.step_seconds : null,
+    time_reference: json.time_reference ?? null, frames };
 }
 
 export function proposalsAt(proposals, t, tolerance = null) {

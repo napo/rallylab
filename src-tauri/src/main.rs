@@ -110,19 +110,19 @@ fn ready_model(app:&tauri::AppHandle,id:&str)->Result<std::path::PathBuf,String>
  if rallylab_engine::models::is_valid(&path,&spec){Ok(path)}else{Err(format!("Model {id} not ready: wait for first-start download or install it from a local file."))}
 }
 #[tauri::command]
-async fn run_person_proposals(start:f64,end:f64,step:f64,app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<serde_json::Value>,String>{
+async fn run_person_proposals(start:f64,end:f64,step:f64,project_offset_seconds:f64,app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<serde_json::Value>,String>{
  if state.running.compare_exchange(false,true,Ordering::SeqCst,Ordering::SeqCst).is_err(){return Err("Job already running".into());}
  let guard=RunningGuard(state.running.clone());let cancel=state.cancel.clone();cancel.store(false,Ordering::SeqCst);
  let model=ready_model(&app,"rfdetr-nano-quantized")?;
  tauri::async_runtime::spawn_blocking(move||{
   let _guard=guard;
   let Some(video)=rfd::FileDialog::new().add_filter("Video (same file as in wizard)",&["mp4","mkv","mov","webm","avi"]).pick_file() else {return Ok(None)};
-  rallylab_engine::ort_models::run_person(&video,&model,start,end,step,0.3,&cancel,
+  rallylab_engine::ort_models::run_person(&video,&model,start,end,step,0.3,rallylab_engine::ort_models::TimeReference::new(project_offset_seconds).map_err(|e|e.to_string())?,&cancel,
    |p|{let _=app.emit("job-progress",p);}).map(Some).map_err(|e|format!("{e:#}"))
  }).await.map_err(|e|e.to_string())?
 }
 #[tauri::command]
-async fn run_ball_trajectory(start:f64,end:f64,net_x:Option<f64>,net_top_y:Option<f64>,app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<serde_json::Value>,String>{
+async fn run_ball_trajectory(start:f64,end:f64,project_offset_seconds:f64,net_x:Option<f64>,net_top_y:Option<f64>,app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<serde_json::Value>,String>{
  if state.running.compare_exchange(false,true,Ordering::SeqCst,Ordering::SeqCst).is_err(){return Err("Job already running".into());}
  let guard=RunningGuard(state.running.clone());let cancel=state.cancel.clone();cancel.store(false,Ordering::SeqCst);
  let model=ready_model(&app,"vballnet-gridv3")?;
@@ -130,7 +130,7 @@ async fn run_ball_trajectory(start:f64,end:f64,net_x:Option<f64>,net_top_y:Optio
   let _guard=guard;
   let Some(video)=rfd::FileDialog::new().add_filter("Video (same file as in wizard)",&["mp4","mkv","mov","webm","avi"]).pick_file() else {return Ok(None)};
   let net=match(net_x,net_top_y){(Some(x),Some(top_y))=>Some(rallylab_engine::ball_grid::NetLine{x:x as f32,top_y:top_y as f32}),_=>None};
-  rallylab_engine::ort_models::run_ball(&video,&model,start,end,net,&cancel,
+  rallylab_engine::ort_models::run_ball(&video,&model,start,end,net,rallylab_engine::ort_models::TimeReference::new(project_offset_seconds).map_err(|e|e.to_string())?,&cancel,
    |p|{let _=app.emit("job-progress",p);}).map(Some).map_err(|e|format!("{e:#}"))
  }).await.map_err(|e|e.to_string())?
 }

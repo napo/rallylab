@@ -21,6 +21,7 @@ export function parseBall(data) {
     schema: 'rallylab-ball/1',
     source_schema: data.schema,
     model_sha256: data.model_sha256 || null,
+    time_reference: data.time_reference ?? null,
     start: data.start ?? points[0].t,
     end: data.end ?? points[points.length - 1].t,
     observed: points.filter(p => !p.estimated).length,

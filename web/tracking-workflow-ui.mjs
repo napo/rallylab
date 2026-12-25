@@ -7,6 +7,7 @@ import {previewWindow,zoomPreview,personPreview} from './review-wizard.mjs';
 import {fieldOverlay,moveFieldCorner} from './court-setup.mjs';
 import {parseBall,ballAt,ballTrail,ballLabel} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
+import {makeTimeReference} from './time-reference.mjs';
 import {reviewReport} from './review-data.mjs';
 import {exportTracking} from './tracking-workflow.mjs';
 import {WORKFLOW_KEY,PHASES,TITLES,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,markUnrecognizable,positionDraft,placeOnMap,confirmPosition,mappedPeople,record} from './tracking-workflow.mjs';
@@ -463,9 +464,11 @@ async function runJob(command,args,apply,infoEl){
 for(const id of ['wfCancelJob','wfCancelJob2'])$(id).onclick=async()=>{if(window.__TAURI__)await window.__TAURI__.core.invoke('cancel_analysis');};
 $('wfRunPerson').onclick=()=>{
  const frame=currentFrame(analysis);if(!frame)return;
- const t=frame.t-media.offset;
- runJob('run_person_proposals',{start:t,end:t,step:1},out=>{
-  const proposals=parsePersonProposals(out),pf=proposalsAt(proposals,frame.t);
+ // frame.t is project time; offset travels explicitly, engine decodes at
+ // file time frame.t-offset and remaps results back to project time.
+ const ref=makeTimeReference(media.offset);
+ runJob('run_person_proposals',{...ref.jobArgs(frame.t,frame.t),step:1},out=>{
+  const proposals=parsePersonProposals(ref.checkResult(out,frame.t,frame.t)),pf=proposalsAt(proposals,frame.t);
   if(!pf)throw Error('Nessuna proposta per questo fotogramma.');
   let result;if(!action(()=>{result=applyPersonProposals(frame,pf);
    record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;
@@ -473,9 +476,11 @@ $('wfRunPerson').onclick=()=>{
  },'wfPersonInfo');
 };
 $('wfRunBall').onclick=()=>{
+ // Ball interval inputs are project seconds, same clock as frame times.
  const start=Number($('wfBallStart').value),end=Number($('wfBallEnd').value);
- runJob('run_ball_trajectory',{start:start+media.offset,end:end+media.offset,netX:null,netTopY:null},out=>{
-  analysis.ball=parseBall(out);
+ const ref=makeTimeReference(media.offset);
+ runJob('run_ball_trajectory',{...ref.jobArgs(start,end),netX:null,netTopY:null},out=>{
+  analysis.ball=parseBall(ref.checkResult(out,start,end));
   $('wfBallInfo').textContent=`Palla generata nell’app: ${analysis.ball.observed} osservati, ${analysis.ball.estimated} stimati, ${analysis.ball.net_touch} possibile tocco nastro.`;
   save();drawPhoto();
  },'wfBallInfo');

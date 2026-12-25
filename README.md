@@ -6,6 +6,13 @@ non richiede Python o addestramento sul computer dell’utente. Il modello gener
 COCO incluso perde atlete e può rilevare arbitri/pubblico: non è un sistema
 validato di tracking delle dodici atlete o di scouting automatico.
 
+Tempi nei comandi in-app: l'interfaccia usa il tempo progetto; il file
+video selezionato può iniziare a un offset progetto (esempio incluso:
+132 s). RF-DETR e VballNet ricevono l'offset esplicitamente, decodificano
+al tempo file corrispondente e restituiscono risultati rimappati al tempo
+progetto (`time_reference` nel JSON). VballNet elabora a blocchi di
+9 fotogrammi con memoria limitata.
+
 ## Avvio locale e demo web
 
 Node 24:

@@ -99,11 +99,11 @@ async fn prepare_video_proxy(app:tauri::AppHandle)->Result<Option<VideoProxy>,St
   std::fs::create_dir_all(&cache).map_err(|e|e.to_string())?;
   let stem=video.file_stem().map(|s|s.to_string_lossy().into_owned()).unwrap_or_else(||"video".into());
   let safe:String=stem.chars().map(|c|if c.is_alphanumeric()||c=='-'||c=='_'{c}else{'_'}).collect();
-  let proxy=cache.join(format!("{safe}-{size}.mp4"));
+  let proxy=cache.join(format!("{safe}-{size}-proxy2.mp4"));
   if !proxy.is_file() {
-   let tmp=cache.join(format!("{safe}-{size}.part.mp4"));
+   let tmp=cache.join(format!("{safe}-{size}-proxy2.part.mp4"));
    let out=Command::new("ffmpeg").args(["-nostdin","-y","-v","error","-i"]).arg(&video)
-    .args(["-map","0:v:0","-an","-vf","scale='min(1280,iw)':-2","-c:v","libx264","-preset","veryfast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart"]).arg(&tmp)
+    .args(["-map","0:v:0","-an","-vf","scale='min(1280,iw)':-2","-c:v","libx264","-profile:v","baseline","-level","3.1","-preset","veryfast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart"]).arg(&tmp)
     .output().map_err(|e|e.to_string())?;
    if !out.status.success() {let _=std::fs::remove_file(&tmp);return Err(format!("FFmpeg non è riuscito a convertire ({codec}, {format}): {}",String::from_utf8_lossy(&out.stderr).trim()));}
    std::fs::rename(&tmp,&proxy).map_err(|e|e.to_string())?;

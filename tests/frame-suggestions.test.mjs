@@ -5,6 +5,7 @@ import {
   frameSampleTimes,
   frameScanFeedback,
   grayscaleFromImage,
+  isBlankSample,
   rankFrameSuggestions,
   scoreFrameSample,
 } from '../web/frame-suggestions.mjs';
@@ -82,4 +83,13 @@ test('wizard puts navigation under the video and suggestions in Fotogramma', asy
   assert.match(ui, /frameSampleTimes\(video\.duration\)/);
   assert.match(ui, /rankFrameSuggestions\(samples/);
   assert.match(ui, /frameScanFeedback\('sampling'/);
+});
+
+test('black decoder frames are never proposed', () => {
+  const black = { t: 0, ...grayscaleFromImage(image(160, 90, () => 0)) };
+  const court = { t: 4, ...grayscaleFromImage(courtImage()) };
+  assert.equal(isBlankSample(black), true);
+  assert.equal(isBlankSample(court), false);
+  assert.deepEqual(rankFrameSuggestions([black, { ...black, t: 4 }, { ...black, t: 8 }]), []);
+  assert.ok(rankFrameSuggestions([black, court]).every(item => item.t === 4));
 });

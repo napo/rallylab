@@ -51,7 +51,7 @@ export function describeVideoError({ file, errorCode, canPlay = '', desktop = fa
   ];
   if (CODEC_HINTS[ext]) parts.push(CODEC_HINTS[ext]);
   if (file?.type && canPlay === '') parts.push('Questa WebView dichiara di non saper riprodurre questo tipo.');
-  if (desktop) parts.push('Il file può essere valido: usa “Apri con FFmpeg” qui sotto, creo una copia H.264 riproducibile e continuo con quella. L’originale non viene toccato.');
+  if (desktop) parts.push('Il file può essere valido: creo automaticamente una copia H.264 riproducibile con FFmpeg e continuo con quella. L’originale non viene toccato.');
   else parts.push('Prova un MP4 con codec H.264, oppure apri il file nell’app desktop, dove FFmpeg può convertirlo.');
   return parts.join(' ');
 }

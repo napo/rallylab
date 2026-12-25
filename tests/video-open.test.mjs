@@ -12,7 +12,7 @@ test('video error names the file, format, size and WebView meaning', () => {
   assert.match(text, /video\/quicktime/);
   assert.match(text, /HEVC/);
   assert.match(text, /codice 4/);
-  assert.match(text, /Apri con FFmpeg/);
+  assert.match(text, /automaticamente una copia H\.264/);
   assert.match(text, /originale non viene toccato/);
 });
 
@@ -24,7 +24,7 @@ test('mp4 error explains container versus codec, web suggests desktop', () => {
   assert.match(text, /7,0 MB/);
   assert.match(text, /contenitore è giusto, il codec potrebbe no/);
   assert.match(text, /app desktop/);
-  assert.doesNotMatch(text, /Apri con FFmpeg/);
+  assert.doesNotMatch(text, /automaticamente una copia/);
 });
 
 test('unknown file still gets an honest message', () => {

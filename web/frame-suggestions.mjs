@@ -162,8 +162,20 @@ export function scoreFrameSample(sample, median = null) {
   };
 }
 
+// A WebView that cannot decode the codec still fires loadedmetadata and
+// hands the canvas black frames. Those are not frames: never score them.
+export function isBlankSample(sample) {
+  const gray = sample?.gray;
+  if (!gray?.length) return true;
+  let sum = 0, sum2 = 0;
+  for (let i = 0; i < gray.length; i++) { sum += gray[i]; sum2 += gray[i] * gray[i]; }
+  const mean = sum / gray.length;
+  const contrast = Math.sqrt(Math.max(0, sum2 / gray.length - mean * mean));
+  return mean < 0.01 && contrast < 0.01;
+}
+
 export function rankFrameSuggestions(samples, { limit = 5, minGapSeconds = 4 } = {}) {
-  const usable = (samples || []).filter(s => Number.isFinite(s?.t) && s?.gray);
+  const usable = (samples || []).filter(s => Number.isFinite(s?.t) && s?.gray && !isBlankSample(s));
   if (!usable.length) return [];
   const median = medianGray(usable);
   const scored = usable.map(sample => ({ t: sample.t, thumbnail: sample.thumbnail || '', ...scoreFrameSample(sample, median) }));

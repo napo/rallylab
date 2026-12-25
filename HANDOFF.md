@@ -1,4 +1,529 @@
+> **24 dicembre 2026 — nuovo incremento video e tracking:** ripartire da
+> [saved-work/2026-12-24-tracking/RIPRESA.md](saved-work/2026-12-24-tracking/RIPRESA.md).
+> Video principale, etichette compatte nascondibili, tracker IoU già esistente
+> collegato al nuovo workflow, coda conflitti/perse/ambigue prima delle proposte.
+> Clip: sei frame analizzati, cinque proposte #22; nessuna conferma automatica.
+> Conservati recupero formazioni, T4/#22 e conflitto #24/#22 aperto. Modello invariato.
+> Prova visiva ancora bloccata dal browser CUA; verifiche DOM e HTTP disponibili.
+
+> **24 dicembre 2026 — ripresa verificata:** import/ripristino/export esatti del
+> JSON persistente; rapporto in `saved-work/2026-12-23-formazioni/verifica-ripresa-2026-12-24.json`.
+> Prova visiva ancora bloccata dall'accesso browser CUA. Nessuna correzione alle
+> identità: T4/#22 resta confermata e il conflitto con #24 resta aperto.
+
+> **Ripresa più recente — 23 dicembre 2026:** leggere prima
+> [saved-work/2026-12-23-formazioni/RIPRESA.md](saved-work/2026-12-23-formazioni/RIPRESA.md).
+> Ripartire dal JSON recuperato in quella cartella. T4 → #22 resta confermata;
+> conflitto con il vecchio #24 aperto, nessuna vecchia associazione importata.
+> Dati e rapporti copiati da /tmp nel progetto e verificati con SHA-256.
+
 # RallyLab · handoff · 21 dicembre 2026
+
+## Mappa ampia e persona bloccata nella conferma posizione — 22 dicembre 2026
+
+Su richiesta dell’utente, il passo Mappa ora divide lo spazio desktop a metà:
+foto a sinistra come riferimento, mappa a destra a tutta altezza disponibile.
+La foto mostra solo l’overlay della persona selezionata e i suoi clic non cambiano
+più né persona né punto. Zoom/pan della foto restano comandi di sola vista;
+il punto si corregge sulla mappa e la croce proiettata continua a corrispondere.
+
+La mappa usa la dimensione effettiva del suo contenitore, osservata con ResizeObserver.
+Zoom 1–6× con +/− o rotellina ancorata al cursore; trascinamento per pan, ◎ per
+inquadrare il pallino, ⌂/0 per tutto il campo. Le frecce spostano il pallino di 5 cm.
+Il pan non genera un clic di posizionamento. La trasformazione inversa include
+zoom, pan e dimensione del canvas, senza cambiare la calibrazione. La vista mappa
+è salvata in `workflow.mapView`, con tempo e persona, distinta da `workflow.camera`.
+Import e ripristino conservano vista e bozza. Foto, identità e dati originali restano
+invariati durante la navigazione della mappa. Le istruzioni e la checklist riflettono
+il nuovo blocco della foto, sostituendo la precedente modifica dei piedi con clic.
+
+Verifiche finali riuscite: **92 test**, build e controllo Pages (**45 risorse,
+23 moduli, 7 video, 3 JSON**). Nessun commit, push o deploy eseguito.
+
+Due test UI aggiunti per blocco selezione/foto, zoom/pan senza modifiche ai dati,
+click e proiezione a coordinate note, protezione seek, rotellina ancorata, frecce,
+centratura/reset, export/import e ripristino. Il browser CUA continua a restituire
+«browser access host is unavailable»: nessuna verifica visiva dichiarata.
+Le sezioni successive sono storiche.
+
+
+## Overlay del fotogramma e proseguimento dopo le associazioni — 21 dicembre 2026
+
+L’utente chiede di vedere persone selezionabili in overlay sul fotogramma e come
+proseguire dopo aver associato i giocatori. Il nuovo percorso nascondeva l’overlay
+nella scelta del fotogramma e non esponeva un controllo finale.
+
+Aggiunto canvas trasparente sul video in pausa: mostra riquadri/punti e etichette
+ID o squadra/maglia dei dati allo stesso tempo. Non propone box di altri istanti;
+nessuna analisi viene inventata per i video personali privi di rilevamenti.
+La selezione delle persone dopo la conferma campo mostra gli stessi dati con
+etichette leggibili, mantenendo zoom e pan.
+
+Nuovo pulsante **Controlla sequenza** nella scelta persone e fase `review`, settima
+nel percorso. Elenco cronologico dei fotogrammi del lavoro, foto e mappa, frecce,
+conteggi per persone controllate/escluse/da controllare. Correggi fotogramma,
+selezione diretta per correggere, aggiunta fotogramma ed export. La fase e il tempo
+si ripristinano. Le posizioni con calibrazione cambiata e le proposte non contano
+come confermate; i conteggi non dichiarano completezza dei dodici giocatori.
+
+**Limite spiegato all’utente e nella vista:** il controllo rivede le annotazioni
+sulle foto scelte; l’estensione automatica delle identità al resto del video non
+è ancora collegata al nuovo percorso. Il browser non esegue inferenza su un nuovo
+video. È stata chiesta facoltativamente la provenienza del video, ancora senza
+risposta durante il lavoro. Nessun modello o algoritmo automatico aggiunto.
+
+Verifiche finali riuscite: **90 test**, build e controllo Pages (**45 risorse,
+23 moduli, 7 video, 3 JSON**). Nessun commit, push o deploy eseguito.
+
+Quattro test nuovi: preview senza mutazioni o box stantii, conteggi e invalidazione,
+overlay DOM con protezione seek/play e punti manuali, controllo finale con
+navigazione/correzione/export/ripristino. Test DOM, non collaudo visivo: host CUA
+ancora indisponibile. Le sezioni sotto sono storiche.
+
+
+## Escludere una persona che non gioca — 21 dicembre 2026
+
+Aggiunto **Non è un giocatore** al passo identità del nuovo workflow. Registra
+`non_player: true`, rimuove l'associazione locale e l'eventuale posizione e torna
+alla scelta delle persone senza chiedere maglia o mappa. Il rilevamento originale
+resta intatto. Il riquadro è grigio tratteggiato, l'elenco riporta «Non giocatore»;
+la persona resta riselezionabile per correggere la classificazione. Esclusa dalla
+mappa e dal conteggio dei possibili giocatori. Se aveva un'identità confermata,
+serve la casella esplicita di correzione già presente. Export e ripristino
+conservano la scelta; Annulla ripristina lo stato precedente.
+Due test aggiunti: conservazione dati e riclassificazione nel dominio, percorso
+UI con esclusione, annullamento, export, ripristino e correzione protetta.
+
+
+## Nuovo percorso implementato — 21 dicembre 2026
+
+L'utente ha autorizzato la riscrittura con «sviluppa allora», sulla sequenza:
+video → fotogramma → calibrazione → persona → identità → mappa.
+La pagina principale `web/tracking.html` ora monta un solo controller, nei nuovi
+`tracking-workflow-ui.mjs`, `tracking-workflow.mjs` e `tracking-workflow.css`.
+La versione precedente resta in `tracking-legacy.html`, collegata dagli strumenti
+tecnici. I test precedenti usano quella pagina; nessun test storico è stato rimosso.
+
+Calibrazione a tutta finestra, zoom/pan, selezione nella foto o sulla mappa,
+ingrandimento della persona, Squadra A/B rinominabili, maglia e libero facoltativo,
+conferma separata della posizione. Foto e mappa condividono il punto a terra
+tramite proiezione e inversa. Un altro fotogramma richiede conferma del campo;
+le calibrazioni cambiate invalidano la conferma delle precedenti posizioni.
+Un video personale funziona manualmente senza inferenza e senza inventare box.
+
+Le nuove annotazioni sono additive in `review_wizard.workflow`; originali,
+identità storiche, osservazioni e provenienza sono preservati. Nuova chiave locale
+`rallylab-tracking-workflow-v1`, recupero del vecchio wizard, archivio del lavoro
+precedente, errori quota visibili, export/import e riapertura del file personale.
+Annulla conserva 20 modifiche nella pagina aperta. Modello, Rust e dataset immutati.
+
+Backup prima della riscrittura: `/tmp/rallylab-before-workflow-yg_6u4gv/`.
+Le modifiche preesistenti nel branch sono state conservate. Nessun commit, push
+o deploy eseguito. Server locale: `http://127.0.0.1:1420/tracking.html`.
+
+Verifiche finali: **84 test passati** (12 nuovi), `npm run build` e
+`npm run check:pages` riusciti: **45 risorse, 23 moduli, 7 video, 3 JSON**.
+Test nuovi: percorso DOM completo, video manuale, geometria inversa, zoom/pan,
+seek, conflitti, quota, export/import, ripristino e compatibilità storica.
+L'host CUA non è disponibile: collaudo visivo non eseguito. Checklist aggiornata
+in `docs/BROWSER-VALIDATION.md`. Architettura in `docs/TRACKING-REDESIGN.md`.
+
+Le sezioni successive descrivono gli incrementi storici e non la pagina corrente.
+
+
+## Ripensamento complessivo richiesto dall’utente — 21 dicembre 2026
+
+L’utente considera ancora inadeguato il percorso e chiede di rifare il tracking
+in modo ragionato e passo passo. Interrotti gli aggiustamenti locali ai pulsanti.
+Ispezionati i percorsi sovrapposti della pagina e i quattro moduli che gestiscono
+selezione, fotogramma e rendering. Preparata `docs/TRACKING-REDESIGN.md` come
+proposta da discutere prima di riscrivere il runtime.
+
+La proposta distingue cinque attività: aprire lo scambio, sistemare il campo,
+riconoscere le persone, controllare il tracking, salvare/riprendere. Mantiene le
+preferenze espresse: calibrazione dedicata a tutta finestra con zoom/pan,
+Squadre A/B rinominabili, maglie inserite sulle persone visibili, nessuna
+formazione o sostituzione del libero dedotta. Chiede una navigazione unica e
+una verifica del percorso completo su un caso reale. Nessuna riscrittura del
+codice è stata eseguita in questo passaggio; le modifiche locali precedenti
+restano presenti. Non presentare il rifacimento come già realizzato.
+
+## Calibrazione a tutta finestra e due accessi contestuali — 21 dicembre 2026
+
+Ultime correzioni dell’utente: pulsante a destra di “Fotogramma di riferimento”
+e pulsante al posto del messaggio “Campo da posizionare” nella pianta vuota.
+Entrambi si chiamano “Posiziona il campo” e condividono la stessa azione.
+Rimosso il comando dalla riga generale dei metadati sopra il wizard.
+Il contenitore della pianta vuota ora permette di cliccare il pulsante;
+non è più un testo con pointer-events disabilitati.
+
+La calibrazione è ora una modalità dedicata che occupa tutto il viewport,
+attivata da `data-calibrating=true` su reviewWizard. Vengono nascosti navigazione
+generale, intestazioni del wizard, pianta, schede squadra e strumenti secondari.
+Rimangono titolo, foto originale con zoom/pan/angoli e barra in basso con stato,
+Conferma campo e Annulla modifiche. Non viene creato un dialog o una copia del
+video; il canvas esistente si adatta alla finestra e conserva la geometria.
+È il viewport della pagina, senza invocare la Fullscreen API del browser.
+
+Annulla, Esc e conferma ripristinano la schermata normale e il fuoco torna al
+pulsante sulla foto. Se il video non è ancora pronto, la bozza resta conservata
+ma non blocca a tutto schermo la selezione del video. La matrice resta invariata
+fino alla conferma esplicita, come nel precedente incremento.
+
+Verifica: 72 test Node, build e check Pages (41 risorse, 21 moduli, 7 video,
+3 JSON). Il nuovo test copre ingresso da entrambi i pulsanti, modalità a tutto
+viewport, uscita con Esc/conferma e dati conservati. Verificati staticamente
+HTML, unicità degli ID, posizione dei due pulsanti e sintassi CSS. HTTP locale
+su 127.0.0.1:1420 restituisce già il nuovo markup. CUA ritentato, host ancora
+indisponibile: non attestata la resa visiva o il layout in un browser reale.
+
+Modifiche locali sul branch review/athlete-wizard; nessun commit o pubblicazione.
+
+## Comando del campo sempre sopra la foto — 21 dicembre 2026
+
+L’utente non trovava il comando: era piccolo, in fondo al pannello della pianta,
+e compariva solo nella fase iniziale. Spostato nella riga sopra lo spazio di
+lavoro, fuori da tutti i pannelli del wizard, come pulsante principale verde
+“Posiziona campo sulla foto”. Etichetta stabile anche con campo già confermato.
+Visibile in ogni fase dopo aver aperto il lavoro; un clic da riconoscimento,
+eccezioni o riepilogo apre direttamente foto e campo da sistemare. Se manca il
+fotogramma corrispondente resta visibile ma disabilitato con spiegazione.
+Un secondo clic durante il posizionamento non azzera gli angoli già modificati.
+
+Aggiunto test sui tre accessi da altre fasi, visualizzazione della foto, mancata
+modifica dei dati e stato durante il seek. Verifica statica di unicità del
+pulsante e posizione fuori dai pannelli. 71 test Node e build passati.
+Il server reale esterno alla sandbox su `http://127.0.0.1:1420/tracking.html`
+risponde con il nuovo pulsante e stato nel markup: verificato tramite HTTP,
+non mediante browser. CUA continua a restituire host indisponibile.
+
+Chiesto all’utente se usa localhost/127.0.0.1, GitHub Pages o desktop: nessuna
+risposta ancora ricevuta durante l’incremento. Nessuna pubblicazione effettuata;
+GitHub Pages e installer precedenti non ricevono automaticamente queste modifiche.
+
+## Campo sovrapposto trascinabile e nomi Squadra A/B — 21 dicembre 2026
+
+Sostituita la precedente sequenza di quattro clic, giudicata poco chiara, con
+un campo già disegnato sulla foto. “Allinea campo alla foto” apre una bozza con
+quattro angoli trascinabili, perimetro chiuso, rete e linee dei tre metri. Le
+linee interne sono proiettate via omografia dalle distanze 6/9/12 m del campo,
+non interpolate linearmente nell’immagine. All’avvio si mostra tutta la foto;
+poi zoom, rotellina, frecce, pan e trascinamento continuano a funzionare. I quattro
+controlli DOM seguono la stessa trasformazione dell’immagine e ammettono frecce
+da tastiera (Maiusc: 10 px). Gestita la cancellazione di un trascinamento.
+
+La bozza è nel cursore `courtPlacement` e si ripristina localmente. Non modifica
+la matrice del campo, le associazioni o lo storico delle correzioni finché non
+si preme “Conferma campo”. Una geometria incrociata o degenere disabilita la
+conferma e lascia gli angoli correggibili. Annulla, cambio fotogramma o uscita
+dalla fase nascondono i comandi e non sovrascrivono la calibrazione precedente.
+La conferma crea una sola correzione annullabile. Rimossa la frase fuorviante
+“Il campo è pronto” quando mancava ancora la calibrazione.
+
+Le schede ora si chiamano “Squadra A” e “Squadra B”. Ogni scheda permette di
+modificare il nome e salvarlo in `review_wizard.team_names`; i nomi sono mostrati
+anche nelle scelte e nei riepiloghi del wizard. Sono etichette: gli ID interni
+near/far, maglie, riferimenti e associazioni non vengono rinominati. La posizione
+vicina/lontana o sinistra/destra rimane una descrizione secondaria del campo.
+Testati nomi distinti, cambio fotogramma, export/import e riapertura locale.
+
+Verifica: 70 test Node passati, compresi proiezione delle tre linee, bozza senza
+commit, trascinamento e tastiera sotto zoom/pan, conferma esplicita, annullamento,
+ripresa della bozza e nomi squadra. Build passata; sintassi HTML/CSS e struttura
+dei controlli verificate staticamente. Check Pages: stessi 41 asset e 21 moduli.
+CUA ritentato, ancora inventario vuoto e “The browser access host is unavailable”:
+nessuna prova visiva attestata. Il test geometrico/DOM non equivale al browser.
+
+Backup prima dell’incremento in `/tmp/rallylab-before-field-overlay-ymqeu492/`.
+Nessun modello, dato demo, training o servizio cloud modificato. Modifiche locali
+sul branch `review/athlete-wizard`, senza commit né pubblicazione.
+
+## Foto, due schede squadra e maglie sulla pianta — 21 dicembre 2026
+
+Sostituita la compilazione della formazione nella fase iniziale con “Riconosci
+le maglie sul campo”: foto a sinistra, selettore dei fotogrammi e frecce sotto,
+metà campo dall’alto a destra. Due schede squadra: vicina/lontana per asse del
+campo prevalentemente verticale, sinistra/destra per ripresa laterale. Il criterio
+usa i centri proiettati delle metà campo e le dimensioni dell’immagine; è
+un’euristica di orientamento. Il comando Scambia le due metà corregge la
+corrispondenza senza rinominare identità salvate.
+
+Nessuna posizione inventata per riempire il campo: servono la calibrazione già
+presente o quattro clic sugli angoli della foto, in ordine perimetrale. La vista
+si porta temporaneamente a tutto campo durante questa operazione; rifiutati
+punti incrociati e matrici singolari. Posizione stimata dal centro inferiore del
+riquadro, con area esterna per servizio/difesa; proiezioni troppo esterne vengono
+segnalate, non spostate dentro il campo. La metà di campo filtra i pallini, ma
+non conferma l’identità della squadra. Calibrazione da rivedere se cambia la camera.
+
+Clic su un pallino → stessa persona evidenziata/ingrandita nella foto → numero
+di maglia, ruolo facoltativo. Conferme piene, proposte tratteggiate. Si riusa
+l’identità esistente per squadra/maglia, preservando gli ID, oppure si aggiunge
+un record `identity_basis: visible_jersey`, `rotation_slot: null`,
+`starter_jersey: null`, `role: unknown|libero|player`. Le dodici identità storiche
+rimangono intatte e non vengono mostrate come caselle da riempire nella pianta.
+Nessun ruolo o cambio del libero dedotto. Il nuovo percorso non impone la
+precedente domanda sul libero; i vecchi export continuano a riprendere il loro
+cursore. La nuova maglia resta disponibile nel passaggio guidato successivo.
+
+Esteso il validatore per questi record, con controllo duplicati e transazione
+atomica nell’assegnazione; preservate le conferme precedenti e bloccate due
+persone con la stessa maglia nella stessa squadra/fotogramma. Aggiornati i
+vecchi strumenti di formazione per conservare i record osservati senza
+attribuire loro una posizione iniziale. I riferimenti di valutazione restano
+separati, con le dodici identità storiche: nessuna nuova ground truth generata.
+Export, reimport, salvataggio locale e annullamento conservano anche calibrazione,
+maglie nuove, ruoli e selezione. I vecchi lettori che richiedono esattamente
+12 record non supportano questa estensione; nessuna migrazione distruttiva.
+
+Backup prima dell’incremento: `/tmp/rallylab-before-court-i_kzs3ve/`, con diff e
+copia di tutti i nuovi file precedenti. Nuovi moduli `court-setup.mjs` e
+`court-setup-ui.mjs`; nessun pacchetto aggiunto, modello o dato demo modificato.
+Verifiche: 65 test Node passati, build e check Pages (41 risorse, 21 moduli, 7 video,
+3 JSON). HTML parsato senza errori, ID unici e collegamenti tab verificati;
+CSS controllato staticamente. Test su proiezione, due orientamenti, cambio
+fotogramma, selezione, ruolo libero senza titolare inventata, duplicati,
+conservazione dei dati originali, annullamento, export/import e riapertura locale.
+Il JSON reale opzionale non era disponibile: usato lo scenario riproducibile.
+
+Prova visiva ancora bloccata: CUA ritentato, inventario vuoto e `The browser
+access host is unavailable`. Non attestati layout o interazione browser reale.
+Nessun commit o pubblicazione; branch sempre `review/athlete-wizard`.
+
+## Distinzione tra percorso di rotazione e posizione nella foto — 21 dicembre 2026
+
+Correzione richiesta dall’utente: lo schieramento reale varia con la situazione;
+il percorso dei posti di una singola atleta è 1 → 6 → 5 → 4 → 3 → 2 → 1.
+Verificata la regola FIVB 7.6.2 (2025–2028): alla conquista del servizio chi era
+in 2 passa in 1 a battere, chi era in 1 passa in 6. Il percorso individuale e
+la successione delle battitrici vanno distinti.
+
+Il wizard chiamava erroneamente `ROTATION_ORDER` l’ordine grafico di un campo
+4–3–2 / 5–6–1. Ora `COURT_LAYOUT` indica quella disposizione, mentre
+`ROTATION_ORDER` è 1,6,5,4,3,2. Nel wizard formazione e scelte sono schede neutre
+ordinate lungo il percorso, senza rete o falsa rappresentazione dello schieramento
+nel fotogramma. Il posto è esplicitamente iniziale. La foto aiuta a leggere le
+maglie, non a ricostruire una rotazione sconosciuta; le istruzioni consentono di
+lasciare i numeri ignoti. Aggiornate anche le spiegazioni nella preparazione e
+negli strumenti avanzati. Nessuna riassegnazione di ID, maglie o associazioni
+salvate: le schede trovano sempre l’atleta tramite `rotation_slot`.
+
+Ispezionato `proposeTracking`: usa continuità IoU, assenza di ambiguità e, se
+presente, calibrazione/distanza; non usa zone di rotazione per identificare
+l’atleta. Algoritmo invariato. Aggiunto un test che modifica tutti gli slot di
+rotazione e inverte elenco atlete e rilevamenti: associazioni proposte identiche.
+Verificato anche l’ordine delle schede nel DOM. Suite: 57 test Node passati.
+Build passata; prova visiva ancora aperta per indisponibilità CUA. Modifiche locali.
+
+Fonte consultata: https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN.pdf
+
+## Foto accanto alla formazione iniziale — 21 dicembre 2026
+
+Anche “Prepara la formazione iniziale” mostra ora il fotogramma reale del video
+aperto, affiancato alle due formazioni sul desktop. Il ritaglio individuale e la
+scelta della persona sono nascosti in questa fase. La foto parte dall’intero
+campo, senza evidenziare una persona precedente; si può ingrandire e spostare
+con la barra minima. Questa vista ha una camera separata (`lineupPreview`),
+conservata tornando alla formazione e senza alterare lo zoom della revisione.
+Su schermi stretti la foto precede i campi e resta ancorata durante la compilazione.
+Il messaggio sotto la foto indica se manca il video corrispondente o si attende
+il seek. Nessuna deduzione automatica delle maglie o delle posizioni di gioco.
+
+56 test Node passati, compresa foto effettiva nella fase iniziale, nessuna
+modifica ai dati tramite zoom, ritorno alla formazione e camere indipendenti.
+Build passata; sintassi HTML e CSS verificate staticamente. Il check Pages è
+passato nell’incremento precedente (stessi 39 asset). La prova visiva resta
+aperta per l’indisponibilità CUA già registrata. Modifiche sempre locali.
+
+## Schermata compatta, foto già ingrandita e comandi minimi — 21 dicembre 2026
+
+Richiesta: ridurre gli scroll del wizard e modernizzarlo; in “Chi è questa
+persona?” aprire la fotografia già ingrandita; minimizzare la bottoniera.
+Preservate tutte le modifiche locali sul branch `review/athlete-wizard`.
+
+La pagina di revisione usa ora `web/review-workspace.css`: indicatore di fase
+Formazione / Riconosci / Controlla, immagini a sinistra e risposte a destra sul
+desktop, due squadre compatte affiancate, navigazione in basso e opzioni secondarie
+in un menu. L’introduzione iniziale viene nascosta durante la revisione; i messaggi
+generali restano sotto lo spazio di lavoro. Su desktop da 1000 px e 650 px di
+altezza lo spazio di lavoro è vincolato alla finestra; pannelli estesi, formazione
+e riepilogo possono scorrere internamente. Sotto 760 px foto e scelte sono in
+sequenza compatta. La riduzione effettiva dello scroll resta da osservare.
+
+Il ritaglio è verticale (canvas 360×480). La vista navigabile viene centrata
+automaticamente sul riquadro di ogni nuova persona, con margine e zoom limitato
+a 6×, senza cambiare dati o riquadri. Una chiave immagine/persona conserva le
+regolazioni manuali sulla stessa persona anche al refresh, Indietro e riapertura.
+Il comando ⌂ permette sempre di tornare al campo completo. Toolbar visibile:
+−, livello, +, ripristino; menu ⋯ con frecce, mano e centratura. I suggerimenti
+estesi sono raccolti in un dettaglio. Il menu opzioni si chiude dopo la scelta
+di una sezione.
+
+Verifica: 55 test Node passati, compresi zoom automatico, persona successiva,
+regolazioni manuali, Indietro, geometria ai bordi e dati invariati; build e check
+Pages passati (39 risorse, 19 moduli, 7 video, 3 JSON). Il file reale opzionale
+`/tmp/rallylab-detections-reviewed.json` non era disponibile in questo giro:
+eseguito lo scenario riproducibile incluso nei test. HTML parsato senza errori,
+ID unici e struttura verificati; controllata la sintassi dei 131 selettori/regole
+CSS, escludendo dal compilatore dei selettori il solo pseudo-elemento vendor
+`::-webkit-details-marker`. Queste verifiche non misurano il layout.
+
+CUA ritentato: inventario vuoto, `The browser access host is unavailable`.
+Nessuna prova visiva attestata, né commit o pubblicazione.
+
+## Navigazione del fotogramma tipo mappa — 21 dicembre 2026
+
+Sul branch locale `review/athlete-wizard`, preservando tutte le modifiche già
+presenti, aggiunta una bottoniera sovrapposta al fotogramma di riconoscimento:
+zoom +/− (1×–6×), frecce di pan, mano per attivare/disattivare il trascinamento,
+tutto il campo e centra persona selezionata. Zoom con rotellina ancorato al
+puntatore e doppio clic; tastiera con +/−, frecce e 0 per ripristinare il campo.
+Il bordo della persona usa la stessa trasformazione dell'immagine. Non viene
+modificato alcun riquadro di rilevamento o riferimento. Nessuna dipendenza Leaflet
+aggiunta: sono controlli di navigazione sul canvas esistente.
+
+Zoom e centro della vista sono salvati nel cursore locale/JSON e ripristinati
+alla riapertura, senza creare operazioni di correzione o consumare l'annullamento.
+Su schermi stretti ritaglio e fotogramma si dispongono in verticale per lasciare
+spazio alla bottoniera. Rimane il comando di espansione del fotogramma.
+
+Verificati nei gestori DOM e nelle chiamate canvas: ingrandimento della sorgente
+video effettiva, pan con frecce e trascinamento, disattivazione della mano, punto
+fisso sotto il cursore durante lo zoom a rotellina, centratura, limiti 1×/6×,
+reset da tastiera, ripristino dello zoom e conservazione integrale delle
+associazioni e della provenienza. Suite completa: **53 test Node passati**,
+incluso il caso reale tramite `RALLYLAB_REVIEW_CASE`; build web e check Pages
+passati (38 risorse, 19 moduli, 7 video, 3 JSON). La verifica visiva nel browser
+resta aperta per l'indisponibilità CUA già registrata. Modifiche non pubblicate.
+
+## Semplificazione sul JSON reale — 21 dicembre 2026
+
+Branch sempre `review/athlete-wizard`, con le modifiche locali precedenti
+preservate. Prima di intervenire creato un backup del diff e di tutti i nuovi
+file in `/tmp/rallylab-before-simple-review-8s5l5itk/`, compresa una copia del
+JSON reale. Nessun commit, push o sostituzione del file originale in questo giro.
+All’importazione di un lavoro diverso viene conservata anche una copia locale
+precedente, ripristinabile nelle opzioni secondarie. Se la copia fallisce per
+quota, il salvataggio precedente non viene sovrascritto; il lavoro nuovo rimane
+esportabile. Questo comportamento è coperto da test.
+
+Caso reale letto: `/tmp/rallylab-detections-reviewed.json`, SHA-256
+`055c744068fdcbe88b7988ac0491bdfeeebf8ddeb420083c7266920930766725`.
+Contiene formazione con maglie, tre associazioni umane nel primo fotogramma
+(near-1→T3, near-6 #24→T4, near-4→T5), proposte IoU nei successivi e ultimo
+passaggio sulla persona T6: squadra indicata, identità non ancora scelta.
+Nessuna atleta è marcata libero: una divisa bianca non autorizza a dedurlo.
+
+Percorso corrente: un solo compito visibile, ritaglio grande e fotogramma
+completo affiancati; scelta diretta sulla formazione con pulsanti squadra/maglia,
+senza selezione preliminare della squadra. Evidenziate conferme e ultima scelta;
+avanzamento automatico, Indietro come navigazione e Annulla con ripristino del
+compito prima della scelta. Formazione e riepilogo sono opzioni secondarie.
+Nelle immagini successive si mostrano prima perdite/conflitti, non tutte le
+persone; le proposte stabili restano tali, controllabili a richiesta. Il tracking
+si aggiorna con le associazioni, senza richieste ripetute di avvio.
+
+Con maglie compilate e nessun libero compare una domanda esplicita per squadra:
+scelta della maglia, nessuno già in campo oppure Non so ancora. Titolare
+sostituita facoltativa, sconosciuta se non specificata. Il punto T6 viene
+conservato e ripreso dopo la domanda. I nuovi JSON esportano anche cursore e
+contesto video; i vecchi export riprendono dall'ultima operazione umana utile,
+ignorando i passaggi della bozza. La demo viene riconosciuta all'importazione
+confrontando metadati e `raw_frames` con quelli inclusi, applicando offset 132 s.
+
+Conflitto segnalato nei tre riferimenti: `manual_visual_draft` etichetta la
+persona a destra come near-1, mentre la conferma umana del primo fotogramma
+la associa a near-6 #24; ai tempi successivi questo collegamento è una proposta
+di continuità, non una conferma aggiuntiva. Non riscritti osservazioni, riquadri,
+etichette o provenienza originali: aggiunte note separate
+`review_wizard.reference_reviews`, stato `needs_reference_review`, escluse dalla
+ground truth. Il pulsante di presa visione conserva la scelta umana e lascia
+la bozza non verificata. L'overlay la etichetta come bozza e segnala il conflitto;
+è disattivato per impostazione iniziale. Il completamento di un riferimento
+rifiuta bozze non riviste; la valutazione le salta anche se un vecchio file
+avesse `complete:true`. Un'associazione non diventa automaticamente annotazione.
+
+Verifiche riuscite: **52 test Node**, eseguiti anche con
+`RALLYLAB_REVIEW_CASE=/tmp/rallylab-detections-reviewed.json npm test`; build web,
+check Pages (**38 risorse, 19 moduli, 7 video, 3 JSON**, Range 206) e controllo
+dataset (3 riferimenti / 0 completi, hash invariati). Il test reale importa il
+file senza aprire prima la demo, verifica domanda sul libero senza assegnazioni
+automatiche, ripresa T6, scelta simulata e undo, import errato senza perdere il
+lavoro, export/reimport e ripristino locale, conflitto #24, permanenza delle
+proposte nei fotogrammi successivi e conservazione dei dati e della provenienza.
+Originale riletto a fine test: SHA-256 invariato. Il file reale non è incluso
+nel repository: i test ordinari hanno uno scenario minimo riproducibile, mentre
+la variabile sopra permette di ripetere la verifica sul vero export.
+
+Copia esportata prima delle azioni simulate di test, con sole note sui conflitti
+e cursore ripristinabile (nessun libero inventato):
+`/tmp/rallylab-reviewed-checked-cBAk44/rallylab-detections-reviewed-conflicts.json`.
+Nella stessa cartella `checks.json` registra la verifica. Modello, sorgenti Rust,
+cache del benchmark e dati demo invariati. Accesso CUA ritentato, ancora
+`The browser access host is unavailable`: verificati DOM e chiamate canvas,
+non layout/interazione visiva in un browser reale. Nessun training o servizio
+cloud avviato.
+
+## Wizard precedente in cinque passaggi — storico del 21 dicembre 2026
+
+Letto questo handoff e verificato Git prima delle modifiche: branch
+`review/cpu-experiment-01`, HEAD `98f14a0`, working tree pulito e allineato al
+remoto. Lavoro svolto sul nuovo branch `review/athlete-wizard`, derivato da quel
+commit: cache CLI, patch precedente, modello, sorgenti Rust e dati inclusi
+preservati. La richiesta corrente autorizza questo incremento di interfaccia;
+non avvia il successivo esperimento su dati o modelli.
+
+`tracking.html` presenta ora cinque passaggi principali:
+
+1. Formazione con sei identità per squadra, 4–3–2 davanti e 5–6–1 dietro viste
+   dalla propria linea di fondo; numeri sconosciuti ammessi, libero già in campo
+   e titolare sostituita. Nessuna coordinata durante il gioco dedotta dai posti.
+2. Ritaglio ampio della persona dal video effettivamente aperto e miniatura del
+   fotogramma completo con evidenziazione, espandibile. Classificazione per
+   squadra, fuori gioco o non distinguibile; scelta dell'identità con un clic.
+3. Proposte da confermare con indizi espliciti: continuità IoU già disponibile,
+   colore mediano del busto rispetto a campioni confermati e appartenenza alla
+   formazione. Il colore suggerisce una squadra, non un'identità; nessun
+   punteggio di affidabilità o assegnazione dell'ultima atleta per esclusione.
+4. Eccezioni: clic su un rilevamento esistente nel fotogramma completo; se non
+   disponibile, fallback esplicito al riquadro manuale. Non è segmentazione.
+   Nascosta/fuori immagine conserva identità e posizione sconosciuta.
+5. Sei stati per squadra, collegamenti confermati/proposti/non individuati,
+   controllo conflitti, rilascio del collegamento e passaggio all'immagine
+   successiva privilegiando persone non ancora confermate.
+
+Avanti, Indietro, Salta, Non so e annullamento delle ultime 25 operazioni nella
+pagina; autosalvataggio locale di analisi e passaggio con indicatore e ripristino.
+La cronologia undo non sopravvive alla riapertura. Il video personale deve essere
+selezionato di nuovo e non è copiato nell'archivio locale. Limite: quota o blocco
+di localStorage vengono segnalati, con invito a esportare il JSON. Export esplicito
+conserva `raw_frames`, correzioni, riferimenti e provenienza, aggiungendo metadati
+del wizard. Tabelle, correzioni di basso livello e riferimenti per la valutazione
+restano negli strumenti avanzati. Nessuna nuova dipendenza Python/GPU.
+
+Verifiche finali passate: `npm test` (**44 test Node**), `npm run build`,
+`npm run check:pages` (**37 risorse, 18 moduli, 7 video, 3 JSON**, Range 206),
+`npm run dataset:check -- web/examples/reference/dataset.json` e `git diff --check`.
+Confronto Git con `98f14a0` senza differenze per cache/benchmark, engine, models
+e web/examples. Nessuna compilazione desktop eseguita per questo incremento web.
+
+Verifiche effettive: test di logica e integrazione DOM sulla demo per offset
+132→0 s e 132,333333→0,333333 s, sorgente canvas uguale al video aperto, attesa
+seek, video non corrispondente, formazione/libero, conferme contro proposte,
+Indietro, Salta senza conferme, undo, conflitto senza perdita di dati, clic su
+rilevamento esistente, fallback manuale, nascosta senza riquadro, export/reimport
+preesistente e ripristino locale anche con video personale. Simulato errore quota.
+I test verificano gestori e chiamate canvas: non sono un browser reale.
+
+FFmpeg ha decodificato realmente la clip demo 960×540 di 2 s ed estratto ritagli
+con contesto a 0, 0,333333, 1 e 1,666667 s; ispezionati ritaglio e contesto del
+secondo campione. Artefatti esclusi da Git in
+`/tmp/rallylab-wizard-media-joMvAZ/`. **Prova visiva del wizard nel browser ancora
+bloccata:** CUA restituisce `The browser access host is unavailable`, inventario
+vuoto. Non attestati layout, playback browser o WebView desktop. Checklist
+aggiornata in `docs/BROWSER-VALIDATION.md`. Nessun nuovo training, modello,
+annotazione reale o risorsa cloud avviati. Riferimenti ancora 3 / 0 completi,
+nessuna nuova misura di accuratezza.
 
 ## Patch ChatGPT CPU-EXPERIMENT-01 — verifica locale sul branch
 

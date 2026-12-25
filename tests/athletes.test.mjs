@@ -14,3 +14,18 @@ test('ambiguous crossings do not force assignments; stale bindings become unknow
 test('human unknown overrides proposal and blocks propagation',()=>{const a=sample();bindAthlete(a,0,'near-1',1);bindAthlete(a,1,'near-1',null);proposeTracking(a);assert.equal(athleteState(a,1,'near-1').status,'unknown');});
 test('libero replaces a starter in one of six slots and cannot duplicate another jersey',()=>{const a=sample(),r=ensureAthletes(a);r.players[0].starter_jersey=5;r.players[0].jersey=12;r.players[0].is_libero=true;assert.doesNotThrow(()=>validateAthletes(r,a));r.players[1].jersey=12;r.players[1].starter_jersey=12;assert.throws(()=>validateAthletes(r,a));r.players[1].jersey=null;r.players[1].starter_jersey=null;r.players[1].rotation_slot=1;assert.throws(()=>validateAthletes(r,a));});
 test('calibration can reject a candidate outside the court without inventing a position',()=>{const a=sample();bindAthlete(a,0,'near-1',1);a.athletes.calibration=[1000,0,0,0,1000,0,0,0,1];proposeTracking(a);assert.equal(athleteState(a,1,'near-1').status,'unknown');});
+
+
+test('tracking proposals are independent of initial rotation slots and roster display order',()=>{
+ const original=sample();original.frames[1].detections.push({track_id:8,bbox:other,class_id:0,confidence:.8});
+ bindAthlete(original,0,'near-1',1);bindAthlete(original,0,'far-1',2);
+ const alternate=structuredClone(original),cycle={1:6,6:5,5:4,4:3,3:2,2:1};
+ alternate.athletes.players.reverse();
+ for(const p of alternate.athletes.players)p.rotation_slot=cycle[p.rotation_slot];
+ alternate.frames[1].detections.reverse();
+ proposeTracking(original);proposeTracking(alternate);
+ const observations=a=>a.athletes.observations.filter(o=>o.frame===1).sort((a,b)=>a.athlete_id.localeCompare(b.athlete_id));
+ assert.equal(observations(original).length,2);assert.deepEqual(observations(alternate),observations(original));
+ assert.equal(athleteState(alternate,1,'near-1').track_id,7);assert.equal(athleteState(alternate,1,'far-1').track_id,8);
+ assert.equal(athleteState(alternate,1,'near-1').status,'proposed');
+});

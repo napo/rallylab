@@ -33,6 +33,18 @@
 
 # RallyLab · handoff · 21 dicembre 2026
 
+> **25 dicembre 2026 — modelli al primo avvio e inferenza in-app (locale,
+> in attesa approvazione diff/anteprima prima del push):** all'avvio desktop
+> RF-DETR/VballNet mancanti o invalidi si scaricano con progresso, verifica
+> SHA-256 e cache app-data; cache valida = nessun download; offline/checksum
+> errato = errore chiaro, app apribile, riprova o file locale. Comandi Tauri
+> `ensure_models`, `install_model_file`, `run_person_proposals`,
+> `run_ball_trajectory` con progresso e annulla; risultati diretti nel wizard
+> Persona/palla, JSON solo percorso avanzato. FFmpeg esterno rilevato;
+> packaging libreria nativa ONNX Runtime per piattaforma ancora da verificare
+> nelle build release. Main resta 57f6236 finché napo non approva.
+>
+
 ## Mappa ampia e persona bloccata nella conferma posizione — 22 dicembre 2026
 
 Su richiesta dell’utente, il passo Mappa ora divide lo spazio desktop a metà:

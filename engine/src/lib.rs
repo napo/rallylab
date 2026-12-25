@@ -4,6 +4,8 @@ use sha2::{Digest, Sha256};
 use std::{fs, io::Read, path::PathBuf, process::{Child, Command, Stdio}, sync::atomic::{AtomicBool, Ordering}};
 use tract_onnx::prelude::*;
 pub mod ball_grid;
+pub mod models;
+#[cfg(feature="ort-ball")] pub mod ort_models;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Request { pub video: PathBuf, pub model: PathBuf, pub start: f64, pub end: f64, pub fps: f64, pub confidence: f32 }
@@ -40,10 +42,10 @@ struct YoloEntry { file:String, id:String, version:String, sha256:String, licens
 type ModelEntry = YoloEntry;
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct RfDetrEntry { file:String, id:String, version:String, sha256:String, license:String, source:String, input:[usize;4], outputs:Vec<String>, person_class_index:usize, score:String, threshold:f32, nms_iou:f32, bundled:bool, #[serde(default)] preprocess:Option<String>, #[serde(default)] postprocess:Option<String>, #[serde(default)] role:Option<String>, #[serde(default)] binary:Option<String>, #[serde(default)] validation:Option<String> }
+struct RfDetrEntry { file:String, id:String, version:String, sha256:String, license:String, source:String, input:[usize;4], outputs:Vec<String>, person_class_index:usize, score:String, threshold:f32, nms_iou:f32, bundled:bool, #[serde(default)] preprocess:Option<String>, #[serde(default)] postprocess:Option<String>, #[serde(default)] role:Option<String>, #[serde(default)] binary:Option<String>, #[serde(default)] validation:Option<String>, #[serde(default)] download_url:Option<String>, #[serde(default)] size_bytes:Option<u64> }
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct VballNetEntry { file:String, id:String, version:String, sha256:String, license:String, #[serde(default)] source:Option<String>, input:[usize;4], output:[usize;4], sequence_frames:usize, grid:[usize;2], planes:usize, bundled:bool, #[serde(default)] preprocess:Option<String>, #[serde(default)] postprocess:Option<String>, #[serde(default)] role:Option<String>, #[serde(default)] binary:Option<String>, #[serde(default)] validation:Option<String> }
+struct VballNetEntry { file:String, id:String, version:String, sha256:String, license:String, #[serde(default)] source:Option<String>, input:[usize;4], output:[usize;4], sequence_frames:usize, grid:[usize;2], planes:usize, bundled:bool, #[serde(default)] preprocess:Option<String>, #[serde(default)] postprocess:Option<String>, #[serde(default)] role:Option<String>, #[serde(default)] binary:Option<String>, #[serde(default)] validation:Option<String>, #[serde(default)] download_url:Option<String>, #[serde(default)] size_bytes:Option<u64> }
 #[derive(Clone, Debug, Deserialize)]
 #[serde(tag="contract", rename_all="kebab-case")]
 enum ManifestEntry { YoloDetect(YoloEntry), RfDetr(RfDetrEntry), VballnetGrid(VballNetEntry) }

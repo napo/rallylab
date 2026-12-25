@@ -48,3 +48,10 @@ test('bundled YOLO checksum matches the manifest', async () => {
   assert.equal(createHash('sha256').update(model).digest('hex'),
     manifest.models[0].sha256);
 });
+
+test('non-bundled models download on first use with SHA and size', () => {
+  for (const model of manifest.models.slice(1)) {
+    assert.match(model.download_url, /^https:\/\//);
+    assert.ok(model.size_bytes > 0);
+  }
+});

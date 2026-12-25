@@ -54,7 +54,9 @@
       "person_class_index": 1,
       "score": "sigmoid",
       "threshold": 0.3,
-      "nms_iou": 0.5
+      "nms_iou": 0.5,
+      "download_url": "https://huggingface.co/onnx-community/rfdetr_nano-ONNX/resolve/main/onnx/model_quantized.onnx",
+      "size_bytes": 28826010
     },
     {
       "id": "vballnet-gridv3",
@@ -86,9 +88,12 @@
       "preprocess": "grayscale float32 /255, 9 consecutive frames resized 1024x576",
       "postprocess": "best grid cell per frame with sub-cell offsets; trajectory filter and ballistic bridges mark estimated points",
       "binary": "ball-grid (feature ort-ball)",
-      "validation": "Full 26-minute set on shared CPU 2026-12-25: 9374 observed + 3124 estimated of 46860 frames; accuracy not measured against annotations"
+      "validation": "Full 26-minute set on shared CPU 2026-12-25: 9374 observed + 3124 estimated of 46860 frames; accuracy not measured against annotations",
+      "download_url": "https://raw.githubusercontent.com/asigatchov/fast-volleyball-tracking-inference/master/models/VballNetGridV3_seq9_grayscale_20260908_225156.onnx",
+      "size_bytes": 4720178,
+      "source": "https://github.com/asigatchov/fast-volleyball-tracking-inference"
     }
   ],
-  "runtime": "tract-onnx default; ort ONNX Runtime optional feature ort-ball (packaging decision open)",
+  "runtime": "tract-onnx for bundled YOLO; ort ONNX Runtime in desktop app for RF-DETR/VballNet (native library packaging per platform still to verify in release builds); non-bundled models downloaded on first app start, SHA-256 verified, cached in app data",
   "status": "Experimental object detection and IoU tracks; no actions, no 3D."
 }

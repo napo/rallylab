@@ -420,3 +420,63 @@ $('wfLineOpacity').oninput=e=>{$('wfLineOpacityOut').textContent=e.target.value+
 $('wfNetHeight').onchange=e=>{if(analysis){workflow(analysis).net_height_m=Number(e.target.value);workflow(analysis).net_height_source='user_confirmed';save();}};
 $('wfBallFile').onchange=async e=>{try{const f=e.target.files[0];if(!f||!analysis)return;analysis.ball=parseBall(JSON.parse(await f.text()));$('wfBallInfo').textContent=`Palla: ${analysis.ball.observed} osservati, ${analysis.ball.estimated} stimati, ${analysis.ball.net_touch} possibile tocco nastro.`;save();drawPhoto();}catch(err){$('wfBallInfo').textContent='Palla non caricata: '+err.message;}};
 $('wfPersonFile').onchange=async e=>{try{const file=e.target.files[0];if(!file||!analysis)return;const proposals=parsePersonProposals(JSON.parse(await file.text()));const frame=currentFrame(analysis);const pf=frame&&proposalsAt(proposals,frame.t);if(!pf)throw Error('Nessuna proposta vicino a questo fotogramma: genera le proposte per questo tempo o intervallo.');let result;if(!action(()=>{result=applyPersonProposals(frame,pf);record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;$('wfPersonInfo').textContent=`Proposte RF-DETR a ${pf.t.toFixed(3)} s: ${result.added} aggiunte, ${result.skipped} già presenti. Conferma ogni persona; arbitri e panchina vanno esclusi.`;}catch(err){$('wfPersonInfo').textContent='Proposte non caricate: '+err.message;}};
+// First-start model manager + in-app RF-DETR/VballNet (desktop only).
+// Web version stays usable; models download only in the Tauri app.
+async function refreshModels(){
+ const el=$('wfModelStatus');
+ if(!window.__TAURI__){el.textContent='Modelli RF-DETR/VballNet: disponibili nell’app desktop (download al primo avvio). Qui puoi importare JSON già generati.';return;}
+ try{
+  const unlisten=await window.__TAURI__.event.listen('model-progress',e=>{
+   const p=e.payload,bar=$('wfModelProgress');bar.hidden=false;bar.value=p.fraction;
+   el.textContent=`Download modello ${p.id}: ${Math.round(p.fraction*100)}%`;
+  });
+  let status;
+  try{status=await window.__TAURI__.core.invoke('ensure_models');}finally{unlisten();}
+  $('wfModelProgress').hidden=true;
+  const ready=status.filter(s=>s.state==='ready'),bad=status.filter(s=>s.state!=='ready');
+  el.textContent=bad.length?`Modelli non pronti: ${bad.map(s=>s.id+' ('+(s.error||s.state)+')').join('; ')}. L’app resta utilizzabile: riprova o installa da file locale.`
+   :`Modelli pronti: ${ready.map(s=>s.id).join(', ')} (cache locale, SHA verificata).`;
+  $('wfModelRetry').hidden=!bad.length;
+  $('wfModelLocalRf').hidden=!bad.some(s=>s.id==='rfdetr-nano-quantized');
+  $('wfModelLocalBall').hidden=!bad.some(s=>s.id==='vballnet-gridv3');
+ }catch(e){el.textContent='Controllo modelli non riuscito: '+e+'. L’app resta utilizzabile.';$('wfModelRetry').hidden=false;}
+}
+$('wfModelRetry').onclick=refreshModels;
+for(const [id,model] of [['wfModelLocalRf','rfdetr-nano-quantized'],['wfModelLocalBall','vballnet-gridv3']])
+ $(id).onclick=async()=>{try{await window.__TAURI__.core.invoke('install_model_file',{modelId:model});refreshModels();}
+  catch(e){$('wfModelStatus').textContent='Installazione locale rifiutata: '+e;}};
+refreshModels();
+async function runJob(command,args,apply,infoEl){
+ if(!window.__TAURI__){message('Generazione disponibile nell’app desktop. Qui puoi importare il JSON.');return;}
+ if(!analysis)return;
+ const cancels=[$('wfCancelJob'),$('wfCancelJob2')];cancels.forEach(b=>b.hidden=false);
+ let unlisten;
+ try{
+  unlisten=await window.__TAURI__.event.listen('job-progress',e=>{
+   $(infoEl).textContent=`Generazione in corso: ${e.payload.frames}/${e.payload.total} fotogrammi (${Math.round(e.payload.fraction*100)}%)`;});
+  message('Seleziona di nuovo lo stesso video nella finestra che si apre.');
+  const out=await window.__TAURI__.core.invoke(command,args);
+  if(out)apply(out);else message('Operazione annullata.');
+ }catch(e){message('Generazione non riuscita: '+e);}
+ finally{unlisten?.();cancels.forEach(b=>b.hidden=true);}
+}
+for(const id of ['wfCancelJob','wfCancelJob2'])$(id).onclick=async()=>{if(window.__TAURI__)await window.__TAURI__.core.invoke('cancel_analysis');};
+$('wfRunPerson').onclick=()=>{
+ const frame=currentFrame(analysis);if(!frame)return;
+ const t=frame.t-media.offset;
+ runJob('run_person_proposals',{start:t,end:t,step:1},out=>{
+  const proposals=parsePersonProposals(out),pf=proposalsAt(proposals,frame.t);
+  if(!pf)throw Error('Nessuna proposta per questo fotogramma.');
+  let result;if(!action(()=>{result=applyPersonProposals(frame,pf);
+   record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;
+  $('wfPersonInfo').textContent=`Proposte RF-DETR generate nell’app: ${result.added} aggiunte, ${result.skipped} già presenti. Conferma ogni persona; arbitri e panchina vanno esclusi.`;
+ },'wfPersonInfo');
+};
+$('wfRunBall').onclick=()=>{
+ const start=Number($('wfBallStart').value),end=Number($('wfBallEnd').value);
+ runJob('run_ball_trajectory',{start:start+media.offset,end:end+media.offset,netX:null,netTopY:null},out=>{
+  analysis.ball=parseBall(out);
+  $('wfBallInfo').textContent=`Palla generata nell’app: ${analysis.ball.observed} osservati, ${analysis.ball.estimated} stimati, ${analysis.ball.net_touch} possibile tocco nastro.`;
+  save();drawPhoto();
+ },'wfBallInfo');
+};

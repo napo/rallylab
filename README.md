@@ -250,9 +250,9 @@ DVW da napo/openvolleyscout: [README-DVW.md](README-DVW.md) e licenze vendorizza
 |---|---|---|
 | Wizard Video→Controlla, calibrazione campo, identità confermate | **Integrato nell'app** | Proposte da confermare, nessuna conferma automatica |
 | YOLOv8n COCO incluso (`yolo-detect`) | **Integrato nell'app** | Motore tract CPU; perde atlete, può rilevare arbitri/pubblico |
-| Overlay palla e proposte persona nel wizard | **Integrato nell'app (import JSON)** | L'inferenza che li produce è ancora CLI, vedi sotto |
-| `person-rfdetr` (RF-DETR nano quantized, contratto `rf-detr`) | **Strumento CLI** | `person-rfdetr VIDEO MODEL.onnx START END STEP_SECONDS OUTPUT.json`, feature `ort-ball`; JSON `rallylab-person-proposals/1` da caricare nel passo Persona; proposte non confermate, arbitri/panchina esclusi dall'utente |
-| `ball-grid` (VballNetGridV3, contratto `vballnet-grid`) | **Strumento CLI** | Traiettoria palla con filtro e ponti balistici, osservato/stimato/tocco nastro distinti; JSON da caricare nel wizard |
+| Overlay palla e proposte persona nel wizard | **Integrato nell'app** | Generazione RF-DETR/VballNet dall'app desktop; import JSON resta come percorso avanzato |
+| RF-DETR nano quantized (`rf-detr`) | **Integrato nell'app + CLI** | Passo Persona: «Genera proposte RF-DETR»; CLI `person-rfdetr` resta per valutazione; proposte non confermate, arbitri/panchina esclusi dall'utente |
+| VballNetGridV3 (`vballnet-grid`) | **Integrato nell'app + CLI** | «Genera traiettoria palla» su intervallo scelto; CLI `ball-grid` resta; osservato/stimato/tocco nastro distinti |
 | Adattatore `vball-external-2` | **Strumento CLI** | Conversione bidirezionale, associazioni importate come proposte |
 | Autocalibrazione campo, ReID, azioni, 3D automatico | **Sperimentale / non integrato** | Proposta da correggere e confermare; nessun ReID automatico; demo 3D manuale separata |
 
@@ -263,8 +263,15 @@ per modello: `yolo-detect` (campi `class_count`/`person_class`/`ball_class`),
 non vengono mai inventati per gli altri modelli. Il caricamento verifica
 checksum SHA-256 e contratto di ogni voce; il motore YOLO rifiuta per
 contratto i modelli non YOLO, che si usano con i loro strumenti CLI.
-RF-DETR, VballNet e ONNX Runtime non sono ancora impacchettati
-(decisione packaging aperta); solo YOLOv8n è incluso.
+Al primo avvio dell'app desktop, RF-DETR (28,8 MB) e VballNet (4,6 MB)
+vengono scaricati dagli URL del manifest con progresso, verificati SHA-256
+e messi in cache nella cartella dati dell'app; agli avvii successivi, se la
+cache è valida, non si scarica nulla. Se manca la rete o il checksum non
+torna, l'app si apre comunque, dichiara l'errore e offre riprova o
+installazione da file locale (stessa verifica SHA). YOLOv8n resta incluso.
+Limiti packaging dichiarati: FFmpeg è esterno (rilevato, errore chiaro se
+assente); la libreria nativa ONNX Runtime va verificata nelle build release
+per piattaforma, perché il download automatico di `ort` non è garantito.
 
 Verifica reale del motore incluso: `npm run engine:smoke` esegue YOLOv8n
 sulla clip inclusa attraverso il manifest distribuito e controlla frame,

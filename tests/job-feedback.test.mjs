@@ -89,7 +89,7 @@ test('wizard has one feedback bar moved into the current step', async () => {
   assert.match(ui, /calibrate:\$\('wfCourtTask'\),person:\$\('wfPersonTask'\),ball:\$\('wfBallTask'\)/);
   assert.match(ui, /feedbackBar\.start\(courtFeedback/);
   assert.match(ui, /modelFeedback\(p,overall\)/);
-  assert.match(ui, /jobFeedback\(e\.payload\)/);
+  assert.match(ui, /jobFeedback\(payload\)/);
 });
 
 test('fraction and byte formatting are bounded and readable', () => {

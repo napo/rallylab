@@ -1,3 +1,18 @@
+> **25 dicembre 2026 — modelli anche sul web locale:** napo ha chiesto
+> perché le traiettorie palla non girassero sul web se gira in locale.
+> Ora RF-DETR e VballNet girano anche nel browser con ONNX Runtime Web
+> 1.22.0 WASM su CPU in un worker (`web/browser-models.mjs`,
+> `web/browser-models-worker.mjs`, contratti in `web/browser-ball.mjs`):
+> nessun server, video mai caricato; modello scaricato al primo uso,
+> SHA-256 verificata, Cache Storage; feedback barra con fotogrammi e
+> segmenti, annullamento. Decodifica/filtro/ponti e soglie mirror del
+> motore Rust. Prova reale ORT Web WASM su part-02 (CPU condivisa,
+> 1 thread): palla 60–70 s 95 osservati + 75 stimati (54 ponti) in
+> 27,3 s; RF-DETR a 65 s 12 proposte in 3,5 s inclusa creazione
+> sessione. Limiti: runtime WASM caricato da CDN jsDelivr pinnata,
+> fotogrammi campionati a 30 fps via seek del browser, più lento del
+> desktop; clic GUI sul PC di napo da verificare. Niente build/tag/release.
+>
 > **Uso corrente (napo, 25 dicembre 2026):** niente build finché non ha
 > qualcosa che gli piace; si usa `npm run desktop:dev` da main.
 >

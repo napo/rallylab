@@ -49,12 +49,15 @@ Il percorso segue sette passi, uno alla volta:
    finché non premi **Conferma campo**.
 4. **Persona.** Genera le proposte RF-DETR per il fotogramma, controllale ed
    escludi arbitri e panchina; clicca una persona per selezionarla.
-5. **Palla.** Entrando nel passo, l'app desktop genera automaticamente
+5. **Palla.** Entrando nel passo, l'app genera automaticamente
    tutte le traiettorie VballNet dell'intero video, in blocchi sequenziali
    per i video lunghi: verde osservata, arancione stimata, rosso possibile
    tocco del nastro. La barra dice sempre se sta calcolando oppure no, con
    fotogrammi, blocco e segmenti trovati; si può annullare o continuare.
-   Sul web dichiara che non calcola e resta l'import JSON avanzato.
+   Anche sul web gira in locale: ONNX Runtime Web WASM su CPU in un worker,
+   nessun server e il video non lascia il dispositivo. Al primo uso il
+   modello viene scaricato, verificato SHA-256 e tenuto nella Cache Storage
+   del browser. L'import JSON resta come percorso avanzato.
 6. **Identità.** Squadra e maglia, oppure **Non riconoscibile** o **Non è un
    giocatore**; poi segna la posizione sulla mappa e confermala.
 7. **Controlla.** Scorri i fotogrammi del lavoro, correggi associazioni e
@@ -80,8 +83,10 @@ Le nuove annotazioni sono additive, in `review_wizard.workflow`: conservano
 `raw_frames`, i risultati `frames`, le identità storiche, i riferimenti indipendenti
 e la loro provenienza. Un punto manuale non crea un rilevamento del modello.
 Le nuove maglie non completano automaticamente i dodici riferimenti di valutazione.
-Il browser non esegue inferenza Rust/ONNX e questo rifacimento non modifica
-il modello né introduce tracking automatico su un video personale.
+Nel browser RF-DETR e VballNet girano in locale con ONNX Runtime Web
+WASM su CPU (worker, download modello una sola volta con SHA-256 e cache);
+YOLO e il tracking restano percorsi desktop/legacy. Nessun server riceve
+il video.
 
 Le tabelle e gli strumenti precedenti sono accessibili nel collegamento tecnico
 in fondo alla pagina e in `tracking-legacy.html`.
@@ -251,7 +256,7 @@ DVW da napo/openvolleyscout: [README-DVW.md](README-DVW.md) e licenze vendorizza
 |---|---|---|
 | Wizard Video→Controlla, calibrazione campo, identità confermate | **Integrato nell'app** | Proposte da confermare, nessuna conferma automatica |
 | YOLOv8n COCO incluso (`yolo-detect`) | **Integrato nell'app** | Motore tract CPU; perde atlete, può rilevare arbitri/pubblico |
-| Overlay palla e proposte persona nel wizard | **Integrato nell'app** | Generazione RF-DETR/VballNet dall'app desktop; import JSON resta come percorso avanzato |
+| Overlay palla e proposte persona nel wizard | **Integrato nell'app** | Generazione RF-DETR/VballNet da desktop e web locale (WASM CPU); import JSON resta come percorso avanzato |
 | RF-DETR nano quantized (`rf-detr`) | **Integrato nell'app + CLI** | Passo Persona: «Genera proposte RF-DETR»; CLI `person-rfdetr` resta per valutazione; proposte non confermate, arbitri/panchina esclusi dall'utente |
 | VballNetGridV3 (`vballnet-grid`) | **Integrato nell'app + CLI** | generazione automatica di tutte le traiettorie dell'intero video entrando nel passo Palla; CLI `ball-grid` resta; osservato/stimato/tocco nastro distinti |
 | Adattatore `vball-external-2` | **Strumento CLI** | Conversione bidirezionale, associazioni importate come proposte |

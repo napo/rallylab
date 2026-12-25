@@ -34,6 +34,11 @@ Il percorso segue sette passi, uno alla volta:
 
 1. **Scegli il video.** Apri un file personale, il breve esempio incluso oppure
    un lavoro JSON. Un video personale si può annotare anche senza rilevamenti.
+   Su desktop non viene creata una copia intera del video: si prova
+   l'originale diretto e, se la WebView lo rende nero, l'anteprima usa
+   singoli fotogrammi FFmpeg su richiesta in una cache JPEG dichiarata
+   (tetto 64 MiB, cancellabile dalla schermata Video). I modelli leggono
+   sempre il file originale.
 2. **Scegli il fotogramma.** Scorri il video, usa un tempo preciso o uno dei
    fotogrammi disponibili, poi premi **Usa questo fotogramma**. In pausa,
    l’overlay mostra persone e maglie disponibili proprio per quella foto.

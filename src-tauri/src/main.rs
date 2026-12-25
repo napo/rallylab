@@ -95,18 +95,15 @@ async fn analyze_clip(start:f64,end:f64,fps:f64,use_custom_model:Option<bool>,ap
  }).await.map_err(|e|e.to_string())?
 }
 
-#[derive(Serialize)]
-struct VideoProxy { name:String, size:u64, duration:f64, width:u32, height:u32, codec:String, format:String, proxy_path:String, cached:bool }
 #[derive(Serialize,Clone)]
-struct VideoProxyProgress { stage:String, fraction:Option<f64>, detail:String }
-/// FFmpeg fallback for videos the WebView cannot decode. The native path
-/// is remembered from the one expected file choice, so preparing the
-/// proxy never opens a surprise second dialog. The original is untouched;
-/// an existing proxy for the same name+size is reused. Cancelling leaves
-/// the caller's current video and frame proposals untouched.
-fn make_video_proxy(app:&tauri::AppHandle,cache:&std::path::Path,video:&std::path::Path,cancel:&AtomicBool)->Result<VideoProxy,String>{
+struct VideoSource { name:String, size:u64, duration:f64, width:u32, height:u32, codec:String, format:String, original_path:String, frame_cache_bytes:u64, frame_cache_files:u64, frame_cache_limit_bytes:u64 }
+#[derive(Serialize,Clone)]
+struct VideoFrame { time:f64, path:String, bytes:u64, cached:bool, cache_bytes:u64, cache_files:u64, cache_limit_bytes:u64 }
+#[derive(Serialize,Clone)]
+struct FrameCacheStatus { bytes:u64, files:u64, limit_bytes:u64, legacy_proxy_bytes:u64 }
+const FRAME_CACHE_LIMIT_BYTES:u64=64*1024*1024;
+fn probe_video(video:&std::path::Path)->Result<(String,u32,u32,String,f64,u64,String),String>{
   if !available("ffprobe")||!available("ffmpeg") {return Err("FFmpeg/FFprobe non trovati nel PATH: installali e riprova.".into());}
-  let _=app.emit("video-proxy-progress",VideoProxyProgress{stage:"Leggo il video scelto…".into(),fraction:Some(0.02),detail:"Controllo codec e durata; il video attuale resta visibile.".into()});
   let probe=Command::new("ffprobe").args(["-v","error","-select_streams","v:0","-show_entries","stream=codec_name,width,height","-show_entries","format=format_name,duration,size","-of","json"]).arg(video).output().map_err(|e|e.to_string())?;
   if !probe.status.success() {return Err(format!("FFprobe non riesce a leggere il file: {}",String::from_utf8_lossy(&probe.stderr).trim()));}
   let info:serde_json::Value=serde_json::from_slice(&probe.stdout).map_err(|e|e.to_string())?;
@@ -118,72 +115,91 @@ fn make_video_proxy(app:&tauri::AppHandle,cache:&std::path::Path,video:&std::pat
   let duration=info["format"]["duration"].as_str().and_then(|d|d.parse::<f64>().ok()).unwrap_or(0.);
   let size=std::fs::metadata(video).map(|m|m.len()).unwrap_or(0);
   let name=video.file_name().map(|n|n.to_string_lossy().into_owned()).unwrap_or_else(||"video".into());
-  std::fs::create_dir_all(cache).map_err(|e|e.to_string())?;
-  let stem=video.file_stem().map(|s|s.to_string_lossy().into_owned()).unwrap_or_else(||"video".into());
-  let safe:String=stem.chars().map(|c|if c.is_alphanumeric()||c=='-'||c=='_'{c}else{'_'}).collect();
-  let proxy=cache.join(format!("{safe}-{size}-proxy2.mp4"));
-  let cached=proxy.is_file();
-  if cached {
-   let _=app.emit("video-proxy-progress",VideoProxyProgress{stage:"Copia riproducibile già pronta.".into(),fraction:Some(1.),detail:"La riuso dalla cache; nessuna conversione.".into()});
-  } else {
-   let tmp=cache.join(format!("{safe}-{size}-proxy2.part.mp4"));
-   let _=std::fs::remove_file(&tmp);
-   let mut child=Command::new("ffmpeg").args(["-nostdin","-y","-v","error","-progress","pipe:1","-i"]).arg(video)
-    .args(["-map","0:v:0","-an","-vf","scale='min(1280,iw)':-2","-c:v","libx264","-profile:v","baseline","-level","3.1","-preset","veryfast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart"]).arg(&tmp)
-    .stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn().map_err(|e|e.to_string())?;
-   let mut stdout=child.stdout.take().ok_or("FFmpeg senza uscita di progresso")?;
-   let app2=app.clone();
-   let reader=std::thread::spawn(move||{
-    use std::io::{BufRead,BufReader};
-    for line in BufReader::new(&mut stdout).lines().map_while(Result::ok) {
-     if let Some(value)=line.strip_prefix("out_time_ms=") {
-      if let Ok(us)=value.trim().parse::<f64>() {
-       let fraction=if duration>0.{Some((us/1_000_000./duration).clamp(0.,0.99))}else{None};
-       let _=app2.emit("video-proxy-progress",VideoProxyProgress{stage:"Creo la copia H.264 riproducibile…".into(),fraction,detail:"Puoi annullare: video e fotogrammi attuali non vengono cancellati.".into()});
-      }
-     }
-    }
-   });
-   loop {
-    if cancel.load(Ordering::SeqCst) {let _=child.kill();let _=child.wait();let _=reader.join();let _=std::fs::remove_file(&tmp);return Err("Conversione annullata.".into());}
-    match child.try_wait().map_err(|e|e.to_string())? {
-     Some(status)=>{
-      let _=reader.join();
-      if !status.success() {
-       let mut err=String::new();if let Some(mut stderr)=child.stderr.take(){use std::io::Read;let _=stderr.read_to_string(&mut err);}
-       let _=std::fs::remove_file(&tmp);return Err(format!("FFmpeg non è riuscito a convertire ({codec}, {format}): {}",err.trim()));
-      }
-      break;
-     }
-     None=>std::thread::sleep(std::time::Duration::from_millis(100)),
-    }
-   }
-   std::fs::rename(&tmp,&proxy).map_err(|e|e.to_string())?;
-  }
-  Ok(VideoProxy{name,size,duration,width,height,codec,format,proxy_path:proxy.display().to_string(),cached})
+  if width==0||height==0||duration<=0. {return Err("Video senza dimensioni o durata leggibili.".into());}
+  Ok((codec,width,height,format,duration,size,name))
 }
-/// The one expected desktop file choice. Cancelling it changes nothing:
-/// no proxy work starts and the wizard keeps its current video.
+fn dir_stats(dir:&std::path::Path)->(u64,u64){
+ let mut bytes=0;let mut files=0;
+ if let Ok(entries)=std::fs::read_dir(dir){for entry in entries.flatten(){let path=entry.path();if path.is_dir(){let (b,f)=dir_stats(&path);bytes+=b;files+=f;}else if let Ok(m)=entry.metadata(){bytes+=m.len();files+=1;}}}
+ (bytes,files)
+}
+fn frame_cache_dir(app:&tauri::AppHandle)->Result<std::path::PathBuf,String>{Ok(app.path().app_data_dir().map_err(|e|e.to_string())?.join("frame-cache"))}
+fn legacy_proxy_dir(app:&tauri::AppHandle)->Result<std::path::PathBuf,String>{Ok(app.path().app_data_dir().map_err(|e|e.to_string())?.join("video-cache"))}
+fn cache_status(app:&tauri::AppHandle)->Result<FrameCacheStatus,String>{
+ let (bytes,files)=dir_stats(&frame_cache_dir(app)?);
+ let (legacy_proxy_bytes,_)=dir_stats(&legacy_proxy_dir(app)?);
+ Ok(FrameCacheStatus{bytes,files,limit_bytes:FRAME_CACHE_LIMIT_BYTES,legacy_proxy_bytes})
+}
+fn prune_frame_cache(dir:&std::path::Path,keep:&std::path::Path){
+ // Small declared cache: JPEG stills only, oldest first, hard cap.
+ let mut all=Vec::new();
+ fn collect(dir:&std::path::Path,all:&mut Vec<(std::time::SystemTime,u64,std::path::PathBuf)>){
+  if let Ok(entries)=std::fs::read_dir(dir){for entry in entries.flatten(){let path=entry.path();if path.is_dir(){collect(&path,all);}else if let Ok(m)=entry.metadata(){all.push((m.modified().unwrap_or(std::time::UNIX_EPOCH),m.len(),path));}}}
+ }
+ collect(dir,&mut all);all.sort_by_key(|x|x.0);
+ let mut total:u64=all.iter().map(|x|x.1).sum();
+ for (_,bytes,path) in all{if total<=FRAME_CACHE_LIMIT_BYTES{break;}if path==keep{continue;}if std::fs::remove_file(&path).is_ok(){total=total.saturating_sub(bytes);}}
+}
+fn video_source(app:&tauri::AppHandle,video:&std::path::Path)->Result<VideoSource,String>{
+ let (codec,width,height,format,duration,size,name)=probe_video(video)?;
+ // Let the WebView try the original file directly first. No copy is made;
+ // if it renders black, the wizard switches to FFmpeg stills on demand.
+ let _=app.asset_protocol_scope().allow_file(video);
+ let status=cache_status(app)?;
+ Ok(VideoSource{name,size,duration,width,height,codec,format,original_path:video.display().to_string(),frame_cache_bytes:status.bytes,frame_cache_files:status.files,frame_cache_limit_bytes:status.limit_bytes})
+}
+/// The one expected desktop file choice. It only probes the original and
+/// remembers its path for models/frames: it never transcodes a full copy.
+/// Cancelling changes nothing.
 #[tauri::command]
-async fn pick_and_prepare_video_proxy(app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<VideoProxy>,String>{
- let remembered=state.video.clone();let cancel=state.cancel.clone();cancel.store(false,Ordering::SeqCst);
- let cache=app.path().app_data_dir().map_err(|e|e.to_string())?.join("video-cache");
+async fn pick_video_source(app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Option<VideoSource>,String>{
+ let remembered=state.video.clone();
  tauri::async_runtime::spawn_blocking(move||{
   let Some(video)=rfd::FileDialog::new().add_filter("Video",&["mp4","mkv","mov","webm","avi","m4v","ts","mts"]).pick_file() else {return Ok(None)};
-  let out=make_video_proxy(&app,&cache,&video,&cancel)?;
+  let out=video_source(&app,&video)?;
   if let Ok(mut slot)=remembered.lock(){*slot=Some(video);}
   Ok(Some(out))
  }).await.map_err(|e|e.to_string())?
 }
-/// Proxy from the remembered native path only: never opens a dialog.
-/// Err("NATIVE_PATH_UNKNOWN") lets the wizard explain the state and show
-/// an explicit retry button instead of surprising the user.
+fn extract_frame(app:&tauri::AppHandle,video:&std::path::Path,time:f64,width:u32)->Result<VideoFrame,String>{
+ if !time.is_finite()||time<0. {return Err("Tempo fotogramma non valido.".into());}
+ let width=width.clamp(160,1280);
+ let size=std::fs::metadata(video).map(|m|m.len()).unwrap_or(0);
+ let stem=video.file_stem().map(|s|s.to_string_lossy().into_owned()).unwrap_or_else(||"video".into());
+ let safe:String=stem.chars().map(|c|if c.is_alphanumeric()||c=='-'||c=='_'{c}else{'_'}).collect();
+ let dir=frame_cache_dir(app)?.join(format!("{safe}-{size}"));
+ std::fs::create_dir_all(&dir).map_err(|e|e.to_string())?;
+ let millis=(time*1000.).round() as u64;
+ let path=dir.join(format!("{millis}-{width}.jpg"));
+ let cached=path.is_file()&&std::fs::metadata(&path).map(|m|m.len()>0).unwrap_or(false);
+ if !cached{
+  let tmp=dir.join(format!("{millis}-{width}.part.jpg"));
+  let _=std::fs::remove_file(&tmp);
+  let out=Command::new("ffmpeg").args(["-nostdin","-y","-v","error","-ss",&format!("{time:.3}"),"-i"]).arg(video)
+   .args(["-map","0:v:0","-frames:v","1","-vf",&format!("scale='min({width},iw)':-2"),"-q:v","3"]).arg(&tmp)
+   .output().map_err(|e|e.to_string())?;
+  if !out.status.success(){let _=std::fs::remove_file(&tmp);return Err(format!("FFmpeg non riesce a estrarre il fotogramma a {time:.3} s: {}",String::from_utf8_lossy(&out.stderr).trim()));}
+  std::fs::rename(&tmp,&path).map_err(|e|e.to_string())?;
+ }
+ prune_frame_cache(&frame_cache_dir(app)?,&path);
+ let status=cache_status(app)?;
+ Ok(VideoFrame{time,path:path.display().to_string(),bytes:std::fs::metadata(&path).map(|m|m.len()).unwrap_or(0),cached,cache_bytes:status.bytes,cache_files:status.files,cache_limit_bytes:status.limit_bytes})
+}
+/// Still frames on demand from the remembered original. This is the
+/// no-full-copy preview path when WebKitGTK renders the video black.
 #[tauri::command]
-async fn prepare_video_proxy(video_name:Option<String>,video_size:Option<u64>,app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<VideoProxy,String>{
+async fn extract_video_frames(times:Vec<f64>,width:u32,video_name:Option<String>,video_size:Option<u64>,app:tauri::AppHandle,state:tauri::State<'_,JobState>)->Result<Vec<VideoFrame>,String>{
+ if times.is_empty()||times.len()>128 {return Err("Richiesta fotogrammi non valida.".into());}
  let Some(video)=remembered_video(&state,video_name.as_deref(),video_size) else {return Err("NATIVE_PATH_UNKNOWN".into())};
- let cancel=state.cancel.clone();cancel.store(false,Ordering::SeqCst);
- let cache=app.path().app_data_dir().map_err(|e|e.to_string())?.join("video-cache");
- tauri::async_runtime::spawn_blocking(move||make_video_proxy(&app,&cache,&video,&cancel)).await.map_err(|e|e.to_string())?
+ tauri::async_runtime::spawn_blocking(move||times.iter().map(|t|extract_frame(&app,&video,*t,width)).collect()).await.map_err(|e|e.to_string())?
+}
+#[tauri::command]
+fn video_frame_cache_status(app:tauri::AppHandle)->Result<FrameCacheStatus,String>{cache_status(&app)}
+#[tauri::command]
+fn clear_video_frame_cache(app:tauri::AppHandle)->Result<FrameCacheStatus,String>{
+ // Also removes legacy whole-video proxies created by older versions.
+ for dir in [frame_cache_dir(&app)?,legacy_proxy_dir(&app)?]{if dir.exists(){std::fs::remove_dir_all(&dir).map_err(|e|e.to_string())?;}}
+ cache_status(&app)
 }
 fn manifest_text(app:&tauri::AppHandle)->Result<String,String>{
  let path=app.path().resolve("models/manifest.json",tauri::path::BaseDirectory::Resource).map_err(|e|e.to_string())?;
@@ -325,7 +341,7 @@ fn main() {
             Ok(())
         })
         .manage(JobState::default())
-        .invoke_handler(tauri::generate_handler![engine_status, save_project, analyze_clip, cancel_analysis, models_status, ensure_models, install_model_file, run_person_proposals, run_ball_trajectory, prepare_video_proxy, pick_and_prepare_video_proxy])
+        .invoke_handler(tauri::generate_handler![engine_status, save_project, analyze_clip, cancel_analysis, models_status, ensure_models, install_model_file, run_person_proposals, run_ball_trajectory, pick_video_source, extract_video_frames, video_frame_cache_status, clear_video_frame_cache])
         .run(tauri::generate_context!())
         .expect("Cannot start RallyLab");
 }

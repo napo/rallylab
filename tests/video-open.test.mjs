@@ -12,7 +12,7 @@ test('video error names the file, format, size and WebView meaning', () => {
   assert.match(text, /video\/quicktime/);
   assert.match(text, /HEVC/);
   assert.match(text, /codice 4/);
-  assert.match(text, /automaticamente una copia H\.264/);
+  assert.match(text, /fotogrammi FFmpeg su richiesta, senza copia intera/);
   assert.match(text, /originale non viene toccato/);
 });
 
@@ -34,4 +34,35 @@ test('unknown file still gets an honest message', () => {
   assert.equal(formatBytes(undefined), 'dimensione sconosciuta');
   assert.equal(fileExtension('a.B.MKV'), 'mkv');
   assert.equal(fileExtension('senza-estensione'), '');
+});
+
+import {verifiedDecodeFailure, createProxyAttemptTracker} from '../web/video-open.mjs';
+
+test('playable original: zero conversions; single black frame is not proof', () => {
+  const tracker = createProxyAttemptTracker();
+  const file = {name: 'part-02.mp4', size: 7_335_361};
+  assert.equal(verifiedDecodeFailure({blackSampleTimes: [0]}), false);
+  assert.equal(verifiedDecodeFailure({blackSampleTimes: [0, 0.04]}), false);
+  assert.equal(tracker.state(file), null); // never began a conversion
+});
+
+test('unplayable original: exactly one conversion, apply does not reset it', () => {
+  const tracker = createProxyAttemptTracker();
+  const file = {name: 'clip.mov', size: 123};
+  assert.equal(verifiedDecodeFailure({errorCode: 3}), true);
+  assert.equal(verifiedDecodeFailure({blackSampleTimes: [0, 5, 10]}), true);
+  assert.equal(tracker.begin(file), true);
+  assert.equal(tracker.applyVideoProxy(file), 1);
+  assert.equal(tracker.begin(file), false); // no second automatic attempt
+  assert.equal(tracker.state(file).attempts, 1);
+});
+
+test('converted result also fails: stop, no further attempts', () => {
+  const tracker = createProxyAttemptTracker();
+  const file = {name: 'clip.mkv', size: 456};
+  assert.equal(tracker.begin(file), true);
+  tracker.applyVideoProxy(file);
+  assert.equal(tracker.fail(file), 1);
+  assert.equal(tracker.begin(file), false);
+  assert.equal(tracker.state(file).failed, true);
 });

@@ -80,7 +80,7 @@ test('wizard puts navigation under the video and suggestions in Fotogramma', asy
   assert.match(html, /id="wfFrameScrub" type="range"/);
   assert.match(html, /id="wfFrameSuggestions"/);
   assert.ok(html.indexOf('id="wfPhotoSurface"') < html.indexOf('id="wfVideoNav"'));
-  assert.match(ui, /frameSampleTimes\(video\.duration\)/);
+  assert.match(ui, /frameSampleTimes\(mediaDuration\(\)\)/);
   assert.match(ui, /rankFrameSuggestions\(samples/);
   assert.match(ui, /frameScanFeedback\('sampling'/);
 });

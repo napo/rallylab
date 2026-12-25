@@ -51,7 +51,47 @@ export function describeVideoError({ file, errorCode, canPlay = '', desktop = fa
   ];
   if (CODEC_HINTS[ext]) parts.push(CODEC_HINTS[ext]);
   if (file?.type && canPlay === '') parts.push('Questa WebView dichiara di non saper riprodurre questo tipo.');
-  if (desktop) parts.push('Il file può essere valido: creo automaticamente una copia H.264 riproducibile con FFmpeg e continuo con quella. L’originale non viene toccato.');
+  if (desktop) parts.push('Il file può essere valido: uso fotogrammi FFmpeg su richiesta, senza copia intera del video. L’originale non viene toccato.');
   else parts.push('Prova un MP4 con codec H.264, oppure apri il file nell’app desktop, dove FFmpeg può convertirlo.');
   return parts.join(' ');
+}
+
+// A single black frame is not proof that the WebView cannot decode the
+// original: the first frame can legitimately be black, and seeking can
+// transiently paint black. Conversion is justified only by a verified
+// MediaError decode/format failure, or by black samples at several
+// distinct times.
+export function verifiedDecodeFailure({errorCode, blackSampleTimes = []} = {}) {
+  if (errorCode === 3 || errorCode === 4) return true;
+  const distinct = new Set(blackSampleTimes.filter(t => Number.isFinite(t)).map(t => Math.round(t * 10) / 10));
+  return distinct.size >= 3;
+}
+
+// One automatic conversion attempt per file. Applying the converted
+// result must never reset the attempt counter: if the converted result
+// also fails, we stop with a diagnostic instead of converting/reloading
+// in a loop. A valid cached conversion is reused by the caller; this
+// tracker only governs attempts.
+export function createProxyAttemptTracker() {
+  const attempts = new Map();
+  const keyOf = file => `${file?.name || ''}:${file?.size || 0}`;
+  return {
+    begin(file) {
+      const key = keyOf(file);
+      if (attempts.has(key)) return false;
+      attempts.set(key, {attempts: 1, applied: false, failed: false});
+      return true;
+    },
+    applyVideoProxy(file) {
+      const state = attempts.get(keyOf(file));
+      if (state) state.applied = true; // deliberately keeps attempts=1
+      return state?.attempts || 0;
+    },
+    fail(file) {
+      const state = attempts.get(keyOf(file));
+      if (state) state.failed = true;
+      return state?.attempts || 0;
+    },
+    state(file) { return attempts.get(keyOf(file)) || null; },
+  };
 }

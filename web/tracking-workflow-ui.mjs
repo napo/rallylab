@@ -9,7 +9,7 @@ import {proposeCourt,netPosts,courtLines,netGeometry,detectNet,clipSegment,netDr
 import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments,ballProgress,ballResumePlan} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
 import {makeTimeReference} from './time-reference.mjs';
-import {describeVideoError} from './video-open.mjs';
+import {describeVideoError,verifiedDecodeFailure,createProxyAttemptTracker} from './video-open.mjs';
 import {createJobFeedback,modelFeedback,jobFeedback,courtFeedback,createEtaTracker,MODEL_NAMES} from './job-feedback.mjs';
 import {frameSampleTimes,grayscaleFromImage,isBlankSample,rankFrameSuggestions,frameScanFeedback,formatFrameTime,FRAME_SCAN_SECONDS} from './frame-suggestions.mjs';
 import {reviewReport} from './review-data.mjs';
@@ -21,7 +21,12 @@ const $=id=>document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),ma
 let trackingIssue=null;
 let courtProposalFor=null,lastMedianImage=null;
 let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel=false,frameScanToken=0;
-let videoBroken=false,proxyAttemptedFor=null,proxyRunning=false,proxyProgressUnlisten=null;
+let videoBroken=false,pendingNative=null,nativeFrame=null,nativeLoadToken=0,nativePlayTimer=null,nativeSeekTimer=null,frameCacheStatus=null;
+// Conversion isolation + one-attempt guard: a conversion job belongs to
+// the project/video it started from; changing project/video invalidates
+// it and late results are ignored. Applying the result never resets the
+// single automatic attempt for that file.
+const proxyAttempts=createProxyAttemptTracker();let videoJobToken=0,blackProbe=null;
 let explicitPersonSelection=false;
 let ballAutoKey=null,ballAutoAttempted=null,ballCancelRequested=false,ballPauseRequested=false,ballRetryTimer=null,browserAbort=null;
 let personAutoKey=null,personRetryTimer=null,personAutoToken=0;
@@ -36,8 +41,34 @@ const netEnabled=()=>w()?.net_enabled===true;
 function syncNetToggle(){const on=netEnabled(),box=$('wfNetEnabled');if(box)box.checked=on;const controls=$('wfNetControls');if(controls)controls.hidden=!on;document.querySelectorAll?.('.net-legend')?.forEach(el=>el.hidden=!on);if(!on)for(const id of ['wfNet0','wfNet1','wfPost0','wfPost1']){const h=$(id);if(h)h.hidden=true;}}
 const matched=()=>!!analysis&&(media?.kind==='demo'||!!file&&file.name===analysis.video_name&&file.size===analysis.video_size);
 const phase=()=>!analysis||!matched()?'video':w().phase;
-const decoded=()=>!videoBroken&&!video.error&&video.readyState>=2&&video.videoWidth>0&&!video.seeking;
-const ready=()=>matched()&&decoded()&&currentFrame(analysis)&&Math.abs(video.currentTime+media.offset-w().time)<.075;
+// Desktop no-full-copy preview: if WebKitGTK renders the original black,
+// nativeFrame holds one FFmpeg JPEG still at a time (small capped cache).
+// Models always read the original file; no whole-video proxy is created.
+const mediaDuration=()=>nativeFrame?.duration??pendingNative?.duration??video.duration;
+const mediaWidth=()=>nativeFrame?.width??pendingNative?.width??video.videoWidth;
+const mediaHeight=()=>nativeFrame?.height??pendingNative?.height??video.videoHeight;
+const mediaTime=()=>nativeFrame?nativeFrame.time:video.currentTime;
+const mediaPaused=()=>nativeFrame?nativeFrame.paused:video.paused;
+const mediaSeeking=()=>nativeFrame?nativeFrame.loading:video.seeking;
+const mediaSource=()=>nativeFrame?.image||video;
+const decoded=()=>nativeFrame?!!nativeFrame.image&&!nativeFrame.loading:!videoBroken&&!video.error&&video.readyState>=2&&mediaWidth()>0&&!mediaSeeking();
+const ready=()=>matched()&&decoded()&&currentFrame(analysis)&&Math.abs(mediaTime()+media.offset-w().time)<.075;
+const formatBytes=n=>!Number.isFinite(n)?'—':n<1024?`${n} B`:n<1024**2?`${(n/1024).toFixed(0)} KiB`:`${(n/1024**2).toFixed(1).replace('.',',')} MiB`;
+function renderFrameCache(){
+ const el=$('wfFrameCache'),button=$('wfClearFrameCache');if(!el)return;
+ const desktop=!!window.__TAURI__;el.hidden=!desktop;if(button)button.hidden=!desktop;
+ if(!desktop)return;
+ const st=frameCacheStatus;
+ el.textContent=st?`Cache fotogrammi desktop: ${formatBytes(st.bytes)} in ${st.files} JPEG (tetto ${formatBytes(st.limit_bytes)}). Nessuna copia intera del video.${st.legacy_proxy_bytes?` Vecchie copie intere da versioni precedenti: ${formatBytes(st.legacy_proxy_bytes)}.` : ''}`:'Cache fotogrammi desktop: solo JPEG su richiesta, tetto 64 MiB. Nessuna copia intera del video.';
+}
+async function refreshFrameCache(){if(!window.__TAURI__)return;try{frameCacheStatus=await window.__TAURI__.core.invoke('video_frame_cache_status');}catch{}renderFrameCache();}
+function pauseMedia(){if(nativeFrame){nativeFrame.paused=true;clearInterval(nativePlayTimer);nativePlayTimer=null;}else video.pause();}
+function playMedia(){
+ if(!nativeFrame){video.play?.();return;}
+ nativeFrame.paused=false;clearInterval(nativePlayTimer);
+ // Honest stills preview (about 4 fps), not a transcoded player.
+ nativePlayTimer=setInterval(()=>{if(!nativeFrame||nativeFrame.paused)return;const next=mediaTime()+.25;if(next>=mediaDuration()){pauseMedia();syncVideoNav();return;}loadNativeFrame(next);},280);
+}
 const message=text=>{$('wfMessage').textContent=text;};
 const feedbackBar=createJobFeedback({root:$('wfJobFeedback'),title:$('wfJobTitle'),stage:$('wfJobStage'),bar:$('wfJobBar'),percent:$('wfJobPercent'),detail:$('wfJobDetail'),live:$('wfJobLive'),cancel:$('wfJobCancel')});
 let activeFeedbackJob=null;
@@ -64,20 +95,23 @@ function action(fn){
 function go(next){if(!analysis)return;if(next==='identity'&&['person','ball','review'].includes(phase()))focusPerson(currentPerson(analysis));w().phase=next;formKey=null;message('');if(next==='calibrate'){calibrationDraft(analysis);w().camera={zoom:1,cx:.5,cy:.5};}if(next!=='frame'&&w().time!==null)seek(w().time-media.offset);else render();}
 function seek(time){
  if(!Number.isFinite(time)||time<0){message('Indica un tempo valido nella clip.');return;}
- video.pause();video.currentTime=time;render();
+ pauseMedia();
+ if(nativeFrame){loadNativeFrame(Math.min(time,Math.max(0,mediaDuration()-.05)));return;}
+ video.currentTime=time;render();
 }
+function setMediaTime(time){if(nativeFrame)loadNativeFrame(time);else video.currentTime=time;}
 function activate(input,nextMedia,{restore=false}={}){
  const next=structuredClone(input);initializeReview(next);ensureAthletes(next);workflow(next);
  let blocked=false;
  if(!restore&&storage)try{const old=storage.getItem(WORKFLOW_KEY);if(old&&JSON.stringify(JSON.parse(old).analysis)!==JSON.stringify(next))storage.setItem(WORKFLOW_KEY+'.previous',old);}catch{blocked=true;}
- trackingIssue=null;lineupCandidate=null;frameSuggestions=[];frameScanFor=null;frameScanCancel=true;frameScanToken++;$('wfLineupPreview').replaceChildren();$('wfLineupApply').hidden=true;
+ videoJobToken++;blackProbe=null;trackingIssue=null;lineupCandidate=null;frameSuggestions=[];frameScanFor=null;frameScanCancel=true;frameScanToken++;$('wfLineupPreview').replaceChildren();$('wfLineupApply').hidden=true;
  analysis=next;media={...nextMedia};w().media={...media};history=[];saveBlocked=blocked;formKey=null;
  // Choosing/opening a usable video completes the Video step: advance
  // automatically instead of asking for another click. Restored work keeps
  // its saved step; only a work still parked on Video moves to Fotogramma.
  if(matched()&&w().phase==='video')w().phase='frame';
- if(media.kind==='demo'){file=null;if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}video.src='examples/clip-132-134.mp4';}
- if(w().time!==null&&matched())video.currentTime=w().time-media.offset;
+ if(media.kind==='demo'){pendingNative=null;nativeFrame=null;file=null;if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}video.src='examples/clip-132-134.mp4';}
+ if(w().time!==null&&matched())setMediaTime(w().time-media.offset);
  else if(media.kind==='demo')video.currentTime=0;
  $('wfVideoName').textContent=analysis.video_name;
  message(matched()?'':'Apri il video originale '+analysis.video_name+' per riprendere il lavoro.');render();
@@ -93,120 +127,179 @@ $('wfImport').onchange=async()=>{
  }catch(e){message('Lavoro non aperto: '+e.message);}
 };
 function localVideo(){
- if(!file||!decoded()||!Number.isFinite(video.duration)||video.duration<=0){message('Attendi il caricamento del video.');return;}
- const a=newManualVideo(file,video.duration,video.videoWidth,video.videoHeight);workflow(a).phase='frame';activate(a,{kind:'local',offset:0});
+ if(!file||!decoded()||!Number.isFinite(mediaDuration())||mediaDuration()<=0){message('Attendi il caricamento del video.');return;}
+ const a=newManualVideo(file,mediaDuration(),mediaWidth(),mediaHeight());workflow(a).phase='frame';activate(a,{kind:'local',offset:0});
 }
 $('wfVideoFile').onchange=()=>{
- const chosen=$('wfVideoFile').files[0];if(!chosen)return;file=chosen;media={kind:'local',offset:0};videoBroken=false;proxyAttemptedFor=null;frameScanFor=null;
+ const chosen=$('wfVideoFile').files[0];if(!chosen)return;file=chosen;media={kind:'local',offset:0};videoBroken=false;pendingNative=null;nativeFrame=null;frameScanFor=null;
  if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(file);video.src=objectURL;
  $('wfVideoName').textContent=file.name;$('wfFfmpegOpen').hidden=true;message('Carico il video…');render();
 };
 $('wfNewVideo').onclick=localVideo;
-video.onloadedmetadata=()=>{
- if(!analysis){localVideo();return;}
- if(matched()&&w().phase==='video')w().phase='frame';
- if(matched()&&w().time!==null)video.currentTime=w().time-media.offset;
- render();
-};
-video.onloadeddata=()=>{if(!video.error)videoBroken=false;if(!analysis&&file)localVideo();else{if(matched()&&w().phase==='video')w().phase='frame';render();}};video.onseeked=()=>render();
-video.ontimeupdate=()=>{if(analysis)renderCoverage();if(phase()==='frame'){$('wfSeekTime').value=video.currentTime.toFixed(3);$('wfPhotoTime').textContent=`${video.currentTime.toFixed(3)} s nella clip`;syncVideoNav();drawFrameOverlay();updateFooter();}};
-video.onseeking=()=>{drawFrameOverlay();drawPhoto();updateFooter();};
-video.onplay=()=>{syncVideoNav();drawFrameOverlay();};video.onpause=()=>{syncVideoNav();drawFrameOverlay();};
-video.onerror=()=>{
- // Metadata can load while decoding fails (part-02 is valid H.264 High
- // that this WebKitGTK cannot decode): stop any scan, drop black
- // proposals, and on desktop create the FFmpeg proxy automatically.
- const desktop=!!window.__TAURI__;
- videoBroken=true;frameScanCancel=true;frameScanToken++;frameScanFor=null;
- message(describeVideoError({file,errorCode:video.error?.code,canPlay:file?.type?video.canPlayType(file.type):'',desktop})+' Fotogrammi e proposte già presenti non vengono cancellati.');
- $('wfFfmpegOpen').hidden=!desktop;$('wfFfmpegOpen').textContent='Scegli lo stesso file e crea la copia riproducibile';
- renderFrameSuggestions();
- if(desktop)prepareVideoProxy({automatic:true,rememberedOnly:true});
-};
-async function listenProxyProgress(){
- if(proxyProgressUnlisten||!window.__TAURI__?.event?.listen)return;
- proxyProgressUnlisten=await window.__TAURI__.event.listen('video-proxy-progress',event=>{
-  const p=event.payload||{};
-  feedbackBar.update({title:'Video riproducibile',stage:p.stage||'Preparo la copia H.264…',fraction:p.fraction??null,detail:p.detail||'Il video attuale resta visibile finché la copia non è pronta.'});
- });
+function videoLooksBlack(){
+ try{
+  if(!video.videoWidth||!video.videoHeight)return false;
+  const c=document.createElement('canvas');c.width=160;c.height=Math.max(54,Math.round(160*video.videoHeight/video.videoWidth));
+  const ctx=c.getContext('2d');ctx.drawImage(video,0,0,c.width,c.height);
+  return isBlankSample({t:0,...grayscaleFromImage(ctx.getImageData(0,0,c.width,c.height))});
+ }catch{return false;}
 }
-function applyVideoProxy(out){
+async function extractNativeFrames(times,width){
+ const frames=await window.__TAURI__.core.invoke('extract_video_frames',{times,width,videoName:file?.name||null,videoSize:file?.size||null});
+ const last=frames.at(-1);
+ if(last)frameCacheStatus={bytes:last.cache_bytes,files:last.cache_files,limit_bytes:last.cache_limit_bytes,legacy_proxy_bytes:frameCacheStatus?.legacy_proxy_bytes??0};
+ renderFrameCache();return frames;
+}
+function loadImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Fotogramma non caricabile.'));img.src=src;});}
+async function loadNativeFrame(time){
+ if(!nativeFrame)return false;
+ const token=++nativeLoadToken;nativeFrame.time=Math.max(0,Math.min(time,Math.max(0,nativeFrame.duration-.05)));nativeFrame.loading=true;
+ syncVideoNav();drawFrameOverlay();updateFooter();
+ // Debounce scrubbing: extract only where the user settles.
+ await new Promise(resolve=>{clearTimeout(nativeSeekTimer);nativeSeekTimer=setTimeout(resolve,nativeFrame.paused?120:0);});
+ if(token!==nativeLoadToken||!nativeFrame)return false;
+ try{
+  const [frame]=await extractNativeFrames([nativeFrame.time],1280);
+  const image=await loadImage(window.__TAURI__.core.convertFileSrc(frame.path));
+  if(token!==nativeLoadToken||!nativeFrame)return false;
+  nativeFrame.image=image;nativeFrame.loading=false;videoBroken=false;
+  if(analysis)renderCoverage();
+  render();return true;
+ }catch(e){
+  if(token===nativeLoadToken&&nativeFrame){nativeFrame.loading=false;proxyAttempts.fail(file);message('Conversione non riproducibile, mi fermo senza ulteriori tentativi. FFmpeg non riesce a estrarre questo fotogramma: '+String(e)+' Fotogrammi e proposte già presenti non vengono cancellati.');render();}
+  return false;
+ }
+}
+function enableNativeFrames(reason,token=videoJobToken){
+ if(!pendingNative||token!==videoJobToken)return false; // stale job: ignore
+ const sourceFile={name:pendingNative.name,size:pendingNative.size};
+ if(!proxyAttempts.begin(sourceFile)){
+  feedbackBar.finish({title:'Video desktop',stage:'Conversione già tentata per questo file: mi fermo, niente cicli.',fraction:null,detail:'Originale, fotogrammi, calibrazione e annotazioni sono conservati. Riapri il file o usa la versione web per riprovare.',state:'error'});
+  message('Conversione già tentata per questo file: mi fermo con questa diagnostica, senza convertire o ricaricare in ciclo.');return false;
+ }
+ proxyAttempts.applyVideoProxy(sourceFile); // keeps attempts=1
+ const out=pendingNative;
  const same=analysis&&analysis.video_name===out.name&&analysis.video_size===out.size;
  if(!same){analysis=null;frameSuggestions=[];frameScanFor=null;}
  file={name:out.name,size:out.size,type:'video/mp4'};media={kind:'local',offset:0};
- videoBroken=false;proxyAttemptedFor=null;
- if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}
- video.src=window.__TAURI__.core.convertFileSrc(out.proxy_path);
- $('wfVideoName').textContent=`${out.name} · copia FFmpeg ${out.width}×${out.height}, codec originale ${out.codec||'sconosciuto'}`;
+ nativeFrame={duration:out.duration,width:out.width,height:out.height,time:same&&w()?.time!==null?Math.max(0,w().time-media.offset):0,paused:true,loading:true,image:null};
+ videoBroken=false;video.pause();video.removeAttribute('src');video.load?.();
+ $('wfVideoName').textContent=`${out.name} · originale ${out.width}×${out.height}, codec ${out.codec||'sconosciuto'} · anteprima a fotogrammi FFmpeg, nessuna copia intera`;
  $('wfFfmpegOpen').hidden=true;
- feedbackBar.finish({title:'Video riproducibile',stage:out.cached?'Copia H.264 già in cache: la carico.':'Copia H.264 pronta: la carico.',fraction:1,detail:'Continuo con questa; l’originale non è stato toccato.',state:'done'});
- message('Copia riproducibile pronta: continuo con questa, l’originale non è stato toccato.');render();
+ if(!analysis){const a=newManualVideo(file,out.duration,out.width,out.height);workflow(a).phase='frame';activate(a,{kind:'local',offset:0});}
+ else if(w().phase==='video')w().phase='frame';
+ feedbackBar.finish({title:'Video senza copia intera',stage:reason,fraction:1,detail:'Estraggo solo i fotogrammi che guardi (JPEG in cache piccola, tetto 64 MiB). Persone e palla leggono il file originale.',state:'done'});
+ message('Nessuna copia intera: anteprima a fotogrammi FFmpeg su richiesta. Modelli sull’originale.');
+ render();loadNativeFrame(nativeFrame.time);return true;
 }
-async function prepareVideoProxy({automatic=false,rememberedOnly=false,pick=false}={}){
- if(!window.__TAURI__||proxyRunning)return;
- const key=file?`${file.name}:${file.size}`:'';
- if(automatic&&proxyAttemptedFor===key)return;
- proxyAttemptedFor=key;proxyRunning=true;
- const button=$('wfFfmpegOpen');button.hidden=false;button.disabled=true;
- activeFeedbackJob='video-proxy';
- await listenProxyProgress().catch(()=>{});
- feedbackBar.start({title:'Video riproducibile',stage:pick?'Scegli il video nella finestra di sistema.':'La WebView non decodifica questo file: preparo la copia H.264 con FFmpeg, senza altre finestre.',fraction:null,detail:pick?'Se annulli, video e fotogrammi attuali restano come sono.':'Puoi annullare: video e fotogrammi attuali non vengono cancellati.'},async()=>{await window.__TAURI__.core.invoke('cancel_analysis');});
- message(pick?'Scegli il video: se annulli, non cambia nulla.':'Preparo la copia riproducibile con FFmpeg. Nessuna finestra a sorpresa; puoi annullare senza perdere fotogrammi o proposte.');
+
+function probeBlackFrames(){
+ // One black frame is not proof. Sample distinct times; only verified
+ // failure (3 black instants or a MediaError) starts the one conversion.
+ if(!pendingNative||nativeFrame||blackProbe)return;
+ const token=videoJobToken,duration=Number.isFinite(video.duration)?video.duration:pendingNative.duration;
+ const times=[0.5,Math.min(5,duration/3),Math.min(10,duration*2/3)].filter((t,i,a)=>t>=0&&t<duration&&a.indexOf(t)===i);
+ blackProbe={token,times,index:0,black:[],restore:video.currentTime};
+ const step=()=>{
+  if(!blackProbe||blackProbe.token!==videoJobToken){blackProbe=null;return;}
+  if(videoLooksBlack())blackProbe.black.push(video.currentTime);
+  if(verifiedDecodeFailure({blackSampleTimes:blackProbe.black})){const restore=blackProbe.restore;blackProbe=null;video.currentTime=restore;enableNativeFrames('Decodifica originale verificata non riuscita (fotogrammi neri a più istanti): passo ai fotogrammi FFmpeg su richiesta, una sola conversione.',token);return;}
+  blackProbe.index++;
+  if(blackProbe.index>=blackProbe.times.length){const restore=blackProbe.restore;blackProbe=null;video.currentTime=restore;feedbackBar.finish({title:'Video senza copia intera',stage:'Originale diretto riproducibile: nessuna conversione.',fraction:1,detail:'Un fotogramma nero da solo non basta a dichiararlo non decodificato.',state:'done'});render();return;}
+  video.currentTime=blackProbe.times[blackProbe.index];
+ };
+ blackProbe.step=step;if(Math.abs(video.currentTime-(times[0]??0))<.01)step();else video.currentTime=times[0]??0;
+}
+async function pickDesktopVideo(){
+ if(!window.__TAURI__)return;
+ message('Scegli il video nella finestra di sistema. Se annulli, non cambia nulla.');
+ feedbackBar.start({title:'Video senza copia intera',stage:'Scegli il video nella finestra di sistema.',fraction:null,detail:'Provo prima l’originale diretto; se la WebView lo dà nero uso solo fotogrammi FFmpeg. Se annulli, video e fotogrammi attuali restano come sono.'},null);
  try{
-  const out=pick
-   ?await window.__TAURI__.core.invoke('pick_and_prepare_video_proxy')
-   :await window.__TAURI__.core.invoke('prepare_video_proxy',{videoName:file?.name||null,videoSize:file?.size||null});
+  const out=await window.__TAURI__.core.invoke('pick_video_source');
   if(!out){
-   feedbackBar.finish({title:'Video riproducibile',stage:'Scelta annullata: non è cambiato nulla.',fraction:null,detail:'Video, fotogrammi e proposte attuali sono rimasti come erano.',state:'cancelled'});
-   message('Scelta annullata: video e fotogrammi attuali non sono stati toccati.');return;
+   feedbackBar.finish({title:'Video senza copia intera',stage:'Scelta annullata: non è cambiato nulla.',fraction:null,detail:'Video, fotogrammi e proposte attuali sono rimasti come erano.',state:'cancelled'});
+   message('Scelta annullata: non è cambiato nulla.');return;
   }
-  applyVideoProxy(out);
+  videoJobToken++;blackProbe=null;pendingNative=out;nativeFrame=null;videoBroken=false;frameScanFor=null;
+  frameCacheStatus={bytes:out.frame_cache_bytes,files:out.frame_cache_files,limit_bytes:out.frame_cache_limit_bytes,legacy_proxy_bytes:frameCacheStatus?.legacy_proxy_bytes??0};renderFrameCache();
+  const same=analysis&&analysis.video_name===out.name&&analysis.video_size===out.size;
+  if(!same)analysis=null;
+  file={name:out.name,size:out.size,type:'video/mp4'};media={kind:'local',offset:0};
+  if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}
+  $('wfVideoName').textContent=`${out.name} · provo l’originale diretto, nessuna copia intera`;
+  $('wfFfmpegOpen').hidden=true;
+  feedbackBar.update({title:'Video senza copia intera',stage:'Provo l’originale diretto nella WebView…',fraction:.5,detail:'Se si vede, non creo nulla. Se è nero, passo ai fotogrammi FFmpeg su richiesta.'});
+  video.src=window.__TAURI__.core.convertFileSrc(out.original_path);
+  render();
  }catch(e){
-  const text=String(e);
-  if(text.includes('NATIVE_PATH_UNKNOWN')){
-   button.textContent='Scegli lo stesso file e crea la copia riproducibile';
-   feedbackBar.finish({title:'Video riproducibile',stage:'Questo file è nero nella WebView e non conosco il suo percorso nativo.',fraction:null,detail:'Premi il pulsante qui sotto solo quando vuoi: si aprirà la scelta file, poi creo la copia senza altre finestre. Fotogrammi e proposte restano.',state:'error'});
-   message('Video nero nella WebView: fotogrammi e proposte sono conservati. Quando vuoi, premi “Scegli lo stesso file e crea la copia riproducibile”.');
-  }else if(/annullata/i.test(text)){
-   feedbackBar.finish({title:'Video riproducibile',stage:'Conversione annullata.',fraction:null,detail:'Video, fotogrammi e proposte attuali non sono stati cancellati. Puoi riprovare quando vuoi.',state:'cancelled'});
-   message('Conversione annullata: fotogrammi e proposte sono conservati. Puoi riprovare con il pulsante FFmpeg.');
-  }else{
-   feedbackBar.finish({title:'Video riproducibile',stage:'FFmpeg non è riuscito a convertire il video.',fraction:null,detail:text,state:'error'});
-   message('FFmpeg non è riuscito a convertire il video: '+text+' Fotogrammi e proposte sono conservati.');
-  }
- }finally{proxyRunning=false;button.disabled=false;if(activeFeedbackJob==='video-proxy')activeFeedbackJob=null;}
+  feedbackBar.finish({title:'Video senza copia intera',stage:'Non riesco ad aprire il video scelto.',fraction:null,detail:String(e),state:'error'});
+  message('Video non aperto: '+String(e)+' Fotogrammi e proposte già presenti non vengono cancellati.');
+ }
 }
+video.onloadedmetadata=()=>{
+ if(nativeFrame)return;
+ if(pendingNative&&videoLooksBlack()){probeBlackFrames();return;}
+ if(!analysis){localVideo();return;}
+ if(matched()&&w().phase==='video')w().phase='frame';
+ if(matched()&&w().time!==null)setMediaTime(w().time-media.offset);
+ render();
+};
+video.onloadeddata=()=>{
+ if(nativeFrame)return;
+ if(pendingNative&&videoLooksBlack()){probeBlackFrames();return;}
+ if(!video.error)videoBroken=false;
+ if(pendingNative){feedbackBar.finish({title:'Video senza copia intera',stage:'Originale diretto riproducibile: nessuna copia creata.',fraction:1,detail:'Persone e palla leggono il file originale.',state:'done'});message('Originale diretto riproducibile: nessuna copia creata.');}
+ if(!analysis&&file)localVideo();else{if(matched()&&w().phase==='video')w().phase='frame';render();}
+};
+video.onseeked=()=>{if(blackProbe){blackProbe.step();return;}render();};
+video.ontimeupdate=()=>{if(nativeFrame)return;if(analysis)renderCoverage();if(phase()==='frame'){$('wfSeekTime').value=mediaTime().toFixed(3);$('wfPhotoTime').textContent=`${mediaTime().toFixed(3)} s nella clip`;syncVideoNav();drawFrameOverlay();updateFooter();}};
+video.onseeking=()=>{if(!nativeFrame){drawFrameOverlay();drawPhoto();updateFooter();}};
+video.onplay=()=>{syncVideoNav();drawFrameOverlay();};video.onpause=()=>{syncVideoNav();drawFrameOverlay();};
+video.onerror=()=>{
+ const desktop=!!window.__TAURI__;
+ if(desktop&&pendingNative&&verifiedDecodeFailure({errorCode:video.error?.code})&&enableNativeFrames('Errore di decodifica verificato della WebView: passo ai fotogrammi FFmpeg su richiesta, una sola conversione.'))return;
+ videoBroken=true;frameScanCancel=true;frameScanToken++;frameScanFor=null;
+ message(describeVideoError({file,errorCode:video.error?.code,canPlay:file?.type?video.canPlayType(file.type):'',desktop})+' Fotogrammi e proposte già presenti non vengono cancellati.');
+ $('wfFfmpegOpen').hidden=!desktop;$('wfFfmpegOpen').textContent='Scegli il video originale (nessuna copia intera)';
+ renderFrameSuggestions();
+};
 // Desktop: one expected native file choice, explained in the wizard
-// before it opens. The remembered path then serves proxy/person/ball
-// with no surprise dialogs; cancelling preserves the current state.
+// before it opens. The remembered original path then serves frames,
+// person and ball with no surprise dialogs and no whole-video copy.
 $('wfVideoFile').addEventListener?.('click',event=>{
  if(!window.__TAURI__)return;
- event.preventDefault();prepareVideoProxy({pick:true});
+ event.preventDefault();pickDesktopVideo();
 });
-$('wfFfmpegOpen').onclick=()=>prepareVideoProxy({pick:true});
+$('wfFfmpegOpen').onclick=()=>pickDesktopVideo();
+$('wfClearFrameCache')?.addEventListener?.('click',async()=>{
+ if(!window.__TAURI__)return;
+ try{frameCacheStatus=await window.__TAURI__.core.invoke('clear_video_frame_cache');renderFrameCache();message('Cache fotogrammi e vecchie copie intere cancellate. Il video originale non è stato toccato.');}
+ catch(e){message('Cache non cancellata: '+String(e));}
+});
+refreshFrameCache();
 $('wfSeek').onclick=()=>seek(Number($('wfSeekTime').value));
 $('wfFrameList').onchange=()=>{if($('wfFrameList').value!=='')seek(Number($('wfFrameList').value));};
 $('wfSeekTime').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('wfSeek').click();}};
 function syncVideoNav(){
- const duration=Number.isFinite(video.duration)?video.duration:0,scrub=$('wfFrameScrub');
- scrub.max=String(Math.max(0,duration));if(document.activeElement!==scrub)scrub.value=String(Math.min(duration,Math.max(0,video.currentTime||0)));
- $('wfVideoClock').textContent=`${formatFrameTime(video.currentTime)} / ${formatFrameTime(duration)}`;
- $('wfPlayPause').textContent=video.paused?'▶':'⏸';
+ const duration=Number.isFinite(mediaDuration())?mediaDuration():0,scrub=$('wfFrameScrub');
+ scrub.max=String(Math.max(0,duration));if(document.activeElement!==scrub)scrub.value=String(Math.min(duration,Math.max(0,mediaTime()||0)));
+ $('wfVideoClock').textContent=`${formatFrameTime(mediaTime())} / ${formatFrameTime(duration)}`;
+ $('wfPlayPause').textContent=mediaPaused()?'▶':'⏸';
 }
-$('wfPlayPause').onclick=()=>{if(video.paused)video.play?.();else video.pause();syncVideoNav();};
-$('wfBack10').onclick=()=>seek(Math.max(0,video.currentTime-10));
-$('wfForward10').onclick=()=>seek(Math.min(Math.max(0,(video.duration||0)-.05),video.currentTime+10));
-$('wfPrevFrame').onclick=()=>seek(Math.max(0,video.currentTime-1/30));
-$('wfNextFrame').onclick=()=>seek(Math.min(Math.max(0,(video.duration||0)-.05),video.currentTime+1/30));
-$('wfFrameScrub').oninput=()=>{video.pause();video.currentTime=Number($('wfFrameScrub').value);$('wfSeekTime').value=video.currentTime.toFixed(3);$('wfPhotoTime').textContent=`${video.currentTime.toFixed(3)} s nella clip`;syncVideoNav();drawFrameOverlay();updateFooter();};
+$('wfPlayPause').onclick=()=>{if(mediaPaused())playMedia();else pauseMedia();syncVideoNav();};
+$('wfBack10').onclick=()=>seek(Math.max(0,mediaTime()-10));
+$('wfForward10').onclick=()=>seek(Math.min(Math.max(0,(mediaDuration()||0)-.05),mediaTime()+10));
+$('wfPrevFrame').onclick=()=>seek(Math.max(0,mediaTime()-1/30));
+$('wfNextFrame').onclick=()=>seek(Math.min(Math.max(0,(mediaDuration()||0)-.05),mediaTime()+1/30));
+$('wfFrameScrub').oninput=()=>{pauseMedia();seek(Number($('wfFrameScrub').value));$('wfSeekTime').value=mediaTime().toFixed(3);$('wfPhotoTime').textContent=`${mediaTime().toFixed(3)} s nella clip`;syncVideoNav();drawFrameOverlay();updateFooter();};
 $('wfFrameScrub').onchange=()=>render();
 $('wfRescanFrames').onclick=()=>{frameScanFor=null;runFrameScan({force:true});};
 function renderFrameSuggestions(){
  const list=$('wfFrameSuggestions'),markers=$('wfSuggestionMarkers');list.replaceChildren();markers.replaceChildren();
- const duration=Number.isFinite(video.duration)&&video.duration>0?video.duration:1;
+ const duration=Number.isFinite(mediaDuration())&&mediaDuration()>0?mediaDuration():1;
  for(const item of frameSuggestions){
   const button=document.createElement('button');button.type='button';button.className='frame-suggestion';
-  button.setAttribute('aria-pressed',String(Math.abs(video.currentTime-item.t)<.08));
+  button.setAttribute('aria-pressed',String(Math.abs(mediaTime()-item.t)<.08));
   button.setAttribute('aria-label',`Usa il fotogramma proposto a ${formatFrameTime(item.t)}: ${item.reasons.join(', ')}`);
   if(item.thumbnail){const img=document.createElement('img');img.src=item.thumbnail;img.alt='';button.append(img);}
   const text=document.createElement('span'),title=document.createElement('strong'),detail=document.createElement('small');
@@ -222,26 +315,33 @@ function renderFrameSuggestions(){
  }
 }
 async function runFrameScan({force=false}={}){
- if(frameScanRunning||phase()!=='frame'||!matched()||!decoded()||!Number.isFinite(video.duration)||video.duration<=0)return false;
- const key=`${analysis.video_name}:${analysis.video_size}:${video.duration}`;
+ if(frameScanRunning||phase()!=='frame'||!matched()||!decoded()||!Number.isFinite(mediaDuration())||mediaDuration()<=0)return false;
+ const key=`${analysis.video_name}:${analysis.video_size}:${mediaDuration()}`;
  if(!force&&frameScanFor===key)return false;
  frameScanFor=key;frameScanRunning=true;frameScanCancel=false;const token=++frameScanToken;activeFeedbackJob='frame-scan';
- const scanSeconds=Math.min(FRAME_SCAN_SECONDS,video.duration),times=frameSampleTimes(video.duration),restore=video.currentTime,samples=[];
+ const scanSeconds=Math.min(FRAME_SCAN_SECONDS,mediaDuration()),times=frameSampleTimes(mediaDuration()),restore=mediaTime(),samples=[];
  feedbackBar.start(frameScanFeedback('preparing',0,times.length,scanSeconds),async()=>{frameScanCancel=true;});
  $('wfRescanFrames').disabled=true;
  try{
-  const w=160,h=Math.max(54,Math.round(160*video.videoHeight/Math.max(1,video.videoWidth)));
+  const w=160,h=Math.max(54,Math.round(160*mediaHeight()/Math.max(1,mediaWidth())));
   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');
-  const thumb=document.createElement('canvas');thumb.width=320;thumb.height=Math.max(90,Math.round(320*video.videoHeight/Math.max(1,video.videoWidth)));const thumbCtx=thumb.getContext('2d');
+  const thumb=document.createElement('canvas');thumb.width=320;thumb.height=Math.max(90,Math.round(320*mediaHeight()/Math.max(1,mediaWidth())));const thumbCtx=thumb.getContext('2d');
+  // Native stills: batch-extract only the sampled thumbnails from the
+  // original; the current preview frame does not move.
+  let nativeImages=null;
+  if(nativeFrame){
+   const frames=await extractNativeFrames(times,320);
+   nativeImages=await Promise.all(frames.map(f=>loadImage(window.__TAURI__.core.convertFileSrc(f.path))));
+  }
   for(let i=0;i<times.length;i++){
    if(frameScanCancel||token!==frameScanToken)throw Error('Cancelled');
    feedbackBar.update(frameScanFeedback('sampling',i,times.length,scanSeconds));
-   await seekOnce(times[i]);
+   if(!nativeImages)await seekOnce(times[i]);
    if(frameScanCancel||token!==frameScanToken)throw Error('Cancelled');
-   ctx.drawImage(video,0,0,w,h);
+   ctx.drawImage(nativeImages?nativeImages[i]:mediaSource(),0,0,w,h);
    const image=ctx.getImageData(0,0,w,h);
    if(!image?.data?.length)continue;
-   thumbCtx.drawImage(video,0,0,thumb.width,thumb.height);
+   thumbCtx.drawImage(nativeImages?nativeImages[i]:mediaSource(),0,0,thumb.width,thumb.height);
    let thumbnail='';try{thumbnail=thumb.toDataURL?.('image/jpeg',.72)||'';}catch{}
    const sample={t:times[i],thumbnail,...grayscaleFromImage(image)};
    if(isBlankSample(sample)){
@@ -259,20 +359,20 @@ async function runFrameScan({force=false}={}){
   await new Promise(resolve=>setTimeout(resolve,0));
   frameSuggestions=rankFrameSuggestions(samples,{limit:5,minGapSeconds:Math.max(2,scanSeconds/30)});
   if(!frameSuggestions.length)throw Error('VideoNonDecodificato');
-  await seekOnce(Math.min(restore,Math.max(0,video.duration-.05)));
+  if(!nativeFrame)await seekOnce(Math.min(restore,Math.max(0,mediaDuration()-.05)));
   renderFrameSuggestions();syncVideoNav();drawFrameOverlay();updateFooter();
   $('wfFrameStatus').textContent=`${frameSuggestions.length} fotogrammi proposti nei primi ${Math.round(scanSeconds)} secondi. Criteri: campo, nitidezza, occlusioni, rete/pali, luminosità. Scegli tu.`;
   feedbackBar.finish({...frameScanFeedback('done',times.length,times.length,scanSeconds),detail:`${frameSuggestions.length} proposte cliccabili con miniature e tempi. La barra sotto il video resta libera.`});
   return true;
  }catch(e){
-  await seekOnce(Math.min(restore,Math.max(0,(video.duration||0)-.05))).catch(()=>{});
+  if(!nativeFrame)await seekOnce(Math.min(restore,Math.max(0,(mediaDuration()||0)-.05))).catch(()=>{});
   if(e.message==='Cancelled'){feedbackBar.finish(frameScanFeedback('cancelled',samples.length,times.length,scanSeconds));$('wfFrameStatus').textContent='Ricerca annullata: scegli con la barra sotto il video.';}
-  else if(e.message==='VideoNonDecodificato'){videoBroken=true;frameScanFor=null;feedbackBar.finish({...frameScanFeedback('error',samples.length,times.length,scanSeconds),stage:'Video non decodificato dalla WebView: nessuna proposta.',detail:'Provo la copia H.264 dal percorso già scelto, senza finestre a sorpresa. Proposte esistenti conservate.'});$('wfFrameStatus').textContent='Il video non viene decodificato: creo la copia riproducibile con FFmpeg.';if(window.__TAURI__)prepareVideoProxy({automatic:true,rememberedOnly:true});}
+  else if(e.message==='VideoNonDecodificato'){videoBroken=true;frameScanFor=null;feedbackBar.finish({...frameScanFeedback('error',samples.length,times.length,scanSeconds),stage:'Video non decodificato dalla WebView: nessuna proposta.',detail:'Passo ai fotogrammi FFmpeg su richiesta, senza copia intera e senza finestre a sorpresa. Proposte esistenti conservate.'});$('wfFrameStatus').textContent='Il video non viene decodificato: uso fotogrammi FFmpeg su richiesta, nessuna copia intera.';if(window.__TAURI__&&pendingNative)enableNativeFrames('Decodifica originale verificata non riuscita nella scansione: passo ai fotogrammi FFmpeg su richiesta, una sola conversione.');}
   else{feedbackBar.finish(frameScanFeedback('error',samples.length,times.length,scanSeconds));$('wfFrameStatus').textContent='Ricerca automatica non riuscita: scegli con la barra sotto il video.';}
   renderFrameSuggestions();syncVideoNav();return false;
  }finally{frameScanRunning=false;$('wfRescanFrames').disabled=false;if(activeFeedbackJob==='frame-scan')activeFeedbackJob=null;}
 }
-function maybeRunFrameScan(){if(phase()==='frame'&&matched()&&decoded()&&video.duration>=8)runFrameScan();}
+function maybeRunFrameScan(){if(phase()==='frame'&&matched()&&decoded()&&mediaDuration()>=8)runFrameScan();}
 
 try{
  const own=storage?.getItem(WORKFLOW_KEY),legacy=storage?.getItem('rallylab-athlete-review-v1');
@@ -294,7 +394,7 @@ function updateFooter(){
  $('wfOtherFrame').hidden=!['person','ball','identity','map','review'].includes(p);$('wfOtherFrame').textContent=p==='review'?'Aggiungi fotogramma':'Altro fotogramma';$('wfNext').hidden=false;
  $('wfNext').textContent=({video:'Scegli il fotogramma →',frame:'Usa questo fotogramma →',calibrate:'Conferma campo →',person:'Continua: palla →',ball:'Continua: identità →',identity:'Conferma identità →',map:'Conferma posizione →',review:'Correggi fotogramma →'})[p];
  let disabled=!matched()||!decoded();
- if(p==='frame')disabled=disabled||video.currentTime<0||Number.isFinite(video.duration)&&video.currentTime>=video.duration;
+ if(p==='frame')disabled=disabled||mediaTime()<0||Number.isFinite(mediaDuration())&&mediaTime()>=mediaDuration();
  if(['calibrate','person','ball','identity','map','review'].includes(p))disabled=disabled||!ready();
  if(p==='calibrate')try{fieldOverlay(calibrationDraft(analysis));}catch{disabled=true;}
  $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'?'Proposta da correggere: resta una bozza fino alla tua conferma.':p==='map'?'Identità e posizione si salvano separatamente.':p==='person'?'Proposte da confermare una a una nelle identità.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
@@ -306,7 +406,7 @@ function render(){
  $('wfSource').hidden=p!=='video';$('wfWorkspace').hidden=p==='video';$('wfExport').disabled=!analysis;
  $('wfNewVideo').hidden=!analysis||!file||matched();
  try{$('wfRestorePrevious').hidden=!storage?.getItem(WORKFLOW_KEY+'.previous');}catch{$('wfRestorePrevious').hidden=true;}
- $('wfVideo').hidden=p!=='frame';$('wfVideoNav').hidden=p!=='frame';$('wfPhoto').hidden=p==='frame';frameOverlay.hidden=p!=='frame';$('wfPhotoTools').hidden=p==='frame';$('wfPhotoHint').hidden=p==='frame';
+ $('wfVideo').hidden=p!=='frame'||!!nativeFrame;$('wfVideoNav').hidden=p!=='frame';$('wfPhoto').hidden=p==='frame'&&!nativeFrame;frameOverlay.hidden=p!=='frame';$('wfPhotoTools').hidden=p==='frame';$('wfPhotoHint').hidden=p==='frame';
  for(const [id,which] of [['wfCourtTask','calibrate'],['wfFrameTask','frame'],['wfPersonTask','person'],['wfBallTask','ball'],['wfIdentityTask','identity'],['wfMapTask','map'],['wfReviewTask','review']])$(id).hidden=p!==which;syncNetToggle();
  $('wfTask').hidden=false;$('wfMapTools').hidden=p!=='map';$('wfMapActions').hidden=p!=='map';$('wfMapLegend').hidden=p==='map';
  $('wfPhotoHint').textContent=p==='map'?'Persona bloccata: la foto è il riferimento. Sposta il pallino sulla mappa a destra.':'Usa +/− o la rotellina per ingrandire; trascina lo sfondo per spostare la foto.';$('wfMapPanel').hidden=!['identity','map','review'].includes(p)||p==='review'&&!currentFrame(analysis)?.calibration;
@@ -316,13 +416,13 @@ function render(){
  if(analysis){
   const state=w(),f=currentFrame(analysis),person=currentPerson(analysis),identity=currentIdentity(analysis);
   renderSavedContext();
-  $('wfPhotoTime').textContent=p==='frame'?`${video.currentTime.toFixed(3)} s nella clip`:f?`${(f.t-media.offset).toFixed(3)} s nella clip`:'Scegli il tempo nel video';
+  $('wfPhotoTime').textContent=p==='frame'?`${mediaTime().toFixed(3)} s nella clip`:f?`${(f.t-media.offset).toFixed(3)} s nella clip`:'Scegli il tempo nel video';
   $('wfPhotoTitle').textContent=p==='calibrate'?'Allinea il campo alla foto':person&&['identity','map'].includes(p)?`Persona ${person.id}${p==='map'?' · selezione bloccata':''}`:'Fotogramma di riferimento';
   if(p==='frame'){
    const list=$('wfFrameList');list.replaceChildren();const times=[...new Set([...analysis.frames.map(f=>f.t),...state.frames.map(f=>f.t)])].sort((a,b)=>a-b);
-   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=times.length?'Fotogramma libero nel video':'Nessun fotogramma registrato';placeholder.disabled=true;list.append(placeholder);for(const time of times){const option=document.createElement('option');option.value=String(time-media.offset);option.textContent=`${(time-media.offset).toFixed(3)} s nella clip`;list.append(option);}const selectedTime=times.find(t=>Math.abs(t-media.offset-video.currentTime)<.001);list.value=selectedTime===undefined?'':String(selectedTime-media.offset);list.disabled=!times.length;
+   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=times.length?'Fotogramma libero nel video':'Nessun fotogramma registrato';placeholder.disabled=true;list.append(placeholder);for(const time of times){const option=document.createElement('option');option.value=String(time-media.offset);option.textContent=`${(time-media.offset).toFixed(3)} s nella clip`;list.append(option);}const selectedTime=times.find(t=>Math.abs(t-media.offset-mediaTime())<.001);list.value=selectedTime===undefined?'':String(selectedTime-media.offset);list.disabled=!times.length;
    if(!frameSuggestions.length&&!frameScanRunning)$('wfFrameStatus').textContent='Cerco fotogrammi ottimali nei primi 2 minuti; intanto puoi usare la barra sotto il video.';
-   $('wfSeekTime').value=video.currentTime.toFixed(3);syncVideoNav();renderFrameSuggestions();maybeRunFrameScan();
+   $('wfSeekTime').value=mediaTime().toFixed(3);syncVideoNav();renderFrameSuggestions();maybeRunFrameScan();
   }
   if(p==='person'){
    const list=$('wfPeople');list.replaceChildren();for(const candidate of f?.people??[]){const info=identityList(analysis).find(i=>i.id===candidate.identity),b=document.createElement('button');b.type='button';b.textContent=candidate.non_player?`${candidate.id} · Non giocatore`:info?'#'+info.jersey:candidate.source==='rfdetr_proposal'?`${candidate.id} · proposta ${Math.round((candidate.score??0)*100)}%`:candidate.id;b.setAttribute('aria-label',`${candidate.id}${candidate.non_player?' · Non giocatore':''}${info?' · '+state.team_names[info.team]+' #'+info.jersey:''}`);b.setAttribute('aria-pressed',String(state.selected===candidate.id));b.onclick=()=>{if(!ready())return;state.selected=candidate.id;explicitPersonSelection=true;render();};list.append(b);}
@@ -353,7 +453,7 @@ function render(){
 $('wfNext').onclick=()=>{
  if($('wfNext').disabled)return;
  const p=phase();if(p==='video'){go('frame');return;}
- if(p==='frame'){video.pause();action(()=>{chooseFrame(analysis,video.currentTime+media.offset);calibrationDraft(analysis);});return;}
+ if(p==='frame'){pauseMedia();action(()=>{chooseFrame(analysis,mediaTime()+media.offset);calibrationDraft(analysis);});return;}
  if(p==='calibrate'){action(()=>confirmCalibration(analysis));return;}
  if(p==='person'){go('ball');return;}
  if(p==='ball'){const f=currentFrame(analysis),pending=f.people.find(q=>!q.non_player&&!q.placement),selected=currentPerson(analysis);if(selected?.non_player||explicitPersonSelection){explicitPersonSelection=false;go('identity');}else if(pending){if(!selected||selected.placement)w().selected=pending.id;go('identity');}else go('review');return;}
@@ -386,7 +486,7 @@ function renderSavedContext(){
  for(const c of report.conflicts){const row=document.createElement('p');row.textContent=`${c.t===undefined?'':c.t.toFixed(3)+' s · '}${c.person??c.workflow.id} · ${kinds[c.kind]??c.kind}${c.old_jersey!==undefined?' · vecchia maglia '+(c.old_jersey??'?')+' / attuale '+(c.current_jersey??'?'):''}`;list.append(row);}
  $('wfConflictCount').textContent=`${report.conflicts.length} conflitti da controllare. Formazioni, conferme precedenti e bozze sono conservate nel JSON.`;
 }
-$('wfUndo').onclick=()=>{const before=history.pop();if(!before)return;analysis=before;formKey=null;message('Ultima modifica annullata.');if(w().time!==null)video.currentTime=w().time-media.offset;render();};
+$('wfUndo').onclick=()=>{const before=history.pop();if(!before)return;analysis=before;formKey=null;message('Ultima modifica annullata.');if(w().time!==null)setMediaTime(w().time-media.offset);render();};
 function identityDraft(){if(!analysis)return;w().identityDraft={key:formKey,team,jersey:$('wfJersey').value,role:$('wfRole').value};save();}
 $('wfJersey').oninput=identityDraft;$('wfRole').onchange=identityDraft;
 for(const [id,value] of [['wfTeamA','near'],['wfTeamB','far']])$(id).onclick=()=>{team=value;identityDraft();render();};
@@ -431,20 +531,21 @@ function drawPeople(ctx,canvas,people,view={x:0,y:0,width:1,height:1}){
  ctx.setLineDash([]);
 }
 function drawFrameOverlay(){
- const ctx=frameOverlay.getContext('2d');frameOverlay.width=video.videoWidth||960;frameOverlay.height=video.videoHeight||540;ctx.clearRect(0,0,frameOverlay.width,frameOverlay.height);
- if(phase()!=='frame'||!matched()||!decoded()||video.paused===false){if(phase()==='frame')$('wfFrameStatus').textContent=video.seeking?'Attendi il fotogramma…':'Metti in pausa per vedere le persone disponibili.';return;}
- const f=framePreview(analysis,video.currentTime+media.offset);
+ const ctx=frameOverlay.getContext('2d');frameOverlay.width=mediaWidth()||960;frameOverlay.height=mediaHeight()||540;ctx.clearRect(0,0,frameOverlay.width,frameOverlay.height);
+ if(phase()!=='frame'||!matched()||!decoded()||mediaPaused()===false){if(phase()==='frame')$('wfFrameStatus').textContent=mediaSeeking()?'Attendi il fotogramma…':'Metti in pausa per vedere le persone disponibili.';return;}
+ const f=framePreview(analysis,mediaTime()+media.offset);
  if(f?.people.length){drawPeople(ctx,frameOverlay,f.people);$('wfFrameStatus').textContent=`${f.people.length} persone in overlay. Dopo “Usa questo fotogramma” conferma il campo e clicca la persona.`;}
  else $('wfFrameStatus').textContent='Nessuna persona rilevata in questo fotogramma. Dopo la calibrazione puoi indicare i piedi a mano; i riquadri automatici richiedono risultati di analisi.';
 }
 function drawPhoto(){
  if(!analysis)return;const ctx=photo.getContext('2d');
- if(video.videoWidth&&video.videoHeight&&(photo.width!==video.videoWidth||photo.height!==video.videoHeight)){photo.width=video.videoWidth;photo.height=video.videoHeight;}
+ if(mediaWidth()&&mediaHeight()&&(photo.width!==mediaWidth()||photo.height!==mediaHeight())){photo.width=mediaWidth();photo.height=mediaHeight();}
  ctx.clearRect(0,0,photo.width,photo.height);
- if(['video','frame'].includes(phase()))return;
+ if(phase()==='video'||phase()==='frame'&&!nativeFrame)return;
+ if(phase()==='frame'&&nativeFrame){if(nativeFrame.image)ctx.drawImage(nativeFrame.image,0,0,photo.width,photo.height);return;}
  if(!ready()){ctx.fillStyle='#b8cbd7';ctx.font='16px system-ui';ctx.fillText('Attendo il fotogramma corrispondente…',20,35);return;}
  const c=previewWindow(w().camera);w().camera={zoom:c.zoom,cx:c.cx,cy:c.cy};photo.style.cursor=['person','review'].includes(phase())?'crosshair':c.zoom>1?'grab':'default';
- ctx.drawImage(video,c.x*video.videoWidth,c.y*video.videoHeight,c.width*video.videoWidth,c.height*video.videoHeight,0,0,photo.width,photo.height);
+ ctx.drawImage(mediaSource(),c.x*mediaWidth(),c.y*mediaHeight(),c.width*mediaWidth(),c.height*mediaHeight(),0,0,photo.width,photo.height);
  $('wfZoom').textContent=c.zoom.toFixed(c.zoom%1?1:0)+'×';$('wfZoomOut').disabled=c.zoom<=1;$('wfZoomIn').disabled=c.zoom>=6;
  if(phase()==='calibrate'){
   const points=calibrationDraft(analysis);ctx.save();ctx.globalAlpha=($('wfLineOpacity')?.value??75)/100;ctx.lineWidth=3;
@@ -611,8 +712,8 @@ $('wfLineupApply').onclick=()=>{
 
 function captureFrameImage(){
  try{
-  const canvas=document.createElement('canvas');canvas.width=video.videoWidth;canvas.height=video.videoHeight;
-  const ctx=canvas.getContext('2d');ctx.drawImage(video,0,0);
+  const canvas=document.createElement('canvas');canvas.width=mediaWidth();canvas.height=mediaHeight();
+  const ctx=canvas.getContext('2d');ctx.drawImage(mediaSource(),0,0,canvas.width,canvas.height);
   const image=ctx.getImageData(0,0,canvas.width,canvas.height);
   return image?.data?.length>=canvas.width*canvas.height*4?image:null;
  }catch{return null;}
@@ -627,23 +728,28 @@ function seekOnce(time){
 // Median background over sampled frames removes the players, as agreed:
 // the court is surveyed on the empty floor, then corrected with zoom.
 async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false){
- if(!Number.isFinite(video.duration)||video.duration<10)return captureFrameImage();
- const w=320,h=Math.max(90,Math.round(320*video.videoHeight/video.videoWidth));
+ if(!Number.isFinite(mediaDuration())||mediaDuration()<10)return captureFrameImage();
+ const w=320,h=Math.max(90,Math.round(320*mediaHeight()/mediaWidth()));
  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d');const frames=[];
- const restore=video.currentTime;
+ const restore=mediaTime();
  try{
+  let nativeImages=null;
+  if(nativeFrame){
+   const frames=await extractNativeFrames(Array.from({length:9},(_,i)=>mediaDuration()*(i+.5)/9),320);
+   nativeImages=await Promise.all(frames.map(f=>loadImage(window.__TAURI__.core.convertFileSrc(f.path))));
+  }
   for(let i=0;i<9;i++){
    if(shouldCancel())throw Error('Cancelled');
    onProgress(i,9);
-   await seekOnce(video.duration*(i+.5)/9);
-   ctx.drawImage(video,0,0,w,h);
+   if(!nativeImages)await seekOnce(mediaDuration()*(i+.5)/9);
+   ctx.drawImage(nativeImages?nativeImages[i]:mediaSource(),0,0,w,h);
    const image=ctx.getImageData(0,0,w,h);
    if(image?.data?.length>=w*h*4)frames.push(image.data);
    onProgress(i+1,9);
   }
  }catch{/* fall through to single frame */}
- await seekOnce(restore);
+ if(!nativeFrame)await seekOnce(restore);
  if(frames.length<5)return captureFrameImage();
  onProgress(9,9);
  await new Promise(resolve=>setTimeout(resolve,0));
@@ -699,7 +805,7 @@ function maybeProposeCourt(){
 }
 $('wfCourtReset').onclick=()=>{courtProposalFor=null;runCourtProposal().then(ok=>{if(ok)message('Proposta rilevata ripristinata.');});};
 function renderCoverage(){
- const time=video.currentTime+(media?.offset??0),index=analysis.frames.findIndex(f=>Math.abs(f.t-time)<.001),manual=w().frames.some(f=>f.source_frame===null&&Math.abs(f.t-time)<.001);
+ const time=mediaTime()+(media?.offset??0),index=analysis.frames.findIndex(f=>Math.abs(f.t-time)<.001),manual=w().frames.some(f=>f.source_frame===null&&Math.abs(f.t-time)<.001);
  $('wfCoverage').textContent=`${analysis.frames.length} fotogrammi realmente analizzati · ${index>=0?'fotogramma analizzato '+(index+1):manual?'annotazione manuale, senza analisi automatica':'questo istante non è elaborato'}. Nessuna interpolazione sul resto del video.`;
 }
 function renderTracking(){
@@ -719,7 +825,7 @@ function renderTracking(){
  $('wfMissing').hidden=!trackingIssue||!['lost','ambiguous'].includes(trackingIssue.kind)||trackingIssue.t!==w().time;$('wfMissing').disabled=!ready();
 }
 $('wfToggleLabels').onclick=()=>{if(!analysis)return;w().show_labels=w().show_labels!==true;render();};
-$('wfTrack').onclick=()=>action(()=>{proposeWorkflowTracking(analysis);const first=trackingQueue(analysis)[0];if(first){trackingIssue=first;reviewFrame(analysis,first.t);w().selected=first.person??null;video.currentTime=first.t-media.offset;}});
+$('wfTrack').onclick=()=>action(()=>{proposeWorkflowTracking(analysis);const first=trackingQueue(analysis)[0];if(first){trackingIssue=first;reviewFrame(analysis,first.t);w().selected=first.person??null;setMediaTime(first.t-media.offset);}});
 $('wfPlayVideo').onclick=()=>go('frame');
 $('wfTrackPerson').onchange=()=>{w().selected=$('wfTrackPerson').value||null;$('wfTrackCorrection').checked=false;render();};
 $('wfTrackConfirm').onclick=()=>{if(action(()=>{confirmTrackingPerson(analysis,w().selected,$('wfTrackIdentity').value,$('wfTrackCorrection').checked);if(w().tracking)proposeWorkflowTracking(analysis);})){$('wfTrackCorrection').checked=false;message('Identità confermata. La posizione resta separata; puoi passare al prossimo caso.');}};
@@ -895,8 +1001,8 @@ function setBallStatus(text,state='idle'){
 }
 async function runBallAll({manual=false,restart=false}={}){
  if(!analysis||!matched()){setBallStatus('Non sto calcolando: riapri lo stesso video per generare le traiettorie.','error');return;}
- if(!Number.isFinite(video.duration)||video.duration<=0){const detail='Attendo la durata del video, poi genero automaticamente tutte le traiettorie.';$('wfBallInfo').textContent=detail;feedbackBar.start({title:'VballNet · palla',stage:'Non sto ancora calcolando: attendo il video…',fraction:null,detail},null);setTimeout(()=>{if(phase()==='ball')runBallAll({manual});},700);return;}
- const start=media.offset,end=media.offset+video.duration;
+ if(!Number.isFinite(mediaDuration())||mediaDuration()<=0){const detail='Attendo la durata del video, poi genero automaticamente tutte le traiettorie.';$('wfBallInfo').textContent=detail;feedbackBar.start({title:'VballNet · palla',stage:'Non sto ancora calcolando: attendo il video…',fraction:null,detail},null);setTimeout(()=>{if(phase()==='ball')runBallAll({manual});},700);return;}
+ const start=media.offset,end=media.offset+mediaDuration();
  const key=`${analysis.video_name}:${analysis.video_size}:${start}:${end.toFixed(3)}`;
  if(ballComplete(start,end)&&!manual){const detail=`${ballSegments(analysis.ball.points)} segmenti · ${analysis.ball.observed} punti osservati · ${analysis.ball.estimated} stimati · ${analysis.ball.net_touch} possibile tocco nastro.`;$('wfBallInfo').textContent='Traiettorie già complete, non ricalcolo: '+detail;setBallStatus(`✓ Fatto: ${detail} Le vedi sul video scorri con la barra (verde osservata, arancione stimata), poi Continua: identità.`,'done');feedbackBar.finish({title:'VballNet · palla',stage:'Traiettorie già pronte per tutto il video.',fraction:1,detail,state:'done'});return;}
  if(activeFeedbackJob){
@@ -924,7 +1030,7 @@ async function runBallAll({manual=false,restart=false}={}){
  const cancelBall=async()=>{ballCancelRequested=true;await cancelNativeJob();};
  setBallStatus(plan.done.length?`⏳ Riprendo dal blocco ${plan.remaining[0]+1} di ${chunks.length}: i ${plan.done.length} blocchi già fatti non si ricalcolano…`:'⏳ Sto calcolando tutte le traiettorie del video…','running');feedbackBar.start({title:'VballNet · palla',stage:plan.done.length?'Riprendo le traiettorie dai blocchi salvati…':'Genero automaticamente tutte le traiettorie del video…',fraction:plan.done.length/chunks.length,detail:'Puoi mettere in pausa e riprendere in un secondo momento.'},cancelBall);
  try{
-  const eta=createEtaTracker(),totalFrames=Math.max(1,Math.round(video.duration*30));
+  const eta=createEtaTracker(),totalFrames=Math.max(1,Math.round(mediaDuration()*30));
   const showBallProgress=payload=>{
    const local=Number.isFinite(payload.fraction)?payload.fraction:0;
    const feedback=jobFeedback(payload);
@@ -986,7 +1092,7 @@ function maybeRunBallAll(){
  if(phase()!=='ball'||!analysis||!matched())return;
  // Defer out of render(): starting a job updates the feedback bar and
  // must never make entering the step feel frozen.
- const key=`${analysis.video_name}:${analysis.video_size}:${media.offset}:${Number.isFinite(video.duration)?video.duration.toFixed(3):''}`;
+ const key=`${analysis.video_name}:${analysis.video_size}:${media.offset}:${Number.isFinite(mediaDuration())?mediaDuration().toFixed(3):''}`;
  if(ballAutoKey===key)return;ballAutoKey=key;
  setTimeout(()=>{if(phase()==='ball')runBallAll();},0);
 }

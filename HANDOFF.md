@@ -1,3 +1,18 @@
+> **26 dicembre 2026 — desktop senza copia video intera:** napo ha
+> chiesto di evitare la copia H.264 completa (spazio su disco; sul web
+> lo stesso file si vede). Ora desktop prova prima l'originale diretto
+> via asset protocol; se WebKitGTK lo dà nero o in errore, anteprima a
+> fotogrammi FFmpeg su richiesta (`pick_video_source`,
+> `extract_video_frames`): singoli JPEG 1280 px per scrub/foto, batch
+> 320 px per miniature e fondo mediano, play dichiarato a still circa
+> 4 fps. Cache `frame-cache/` dichiarata in UI con byte/file, tetto
+> rigido 64 MiB con prune oldest-first, pulsante cancella cache che
+> rimuove anche le vecchie copie intere `video-cache/` di versioni
+> precedenti. Nessun transcode intero nel codice; persone/palla leggono
+> sempre il file originale ricordato. Limite onesto: anteprima stills
+> non è riproduzione fluida; clic GUI sul PC di napo da confermare.
+> Niente build/tag/release; prova con `npm run desktop:dev`.
+>
 > **26 dicembre 2026 — desktop: niente dialoghi FFmpeg a sorpresa:**
 > napo caricava il file, diventava nero, compariva veloce una finestra
 > FFmpeg incomprensibile e annullando sparivano i fotogrammi. Causa: il

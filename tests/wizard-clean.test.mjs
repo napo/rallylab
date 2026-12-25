@@ -66,21 +66,30 @@ test('net optional off by default: no auto detection/drawing, bridges declared u
  assert.match(wf,/net:w\.net_enabled===true&&w\.fieldDraft\?\.net/);
 });
 
-test('desktop video proxy: one expected choice, no surprise dialog, cancel preserves frames',async()=>{
+test('desktop video: original first, FFmpeg stills on demand, no whole copy',async()=>{
  const ui=await readFile(new URL('../web/tracking-workflow-ui.mjs',import.meta.url),'utf8');
+ const html=await read('tracking.html');
  const rust=await readFile(new URL('../src-tauri/src/main.rs',import.meta.url),'utf8');
- // Initial desktop choice is explained in the wizard before the dialog.
+ const conf=await readFile(new URL('../src-tauri/tauri.conf.json',import.meta.url),'utf8');
  assert.match(ui,/Scegli il video nella finestra di sistema/);
- assert.match(ui,/pick_and_prepare_video_proxy/);
- // Automatic recovery uses the remembered path only, never a dialog.
- assert.match(ui,/rememberedOnly:true/);
- assert.match(rust,/never opens a dialog/);
- assert.match(rust,/NATIVE_PATH_UNKNOWN/);
- // Cancel/error preserves current video, frames and proposals.
+ assert.match(ui,/pick_video_source/);
+ assert.match(ui,/Provo l’originale diretto/);
+ assert.match(ui,/extract_video_frames/);
+ assert.match(ui,/nessuna copia intera/i);
  assert.match(ui,/Scelta annullata: non è cambiato nulla/);
  assert.match(ui,/Fotogrammi e proposte già presenti non vengono cancellati/);
- assert.doesNotMatch(ui,/videoBroken=true;frameScanCancel=true;frameScanToken\+\+;frameSuggestions=\[\]/);
- // Proxy progress is reported in the wizard feedback bar.
- assert.match(rust,/video-proxy-progress/);
- assert.match(ui,/listenProxyProgress/);
+ assert.doesNotMatch(ui,/prepareVideoProxy|pick_and_prepare_video_proxy|proxy_path/);
+ assert.match(ui,/probeBlackFrames/);
+ assert.match(ui,/verifiedDecodeFailure/);
+ assert.match(ui,/proxyAttempts\.begin/);
+ assert.match(ui,/applyVideoProxy\(sourceFile\); \/\/ keeps attempts=1/);
+ assert.match(ui,/Conversione già tentata per questo file: mi fermo, niente cicli/);
+ assert.match(ui,/token!==videoJobToken/);
+ assert.doesNotMatch(rust,/make_video_proxy|proxy2\.mp4|libx264/);
+ assert.match(rust,/FRAME_CACHE_LIMIT_BYTES:u64=64\*1024\*1024/);
+ assert.match(rust,/clear_video_frame_cache/);
+ assert.match(rust,/legacy whole-video proxies/);
+ assert.match(html,/wfClearFrameCache/);
+ assert.match(conf,/frame-cache/);
+ assert.doesNotMatch(conf,/video-cache/);
 });

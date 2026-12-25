@@ -69,7 +69,16 @@ Il percorso segue sette passi, uno alla volta:
 6. **Identità.** Squadra e maglia, oppure **Non riconoscibile** o **Non è un
    giocatore**; poi segna la posizione sulla mappa e confermala.
 7. **Controlla.** Scorri i fotogrammi del lavoro, correggi associazioni e
-   posizioni, aggiungi fotogrammi oppure esporta il lavoro.
+   posizioni, aggiungi fotogrammi oppure esporta il lavoro. Qui scegli anche
+   un singolo scambio (inizio/fine): l'app genera le persone RF-DETR
+   nell'intervallo e, con la traiettoria palla già calcolata, propone momenti
+   di contatto da vicinanza palla-persona, cambio di traiettoria e continuità
+   temporale. Sono indizi: una proposta richiede punti palla osservati; i
+   punti stimati non sono prova di contatto. Tocco, squadra/atleta e azione
+   restano da confermare o correggere nella tabella (timestamp cliccabile,
+   evidenza e stato di revisione; identità incerte non assegnate). Puoi
+   confermare, correggere, escludere e aggiungere manualmente; tutto si salva
+   nel progetto (`rally_review`) e si esporta con il CSV evidenze esistente.
 
 Identità e posizione hanno conferme distinte. Una proposta non diventa una
 conferma automaticamente; una maglia duplicata nella stessa squadra e nello

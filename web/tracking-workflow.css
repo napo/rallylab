@@ -89,3 +89,5 @@ body:has([data-step=calibrate]){overflow:auto}body:has([data-step=calibrate])>.a
 .step-details{margin:8px 0;color:var(--muted);font-size:13px}
 .step-details summary{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.job-feedback[data-state=running] .hourglass{animation:none}}
+
+.rally-review{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.rally-review label{display:block;margin:8px 0}.contact-table-wrap{overflow:auto;max-height:520px}.contact-table{border-collapse:collapse;font-size:12px;min-width:760px}.contact-table th,.contact-table td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}.contact-table select,.contact-table input{max-width:110px}.contact-table button{padding:5px 7px;margin:2px}

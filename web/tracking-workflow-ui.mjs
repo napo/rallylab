@@ -8,6 +8,8 @@ import {fieldOverlay,moveFieldCorner} from './court-setup.mjs';
 import {proposeCourt,netPosts,courtLines,netGeometry,detectNet,clipSegment,netDrawSegments} from './court-proposal.mjs';
 import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments,ballProgress,ballResumePlan} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
+import {proposeContacts,mergeContactProposals,manualContact,reviewContact,contactsToCSV,CONTACT_ACTIONS,REVIEW_STATES} from './contact-proposals.mjs';
+import {ACTIONS} from './evidence.mjs';
 import {makeTimeReference} from './time-reference.mjs';
 import {describeVideoError,verifiedDecodeFailure,createProxyAttemptTracker,isBlankImageData} from './video-open.mjs';
 import {createJobIsolation,createJobUiState} from './job-isolation.mjs';
@@ -554,8 +556,101 @@ function renderReview(){
  for(const frame of frames){const p=frameProgress(frame);checked+=p.checked;pending+=p.pending;const b=document.createElement('button');b.type='button';b.textContent=`${(frame.t-media.offset).toFixed(3)} s · ${p.checked} controllati${p.pending?' · '+p.pending+' da controllare':''}${!p.total?' · nessuna persona indicata':''}`;b.setAttribute('aria-pressed',String(frame===f));b.onclick=()=>showReviewFrame(frame.t);list.append(b);}
  $('wfReviewSummary').textContent=`${frames.length} fotogrammi · ${checked} persone controllate · ${pending} persone da controllare`;
  $('wfReviewTime').textContent=`${index+1} / ${frames.length}`;$('wfReviewPrevious').disabled=index<=0;$('wfReviewNext').disabled=index>=frames.length-1;
+ renderContacts();
  $('wfReviewStatus').textContent=w().tracking?`${f.people.filter(p=>['human','human_legacy'].includes(p.identity_source)&&!p.non_player).length} identità confermate · ${f.people.filter(p=>p.identity_source==='proposal').length} proposte · ${progress.excluded} esclusi. Le posizioni richiedono una verifica separata.`:!f.calibration?'Campo da confermare: premi “Correggi fotogramma”.':!progress.total?'Nessuna persona indicata: aggiungi quelle visibili con “Correggi fotogramma”.':`${progress.checked} persone controllate · ${progress.excluded} non giocatori · ${progress.pending} da controllare in questa foto`;
 }
+
+function rallyReview(){
+ analysis.rally_review??={start:Math.max(0,(currentFrame(analysis)?.t??media.offset)-5),end:(currentFrame(analysis)?.t??media.offset)+10,contacts:[]};
+ return analysis.rally_review;
+}
+function contactPeople(){
+ const people=[];
+ for(const f of analysis.person_proposals?.frames??[])for(const p of f.people)people.push({t:f.t,bbox:p.bbox,identity_confirmed:false});
+ for(const f of w().frames)for(const p of f.people){
+  if(p.non_player||!p.bbox)continue;const id=identityList(analysis).find(i=>i.id===p.identity);
+  people.push({t:f.t,bbox:p.bbox,team:id?.team||'',athlete_id:id?.id||null,jersey:id?.jersey??null,
+   identity_confirmed:!!id&&['human','human_legacy'].includes(p.identity_source)});
+ }
+ return people;
+}
+function generateContacts(){
+ const rally=rallyReview();
+ if(!analysis.ball?.points?.length){$('wfContactStatus').textContent='Genera prima la traiettoria della palla nel passo Palla.';return;}
+ try{
+  const proposals=proposeContacts(analysis.ball,contactPeople(),rally);
+  rally.contacts=mergeContactProposals(rally.contacts,proposals,rally);
+  record(analysis,'contact_proposals',null,{start:rally.start,end:rally.end,count:proposals.length});
+  save();renderContacts();
+  $('wfContactStatus').textContent=`${proposals.length} momenti da controllare nello scambio. Sono indizi da palla osservata e persone: tocco, atleta e azione non sono confermati.`;
+ }catch(e){$('wfContactStatus').textContent='Proposte non generate: '+e.message;}
+}
+function runRallyPeopleThenContacts(){
+ const rally=rallyReview(),start=Number($('wfRallyStart').value),end=Number($('wfRallyEnd').value);
+ if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>120){$('wfContactStatus').textContent='Scegli uno scambio valido, massimo 120 secondi.';return;}
+ rally.start=start;rally.end=end;save();
+ if(!analysis.ball?.points?.length){$('wfContactStatus').textContent='Genera prima la traiettoria della palla nel passo Palla.';return;}
+ const covered=(analysis.person_proposals?.frames??[]).filter(f=>f.t>=start&&f.t<=end).length;
+ if(covered>=Math.max(2,(end-start)*1.5)){generateContacts();return;}
+ if(activeFeedbackJob){$('wfContactStatus').textContent='Aspetto la fine dell’elaborazione in corso, poi genero persone e proposte.';return;}
+ const ref=makeTimeReference(media.offset);
+ $('wfContactStatus').textContent='Genero le persone nello scambio, poi propongo i contatti da rivedere…';
+ runJob('run_person_proposals',{...ref.jobArgs(start,end),step:.5,videoName:analysis.video_name,videoSize:analysis.video_size},out=>{
+  analysis.person_proposals=parsePersonProposals(ref.checkResult(out,start,end));
+  record(analysis,'rally_person_proposals',null,{start,end,frames:analysis.person_proposals.frames.length});
+  save();generateContacts();
+ },'wfContactStatus','person',async({onProgress,signal})=>{
+  const frames=[];for(let t=start;t<=end+.001;t+=.5){
+   const out=await runBrowserPerson({sourceVideo:video,projectTime:t,offset:media.offset,signal,
+    onProgress:p=>onProgress({job:'person',...p,fraction:Math.min(.95,(t-start)/(end-start)),detail:`Persone nello scambio: ${t.toFixed(1)} / ${end.toFixed(1)} s`})});
+   frames.push(...out.frames);
+  }
+  return {schema:'rallylab-person-proposals/1',model_id:frames.length?'rfdetr-nano-quantized':null,step_seconds:.5,
+   time_reference:{clock:'project',project_offset_seconds:media.offset,project_start:start,project_end:end,file_start:start-media.offset,file_end:end-media.offset},frames};
+ });
+}
+function renderContacts(){
+ if(!analysis||phase()!=='review')return;const rally=rallyReview();
+ if(document.activeElement!==$('wfRallyStart'))$('wfRallyStart').value=rally.start;
+ if(document.activeElement!==$('wfRallyEnd'))$('wfRallyEnd').value=rally.end;
+ const body=$('wfContactRows');body.replaceChildren();
+ for(const row of rally.contacts){
+  const tr=document.createElement('tr');
+  const time=document.createElement('td'),tb=document.createElement('button');tb.type='button';tb.textContent=row.t.toFixed(2)+' s';
+  tb.onclick=()=>{action(()=>{chooseFrame(analysis,row.t);reviewFrame(analysis,row.t);});go('review');};
+  time.append(tb);tr.append(time);
+  const team=document.createElement('td'),teamSel=document.createElement('select');
+  for(const [v,label] of [['','Non attribuita'],['near',w().team_names.near],['far',w().team_names.far]]){const o=document.createElement('option');o.value=v;o.textContent=label;teamSel.append(o);}
+  teamSel.value=row.team||'';team.append(teamSel);tr.append(team);
+  const athlete=document.createElement('td'),jersey=document.createElement('input');jersey.type='number';jersey.min=1;jersey.max=99;jersey.placeholder='?';jersey.value=row.jersey??'';
+  athlete.append(document.createTextNode(row.athlete_id?row.athlete_id+' ':'Non assegnata '),jersey);tr.append(athlete);
+  const act=document.createElement('td'),actSel=document.createElement('select');
+  for(const a of CONTACT_ACTIONS){const o=document.createElement('option');o.value=a;o.textContent=a==='contact'?'Sconosciuta':ACTIONS[a];actSel.append(o);}
+  actSel.value=row.action;act.append(actSel);tr.append(act);
+  const ev=document.createElement('td');ev.textContent=row.evidence?.text||'';tr.append(ev);
+  const rev=document.createElement('td');rev.append(document.createTextNode(REVIEW_STATES[row.review_state]+' '));
+  for(const [state,label] of [['confirmed','Conferma'],['proposed','Riapri'],['excluded','Escludi']]){
+   const b=document.createElement('button');b.type='button';b.textContent=label;
+   b.onclick=()=>{try{
+     const next=reviewContact(row,{state,action:actSel.value,team:teamSel.value,jersey:jersey.value===''?null:Number(jersey.value),
+      athlete_id:teamSel.value===row.team&&Number(jersey.value||0)===row.jersey?row.athlete_id:null});
+     rally.contacts=rally.contacts.map(r=>r.id===row.id?next:r);
+     record(analysis,'contact_review',row,next);save();renderContacts();
+     $('wfContactStatus').textContent=`Contatto a ${row.t.toFixed(2)} s: ${REVIEW_STATES[state]}. Salvato nel progetto.`;
+    }catch(e){$('wfContactStatus').textContent=e.message;}};
+   rev.append(b);
+  }
+  tr.append(rev);body.append(tr);
+ }
+ if(!rally.contacts.length)$('wfContactStatus').textContent='Scegli lo scambio e genera le proposte: persone e palla sono automatici, conferma e classificazione sono tue.';
+}
+$('wfGenerateContacts').onclick=runRallyPeopleThenContacts;
+$('wfAddContact').onclick=()=>{const rally=rallyReview(),t=currentFrame(analysis)?.t;
+ try{const row=manualContact(t,rally);rally.contacts=mergeContactProposals(rally.contacts,[],rally).concat(row).sort((a,b)=>a.t-b.t);
+ record(analysis,'contact_manual',null,row);save();renderContacts();}catch(e){$('wfContactStatus').textContent=e.message;}};
+$('wfContactsCSV').onclick=()=>{const rally=rallyReview(),url=URL.createObjectURL(new Blob([contactsToCSV(rally.contacts)],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='rallylab-contatti-scambio.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+
 function renderSavedContext(){
  const report=reviewReport(analysis),root=$('wfSavedContext');root.hidden=!report.conflicts.length&&!report.initial_lineup.length;
  const rows=$('wfInitialLineup');rows.replaceChildren();

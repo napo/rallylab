@@ -1,3 +1,23 @@
+> **26 dicembre 2026 — singolo scambio, proposte contatto, CSV:** nel
+> passo Controlla si sceglie uno scambio (inizio/fine, max 120 s).
+> Automatico: persone RF-DETR ogni 0,5 s nell'intervallo (desktop o web
+> locale) + traiettoria palla esistente; proposte da vicinanza
+> palla-persona, cambio direzione/velocità e continuità temporale
+> (`web/contact-proposals.mjs`). Una proposta richiede palla osservata;
+> punti stimati/ponte non sono prova e non creano proposte da soli.
+> Conferma umana obbligatoria: tocco, squadra/atleta e azione non sono
+> mai confermati automaticamente, identità incerte restano non
+> assegnate. Tabella con timestamp cliccabile, squadra, atleta, azione
+> proposta/sconosciuta, evidenza e stato; conferma, correzione,
+> esclusione e aggiunta manuale salvate in `analysis.rally_review`;
+> CSV riusa `toCSV` evidenze esistente. Replay 3D non toccato.
+> Verifica reale part-02 60–75 s: persone 61 fotogrammi/704 proposte,
+> palla 206 osservati + 31 stimati, 5 momenti proposti
+> (64,63/70,50/70,90/72,67/74,00 s), tutti da rivedere e non assegnati;
+> battuta/ricezione nel buco palla stimato non proposte, limite onesto.
+> Test contact-proposals 4/4, suite JS 185/185, build/check-pages verdi.
+> Niente build/tag/release.
+>
 > **26 dicembre 2026 — Campo sullo stesso fotogramma scelto:** riprodotto
 > su part-02 a 16 s confrontando sfondo calibrazione e ingresso rilevatore.
 > Lo still scelto (originale o FFmpeg) è ora l'esatto sfondo Campo, disegnato

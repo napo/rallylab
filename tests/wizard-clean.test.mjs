@@ -97,7 +97,7 @@ test('desktop video: original first, FFmpeg stills on demand, no whole copy',asy
 test('court proposal loads chosen still first and never finishes on black',async()=>{
  const ui=await read('tracking-workflow-ui.mjs');
  assert.match(ui,/async function ensureChosenStill\(frame\)/);
- assert.match(ui,/await ensureChosenStill\(f\);\s+if\(courtCancelRequested\)/);
+ assert.match(ui,/const chosenStill=await ensureChosenStill\(f\);\s+if\(courtCancelRequested\)/);
  assert.match(ui,/carico lo still reale con FFmpeg prima della proposta campo/);
  assert.match(ui,/fotogrammi reali insufficienti per il fondo mediano/);
  assert.match(ui,/Nessuna proposta campo su fotogramma nero/);
@@ -106,7 +106,7 @@ test('court proposal loads chosen still first and never finishes on black',async
  assert.match(ui,/median-including-chosen-still/);
  assert.match(ui,/background_time:chosenStill\.time/);
  assert.match(ui,/bgSource\?\.naturalWidth/);
- assert.match(ui,/Bozza geometrica non rilevata: Conferma campo resta disabilitata/);
+ assert.match(ui,/Bozza geometrica non ancora rilevata.*Conferma campo è disabilitata/);
  assert.match(ui,/courtBackground\?\.time!==currentFrame\(analysis\)\?\.t/);
 });
 

@@ -1,0 +1,120 @@
+// Contact proposals for one selectable rally.
+//
+// These are clues for human review, never confirmed touches. A proposal
+// requires observed ball points for both trajectory change and proximity;
+// estimated ball points may describe continuity context, but they are not
+// evidence of a contact and cannot create a proposal by themselves.
+import {ACTIONS,SKILLS,toCSV} from './evidence.mjs';
+
+export const CONTACT_ACTIONS=['contact','serve','pass','set','spike','block','dig','cover','freeball'];
+export const REVIEW_STATES={proposed:'Da rivedere',confirmed:'Confermato',excluded:'Escluso'};
+
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const distToBox=(p,b)=>Math.hypot(Math.max(b[0]-p.x,0,p.x-b[2]),Math.max(b[1]-p.y,0,p.y-b[3]));
+function velocity(points,from,to){
+ const a=points[from],b=points[to];if(!a||!b||b.t<=a.t)return null;
+ return {x:(b.x-a.x)/(b.t-a.t),y:(b.y-a.y)/(b.t-a.t)};
+}
+function nearestPeople(people,t,point){
+ return people.filter(p=>Math.abs(p.t-t)<=.35&&Array.isArray(p.bbox))
+  .map(p=>({...p,distance:distToBox(point,p.bbox),time_gap:Math.abs(p.t-t)}))
+  .sort((a,b)=>a.distance-b.distance||a.time_gap-b.time_gap);
+}
+
+// ball: {points:[{t,x,y,estimated,net_touch,score}]}
+// people: [{t,bbox,team,athlete_id,jersey,identity_confirmed,non_player}]
+export function proposeContacts(ball,people,{start,end,minScore=.42,minGap=.35}={}){
+ if(!ball?.points?.length)throw Error('Genera prima la traiettoria della palla.');
+ if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)throw Error('Scegli inizio e fine validi dello scambio.');
+ const points=[...ball.points].filter(p=>p.t>=start&&p.t<=end).sort((a,b)=>a.t-b.t);
+ const observed=points.filter(p=>!p.estimated&&!p.net_touch);
+ const candidates=[];
+ for(let i=2;i<observed.length-2;i++){
+  const p=observed[i];
+  // Continuity: nearby observed samples on both sides. A long gap is a
+  // break, not a contact clue.
+  if(p.t-observed[i-2].t>.28||observed[i+2].t-p.t>.28)continue;
+  const before=velocity(observed,i-2,i),after=velocity(observed,i,i+2);
+  if(!before||!after)continue;
+  const speedBefore=Math.hypot(before.x,before.y),speedAfter=Math.hypot(after.x,after.y);
+  if(speedBefore<.08||speedAfter<.08)continue;
+  const cos=clamp((before.x*after.x+before.y*after.y)/(speedBefore*speedAfter),-1,1);
+  const angle=Math.acos(cos)*180/Math.PI;
+  const speedChange=Math.abs(speedAfter-speedBefore)/Math.max(speedBefore,speedAfter);
+  const trajectory=clamp(Math.max(angle/90,speedChange),0,1);
+  if(angle<22&&speedChange<.38)continue;
+  const near=nearestPeople(people,p.t,p);
+  const nearest=near[0]||null;
+  // Proximity must be observed person evidence near an observed ball point.
+  if(!nearest||nearest.distance>.09)continue;
+  const proximity=clamp(1-nearest.distance/.09,0,1);
+  const continuity=clamp(1-Math.max(p.t-observed[i-2].t,observed[i+2].t-p.t)/.28,0,1);
+  const score=.48*trajectory+.37*proximity+.15*continuity;
+  if(score<minScore)continue;
+  const second=near[1];
+  const unambiguous=!second||second.distance>nearest.distance+.035;
+  const known=unambiguous&&nearest.identity_confirmed&&nearest.athlete_id;
+  const estimatedAround=points.filter(q=>Math.abs(q.t-p.t)<=.25&&q.estimated).length;
+  candidates.push({
+   id:`contact-${Math.round(p.t*1000)}`,t:p.t,start:Math.max(start,p.t-.25),end:Math.min(end,p.t+.25),
+   team:known?nearest.team||'':'',athlete_id:known?nearest.athlete_id:null,
+   jersey:known&&Number.isInteger(nearest.jersey)?nearest.jersey:null,
+   action:'contact',action_status:'uncertain',contact_status:'uncertain',review_state:'proposed',
+   source:'contact_proposal',score:Number(score.toFixed(3)),
+   evidence:{
+    ball:'observed',ball_score:p.score??null,estimated_points_nearby:estimatedAround,
+    proximity_m:undefined,proximity_image:Number(nearest.distance.toFixed(3)),
+    person_time_gap:Number(nearest.time_gap.toFixed(3)),person_unambiguous:unambiguous,
+    trajectory_angle_deg:Number(angle.toFixed(1)),speed_change:Number(speedChange.toFixed(3)),
+    continuity:Number(continuity.toFixed(3)),
+    text:`Indizi: palla osservata a ${nearest.distance.toFixed(3)} dal riquadro persona; direzione cambia di ${angle.toFixed(0)}°; continuità temporale ${Math.round(continuity*100)}%.${estimatedAround?` ${estimatedAround} punti stimati vicini non sono prova del contatto.`:''} Tocco e classificazione da confermare.`
+   }
+  });
+ }
+ candidates.sort((a,b)=>b.score-a.score);
+ const kept=[];
+ for(const c of candidates)if(!kept.some(k=>Math.abs(k.t-c.t)<minGap))kept.push(c);
+ return kept.sort((a,b)=>a.t-b.t);
+}
+
+export function mergeContactProposals(existing,proposals,rally){
+ const reviewed=(existing||[]).filter(r=>r.review_state!=='proposed'||r.source==='manual');
+ const keptProposed=(existing||[]).filter(r=>r.review_state==='proposed'&&r.source!=='manual'&&(r.t<rally.start||r.t>rally.end));
+ const fresh=proposals.filter(p=>!reviewed.some(r=>Math.abs(r.t-p.t)<.35));
+ return [...keptProposed,...reviewed,...fresh].sort((a,b)=>a.t-b.t);
+}
+
+export function manualContact(t,rally){
+ if(!Number.isFinite(t)||t<rally.start||t>rally.end)throw Error('Il contatto manuale deve stare dentro lo scambio scelto.');
+ return {id:`contact-manual-${Math.round(t*1000)}`,t,start:Math.max(rally.start,t-.25),end:Math.min(rally.end,t+.25),
+  team:'',athlete_id:null,jersey:null,action:'contact',action_status:'uncertain',contact_status:'uncertain',
+  review_state:'proposed',source:'manual',score:null,
+  evidence:{ball:'manual',text:'Aggiunto manualmente: tocco, atleta e classificazione da confermare.'}};
+}
+
+export function reviewContact(row,{state,action,team,jersey,athlete_id}={}){
+ if(!Object.hasOwn(REVIEW_STATES,state))throw Error('Stato di revisione non valido.');
+ if(action!==undefined&&!CONTACT_ACTIONS.includes(action))throw Error('Azione non valida.');
+ if(team!==undefined&&!['near','far',''].includes(team))throw Error('Squadra non valida.');
+ if(jersey!==undefined&&jersey!==null&&(!Number.isInteger(jersey)||jersey<1||jersey>99))throw Error('Maglia da 1 a 99 oppure sconosciuta.');
+ const next={...row,review_state:state,
+  action:action??row.action,team:team??row.team,jersey:jersey===undefined?row.jersey:jersey,
+  athlete_id:athlete_id===undefined?row.athlete_id:athlete_id};
+ if(state==='confirmed'){
+  if(!SKILLS[next.action])throw Error('Per confermare scegli prima un’azione: la proposta automatica resta sconosciuta.');
+  next.contact_status='confirmed';next.action_status='confirmed';
+ }else if(state==='excluded'){next.contact_status='not_touch';next.action_status='uncertain';}
+ else{next.contact_status='uncertain';next.action_status='uncertain';}
+ return next;
+}
+
+// Reuse the existing evidence CSV exporter. Automatic proposals stay
+// uncertain; only an explicit human confirmation becomes confirmed.
+export function contactsToCSV(rows,{sourceStart=0}={}){
+ const evidence=rows.map(r=>({id:r.id,t:r.t,start:r.start,end:r.end,team:r.team||'',jersey:r.jersey??null,
+  action:ACTIONS[r.action]?r.action:'contact',outcome:'',contact_status:r.contact_status,action_status:r.action_status,
+  visual_evidence:r.evidence?.text||'',audio_clue:'Traccia audio assente',
+  review_reason:`Stato revisione: ${REVIEW_STATES[r.review_state]||r.review_state}; fonte: ${r.source}; punteggio indizi: ${r.score??'manuale'}.`,
+  evaluation:'',model_ref:r.athlete_id||null}));
+ return toCSV(evidence,{sourceStart});
+}

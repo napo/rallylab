@@ -6,8 +6,11 @@ import {inverse,initialField} from './court-setup.mjs';
 import {reviewConflicts} from './review-data.mjs';
 
 export const WORKFLOW_KEY='rallylab-tracking-workflow-v1';
-export const PHASES=['video','frame','calibrate','person','identity','map','review'];
-export const TITLES=['Scegli il video','Scegli il fotogramma','Calibra il campo','Scegli una persona nella foto','Dichiara chi è','Segna dove si trova','Controlla la sequenza'];
+export const PHASES=['video','frame','calibrate','person','ball','identity','map','review'];
+// Seven visible steps: identity and map are one step for the user.
+export const VISIBLE_STEPS=['Video','Fotogramma','Campo','Persona','Palla','Identità','Controlla'];
+export const visibleStep=phase=>({video:0,frame:1,calibrate:2,person:3,ball:4,identity:5,map:5,review:6}[phase]??0);
+export const TITLES=['Scegli il video','Scegli il fotogramma','Controlla il campo che ho rilevato','Genera e controlla le persone','Genera la traiettoria della palla','Dichiara chi è','Segna dove si trova','Controlla tutto'];
 const pointOK=p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&n>=0&&n<=1);
 export function newManualVideo(file,duration,width,height){
  if(!Number.isFinite(duration)||duration<=0)throw Error('La durata del video non è disponibile.');
@@ -34,9 +37,9 @@ export function workflow(a){
   }
  }
  if(w.time!==null&&(!Number.isFinite(w.time)||!times.has(w.time)))throw Error('Fotogramma corrente non valido.');
- if(['calibrate','person','identity','map','review'].includes(w.phase)&&w.time===null)throw Error('Scegli prima un fotogramma.');
+ if(['calibrate','person','ball','identity','map','review'].includes(w.phase)&&w.time===null)throw Error('Scegli prima un fotogramma.');
  const active=w.frames.find(f=>f.t===w.time);
- if(['person','identity','map'].includes(w.phase)&&!active?.calibration)throw Error('Conferma prima il campo.');
+ if(['person','ball','identity','map'].includes(w.phase)&&!active?.calibration)throw Error('Conferma prima il campo.');
  if(['identity','map'].includes(w.phase)&&!active?.people.some(p=>p.id===w.selected))throw Error('Persona corrente non valida.');
  return w;
 }
@@ -94,16 +97,16 @@ export function calibrationDraft(a){
 }
 export function confirmCalibration(a){
  const f=currentFrame(a),w=workflow(a),points=calibrationDraft(a),matrix=homography(points).map(n=>n===0?0:n),before=f.calibration??null;
- if(JSON.stringify(before?.points)!==JSON.stringify(points)){f.calibration={points:structuredClone(points),matrix,source:'human_confirmed',frame_t:f.t};record(a,'workflow_calibration',before,f.calibration);}
+ if(JSON.stringify(before?.points)!==JSON.stringify(points)){f.calibration={points:structuredClone(points),matrix,source:'human_confirmed',proposal_source:w.fieldDraft?.source??'previous',proposal_score_px:w.fieldDraft?.score_px??null,frame_t:f.t};record(a,'workflow_calibration',before,f.calibration);}
  delete w.fieldDraft;w.phase='person';w.camera={zoom:1,cx:.5,cy:.5};
 }
-export function selectPerson(a,point,{radius=.015}={}){
+export function selectPerson(a,point,{radius=.015,phase='identity'}={}){
  if(!pointOK(point))throw Error('Clicca una persona dentro la foto.');
  const w=workflow(a),f=currentFrame(a);if(!f?.calibration)throw Error('Conferma prima il campo.');
  const boxes=f.people.filter(p=>p.bbox&&point[0]>=p.bbox[0]&&point[0]<=p.bbox[2]&&point[1]>=p.bbox[1]&&point[1]<=p.bbox[3]).sort((a,b)=>(a.bbox[2]-a.bbox[0])*(a.bbox[3]-a.bbox[1])-(b.bbox[2]-b.bbox[0])*(b.bbox[3]-b.bbox[1]));
  let p=boxes[0]??f.people.find(p=>Math.hypot(p.point[0]-point[0],p.point[1]-point[1])<radius);
  if(!p){let id=1;while(f.people.some(p=>p.id===`P${id}`))id++;p={id:`P${id}`,track:null,bbox:null,point:[...point],identity:null,identity_source:'unknown',source:'human_point'};f.people.push(p);record(a,'workflow_person',null,p);}
- w.selected=p.id;w.phase='identity';return p;
+ w.selected=p.id;w.phase=phase;return p;
 }
 export function identify(a,team,jersey,role='unknown',allowCorrection=false){
  if(!['near','far'].includes(team)||!Number.isInteger(jersey)||jersey<1||jersey>99||!['unknown','libero','player'].includes(role))throw Error('Indica squadra e maglia da 1 a 99.');

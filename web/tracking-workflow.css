@@ -17,3 +17,19 @@ body:has([data-step=calibrate]){overflow:hidden}body:has([data-step=calibrate])>
 main{max-width:none}.photo-heading{align-items:center;flex-wrap:wrap}.photo-heading button{font-size:11px;padding:5px 8px}#wfSavedContext{font-size:12px;max-height:22dvh;overflow:auto;flex-shrink:0}#wfTrackingPanel{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}#wfTrackingPanel label{margin-top:8px}#wfTrackingQueue{max-height:150px}#wfCoverage,#wfTrackDetails,#wfTrackingStatus{font-size:12px;color:var(--muted)}
 @media(min-width:850px){.workspace,#workflowRoot[data-step=map] .workspace{grid-template-columns:minmax(0,1fr) clamp(290px,25vw,370px);min-height:60dvh}main:not([data-step=video]){height:auto;min-height:calc(100dvh - 70px)}.photo-panel{min-height:60dvh}.photo-surface{min-height:48dvh}.task-panel{max-height:78dvh}#workflowRoot[data-step=calibrate] .workspace{min-height:0}#workflowRoot[data-step=calibrate] .photo-panel{min-height:0}#workflowRoot[data-step=calibrate] .photo-surface{min-height:0}}
 @media(max-width:849px){.photo-panel{height:56dvh;min-height:280px}.task-panel{max-height:none}#workflowRoot[data-step=map] .photo-panel{height:50dvh}}
+
+/* Clean wizard: demo 3D on top, one step at a time, advanced closed. */
+.header-spacer{flex:1}.demo3d{background:#ffcf6e;color:#17202a;font-weight:800;text-decoration:none;border-radius:999px;padding:9px 18px;white-space:nowrap}.header-export{width:auto;margin:0}
+.phases li{border-color:var(--line);background:#101d29;white-space:nowrap}.phases{flex-wrap:wrap}.phases [aria-current=step]{background:var(--accent);color:#082e27;font-weight:800;border-color:var(--accent)}
+.advanced{font-size:12px;color:var(--muted);margin:8px 0}.advanced summary{cursor:pointer;padding:6px 0}
+.landing{max-width:900px;margin:40px auto;padding:20px}.landing h1{font-size:clamp(30px,5vw,52px);line-height:1.05}.landing .lead{font-size:18px;color:var(--muted);max-width:720px}.landing-phases{margin:28px 0}.landing-start{display:inline-block;font-size:18px;padding:14px 24px;border-radius:12px;text-decoration:none}
+.post{position:absolute;transform:translate(-50%,-50%);pointer-events:none;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:#d6339e;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+#wfCourtTask label{display:block;margin:14px 0 5px;font-size:12px;color:var(--muted)}#wfCourtTask button{width:100%;margin-top:14px}
+#wfBallTask label{display:block;margin:14px 0 5px;font-size:12px;color:var(--muted)}#wfBallTask .primary,#wfRunBall{width:100%;margin-top:12px}
+body:has([data-step=calibrate]){overflow:auto}body:has([data-step=calibrate])>.app-header{display:flex}
+#workflowRoot[data-step=calibrate]{position:static;width:auto;max-width:none;height:auto;min-height:0;padding:18px 26px;display:block;background:transparent}
+#workflowRoot[data-step=calibrate] .phases{display:flex}#workflowRoot[data-step=calibrate] .task-panel{display:block}
+#workflowRoot[data-step=calibrate] .workspace{display:grid;flex:none;min-height:0}
+#workflowRoot[data-step=calibrate] .photo-panel{width:auto;height:auto;min-height:60dvh}
+#workflowRoot[data-step=calibrate] .photo-surface{flex:1;min-height:48dvh}
+@media(max-width:849px){#workflowRoot[data-step=calibrate]{padding:12px}#workflowRoot[data-step=calibrate] .workspace{display:grid}.demo3d{padding:7px 12px;font-size:13px}.landing{margin:10px auto}}

@@ -25,11 +25,12 @@ npm run dev
 
 Aprire http://127.0.0.1:1420/ . Le viste rimangono separate:
 
-- `index.html`: preparazione progetto e analisi desktop;
-- `tracking.html`: percorso guidato **Video, persone e mappa**;
+- `index.html`: ingresso wizard, una azione principale, demo 3D in alto;
+- `tracking.html`: wizard **Video, Fotogramma, Campo, Persona, Palla, Identità, Controlla**;
+- `prepare.html`: preparazione progetto precedente, sotto Avanzate;
 - `replay.html`: demo 3D manuale per 8,5 secondi, indipendente dal motore.
 
-Il nuovo percorso segue sei passaggi e un controllo finale:
+Il percorso segue sette passi, uno alla volta:
 
 1. **Scegli il video.** Apri un file personale, il breve esempio incluso oppure
    un lavoro JSON. Un video personale si può annotare anche senza rilevamenti.
@@ -37,34 +38,21 @@ Il nuovo percorso segue sei passaggi e un controllo finale:
    fotogrammi disponibili, poi premi **Usa questo fotogramma**. In pausa,
    l’overlay mostra persone e maglie disponibili proprio per quella foto.
    Dove non ci sono rilevamenti o punti manuali, non vengono inventati riquadri.
-3. **Calibra il campo.** La calibrazione occupa tutta la finestra. Sposta i
-   quattro angoli del campo sovrapposto: perimetro, rete e linee dei tre metri
-   devono corrispondere alla foto. Usa +/−, rotellina e trascinamento per zoom
-   e pan; le frecce regolano gli angoli, Maiusc aumenta il passo. Conferma
-   esplicitamente; Indietro o Esc abbandonano la bozza.
-4. **Scegli una persona.** Clicca un riquadro nella foto oppure, se manca,
-   vicino ai piedi. Anche un pallino sulla mappa seleziona la stessa persona.
-5. **Dichiara chi è.** La foto si ingrandisce sulla persona. Scegli Squadra A/B
-   e numero di maglia, oppure **Non riconoscibile**. I numeri già riconosciuti
-   si possono riusare. Nome squadra e ruolo libero sono facoltativi: non serve
-   compilare una formazione, assegnare rotazioni o indicare una titolare sostituita.
-   **Non è un giocatore** esclude arbitri e altre persone dalla mappa e torna
-   alla selezione. La scelta è salvata e correggibile riselezionando la persona.
-6. **Segna dove si trova.** La persona resta bloccata nella foto, come riferimento;
-   la mappa occupa tutta la metà destra. Clicca per sistemare il suo pallino.
-   Usa +/− o la rotellina per ingrandire il campo e trascina per spostare la vista;
-   ◎ inquadra il pallino e ⌂ mostra tutto il campo. Le frecce della tastiera
-   spostano il punto di 5 cm. La croce nella foto indica il punto corrispondente
-   tramite la calibrazione. I clic nella foto non modificano persona o posizione.
-   Conferma oppure indica **Posizione sconosciuta**, poi scegli un'altra persona
-   o un altro fotogramma. Zoom e pan della mappa restano distinti da quelli della foto.
-7. **Controlla la sequenza.** Dalla scelta delle persone premi **Controlla sequenza**:
-   scorri in ordine le foto del lavoro con etichette e mappa affiancata. I conteggi
-   distinguono persone controllate, non giocatori e persone da controllare.
-   Clicca la persona o **Correggi fotogramma** per riaprire le scelte; puoi aggiungere
-   un altro fotogramma oppure usare **Esporta lavoro**. La fase viene ripristinata
-   alla riapertura. Le associazioni non vengono ancora propagate automaticamente
-   al resto del video: questo controllo riguarda le foto scelte.
+3. **Campo.** L'app rileva una proposta dal fondo mediano campionato dal
+   video (template 18x9 m, trasversali 0/6/9/12/18): non si segnano quattro
+   angoli da zero. Trascina solo ciò che è fuori posto, con zoom e pan,
+   opacità righe 75% e altezza rete da confermare; **Ripristina proposta**
+   ripete il rilievo. La proposta può essere imprecisa e resta una bozza
+   finché non premi **Conferma campo**.
+4. **Persona.** Genera le proposte RF-DETR per il fotogramma, controllale ed
+   escludi arbitri e panchina; clicca una persona per selezionarla.
+5. **Palla.** Genera la traiettoria VballNet sull'intervallo in tempo
+   progetto: verde osservata, arancione stimata, rosso possibile tocco del
+   nastro. Si può saltare e generare dopo.
+6. **Identità.** Squadra e maglia, oppure **Non riconoscibile** o **Non è un
+   giocatore**; poi segna la posizione sulla mappa e confermala.
+7. **Controlla.** Scorri i fotogrammi del lavoro, correggi associazioni e
+   posizioni, aggiungi fotogrammi oppure esporta il lavoro.
 
 Identità e posizione hanno conferme distinte. Una proposta non diventa una
 conferma automaticamente; una maglia duplicata nella stessa squadra e nello

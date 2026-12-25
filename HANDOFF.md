@@ -1,3 +1,16 @@
+> **25 dicembre 2026 — wizard pulito (locale, in attesa approvazione diff
+> prima del push; separato dal lavoro installer in corso):** ingresso
+> `index.html` con una azione principale e demo 3D in alto, vecchia
+> preparazione in `prepare.html` sotto Avanzate. Sette passi visibili
+> Video, Fotogramma, Campo, Persona, Palla, Identità, Controlla; controlli
+> solo del passo corrente, modelli/formazioni/strumenti in Avanzate chiuse.
+> Passo Campo: proposta rilevata dal fondo mediano campionato dal video
+> (`web/court-proposal.mjs`, template rigido 18x9, trasversali 0/6/9/12/18,
+> bordi orientati), angoli e pali derivati correggibili con zoom/pan,
+> opacità 75%, altezza rete da confermare, ripristina proposta. Mai quattro
+> angoli da segnare da zero e mai calibrazione silenziosa: su part-02 la
+> proposta è riconoscibile ma imprecisa, confidenza dichiarata bassa.
+>
 > **25 dicembre 2026 — tempi progetto/file e VballNet a blocchi (locale,
 > in attesa approvazione diff prima del push):** i comandi in-app RF-DETR e
 > VballNet ricevono tempi progetto e `projectOffsetSeconds` esplicito

@@ -23,7 +23,9 @@
       "version": "bundled-0.5.0",
       "class_count": 80,
       "person_class": 0,
-      "ball_class": 32
+      "ball_class": 32,
+      "contract": "yolo-detect",
+      "bundled": true
     },
     {
       "id": "rfdetr-nano-quantized",
@@ -42,7 +44,17 @@
       "preprocess": "RGB stretched 384x384, NCHW float32 /255",
       "postprocess": "person class index 1, sigmoid >0.3, NMS IoU 0.5",
       "binary": "person-rfdetr (feature ort-ball)",
-      "validation": "part-02 65s: 12 proposals incl. server, Rust release 0.66s/3 frames shared CPU 2026-12-25; proposals only, referees/bench may be included"
+      "validation": "part-02 65s: 12 proposals incl. server, Rust release 0.66s/3 frames shared CPU 2026-12-25; proposals only, referees/bench may be included",
+      "contract": "rf-detr",
+      "version": "model_quantized.onnx",
+      "outputs": [
+        "boxes [1,N,4] normalized cx,cy,w,h",
+        "logits [1,N,C]"
+      ],
+      "person_class_index": 1,
+      "score": "sigmoid",
+      "threshold": 0.3,
+      "nms_iou": 0.5
     },
     {
       "id": "vballnet-gridv3",
@@ -50,7 +62,31 @@
       "sha256": "5a3a03a490700c215257f8219c8975b636a8b0b199d08ce8f8749b736c618743",
       "license": "MIT",
       "role": "ball trajectory, observed/estimated/net-touch kept separate",
-      "bundled": false
+      "bundled": false,
+      "contract": "vballnet-grid",
+      "version": "seq9-20260908",
+      "input": [
+        1,
+        9,
+        576,
+        1024
+      ],
+      "output": [
+        1,
+        36,
+        36,
+        64
+      ],
+      "sequence_frames": 9,
+      "grid": [
+        36,
+        64
+      ],
+      "planes": 4,
+      "preprocess": "grayscale float32 /255, 9 consecutive frames resized 1024x576",
+      "postprocess": "best grid cell per frame with sub-cell offsets; trajectory filter and ballistic bridges mark estimated points",
+      "binary": "ball-grid (feature ort-ball)",
+      "validation": "Full 26-minute set on shared CPU 2026-12-25: 9374 observed + 3124 estimated of 46860 frames; accuracy not measured against annotations"
     }
   ],
   "runtime": "tract-onnx default; ort ONNX Runtime optional feature ort-ball (packaging decision open)",

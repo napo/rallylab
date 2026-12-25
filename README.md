@@ -244,4 +244,28 @@ non sono dipendenze del nuovo motore.
 
 Codice AGPL-3.0-or-later; modello incluso AGPL-3.0, Three.js MIT. Serializer/parser
 DVW da napo/openvolleyscout: [README-DVW.md](README-DVW.md) e licenze vendorizzate.
-Person proposals (wizard Persona step): `person-rfdetr VIDEO MODEL.onnx START END STEP_SECONDS OUTPUT.json` runs RF-DETR nano quantized on chosen frames/intervals (CPU-first, same ONNX path if a GPU accelerates it) and writes `rallylab-person-proposals/1` JSON. Load it in Persona: proposals are added unconfirmed, duplicates skipped, referees/bench excluded by the user as non-players. Model and ONNX Runtime are not bundled yet (packaging decision open).
+## Stato dei componenti: integrato, CLI, sperimentale
+
+| Componente | Stato | Note |
+|---|---|---|
+| Wizard Video→Controlla, calibrazione campo, identità confermate | **Integrato nell'app** | Proposte da confermare, nessuna conferma automatica |
+| YOLOv8n COCO incluso (`yolo-detect`) | **Integrato nell'app** | Motore tract CPU; perde atlete, può rilevare arbitri/pubblico |
+| Overlay palla e proposte persona nel wizard | **Integrato nell'app (import JSON)** | L'inferenza che li produce è ancora CLI, vedi sotto |
+| `person-rfdetr` (RF-DETR nano quantized, contratto `rf-detr`) | **Strumento CLI** | `person-rfdetr VIDEO MODEL.onnx START END STEP_SECONDS OUTPUT.json`, feature `ort-ball`; JSON `rallylab-person-proposals/1` da caricare nel passo Persona; proposte non confermate, arbitri/panchina esclusi dall'utente |
+| `ball-grid` (VballNetGridV3, contratto `vballnet-grid`) | **Strumento CLI** | Traiettoria palla con filtro e ponti balistici, osservato/stimato/tocco nastro distinti; JSON da caricare nel wizard |
+| Adattatore `vball-external-2` | **Strumento CLI** | Conversione bidirezionale, associazioni importate come proposte |
+| Autocalibrazione campo, ReID, azioni, 3D automatico | **Sperimentale / non integrato** | Proposta da correggere e confermare; nessun ReID automatico; demo 3D manuale separata |
+
+Il manifest `models/manifest.json` dichiara un contratto tensoriale esplicito
+per modello: `yolo-detect` (campi `class_count`/`person_class`/`ball_class`),
+`rf-detr` (box+logit, `person_class_index`, score sigmoid) e
+`vballnet-grid` (sequenza grayscale, griglia per fotogramma). I campi YOLO
+non vengono mai inventati per gli altri modelli. Il caricamento verifica
+checksum SHA-256 e contratto di ogni voce; il motore YOLO rifiuta per
+contratto i modelli non YOLO, che si usano con i loro strumenti CLI.
+RF-DETR, VballNet e ONNX Runtime non sono ancora impacchettati
+(decisione packaging aperta); solo YOLOv8n è incluso.
+
+Verifica reale del motore incluso: `npm run engine:smoke` esegue YOLOv8n
+sulla clip inclusa attraverso il manifest distribuito e controlla frame,
+rilevamenti, checksum e provenienza.

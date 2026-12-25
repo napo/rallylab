@@ -18,7 +18,8 @@
     "evaluate": "node scripts/evaluate.mjs",
     "benchmark": "node scripts/benchmark-model.mjs",
     "check:pages": "node scripts/check-pages.mjs",
-    "vball-external": "node scripts/vball-external.mjs"
+    "vball-external": "node scripts/vball-external.mjs",
+    "engine:smoke": "node scripts/engine-smoke.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "2.13.1"

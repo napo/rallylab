@@ -30,17 +30,66 @@ impl Tracker {pub fn update(&mut self,t:f64,ds:&mut [Detection]) {
  for (di,d) in ds.iter_mut().enumerate(){if !used_d[di]{self.next+=1;d.track_id=self.next;self.active.push((d.track_id,d.bbox,d.class_id,t));}}
 }}
 const W:usize=640;const H:usize=480;
+// Multi-model manifest: each model declares its own tensor contract.
+// YOLO fields (class_count/person_class/ball_class) exist only on
+// yolo-detect entries; RF-DETR and VballNet entries carry their own
+// contract fields and must never be padded with invented YOLO fields.
 #[derive(Clone, Debug, Deserialize)]
-struct ModelEntry { file:String, id:String, version:String, sha256:String, license:String, source:String, input:[usize;4], class_count:usize, person_class:usize, ball_class:Option<usize>, #[serde(default)] parity_fixture_sha256:Option<String>, #[serde(default)] parity_source:Option<String> }
-#[derive(Deserialize)]struct Manifest { schema:String, models:Vec<ModelEntry> }
+#[serde(deny_unknown_fields)]
+struct YoloEntry { file:String, id:String, version:String, sha256:String, license:String, source:String, input:[usize;4], class_count:usize, person_class:usize, ball_class:Option<usize>, #[serde(default)] bundled:Option<bool>, #[serde(default)] model_card:Option<String>, #[serde(default)] upstream:Option<String>, #[serde(default)] opset:Option<u32>, #[serde(default)] output:Option<String>, #[serde(default)] preprocess:Option<String>, #[serde(default)] postprocess:Option<String>, #[serde(default)] validation:Option<String>, #[serde(default)] role:Option<String>, #[serde(default)] parity_fixture_sha256:Option<String>, #[serde(default)] parity_source:Option<String> }
+type ModelEntry = YoloEntry;
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RfDetrEntry { file:String, id:String, version:String, sha256:String, license:String, source:String, input:[usize;4], outputs:Vec<String>, person_class_index:usize, score:String, threshold:f32, nms_iou:f32, bundled:bool, #[serde(default)] preprocess:Option<String>, #[serde(default)] postprocess:Option<String>, #[serde(default)] role:Option<String>, #[serde(default)] binary:Option<String>, #[serde(default)] validation:Option<String> }
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct VballNetEntry { file:String, id:String, version:String, sha256:String, license:String, #[serde(default)] source:Option<String>, input:[usize;4], output:[usize;4], sequence_frames:usize, grid:[usize;2], planes:usize, bundled:bool, #[serde(default)] preprocess:Option<String>, #[serde(default)] postprocess:Option<String>, #[serde(default)] role:Option<String>, #[serde(default)] binary:Option<String>, #[serde(default)] validation:Option<String> }
+#[derive(Clone, Debug, Deserialize)]
+#[serde(tag="contract", rename_all="kebab-case")]
+enum ManifestEntry { YoloDetect(YoloEntry), RfDetr(RfDetrEntry), VballnetGrid(VballNetEntry) }
+impl ManifestEntry {
+ fn file(&self)->&str { match self { Self::YoloDetect(m)=>&m.file, Self::RfDetr(m)=>&m.file, Self::VballnetGrid(m)=>&m.file } }
+ fn sha256(&self)->&str { match self { Self::YoloDetect(m)=>&m.sha256, Self::RfDetr(m)=>&m.sha256, Self::VballnetGrid(m)=>&m.sha256 } }
+ fn contract_name(&self)->&str { match self { Self::YoloDetect(_)=>"yolo-detect", Self::RfDetr(_)=>"rf-detr", Self::VballnetGrid(_)=>"vballnet-grid" } }
+}
+#[derive(Deserialize)]struct Manifest { schema:String, models:Vec<ManifestEntry> }
+#[derive(Deserialize)]struct LegacyManifest { schema:String, models:Vec<YoloEntry> }
+fn parse_manifest(bytes:&[u8])->Result<Manifest> {
+ // Legacy single-contract manifests (no `contract` field) are YOLO-only.
+ if let Ok(manifest)=serde_json::from_slice::<Manifest>(bytes) { return Ok(manifest); }
+ let legacy:LegacyManifest=serde_json::from_slice(bytes).context("Invalid model manifest")?;
+ Ok(Manifest{schema:legacy.schema,models:legacy.models.into_iter().map(ManifestEntry::YoloDetect).collect()})
+}
+fn validate_entry(entry:&ManifestEntry)->Result<()> {
+ let sha=entry.sha256();
+ if sha.len()!=64||!sha.bytes().all(|b|b.is_ascii_hexdigit()) {bail!("Model checksum in manifest is not a SHA-256 hex digest");}
+ match entry {
+  ManifestEntry::YoloDetect(m)=>validate_contract(m,&m.sha256),
+  ManifestEntry::RfDetr(m)=>{
+   if m.id.is_empty()||m.version.is_empty()||m.source.is_empty()||m.license.is_empty() {bail!("RF-DETR provenance incomplete");}
+   if m.input[0]!=1||m.input[1]!=3||m.input[2]==0||m.input[3]==0||m.outputs.len()!=2||m.score!="sigmoid"||!(0.<m.threshold&&m.threshold<1.)||!(0.<m.nms_iou&&m.nms_iou<1.) {bail!("Unsupported RF-DETR contract: RGB NCHW input, boxes+logits outputs, sigmoid person score required");}
+   Ok(())
+  }
+  ManifestEntry::VballnetGrid(m)=>{
+   if m.id.is_empty()||m.version.is_empty()||m.license.is_empty() {bail!("VballNet provenance incomplete");}
+   if m.input[0]!=1||m.input[1]!=m.sequence_frames||m.sequence_frames==0||m.planes==0||m.output[0]!=1||m.output[1]!=m.sequence_frames*m.planes||m.output[2]!=m.grid[0]||m.output[3]!=m.grid[1] {bail!("Unsupported VballNet contract: grayscale sequence in, per-frame grid planes out required");}
+   Ok(())
+  }
+ }
+}
 fn load_contract(model:&std::path::Path,hash:&str)->Result<(ModelEntry,String)> {
  let path=model.parent().context("Model parent missing")?.join("manifest.json");
  let bytes=fs::read(path).context("Each model directory needs manifest.json with version, provenance and tensor contract")?;
- let manifest:Manifest=serde_json::from_slice(&bytes).context("Invalid model manifest")?;
+ let manifest=parse_manifest(&bytes)?;
  if manifest.schema!="rallylab-model-manifest/1" {bail!("Unsupported model manifest schema");}
+ for entry in &manifest.models { validate_entry(entry)?; }
  let filename=model.file_name().unwrap_or_default().to_string_lossy();
- let entry=manifest.models.into_iter().find(|m|m.file==filename).context("Model filename absent from manifest")?;
- validate_contract(&entry,hash)?;Ok((entry,format!("{:x}",Sha256::digest(&bytes))))
+ let entry=manifest.models.into_iter().find(|m|m.file()==filename).context("Model filename absent from manifest")?;
+ if entry.sha256()!=hash {bail!("Model checksum differs from manifest");}
+ match entry {
+  ManifestEntry::YoloDetect(m)=>{validate_contract(&m,hash)?;Ok((m,format!("{:x}",Sha256::digest(&bytes))))}
+  other=>bail!("Model contract {} is not yolo-detect; use its dedicated CLI tool instead of the YOLO engine",other.contract_name())
+ }
 }
 fn validate_contract(m:&ModelEntry,hash:&str)->Result<()> {
  if m.sha256!=hash {bail!("Model checksum differs from manifest");}
@@ -104,11 +153,36 @@ pub fn run(req:&Request,cancel:&AtomicBool,mut progress:impl FnMut(Progress))->R
  use super::*;
  fn d(b:[f32;4],s:f32)->Detection{Detection{track_id:0,bbox:b,confidence:s,class_id:0}}
  #[test]fn single_class_contract_at_alternate_resolution(){let v=[320.,320.,320.,320.,0.9];let out=parse_output_contract(&v,&[1,5,1],0.3,640,640,640,640,1,0,None).unwrap();assert_eq!(out[0].bbox,[0.25,0.25,0.75,0.75]);assert_eq!(out[0].class_id,0);assert!(parse_output_contract(&v,&[1,5,1],0.3,640,640,640,640,80,0,Some(32)).is_err());}
- #[test]fn rejects_bad_hash_and_contract(){let m=ModelEntry{file:"test.onnx".into(),id:"test".into(),version:"1".into(),sha256:"abc".into(),license:"AGPL-3.0".into(),source:"local".into(),input:[1,3,640,640],class_count:1,person_class:0,ball_class:None,parity_fixture_sha256:None,parity_source:None};assert!(validate_contract(&m,"abc").is_ok());assert!(validate_contract(&m,"different").is_err());let mut bad=m.clone();bad.input=[1,3,641,640];assert!(validate_contract(&bad,"abc").is_err());bad=m.clone();bad.ball_class=Some(0);assert!(validate_contract(&bad,"abc").is_err());}
+ #[test]fn rejects_bad_hash_and_contract(){let m:ModelEntry=serde_json::from_value(serde_json::json!({"file":"test.onnx","id":"test","version":"1","sha256":"abc","license":"AGPL-3.0","source":"local","input":[1,3,640,640],"class_count":1,"person_class":0,"ball_class":null})).unwrap();assert!(validate_contract(&m,"abc").is_ok());assert!(validate_contract(&m,"different").is_err());let mut bad=m.clone();bad.input=[1,3,641,640];assert!(validate_contract(&bad,"abc").is_err());bad=m.clone();bad.ball_class=Some(0);assert!(validate_contract(&bad,"abc").is_err());}
  #[test]fn nms_removes_duplicates_not_distinct_people(){assert_eq!(nms(vec![d([0.,0.,0.4,0.8],0.9),d([0.01,0.,0.4,0.8],0.8),d([0.5,0.,0.9,0.8],0.7)]).len(),2);}
  #[test]fn tracker_preserves_id_only_for_recent_overlap(){let mut tr=Tracker::default();let mut a=vec![d([0.,0.,0.3,0.8],0.9)];tr.update(0.,&mut a);let first=a[0].track_id;tr.update(0.2,&mut a);assert_eq!(a[0].track_id,first);tr.update(2.,&mut a);assert_ne!(a[0].track_id,first);}
  #[test]fn rejects_wrong_model_contract(){assert!(parse_output(&[0.;84],&[1,1,84],0.3,640,360).is_err());}
  #[test]fn letterbox_maps_to_original_coordinates(){let mut v=vec![0.;84];v[0]=320.;v[1]=240.;v[2]=320.;v[3]=180.;v[4]=0.9;let out=parse_output(&v,&[1,84,1],0.3,640,360).unwrap();assert_eq!(out[0].bbox,[0.25,0.25,0.75,0.75]);}
+ #[test]fn distributed_manifest_loads_all_contracts_and_bundled_yolo(){
+  let root=std::path::Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+  let bytes=fs::read(root.join("models/manifest.json")).unwrap();
+  let manifest=parse_manifest(&bytes).unwrap();
+  assert_eq!(manifest.models.len(),3);
+  let names:Vec<&str>=manifest.models.iter().map(|m|m.contract_name()).collect();
+  assert_eq!(names,["yolo-detect","rf-detr","vballnet-grid"]);
+  for entry in &manifest.models { validate_entry(entry).unwrap(); }
+  let model=root.join("models/yolov8n.onnx");
+  let hash=format!("{:x}",Sha256::digest(fs::read(&model).unwrap()));
+  let (contract,_)=load_contract(&model,&hash).unwrap();
+  assert_eq!(contract.class_count,80);
+  // Non-YOLO entries are rejected by the YOLO engine by contract, not by
+  // missing invented YOLO fields.
+  for entry in &manifest.models[1..] {
+   let path=root.join("models").join(entry.file());
+   let err=load_contract(&path,entry.sha256()).unwrap_err().to_string();
+   assert!(err.contains("not yolo-detect"),"{err}");
+  }
+ }
+ #[test]fn legacy_yolo_manifest_without_contract_still_loads(){
+  let bytes=br#"{"schema":"rallylab-model-manifest/1","models":[{"file":"m.onnx","id":"m","version":"1","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","license":"AGPL-3.0","source":"local","input":[1,3,640,640],"class_count":1,"person_class":0,"ball_class":null}]}"#;
+  let manifest=parse_manifest(bytes).unwrap();
+  assert_eq!(manifest.models[0].contract_name(),"yolo-detect");
+ }
  #[test]fn invalid_clip_fails_before_model_access(){let req=Request{video:"missing".into(),model:"missing".into(),start:4.,end:2.,fps:5.,confidence:0.3};assert!(run(&req,&AtomicBool::new(false),|_|{}).unwrap_err().to_string().contains("clip"));}
 }
 

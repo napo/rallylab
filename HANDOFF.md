@@ -1,3 +1,17 @@
+> **25 dicembre 2026 — manifest multimodello corretto (locale, in attesa di
+> approvazione diff prima del push):** contratti espliciti distinti
+> `yolo-detect`, `rf-detr`, `vballnet-grid` in `models/manifest.json`; niente
+> campi YOLO inventati per RF-DETR/VballNet. Il loader Rust valida checksum e
+> contratto tensoriale di ogni voce e rifiuta per contratto i modelli non
+> YOLO nel motore YOLO; manifest legacy senza campo `contract` restano
+> YOLO-only. Regressione Rust+JS sul manifest distribuito completo,
+> `npm run engine:smoke` ripristinato (inferenza reale YOLO incluso sulla clip
+> inclusa: 6 frame, 45 rilevamenti). Stato componenti in README: wizard e
+> YOLO integrati nell'app; `person-rfdetr`, `ball-grid` e adattatore sono
+> strumenti CLI con import JSON nel wizard; autocalibrazione/ReID/azioni/3D
+> automatico restano sperimentali o non integrati. Packaging ONNX Runtime e
+> modelli RF-DETR/VballNet ancora da decidere.
+
 > **24 dicembre 2026 — nuovo incremento video e tracking:** ripartire da
 > [saved-work/2026-12-24-tracking/RIPRESA.md](saved-work/2026-12-24-tracking/RIPRESA.md).
 > Video principale, etichette compatte nascondibili, tracker IoU già esistente

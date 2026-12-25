@@ -9,6 +9,9 @@ import {proposeCourt,netPosts,courtLines} from './court-proposal.mjs';
 import {parseBall,ballAt,ballTrail,ballLabel} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
 import {makeTimeReference} from './time-reference.mjs';
+import {describeVideoError} from './video-open.mjs';
+import {createJobFeedback,modelFeedback,jobFeedback,courtFeedback,MODEL_NAMES} from './job-feedback.mjs';
+import {frameSampleTimes,grayscaleFromImage,rankFrameSuggestions,frameScanFeedback,formatFrameTime,FRAME_SCAN_SECONDS} from './frame-suggestions.mjs';
 import {reviewReport} from './review-data.mjs';
 import {exportTracking} from './tracking-workflow.mjs';
 import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,markUnrecognizable,positionDraft,placeOnMap,confirmPosition,mappedPeople,record} from './tracking-workflow.mjs';
@@ -16,6 +19,7 @@ import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFr
 const $=id=>document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
 let trackingIssue=null;
 let courtProposalFor=null;
+let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel=false,frameScanToken=0;
 let explicitPersonSelection=false;
 let lineupCandidate=null;
 let analysis=null,media=null,file=null,objectURL=null,storage=null,history=[],saveBlocked=false,drag=null,formKey=null,team='near',restorable=null,wheelTimer=null,mapDrag=null,suppressMapClick=false;
@@ -26,6 +30,15 @@ const phase=()=>!analysis||!matched()?'video':w().phase;
 const decoded=()=>video.readyState>=2&&video.videoWidth>0&&!video.seeking;
 const ready=()=>matched()&&decoded()&&currentFrame(analysis)&&Math.abs(video.currentTime+media.offset-w().time)<.075;
 const message=text=>{$('wfMessage').textContent=text;};
+const feedbackBar=createJobFeedback({root:$('wfJobFeedback'),title:$('wfJobTitle'),stage:$('wfJobStage'),bar:$('wfJobBar'),percent:$('wfJobPercent'),detail:$('wfJobDetail'),live:$('wfJobLive'),cancel:$('wfJobCancel')});
+let activeFeedbackJob=null;
+function placeJobFeedback(p){
+ const parent={video:$('wfSource'),frame:$('wfFrameTask'),calibrate:$('wfCourtTask'),person:$('wfPersonTask'),ball:$('wfBallTask'),identity:$('wfIdentityTask'),map:$('wfMapTask'),review:$('wfReviewTask')}[p];
+ const root=$('wfJobFeedback');
+ if(parent&&root.parentElement!==parent)parent.insertBefore(root,parent.firstChild??null);
+}
+async function cancelNativeJob(){if(window.__TAURI__)await window.__TAURI__.core.invoke('cancel_analysis');}
+$('wfJobCancel').onclick=()=>feedbackBar.requestCancel();
 function save(){
  if(!analysis)return;clearTimeout(wheelTimer);wheelTimer=null;
  try{
@@ -48,8 +61,12 @@ function activate(input,nextMedia,{restore=false}={}){
  const next=structuredClone(input);initializeReview(next);ensureAthletes(next);workflow(next);
  let blocked=false;
  if(!restore&&storage)try{const old=storage.getItem(WORKFLOW_KEY);if(old&&JSON.stringify(JSON.parse(old).analysis)!==JSON.stringify(next))storage.setItem(WORKFLOW_KEY+'.previous',old);}catch{blocked=true;}
- trackingIssue=null;lineupCandidate=null;$('wfLineupPreview').replaceChildren();$('wfLineupApply').hidden=true;
+ trackingIssue=null;lineupCandidate=null;frameSuggestions=[];frameScanFor=null;frameScanCancel=true;frameScanToken++;$('wfLineupPreview').replaceChildren();$('wfLineupApply').hidden=true;
  analysis=next;media={...nextMedia};w().media={...media};history=[];saveBlocked=blocked;formKey=null;
+ // Choosing/opening a usable video completes the Video step: advance
+ // automatically instead of asking for another click. Restored work keeps
+ // its saved step; only a work still parked on Video moves to Fotogramma.
+ if(matched()&&w().phase==='video')w().phase='frame';
  if(media.kind==='demo'){file=null;if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}video.src='examples/clip-132-134.mp4';}
  if(w().time!==null&&matched())video.currentTime=w().time-media.offset;
  else if(media.kind==='demo')video.currentTime=0;
@@ -68,27 +85,127 @@ $('wfImport').onchange=async()=>{
 };
 function localVideo(){
  if(!file||!decoded()||!Number.isFinite(video.duration)||video.duration<=0){message('Attendi il caricamento del video.');return;}
- const a=newManualVideo(file,video.duration,video.videoWidth,video.videoHeight);workflow(a).phase='video';activate(a,{kind:'local',offset:0});
+ const a=newManualVideo(file,video.duration,video.videoWidth,video.videoHeight);workflow(a).phase='frame';activate(a,{kind:'local',offset:0});
 }
 $('wfVideoFile').onchange=()=>{
  const chosen=$('wfVideoFile').files[0];if(!chosen)return;file=chosen;media={kind:'local',offset:0};
  if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(file);video.src=objectURL;
- $('wfVideoName').textContent=file.name;message('');render();
+ $('wfVideoName').textContent=file.name;$('wfFfmpegOpen').hidden=true;message('Carico il video…');render();
 };
 $('wfNewVideo').onclick=localVideo;
 video.onloadedmetadata=()=>{
  if(!analysis){localVideo();return;}
+ if(matched()&&w().phase==='video')w().phase='frame';
  if(matched()&&w().time!==null)video.currentTime=w().time-media.offset;
  render();
 };
-video.onloadeddata=()=>{if(!analysis&&file)localVideo();else render();};video.onseeked=()=>render();
-video.ontimeupdate=()=>{if(analysis)renderCoverage();if(phase()==='frame'){$('wfSeekTime').value=video.currentTime.toFixed(3);$('wfPhotoTime').textContent=`${video.currentTime.toFixed(3)} s nella clip`;drawFrameOverlay();updateFooter();}};
+video.onloadeddata=()=>{if(!analysis&&file)localVideo();else{if(matched()&&w().phase==='video')w().phase='frame';render();}};video.onseeked=()=>render();
+video.ontimeupdate=()=>{if(analysis)renderCoverage();if(phase()==='frame'){$('wfSeekTime').value=video.currentTime.toFixed(3);$('wfPhotoTime').textContent=`${video.currentTime.toFixed(3)} s nella clip`;syncVideoNav();drawFrameOverlay();updateFooter();}};
 video.onseeking=()=>{drawFrameOverlay();drawPhoto();updateFooter();};
-video.onplay=()=>drawFrameOverlay();video.onpause=()=>drawFrameOverlay();
-video.onerror=()=>message('Non riesco ad aprire il video. Scegli un file riproducibile, ad esempio MP4.');
+video.onplay=()=>{syncVideoNav();drawFrameOverlay();};video.onpause=()=>{syncVideoNav();drawFrameOverlay();};
+video.onerror=()=>{
+ // The file may be valid while this WebView lacks its codec (HEVC MOV/MP4,
+ // MKV/AVI on Linux). Say what was seen and, on desktop, offer FFmpeg.
+ const desktop=!!window.__TAURI__;
+ message(describeVideoError({file,errorCode:video.error?.code,canPlay:file?.type?video.canPlayType(file.type):'',desktop}));
+ $('wfFfmpegOpen').hidden=!desktop;
+};
+$('wfFfmpegOpen').onclick=async()=>{
+ if(!window.__TAURI__)return;
+ const button=$('wfFfmpegOpen');button.disabled=true;
+ message('FFmpeg sta creando una copia H.264 riproducibile: scegli lo stesso file nella finestra di sistema. Può volerci un po’ per video lunghi.');
+ try{
+  const out=await window.__TAURI__.core.invoke('prepare_video_proxy');
+  if(!out){message('Conversione annullata: nessun file scelto.');return;}
+  file={name:out.name,size:out.size,type:'video/mp4'};media={kind:'local',offset:0};
+  if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}
+  video.src=window.__TAURI__.core.convertFileSrc(out.proxy_path);
+  $('wfVideoName').textContent=`${out.name} · copia FFmpeg ${out.width}×${out.height}, codec originale ${out.codec||'sconosciuto'}`;
+  button.hidden=true;message('Copia riproducibile pronta: continuo con questa, l’originale non è stato toccato.');render();
+ }catch(e){message('FFmpeg non è riuscito a convertire il video: '+String(e));}
+ finally{button.disabled=false;}
+};
 $('wfSeek').onclick=()=>seek(Number($('wfSeekTime').value));
 $('wfFrameList').onchange=()=>{if($('wfFrameList').value!=='')seek(Number($('wfFrameList').value));};
 $('wfSeekTime').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('wfSeek').click();}};
+function syncVideoNav(){
+ const duration=Number.isFinite(video.duration)?video.duration:0,scrub=$('wfFrameScrub');
+ scrub.max=String(Math.max(0,duration));if(document.activeElement!==scrub)scrub.value=String(Math.min(duration,Math.max(0,video.currentTime||0)));
+ $('wfVideoClock').textContent=`${formatFrameTime(video.currentTime)} / ${formatFrameTime(duration)}`;
+ $('wfPlayPause').textContent=video.paused?'▶':'⏸';
+}
+$('wfPlayPause').onclick=()=>{if(video.paused)video.play?.();else video.pause();syncVideoNav();};
+$('wfBack10').onclick=()=>seek(Math.max(0,video.currentTime-10));
+$('wfForward10').onclick=()=>seek(Math.min(Math.max(0,(video.duration||0)-.05),video.currentTime+10));
+$('wfPrevFrame').onclick=()=>seek(Math.max(0,video.currentTime-1/30));
+$('wfNextFrame').onclick=()=>seek(Math.min(Math.max(0,(video.duration||0)-.05),video.currentTime+1/30));
+$('wfFrameScrub').oninput=()=>{video.pause();video.currentTime=Number($('wfFrameScrub').value);$('wfSeekTime').value=video.currentTime.toFixed(3);$('wfPhotoTime').textContent=`${video.currentTime.toFixed(3)} s nella clip`;syncVideoNav();drawFrameOverlay();updateFooter();};
+$('wfFrameScrub').onchange=()=>render();
+$('wfRescanFrames').onclick=()=>{frameScanFor=null;runFrameScan({force:true});};
+function renderFrameSuggestions(){
+ const list=$('wfFrameSuggestions'),markers=$('wfSuggestionMarkers');list.replaceChildren();markers.replaceChildren();
+ const duration=Number.isFinite(video.duration)&&video.duration>0?video.duration:1;
+ for(const item of frameSuggestions){
+  const button=document.createElement('button');button.type='button';button.className='frame-suggestion';
+  button.setAttribute('aria-pressed',String(Math.abs(video.currentTime-item.t)<.08));
+  button.setAttribute('aria-label',`Usa il fotogramma proposto a ${formatFrameTime(item.t)}: ${item.reasons.join(', ')}`);
+  if(item.thumbnail){const img=document.createElement('img');img.src=item.thumbnail;img.alt='';button.append(img);}
+  const text=document.createElement('span'),title=document.createElement('strong'),detail=document.createElement('small');
+  title.textContent=`${formatFrameTime(item.t)} · punteggio ${Math.round(item.score*100)}`;
+  detail.textContent=`${item.reasons.join(' · ')} — campo ${Math.round(item.criteria.campo*100)}, nitidezza ${Math.round(item.criteria.nitidezza*100)}, occlusioni ${Math.round(item.criteria.occlusioni*100)}, rete ${Math.round(item.criteria.rete*100)}, luce ${Math.round(item.criteria.luminosita*100)}`;
+  text.append(title,detail);button.append(text);
+  button.onclick=()=>{seek(item.t);$('wfFrameStatus').textContent=`Fotogramma proposto a ${formatFrameTime(item.t)} selezionato. Premi “Usa questo fotogramma” oppure scorri ancora.`;};
+  list.append(button);
+  const marker=document.createElement('span');marker.style.left=`${Math.min(100,Math.max(0,item.t/duration*100))}%`;markers.append(marker);
+ }
+ if(!frameSuggestions.length&&!frameScanRunning){
+  const empty=document.createElement('p');empty.className='muted';empty.textContent='Nessuna proposta ancora: la ricerca parte da sola quando il video è pronto.';list.append(empty);
+ }
+}
+async function runFrameScan({force=false}={}){
+ if(frameScanRunning||phase()!=='frame'||!matched()||!decoded()||!Number.isFinite(video.duration)||video.duration<=0)return false;
+ const key=`${analysis.video_name}:${analysis.video_size}:${video.duration}`;
+ if(!force&&frameScanFor===key)return false;
+ frameScanFor=key;frameScanRunning=true;frameScanCancel=false;const token=++frameScanToken;activeFeedbackJob='frame-scan';
+ const scanSeconds=Math.min(FRAME_SCAN_SECONDS,video.duration),times=frameSampleTimes(video.duration),restore=video.currentTime,samples=[];
+ feedbackBar.start(frameScanFeedback('preparing',0,times.length,scanSeconds),async()=>{frameScanCancel=true;});
+ $('wfRescanFrames').disabled=true;
+ try{
+  const w=160,h=Math.max(54,Math.round(160*video.videoHeight/Math.max(1,video.videoWidth)));
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');
+  const thumb=document.createElement('canvas');thumb.width=320;thumb.height=Math.max(90,Math.round(320*video.videoHeight/Math.max(1,video.videoWidth)));const thumbCtx=thumb.getContext('2d');
+  for(let i=0;i<times.length;i++){
+   if(frameScanCancel||token!==frameScanToken)throw Error('Cancelled');
+   feedbackBar.update(frameScanFeedback('sampling',i,times.length,scanSeconds));
+   await seekOnce(times[i]);
+   if(frameScanCancel||token!==frameScanToken)throw Error('Cancelled');
+   ctx.drawImage(video,0,0,w,h);
+   const image=ctx.getImageData(0,0,w,h);
+   if(!image?.data?.length)continue;
+   thumbCtx.drawImage(video,0,0,thumb.width,thumb.height);
+   let thumbnail='';try{thumbnail=thumb.toDataURL?.('image/jpeg',.72)||'';}catch{}
+   samples.push({t:times[i],thumbnail,...grayscaleFromImage(image)});
+   feedbackBar.update(frameScanFeedback('sampling',i+1,times.length,scanSeconds));
+   if(i%6===5)await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  if(samples.length<3)throw Error('Miniature non leggibili.');
+  feedbackBar.update(frameScanFeedback('ranking',times.length,times.length,scanSeconds));
+  await new Promise(resolve=>setTimeout(resolve,0));
+  frameSuggestions=rankFrameSuggestions(samples,{limit:5,minGapSeconds:Math.max(2,scanSeconds/30)});
+  await seekOnce(Math.min(restore,Math.max(0,video.duration-.05)));
+  renderFrameSuggestions();syncVideoNav();drawFrameOverlay();updateFooter();
+  $('wfFrameStatus').textContent=`${frameSuggestions.length} fotogrammi proposti nei primi ${Math.round(scanSeconds)} secondi. Criteri: campo, nitidezza, occlusioni, rete/pali, luminosità. Scegli tu.`;
+  feedbackBar.finish({...frameScanFeedback('done',times.length,times.length,scanSeconds),detail:`${frameSuggestions.length} proposte cliccabili con miniature e tempi. La barra sotto il video resta libera.`});
+  return true;
+ }catch(e){
+  await seekOnce(Math.min(restore,Math.max(0,(video.duration||0)-.05))).catch(()=>{});
+  if(e.message==='Cancelled'){feedbackBar.finish(frameScanFeedback('cancelled',samples.length,times.length,scanSeconds));$('wfFrameStatus').textContent='Ricerca annullata: scegli con la barra sotto il video.';}
+  else{feedbackBar.finish(frameScanFeedback('error',samples.length,times.length,scanSeconds));$('wfFrameStatus').textContent='Ricerca automatica non riuscita: scegli con la barra sotto il video.';}
+  renderFrameSuggestions();syncVideoNav();return false;
+ }finally{frameScanRunning=false;$('wfRescanFrames').disabled=false;if(activeFeedbackJob==='frame-scan')activeFeedbackJob=null;}
+}
+function maybeRunFrameScan(){if(phase()==='frame'&&matched()&&decoded()&&video.duration>=8)runFrameScan();}
+
 try{
  const own=storage?.getItem(WORKFLOW_KEY),legacy=storage?.getItem('rallylab-athlete-review-v1');
  if(own){const saved=JSON.parse(own);if(saved.schema!=='rallylab-workflow-save/1')throw Error('Salvataggio non supportato.');workflow(saved.analysis);restorable=saved.analysis;}
@@ -103,7 +220,7 @@ $('wfExport').onclick=async()=>{
  const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='rallylab-tracking.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
-const instructions={video:'Apri un video dal computer oppure riprendi un lavoro.',frame:'Trova un fotogramma leggibile, con campo e rete visibili. Poi premi “Usa questo fotogramma”.',calibrate:'Non segnare gli angoli da zero: questa è la proposta rilevata. Trascina solo ciò che è fuori posto, con zoom, poi conferma.',person:'Genera le proposte RF-DETR, controllale ed escludi arbitri e panchina. Clicca una persona per selezionarla.',ball:'Genera la traiettoria: verde osservata, arancione stimata. Puoi anche saltarla e farla dopo.',identity:'Indica squadra e maglia, oppure scegli “Non riconoscibile” o “Non è un giocatore”.',map:'La persona resta selezionata nella foto. Usa la mappa a destra per posizionare il suo pallino, poi conferma.',review:'Scorri i fotogrammi, controlla foto e mappa e correggi le associazioni. Poi esporta il lavoro.'};
+const instructions={video:'Apri un video dal computer oppure riprendi un lavoro.',frame:'Scegli una foto proposta oppure scorri con la barra sotto il video. Poi premi “Usa questo fotogramma”.',calibrate:'Non segnare gli angoli da zero: questa è la proposta rilevata. Trascina solo ciò che è fuori posto, con zoom, poi conferma.',person:'Genera le proposte RF-DETR, controllale ed escludi arbitri e panchina. Clicca una persona per selezionarla.',ball:'Genera la traiettoria: verde osservata, arancione stimata. Puoi anche saltarla e farla dopo.',identity:'Indica squadra e maglia, oppure scegli “Non riconoscibile” o “Non è un giocatore”.',map:'La persona resta selezionata nella foto. Usa la mappa a destra per posizionare il suo pallino, poi conferma.',review:'Scorri i fotogrammi, controlla foto e mappa e correggi le associazioni. Poi esporta il lavoro.'};
 function updateFooter(){
  const p=phase(),index=visibleStep(p);$('wfBack').hidden=index===0;$('wfUndo').disabled=!history.length;
  $('wfOtherFrame').hidden=!['person','ball','identity','map','review'].includes(p);$('wfOtherFrame').textContent=p==='review'?'Aggiungi fotogramma':'Altro fotogramma';$('wfNext').hidden=false;
@@ -115,13 +232,13 @@ function updateFooter(){
  $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'?'Proposta da correggere: resta una bozza fino alla tua conferma.':p==='map'?'Identità e posizione si salvano separatamente.':p==='person'?'Proposte da confermare una a una nelle identità.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
 }
 function render(){
- const p=phase(),index=visibleStep(p);$('workflowRoot').dataset.step=p;
+ const p=phase(),index=visibleStep(p);$('workflowRoot').dataset.step=p;placeJobFeedback(p);
  $('wfTitle').textContent=TITLES[PHASES.indexOf(p)];$('wfStepCount').textContent=`Passo ${index+1} di 7`;$('wfInstruction').textContent=instructions[p];
  for(let i=0;i<7;i++)$('wfPhase'+i).setAttribute('aria-current',i===index?'step':'false');
  $('wfSource').hidden=p!=='video';$('wfWorkspace').hidden=p==='video';$('wfExport').disabled=!analysis;
  $('wfNewVideo').hidden=!analysis||!file||matched();
  try{$('wfRestorePrevious').hidden=!storage?.getItem(WORKFLOW_KEY+'.previous');}catch{$('wfRestorePrevious').hidden=true;}
- $('wfVideo').hidden=p!=='frame';$('wfPhoto').hidden=p==='frame';frameOverlay.hidden=p!=='frame';$('wfPhotoTools').hidden=p==='frame';$('wfPhotoHint').hidden=p==='frame';
+ $('wfVideo').hidden=p!=='frame';$('wfVideoNav').hidden=p!=='frame';$('wfPhoto').hidden=p==='frame';frameOverlay.hidden=p!=='frame';$('wfPhotoTools').hidden=p==='frame';$('wfPhotoHint').hidden=p==='frame';
  for(const [id,which] of [['wfCourtTask','calibrate'],['wfFrameTask','frame'],['wfPersonTask','person'],['wfBallTask','ball'],['wfIdentityTask','identity'],['wfMapTask','map'],['wfReviewTask','review']])$(id).hidden=p!==which;
  $('wfTask').hidden=false;$('wfMapTools').hidden=p!=='map';$('wfMapActions').hidden=p!=='map';$('wfMapLegend').hidden=p==='map';
  $('wfPhotoHint').textContent=p==='map'?'Persona bloccata: la foto è il riferimento. Sposta il pallino sulla mappa a destra.':'Usa +/− o la rotellina per ingrandire; trascina lo sfondo per spostare la foto.';$('wfMapPanel').hidden=!['identity','map','review'].includes(p)||p==='review'&&!currentFrame(analysis)?.calibration;
@@ -136,8 +253,8 @@ function render(){
   if(p==='frame'){
    const list=$('wfFrameList');list.replaceChildren();const times=[...new Set([...analysis.frames.map(f=>f.t),...state.frames.map(f=>f.t)])].sort((a,b)=>a-b);
    const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=times.length?'Fotogramma libero nel video':'Nessun fotogramma registrato';placeholder.disabled=true;list.append(placeholder);for(const time of times){const option=document.createElement('option');option.value=String(time-media.offset);option.textContent=`${(time-media.offset).toFixed(3)} s nella clip`;list.append(option);}const selectedTime=times.find(t=>Math.abs(t-media.offset-video.currentTime)<.001);list.value=selectedTime===undefined?'':String(selectedTime-media.offset);list.disabled=!times.length;
-   $('wfFrameStatus').textContent=times.length?'Puoi scegliere uno dei fotogrammi disponibili oppure un altro punto nel video.':'Nessun rilevamento caricato: selezionerai le persone manualmente.';
-   $('wfSeekTime').value=video.currentTime.toFixed(3);
+   if(!frameSuggestions.length&&!frameScanRunning)$('wfFrameStatus').textContent='Cerco fotogrammi ottimali nei primi 2 minuti; intanto puoi usare la barra sotto il video.';
+   $('wfSeekTime').value=video.currentTime.toFixed(3);syncVideoNav();renderFrameSuggestions();maybeRunFrameScan();
   }
   if(p==='person'){
    const list=$('wfPeople');list.replaceChildren();for(const candidate of f?.people??[]){const info=identityList(analysis).find(i=>i.id===candidate.identity),b=document.createElement('button');b.type='button';b.textContent=candidate.non_player?`${candidate.id} · Non giocatore`:info?'#'+info.jersey:candidate.source==='rfdetr_proposal'?`${candidate.id} · proposta ${Math.round((candidate.score??0)*100)}%`:candidate.id;b.setAttribute('aria-label',`${candidate.id}${candidate.non_player?' · Non giocatore':''}${info?' · '+state.team_names[info.team]+' #'+info.jersey:''}`);b.setAttribute('aria-pressed',String(state.selected===candidate.id));b.onclick=()=>{if(!ready())return;state.selected=candidate.id;explicitPersonSelection=true;render();};list.append(b);}
@@ -401,7 +518,7 @@ function seekOnce(time){
 }
 // Median background over sampled frames removes the players, as agreed:
 // the court is surveyed on the empty floor, then corrected with zoom.
-async function captureMedianImage(){
+async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false){
  if(!Number.isFinite(video.duration)||video.duration<10)return captureFrameImage();
  const w=320,h=Math.max(90,Math.round(320*video.videoHeight/video.videoWidth));
  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
@@ -409,14 +526,20 @@ async function captureMedianImage(){
  const restore=video.currentTime;
  try{
   for(let i=0;i<9;i++){
+   if(shouldCancel())throw Error('Cancelled');
+   onProgress(i,9);
    await seekOnce(video.duration*(i+.5)/9);
    ctx.drawImage(video,0,0,w,h);
    const image=ctx.getImageData(0,0,w,h);
    if(image?.data?.length>=w*h*4)frames.push(image.data);
+   onProgress(i+1,9);
   }
  }catch{/* fall through to single frame */}
  await seekOnce(restore);
  if(frames.length<5)return captureFrameImage();
+ onProgress(9,9);
+ await new Promise(resolve=>setTimeout(resolve,0));
+ if(shouldCancel())throw Error('Cancelled');
  const data=new Uint8ClampedArray(w*h*4),values=new Array(frames.length);
  for(let i=0;i<w*h*4;i+=4)for(let c=0;c<3;c++){
   frames.forEach((f,k)=>values[k]=f[i+c]);values.sort((a,b)=>a-b);
@@ -425,23 +548,33 @@ async function captureMedianImage(){
  for(let i=3;i<w*h*4;i+=4)data[i]=255;
  return {width:w,height:h,data};
 }
-let courtProposalRunning=false;
+let courtProposalRunning=false,courtCancelRequested=false;
 async function runCourtProposal(){
  const f=currentFrame(analysis);if(!f||courtProposalRunning)return false;
- courtProposalRunning=true;
+ courtProposalRunning=true;courtCancelRequested=false;activeFeedbackJob='court';
+ feedbackBar.start(courtFeedback('preparing'),async()=>{courtCancelRequested=true;});
  $('wfCourtProposal').textContent='Rilevo il campo dal fondo mediano del video…';
  try{
-  const image=await captureMedianImage();
+  const image=await captureMedianImage((done,total)=>feedbackBar.update(courtFeedback(done>=total?'median':'sampling',done,total)),()=>courtCancelRequested);
+  if(courtCancelRequested)throw Error('Cancelled');
   if(!image||phase()!=='calibrate'||currentFrame(analysis)?.t!==f.t)return false;
+  feedbackBar.update(courtFeedback('fitting'));
+  await new Promise(resolve=>setTimeout(resolve,0));
+  if(courtCancelRequested)throw Error('Cancelled');
   const prior=calibrationDraft(analysis);
   const proposal=proposeCourt(image,{prior});
   w().fieldDraft={time:f.t,points:proposal.points,source:proposal.source,score_px:proposal.score_px,confidence:proposal.confidence};
   courtProposalFor=f.t;
   $('wfCourtProposal').textContent=`Campo rilevato sul fondo mediano (confidenza ${proposal.confidence}, scarto medio circa ${proposal.score_px} px). Correggi con zoom e conferma: non è una calibrazione silenziosa.`;
   drawPhoto();updateFooter();save();
+  feedbackBar.finish({...courtFeedback('done'),detail:`Confidenza ${proposal.confidence}, scarto medio circa ${proposal.score_px} px. Correggi con zoom e conferma.`});
   return true;
- }catch(e){$('wfCourtProposal').textContent='Rilievo automatico non riuscito: '+e.message+' La proposta generica va corretta con zoom.';return false;}
- finally{courtProposalRunning=false;}
+ }catch(e){
+  if(e.message==='Cancelled'){feedbackBar.finish(courtFeedback('cancelled'));$('wfCourtProposal').textContent='Rilievo annullato. Puoi correggere la proposta con zoom o riprovare.';}
+  else{feedbackBar.finish(courtFeedback('error'));$('wfCourtProposal').textContent='Rilievo automatico non riuscito: '+e.message+' La proposta generica va corretta con zoom.';}
+  return false;
+ }
+ finally{courtProposalRunning=false;if(activeFeedbackJob==='court')activeFeedbackJob=null;}
 }
 function maybeProposeCourt(){
  const f=currentFrame(analysis);if(!f||f.calibration||courtProposalFor===f.t||!ready())return;
@@ -500,40 +633,78 @@ $('wfPersonFile').onchange=async e=>{try{const file=e.target.files[0];if(!file||
 async function refreshModels(){
  const el=$('wfModelStatus');
  if(!window.__TAURI__){el.textContent='Modelli RF-DETR/VballNet: disponibili nell’app desktop (download al primo avvio). Qui puoi importare JSON già generati.';return;}
+ activeFeedbackJob='models';
+ feedbackBar.start({title:'Preparazione modelli',stage:'Controllo cache e download al primo avvio…',fraction:0,detail:'RF-DETR persone e VballNet palla, SHA-256 verificata.'},cancelNativeJob);
+ const fractions=new Map();
  try{
   const unlisten=await window.__TAURI__.event.listen('model-progress',e=>{
-   const p=e.payload,bar=$('wfModelProgress');bar.hidden=false;bar.value=p.fraction;
-   el.textContent=`Download modello ${p.id}: ${Math.round(p.fraction*100)}%`;
+   const p=e.payload;
+   fractions.set(p.id,Math.max(fractions.get(p.id)??0,p.fraction??0));
+   const overall=[...fractions.values()].reduce((a,b)=>a+b,0)/2;
+   const feedback=modelFeedback(p,overall);
+   feedbackBar.update(feedback);
+   el.textContent=feedback.stage;
   });
   let status;
   try{status=await window.__TAURI__.core.invoke('ensure_models');}finally{unlisten();}
-  $('wfModelProgress').hidden=true;
   const ready=status.filter(s=>s.state==='ready'),bad=status.filter(s=>s.state!=='ready');
   el.textContent=bad.length?`Modelli non pronti: ${bad.map(s=>s.id+' ('+(s.error||s.state)+')').join('; ')}. L’app resta utilizzabile: riprova o installa da file locale.`
    :`Modelli pronti: ${ready.map(s=>s.id).join(', ')} (cache locale, SHA verificata).`;
+  if(bad.length){
+   const cancelled=bad.some(s=>/cancel/i.test(s.error||''));
+   feedbackBar.finish({title:cancelled?'Download annullato':'Modelli non pronti',stage:bad.map(s=>MODEL_NAMES[s.id]||s.id).join(', ')+' da completare.',fraction:[...fractions.values()].reduce((a,b)=>a+b,0)/2,detail:'L’app resta utilizzabile. Riprova il download o installa da file locale nelle Avanzate.',state:cancelled?'cancelled':'error'});
+  }else{
+   feedbackBar.finish({title:'Modelli pronti',stage:'RF-DETR e VballNet sono in cache, SHA verificata.',fraction:1,detail:'Nessun download ai prossimi avvii se la cache resta valida.',state:'done'});
+  }
   $('wfModelRetry').hidden=!bad.length;
   $('wfModelLocalRf').hidden=!bad.some(s=>s.id==='rfdetr-nano-quantized');
   $('wfModelLocalBall').hidden=!bad.some(s=>s.id==='vballnet-gridv3');
- }catch(e){el.textContent='Controllo modelli non riuscito: '+e+'. L’app resta utilizzabile.';$('wfModelRetry').hidden=false;}
+ }catch(e){
+  el.textContent='Controllo modelli non riuscito: '+e+'. L’app resta utilizzabile.';
+  feedbackBar.finish({title:'Modelli non pronti',stage:'Controllo o download non riuscito.',fraction:null,detail:String(e),state:'error'});
+  $('wfModelRetry').hidden=false;
+ }finally{if(activeFeedbackJob==='models')activeFeedbackJob=null;}
 }
 $('wfModelRetry').onclick=refreshModels;
 for(const [id,model] of [['wfModelLocalRf','rfdetr-nano-quantized'],['wfModelLocalBall','vballnet-gridv3']])
- $(id).onclick=async()=>{try{await window.__TAURI__.core.invoke('install_model_file',{modelId:model});refreshModels();}
-  catch(e){$('wfModelStatus').textContent='Installazione locale rifiutata: '+e;}};
+ $(id).onclick=async()=>{activeFeedbackJob='models';feedbackBar.start({title:'Installazione modello locale',stage:`Seleziona il file ${MODEL_NAMES[model]}…`,fraction:null,detail:'Verifico SHA-256 prima di accettarlo.'});
+  try{const installed=await window.__TAURI__.core.invoke('install_model_file',{modelId:model});
+   if(installed)await refreshModels();else feedbackBar.finish({title:'Installazione annullata',stage:'Nessun file selezionato.',fraction:null,detail:'',state:'cancelled'});
+  }catch(e){$('wfModelStatus').textContent='Installazione locale rifiutata: '+e;feedbackBar.finish({title:'Installazione rifiutata',stage:String(e),fraction:null,detail:'Il file non è stato accettato.',state:'error'});}
+  finally{if(activeFeedbackJob==='models')activeFeedbackJob=null;}};
 refreshModels();
-async function runJob(command,args,apply,infoEl){
+async function runJob(command,args,apply,infoEl,kind){
  if(!window.__TAURI__){message('Generazione disponibile nell’app desktop. Qui puoi importare il JSON.');return;}
- if(!analysis)return;
+ if(!analysis||activeFeedbackJob)return;
  const cancels=[$('wfCancelJob'),$('wfCancelJob2')];cancels.forEach(b=>b.hidden=false);
+ const runButtons=[$('wfRunPerson'),$('wfRunBall')];runButtons.forEach(b=>b.disabled=true);
+ activeFeedbackJob=kind;
+ feedbackBar.start(jobFeedback({job:kind,stage:'selecting',fraction:0}),cancelNativeJob);
  let unlisten;
  try{
   unlisten=await window.__TAURI__.event.listen('job-progress',e=>{
-   $(infoEl).textContent=`Generazione in corso: ${e.payload.frames}/${e.payload.total} fotogrammi (${Math.round(e.payload.fraction*100)}%)`;});
+   if(e.payload.job!==kind)return;
+   const feedback=jobFeedback(e.payload);
+   feedbackBar.update(feedback);
+   $(infoEl).textContent=feedback.stage+(feedback.detail?' '+feedback.detail:'');
+  });
   message('Seleziona di nuovo lo stesso video nella finestra che si apre.');
   const out=await window.__TAURI__.core.invoke(command,args);
-  if(out)apply(out);else message('Operazione annullata.');
- }catch(e){message('Generazione non riuscita: '+e);}
- finally{unlisten?.();cancels.forEach(b=>b.hidden=true);}
+  if(out){
+   feedbackBar.update(jobFeedback({job:kind,stage:'applying',fraction:0.98}));
+   await new Promise(resolve=>setTimeout(resolve,0));
+   apply(out);
+   feedbackBar.finish({...jobFeedback({job:kind,stage:'done',fraction:1}),detail:$(infoEl).textContent});
+  }else{
+   message('Operazione annullata.');
+   feedbackBar.finish(jobFeedback({job:kind,stage:'cancelled',fraction:null}));
+  }
+ }catch(e){
+  const cancelled=/cancel/i.test(String(e));
+  message(cancelled?'Operazione annullata.':'Generazione non riuscita: '+e);
+  feedbackBar.finish({...jobFeedback({job:kind,stage:cancelled?'cancelled':'error',fraction:null}),detail:cancelled?'Nessun risultato è stato applicato.':String(e)});
+ }
+ finally{unlisten?.();cancels.forEach(b=>b.hidden=true);runButtons.forEach(b=>b.disabled=false);if(activeFeedbackJob===kind)activeFeedbackJob=null;}
 }
 for(const id of ['wfCancelJob','wfCancelJob2'])$(id).onclick=async()=>{if(window.__TAURI__)await window.__TAURI__.core.invoke('cancel_analysis');};
 $('wfRunPerson').onclick=()=>{
@@ -547,7 +718,7 @@ $('wfRunPerson').onclick=()=>{
   let result;if(!action(()=>{result=applyPersonProposals(frame,pf);
    record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;
   $('wfPersonInfo').textContent=`Proposte RF-DETR generate nell’app: ${result.added} aggiunte, ${result.skipped} già presenti. Conferma ogni persona; arbitri e panchina vanno esclusi.`;
- },'wfPersonInfo');
+ },'wfPersonInfo','person');
 };
 $('wfRunBall').onclick=()=>{
  // Ball interval inputs are project seconds, same clock as frame times.
@@ -557,5 +728,5 @@ $('wfRunBall').onclick=()=>{
   analysis.ball=parseBall(ref.checkResult(out,start,end));
   $('wfBallInfo').textContent=`Palla generata nell’app: ${analysis.ball.observed} osservati, ${analysis.ball.estimated} stimati, ${analysis.ball.net_touch} possibile tocco nastro.`;
   save();drawPhoto();
- },'wfBallInfo');
+ },'wfBallInfo','ball');
 };

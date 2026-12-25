@@ -16,7 +16,7 @@ pub struct Frame { pub t: f64, pub detections: Vec<Detection> }
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Analysis { pub schema: String, pub video_name: String, pub video_size: u64, pub width: usize, pub height: usize, pub has_audio: bool, pub model_sha256: String, #[serde(default)] pub provenance: serde_json::Value, pub start: f64, pub end: f64, pub fps: f64, pub frames: Vec<Frame>, pub warnings: Vec<String> }
 #[derive(Clone, Serialize)]
-pub struct Progress { pub frames: usize, pub t: f64, pub fraction: f64 }
+pub struct Progress { pub job: String, pub stage: String, pub frames: usize, pub total: usize, pub t: f64, pub fraction: f64 }
 struct Decoder(Child);
 impl Drop for Decoder { fn drop(&mut self) { let _=self.0.kill();let _=self.0.wait(); } }
 
@@ -116,6 +116,8 @@ pub fn run(req:&Request,cancel:&AtomicBool,mut progress:impl FnMut(Progress))->R
  if !req.start.is_finite()||!req.end.is_finite()||req.start<0.||req.end<=req.start||req.end-req.start>120. {bail!("Select a clip of 0-120 seconds with valid start/end");}
  if !req.fps.is_finite()||req.fps<1.||req.fps>30.||!req.confidence.is_finite()||req.confidence<=0.||req.confidence>=1. {bail!("FPS must be 1-30 and confidence between 0 and 1");}
  if !req.video.is_file()||!req.model.is_file(){bail!("Video or ONNX model missing");}
+ let total=((req.end-req.start)*req.fps).ceil().max(1.) as usize;
+ progress(Progress{job:"yolo".into(),stage:"preparing".into(),frames:0,total,t:req.start,fraction:0.});
  let probe=Command::new("ffprobe").args(["-v","error","-show_streams","-show_format","-of","json"]).arg(&req.video).output().context("Install ffprobe and add it to PATH")?;
  if !probe.status.success(){bail!("ffprobe failed: {}",String::from_utf8_lossy(&probe.stderr));}
  let meta:serde_json::Value=serde_json::from_slice(&probe.stdout)?;
@@ -124,6 +126,7 @@ pub fn run(req:&Request,cancel:&AtomicBool,mut progress:impl FnMut(Progress))->R
  let width=v["width"].as_u64().context("Missing width")? as usize;let height=v["height"].as_u64().context("Missing height")? as usize;
  if width==0||height==0 {bail!("Invalid video dimensions");}
  if let Some(duration)=meta["format"]["duration"].as_str().and_then(|v|v.parse::<f64>().ok()){if req.end>duration+0.001 {bail!("End exceeds video duration {duration}");}}
+ progress(Progress{job:"yolo".into(),stage:"verifying".into(),frames:0,total,t:req.start,fraction:0.03});
  let bytes=fs::read(&req.model)?;let hash=format!("{:x}",Sha256::digest(&bytes));
  let (contract,manifest_hash)=load_contract(&req.model,&hash)?;let [_,_,h,w]=contract.input;
  let scale=(w as f64/width as f64).min(h as f64/height as f64);let rw=(width as f64*scale).round().clamp(1.,w as f64) as usize;let rh=(height as f64*scale).round().clamp(1.,h as f64) as usize;
@@ -133,6 +136,7 @@ pub fn run(req:&Request,cancel:&AtomicBool,mut progress:impl FnMut(Progress))->R
  let filter=format!("fps={}:start_time=0,scale={rw}:{rh}",req.fps);
  let child=Command::new("ffmpeg").args(["-nostdin","-v","error","-noautorotate","-ss",&req.start.to_string(),"-i"]).arg(&req.video)
  .args(["-t",&(req.end-req.start).to_string(),"-map","0:v:0","-an","-sn","-vf",&filter,"-pix_fmt","rgb24","-f","rawvideo","pipe:1"]).stdout(Stdio::piped()).stderr(Stdio::inherit()).spawn().context("Install ffmpeg and add it to PATH")?;
+ progress(Progress{job:"yolo".into(),stage:"decoding".into(),frames:0,total,t:req.start,fraction:0.07});
  let mut decoder=Decoder(child);let mut stdout=decoder.0.stdout.take().context("No decoder output")?;
  let mut rgb=vec![0u8;rw*rh*3];let mut frames=vec![];let mut tracker=Tracker::default();
  loop {
@@ -146,9 +150,10 @@ pub fn run(req:&Request,cancel:&AtomicBool,mut progress:impl FnMut(Progress))->R
   if result.len()!=1{bail!("Model must have one detection output");}
   let view=result[0].to_plain_array_view::<f32>()?;let flat=view.as_slice().context("Non-contiguous ONNX output")?;
   let mut detections=parse_output_contract(flat,view.shape(),req.confidence,rw,rh,w,h,contract.class_count,contract.person_class,contract.ball_class)?;tracker.update(t,&mut detections);frames.push(Frame{t,detections});
-  progress(Progress{frames:frames.len(),t,fraction:((t-req.start)/(req.end-req.start)).clamp(0.,1.)});
+  progress(Progress{job:"yolo".into(),stage:"inference".into(),frames:frames.len(),total,t,fraction:(0.1+0.85*((t-req.start)/(req.end-req.start))).clamp(0.,0.95)});
  }
  drop(stdout);if !decoder.0.wait()?.success(){bail!("ffmpeg decoding failed");}if frames.is_empty(){bail!("No frames decoded");}
+ progress(Progress{job:"yolo".into(),stage:"done".into(),frames:frames.len(),total:frames.len(),t:req.end,fraction:1.});
  Ok(Analysis{schema:"rallylab-detections/1".into(),video_name:req.video.file_name().unwrap_or_default().to_string_lossy().into(),video_size:fs::metadata(&req.video)?.len(),width,height,has_audio:streams.iter().any(|s|s["codec_type"]=="audio"),provenance:serde_json::json!({"engine_version":env!("CARGO_PKG_VERSION"),"engine_source_sha256":format!("{:x}",Sha256::digest(include_bytes!("lib.rs"))),"engine_revision":option_env!("RALLYLAB_GIT_REVISION").unwrap_or("unrecorded"),"runtime":"tract-onnx 0.23.12 CPU","model_id":contract.id,"model_version":contract.version,"model_sha256":hash,"manifest_sha256":manifest_hash,"model_source":contract.source,"model_license":contract.license,"input":contract.input,"class_count":contract.class_count,"person_class":contract.person_class,"ball_class":contract.ball_class,"parameters":{"confidence":req.confidence,"nms_iou":0.45,"tracker_iou":0.25,"tracker_max_gap_seconds":0.6,"start":req.start,"end":req.end,"fps":req.fps},"preprocess":"RGB float32 NCHW /255; centered letterbox padding 114; integer rounding"}),model_sha256:hash,start:req.start,end:req.end,fps:req.fps,frames,warnings:vec!["COCO detections include spectators/referees; not twelve confirmed players.".into(),"IoU IDs are provisional and can switch after occlusion. No jersey recognition.".into(),"Generic sports-ball class is not a validated volleyball detector. No actions, contacts or 3D inferred.".into(),"Timestamps refer to resampled video frames, not exact contact times. Audio presence is inspected, not analyzed.".into()]})
 }
 #[cfg(test)]mod tests {

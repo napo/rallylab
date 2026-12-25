@@ -35,6 +35,7 @@ fn main() -> Result<()> {
     if expected > 600 {
         bail!("Too many frames ({expected}): increase STEP_SECONDS (max 600 proposals frames)");
     }
+    rallylab_engine::ort_models::init_runtime_from_env()?;
     let model_bytes = std::fs::read(model).context("Cannot read model")?;
     let model_sha256 = format!("{:x}", Sha256::digest(&model_bytes));
     let mut session = Session::builder()?

@@ -125,7 +125,7 @@ non serve un dominio dedicato o un cambio della base di build.
 Verificati localmente Rust 1.98.1, Node 24.19.0 e FFmpeg 8.1.2. Non è presente
 `rust-toolchain.toml`: installare esplicitamente la toolchain desiderata; la CI
 seleziona 1.98.1 tramite `RUSTUP_TOOLCHAIN`. Cargo.lock e package-lock.json sono inclusi.
-Servono `ffmpeg` e `ffprobe` nel PATH; Python, CUDA e ONNX Runtime non servono all’app.
+Servono `ffmpeg` e `ffprobe` nel PATH per la CLI; Python e CUDA non servono. La libreria nativa ONNX Runtime è impacchettata come risorsa nell’installer Linux (vedi sotto); per la CLI si indica con `RALLYLAB_ORT_LIB` o si usa quella di sistema.
 
 ```sh
 cargo test --locked --manifest-path engine/Cargo.toml
@@ -164,7 +164,7 @@ Il salvataggio desktop usa il dialogo nativo e può sostituire un file se confer
 
 `cargo test --locked --manifest-path src-tauri/Cargo.toml` ha compilato la shell
 Linux ed eseguito il test diagnostico. Avvio della WebView, dialoghi, codec,
-installer (`npm run desktop:build`) e build Windows/macOS restano da verificare.
+installer Linux `.deb` verificato in ambiente pulito simulato CPU (download modelli al primo avvio, RF-DETR e VballNet su part-02); build Windows/macOS restano da verificare; AppImage non è ancora un target.
 Non sono inclusi installer firmati. L’esito remoto delle build desktop non è stato
 verificato; il deploy Pages è invece riuscito indipendentemente da esse.
 
@@ -264,9 +264,32 @@ e messi in cache nella cartella dati dell'app; agli avvii successivi, se la
 cache è valida, non si scarica nulla. Se manca la rete o il checksum non
 torna, l'app si apre comunque, dichiara l'errore e offre riprova o
 installazione da file locale (stessa verifica SHA). YOLOv8n resta incluso.
-Limiti packaging dichiarati: FFmpeg è esterno (rilevato, errore chiaro se
-assente); la libreria nativa ONNX Runtime va verificata nelle build release
-per piattaforma, perché il download automatico di `ort` non è garantito.
+Ogni elaborazione lunga mostra **una sola barra nel passo corrente** del
+wizard, con percentuale e messaggio di fase: preparazione, download modelli
+con MB scaricati, verifica SHA-256, campionamento/fondo mediano/adattamento
+per il rilievo campo, decodifica, inferenza fotogrammi, filtro/ponti palla,
+inserimento risultati, fatto, errore o annullamento. La barra è accessibile
+(`progress` etichettato, annunci `aria-live` solo a cambi fase e traguardi),
+non blocca il resto dell'interfaccia e offre Annulla quando il lavoro è
+annullabile.
+Nel passo **Fotogramma** la navigazione sta sotto il video: play/pausa,
+±10 secondi, fotogramma precedente/successivo, barra di scrub con marcatori
+e tempo/durata. Per video di almeno 8 secondi l'app analizza da sola i primi
+120 secondi con al massimo 61 miniature leggere su CPU, senza modelli, e
+propone cinque fotogrammi cliccabili con miniatura, tempo, punteggio e
+criteri dichiarati: campo visibile, nitidezza, poche occlusioni/atlete
+sparse rispetto al fondo mediano, rete/pali e luminosità. È una proposta:
+l'utente può annullare la ricerca, ignorarla e scegliere liberamente con la
+barra.
+Packaging Linux: `scripts/prepare-ort.mjs` scarica ONNX Runtime 1.22.0
+ufficiale (archivio con SHA-256 fissato) e lo impacchetta come risorsa
+dell’app; `ort` lo carica esplicitamente (`load-dynamic`), nessun download
+di librerie native in build e nessuna dipendenza da ONNX Runtime di sistema.
+Il `.deb` dichiara `ffmpeg` come dipendenza (fornisce `ffmpeg`/`ffprobe`);
+AppImage non è ancora tra i target Linux; altre piattaforme richiedono ancora FFmpeg nel PATH e la loro
+libreria ORT fissata/verificata. Prova installato: `rallylab --smoke-test
+VIDEO OUT.json` esercita risorsa ORT, cache app-data con download+SHA al
+primo avvio, proposte RF-DETR e traiettoria VballNet senza dialoghi file.
 
 Verifica reale del motore incluso: `npm run engine:smoke` esegue YOLOv8n
 sulla clip inclusa attraverso il manifest distribuito e controlla frame,

@@ -23,6 +23,7 @@ fn main() -> Result<()> {
         bail!("Select a clip of 0-300 seconds with valid start/end");
     }
     let fps = 30.0f64;
+    rallylab_engine::ort_models::init_runtime_from_env()?;
     let model_bytes = std::fs::read(model).context("Cannot read model")?;
     let model_sha256 = format!("{:x}", Sha256::digest(&model_bytes));
     let mut session = Session::builder()?

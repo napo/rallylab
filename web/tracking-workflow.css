@@ -33,3 +33,43 @@ body:has([data-step=calibrate]){overflow:auto}body:has([data-step=calibrate])>.a
 #workflowRoot[data-step=calibrate] .photo-panel{width:auto;height:auto;min-height:60dvh}
 #workflowRoot[data-step=calibrate] .photo-surface{flex:1;min-height:48dvh}
 @media(max-width:849px){#workflowRoot[data-step=calibrate]{padding:12px}#workflowRoot[data-step=calibrate] .workspace{display:grid}.demo3d{padding:7px 12px;font-size:13px}.landing{margin:10px auto}}
+
+/* Model job feedback: one bar, moved into the current wizard step. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.job-feedback{margin:12px 0;padding:14px 16px;border:1px solid #487e72;border-radius:14px;background:linear-gradient(135deg,#102b2b,#132230);box-shadow:0 8px 28px #0006}
+.job-feedback-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.job-feedback-head strong{font-size:15px}
+.job-feedback-head output{font-size:22px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.job-feedback-stage{margin:2px 0 10px;color:var(--text);font-size:14px}
+.job-feedback-row{display:flex;gap:10px;align-items:center}
+.job-feedback progress{flex:1;width:100%;height:18px;appearance:none;border:0;border-radius:999px;overflow:hidden;background:#08131d}
+.job-feedback progress::-webkit-progress-bar{background:#08131d;border-radius:999px}
+.job-feedback progress::-webkit-progress-value{background:linear-gradient(90deg,#2dd4bf,var(--accent),#ffe09b);border-radius:999px;transition:width .25s ease}
+.job-feedback progress::-moz-progress-bar{background:linear-gradient(90deg,#2dd4bf,var(--accent),#ffe09b);border-radius:999px}
+.job-feedback progress:not([value]){background:linear-gradient(90deg,#08131d 25%,#2dd4bf 50%,#08131d 75%);background-size:200% 100%;animation:job-feedback-slide 1.2s linear infinite}
+@keyframes job-feedback-slide{to{background-position:-200% 0}}
+.job-feedback-detail{min-height:18px;margin:7px 0 0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.job-feedback[data-state=done]{border-color:var(--accent)}
+.job-feedback[data-state=error]{border-color:#ff8a7a;background:linear-gradient(135deg,#38201d,#132230)}
+.job-feedback[data-state=error] output{color:#ffb4a6}
+.job-feedback[data-state=cancelled]{border-color:#7d693e;background:linear-gradient(135deg,#342d20,#132230)}
+.job-feedback[data-state=cancelled] output{color:var(--yellow)}
+#wfJobCancel{flex-shrink:0}
+.task-panel .job-feedback{margin:0 0 14px;padding:12px}
+.source-panel .job-feedback{grid-column:1/-1;margin:0}
+@media(prefers-reduced-motion:reduce){.job-feedback progress:not([value]){animation:none}.job-feedback progress::-webkit-progress-value{transition:none}}
+.video-nav{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#0b1824;border-top:1px solid var(--line)}
+.video-nav button{padding:7px 9px;font-size:12px;flex-shrink:0}
+.video-nav output{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.video-scrub-wrap{position:relative;flex:1;min-width:80px;padding:8px 0 2px}
+.video-scrub-wrap input[type=range]{width:100%;accent-color:var(--accent);margin:0;padding:0}
+.suggestion-markers{position:absolute;left:8px;right:8px;top:3px;height:8px;pointer-events:none}
+.suggestion-markers span{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--yellow);border:1px solid #0b141f;transform:translateX(-50%)}
+.frame-suggestions{display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0}
+.frame-suggestion{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;text-align:left;padding:7px;background:#0b1824}
+.frame-suggestion img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#050b12}
+.frame-suggestion strong{display:block;font-size:14px}
+.frame-suggestion small{display:block;color:var(--muted);line-height:1.35}
+.frame-suggestion[aria-pressed=true]{border-color:var(--yellow);outline:2px solid #ffe09b55}
+.frame-manual{margin-top:14px}.frame-manual summary{cursor:pointer;color:var(--accent);font-size:13px}
+@media(max-width:849px){.video-nav{gap:4px;padding:8px}.video-nav button{padding:7px 6px}.video-nav output{display:none}.frame-suggestion{grid-template-columns:96px 1fr}.frame-suggestion img{width:96px}}

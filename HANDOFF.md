@@ -1,3 +1,55 @@
+> **Uso corrente (napo, 25 dicembre 2026):** niente build finché non ha
+> qualcosa che gli piace; si usa `npm run desktop:dev` da main.
+>
+> **25 dicembre 2026 — Fotogramma con barra e proposte:**
+> barra di navigazione sotto il video (play/pausa, ±10 s, fotogramma
+> precedente/successivo, scrub con marcatori, tempo/durata). Al passo
+> Fotogramma, per video di almeno 8 s, scansione automatica annullabile dei
+> primi 120 s: massimo 61 miniature 160x90 su CPU, nessun modello.
+> Criteri dichiarati e mostrati per proposta: campo visibile, nitidezza,
+> poche occlusioni/atlete sparse rispetto al fondo mediano, rete/pali,
+> luminosità. Cinque miniature cliccabili con tempo, punteggio e criteri;
+> scelta sempre dell'utente, barra libera. Feedback con la barra unica.
+> Prova reale part-02 primi 120 s: proposte 0:04, 0:40, 1:12, 1:24, 1:54,
+> punteggi circa 76/100; anteprima composta, non screenshot app.
+>
+> **25 dicembre 2026 — avanzamento automatico wizard:** scelta/apertura di
+> un video utilizzabile completa il passo Video e passa da sola a
+> Fotogramma; lavoro ripristinato conserva il passo salvato e, se era
+> fermo su Video, avanza a Fotogramma quando il file corrisponde. Audit
+> altri passaggi: Fotogramma→Campo, conferma Campo→Persona,
+> Identità→Mappa e posizione/non-giocatore→Persona già avanzano;
+> generazione RF-DETR resta in Persona per controllo/esclusione e
+> VballNet resta in Palla per ispezionare osservato/stimato, poi
+> “Continua”. Conferme esplicite Campo e Identità invariate.
+>
+> **25 dicembre 2026 — installer Linux e prova ambiente pulito CPU:** audit confermato, ORT e
+> FFmpeg non erano dichiarati e l’eseguibile richiedeva
+> `libonnxruntime.so.1` di sistema. Correzione: `ort` in `load-dynamic`,
+> libreria ufficiale ONNX Runtime 1.22.0 scaricata da
+> `scripts/prepare-ort.mjs` con SHA-256 dell’archivio fissato e
+> impacchettata come risorsa (`src-tauri/tauri.linux.conf.json`, gitignored
+> lo staging); app la carica all’avvio e scarica i modelli in background al
+> primo avvio; `.deb` dipende da `ffmpeg`; `src-tauri/Cargo.lock`
+> rigenerato (era rimasto indietro, `--locked` falliva); modalità
+> `--smoke-test VIDEO OUT.json`. Prova: `.deb` 0.5.0 amd64 72,55 MiB
+> estratto in root pulita, HOME vuota, solo CPU condivisa (~1,5 core, 2
+> thread): download modelli SHA ok, RF-DETR part-02 65–67 s proposte
+> 12/11/9, VballNet 60–70 s 100 osservati + 73 stimati (54 ponti) su 300,
+> 22,1 s totali primo avvio, 6,2 s con cache; GUI vera avviata sotto Xvfb
+> (screenshot). Non certifica: installazione apt su macchina reale,
+> AppImage, Windows/macOS.
+>
+> **25 dicembre 2026 — feedback modelli nel wizard:** una sola barra incrementale accessibile, spostata
+> nel passo corrente, per download modelli (preparazione, MB/%, verifica
+> SHA-256, cache), rilievo campo (campionamento, fondo mediano, adattamento
+> 18x9, proposta da correggere), RF-DETR persone, VballNet palla
+> (decodifica/inferenza, filtro e ponti) e YOLO legacy. Stati fatto, errore
+> e annullato distinti; Annulla quando annullabile; annunci live solo a
+> cambi fase/traguardi; UI non bloccata. Eventi motore con `stage` esplicito
+> in `models.rs`, `ort_models.rs` e YOLO `lib.rs`; formattazione/controller
+> in `web/job-feedback.mjs`, test `tests/job-feedback.test.mjs`.
+>
 > **25 dicembre 2026 — wizard pulito (locale, in attesa approvazione diff
 > prima del push; separato dal lavoro installer in corso):** ingresso
 > `index.html` con una azione principale e demo 3D in alto, vecchia

@@ -16,3 +16,6 @@ __pycache__/
 training/runs/
 training/artifacts/
 src-tauri/gen/
+
+# Staged ONNX Runtime native library (scripts/prepare-ort.mjs)
+src-tauri/resources/ort/

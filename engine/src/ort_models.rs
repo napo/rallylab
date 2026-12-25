@@ -6,12 +6,12 @@ use ort::session::{builder::GraphOptimizationLevel, Session};
 use ort::value::Tensor;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use std::{collections::VecDeque, io::Read, path::Path, process::{Child, Command, Stdio}, sync::atomic::{AtomicBool, Ordering}, time::Instant};
+use std::{collections::VecDeque, io::Read, path::{Path, PathBuf}, process::{Child, Command, Stdio}, sync::{atomic::{AtomicBool, Ordering}, OnceLock}, time::Instant};
 use crate::ball_grid::{bridge_segments, decode_output, filter_trajectory, BallPoint, FilterParams, NetLine, HEIGHT, SEQ, WIDTH};
 use crate::person_rfdetr::{decode_people, SIZE};
 
 #[derive(Clone, Serialize)]
-pub struct JobProgress { pub job: String, pub frames: usize, pub total: usize, pub fraction: f64 }
+pub struct JobProgress { pub job: String, pub stage: String, pub frames: usize, pub total: usize, pub fraction: f64 }
 
 /// Explicit clock conversion for in-app jobs. Project time is the wizard
 /// clock; file time is the selected video file clock. They differ when the
@@ -45,7 +45,39 @@ impl TimeReference {
     }
 }
 
+static RUNTIME: OnceLock<std::result::Result<PathBuf, String>> = OnceLock::new();
+
+/// Initialise ONNX Runtime from an explicit native library path. The
+/// desktop app passes the library bundled in its resources; CLI tools
+/// may pass RALLYLAB_ORT_LIB. Must run before the first session; later
+/// calls with the same path are no-ops.
+pub fn init_runtime(lib: &Path) -> Result<()> {
+    let result = RUNTIME.get_or_init(|| {
+        ort::init_from(lib.to_string_lossy().into_owned()).commit()
+            .map(|_| lib.to_path_buf())
+            .map_err(|e| format!("Cannot load ONNX Runtime library {}: {e}", lib.display()))
+    });
+    match result { Ok(_) => Ok(()), Err(e) => bail!("{e}") }
+}
+
+/// CLI entry point: RALLYLAB_ORT_LIB when set, otherwise the platform
+/// library name resolved by the system loader.
+pub fn init_runtime_from_env() -> Result<()> {
+    if RUNTIME.get().is_some() { return init_runtime(Path::new("")); }
+    let lib = std::env::var_os("RALLYLAB_ORT_LIB").map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(if cfg!(windows) { "onnxruntime.dll" }
+            else if cfg!(target_os = "macos") { "libonnxruntime.dylib" }
+            else { "libonnxruntime.so.1" }));
+    init_runtime(&lib)
+}
+
+/// Path of the ONNX Runtime library actually loaded, when known.
+pub fn runtime_library() -> Option<PathBuf> {
+    RUNTIME.get().and_then(|r| r.as_ref().ok().cloned())
+}
+
 fn session(model: &Path) -> Result<Session> {
+    init_runtime_from_env()?;
     Ok(Session::builder()?.with_optimization_level(GraphOptimizationLevel::Level3)?
         .with_intra_threads(2)?.commit_from_file(model)
         .context("Cannot load ONNX Runtime model (native library/model mismatch?)")?)
@@ -136,7 +168,9 @@ pub fn run_person(video: &Path, model: &Path, start: f64, end: f64, step: f64, t
     }
     let expected = ((end - start) / step).floor() as usize + 1;
     if expected > 600 { bail!("Too many frames ({expected}): increase step (max 600)"); }
+    progress(JobProgress{job:"person".into(),stage:"preparing".into(),frames:0,total:expected,fraction:0.});
     let mut sess = session(model)?;
+    progress(JobProgress{job:"person".into(),stage:"decoding".into(),frames:0,total:expected,fraction:0.05});
     let frames = decode(video, file_start, end - start + step,
         format!("fps={},scale={SIZE}:{SIZE},format=rgb24", 1.0 / step), SIZE * SIZE * 3, expected, cancel)?;
     let t0 = Instant::now(); let mut out = vec![];
@@ -152,8 +186,9 @@ pub fn run_person(video: &Path, model: &Path, start: f64, end: f64, step: f64, t
         let people = decode_people(boxes, logits, classes, threshold).context("Unexpected RF-DETR output shape")?;
         out.push(serde_json::json!({"t": start + i as f64 * step, "people": people.iter().map(|p|
             serde_json::json!({"bbox":p.bbox,"point":[(p.bbox[0]+p.bbox[2])/2.,p.bbox[3]],"score":p.score,"source":"rfdetr_proposal"})).collect::<Vec<_>>()}));
-        progress(JobProgress{job:"person".into(),frames:i+1,total:frames.len(),fraction:(i+1) as f64/frames.len() as f64});
+        progress(JobProgress{job:"person".into(),stage:"inference".into(),frames:i+1,total:frames.len(),fraction:0.1+0.85*(i+1) as f64/frames.len() as f64});
     }
+    progress(JobProgress{job:"person".into(),stage:"done".into(),frames:out.len(),total:out.len(),fraction:1.});
     Ok(serde_json::json!({"schema":"rallylab-person-proposals/1","model_id":"rfdetr-nano-quantized",
         "model_sha256":sha(model)?,"runtime":"ort (ONNX Runtime) CPU, 2 intra threads; GPU may accelerate the same model/path",
         "video":video.display().to_string(),"start":start,"end":end,"time_reference":time_ref.metadata(start,end)?,"step_seconds":step,"threshold":threshold,
@@ -171,8 +206,10 @@ pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<Ne
     cancel: &AtomicBool, mut progress: impl FnMut(JobProgress)) -> Result<serde_json::Value> {
     let file_start = time_ref.file_time(start)?; let _file_end = time_ref.file_time(end)?;
     if start < 0. || end <= start || end - start > 300. { bail!("Select a clip of 0-300 seconds"); }
-    let fps = 30f64; let mut sess = session(model)?;
+    let fps = 30f64;
     let expected_total = ((end - start) * fps).round().max(1.) as usize;
+    progress(JobProgress{job:"ball".into(),stage:"preparing".into(),frames:0,total:expected_total,fraction:0.});
+    let mut sess = session(model)?;
     let mut stream = FrameStream::open(video, file_start, end - start,
         format!("fps={fps},scale={WIDTH}:{HEIGHT},format=gray"), WIDTH * HEIGHT)?;
     let t0 = Instant::now(); let mut detections = vec![];
@@ -208,8 +245,8 @@ pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<Ne
                 if seen % SEQ == 0 {
                     // Just filled a non-overlapping SEQ block.
                     run_window(&mut sess, &window, 0..SEQ, &mut detections, &mut emitted)?;
-                    progress(JobProgress{job:"ball".into(),frames:emitted,total:expected_total.max(emitted),
-                        fraction:(emitted as f64/expected_total as f64).min(1.)});
+                    progress(JobProgress{job:"ball".into(),stage:"inference".into(),frames:emitted,total:expected_total.max(emitted),
+                        fraction:(0.05+0.85*emitted as f64/expected_total as f64).min(0.9)});
                 }
             }
             None => break,
@@ -222,7 +259,7 @@ pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<Ne
         run_window(&mut sess, &window, ball_tail_output_range(seen), &mut detections, &mut emitted)?;
     }
     debug_assert_eq!(emitted, seen);
-    progress(JobProgress{job:"ball".into(),frames:emitted,total:emitted,fraction:1.});
+    progress(JobProgress{job:"ball".into(),stage:"filtering".into(),frames:emitted,total:emitted,fraction:0.95});
     let raw: Vec<BallPoint> = detections.iter().map(|d| BallPoint{
         x:d["x"].as_f64().unwrap_or(0.) as f32, y:d["y"].as_f64().unwrap_or(0.) as f32,
         score:d["score"].as_f64().unwrap_or(0.) as f32}).collect();
@@ -231,6 +268,7 @@ pub fn run_ball(video: &Path, model: &Path, start: f64, end: f64, net: Option<Ne
     let filtered_json: Vec<_> = filtered.iter().enumerate().map(|(i,p)| match p {
         Some(p) => serde_json::json!({"t":start+i as f64/fps,"x":p.x,"y":p.y,"score":p.score,"estimated":p.estimated,"net_touch":p.net_touch}),
         None => serde_json::Value::Null }).collect();
+    progress(JobProgress{job:"ball".into(),stage:"done".into(),frames:emitted,total:emitted,fraction:1.});
     Ok(serde_json::json!({"schema":"rallylab-ball-grid/1","video":video.display().to_string(),
         "model_sha256":sha(model)?,"runtime":"ort (ONNX Runtime) CPU, 2 intra threads",
         "start":start,"end":end,"time_reference":time_ref.metadata(start,end)?,"fps":fps,"frames":detections.len(),

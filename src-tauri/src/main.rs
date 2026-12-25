@@ -8,6 +8,7 @@ struct EngineStatus {
     version: &'static str,
     ffmpeg_available: bool,
     ffprobe_available: bool,
+    onnx_runtime_library: Option<String>,
     onnx_inference_implemented: bool,
     trained_models_bundled: bool,
     automatic_analysis_ready: bool,
@@ -22,10 +23,11 @@ fn engine_status() -> EngineStatus {
         version: env!("CARGO_PKG_VERSION"),
         ffmpeg_available: available("ffmpeg"),
         ffprobe_available: available("ffprobe"),
+        onnx_runtime_library: rallylab_engine::ort_models::runtime_library().map(|p| p.display().to_string()),
         onnx_inference_implemented: true,
         trained_models_bundled: true,
         automatic_analysis_ready: false,
-        explanation: "YOLO bundled; RF-DETR/VballNet models download on first start (SHA-256 verified, cached). FFmpeg external. ONNX Runtime native library packaging must be verified per platform release build.",
+        explanation: "YOLO bundled; RF-DETR/VballNet models download on first start (SHA-256 verified, cached). ONNX Runtime native library bundled as app resource (Linux). FFmpeg external: declared as .deb dependency, required in PATH for AppImage/other platforms.",
     }
 }
 #[tauri::command]
@@ -71,6 +73,44 @@ async fn analyze_clip(start:f64,end:f64,fps:f64,use_custom_model:Option<bool>,ap
  }).await.map_err(|e|e.to_string())?
 }
 
+#[derive(Serialize)]
+struct VideoProxy { name:String, size:u64, duration:f64, width:u32, height:u32, codec:String, format:String, proxy_path:String }
+/// FFmpeg fallback for videos the WebView cannot decode (HEVC MOV/MP4,
+/// MKV/AVI on Linux WebKitGTK): probe the chosen file and transcode a
+/// playable H.264 proxy into the app-data video cache. The original file
+/// is never modified; an existing proxy for the same name+size is reused.
+#[tauri::command]
+async fn prepare_video_proxy(app:tauri::AppHandle)->Result<Option<VideoProxy>,String>{
+ let cache=app.path().app_data_dir().map_err(|e|e.to_string())?.join("video-cache");
+ tauri::async_runtime::spawn_blocking(move||{
+  let Some(video)=rfd::FileDialog::new().add_filter("Video",&["mp4","mkv","mov","webm","avi","m4v","ts","mts"]).pick_file() else {return Ok(None)};
+  if !available("ffprobe")||!available("ffmpeg") {return Err("FFmpeg/FFprobe non trovati nel PATH: installali e riprova.".into());}
+  let probe=Command::new("ffprobe").args(["-v","error","-select_streams","v:0","-show_entries","stream=codec_name,width,height","-show_entries","format=format_name,duration,size","-of","json"]).arg(&video).output().map_err(|e|e.to_string())?;
+  if !probe.status.success() {return Err(format!("FFprobe non riesce a leggere il file: {}",String::from_utf8_lossy(&probe.stderr).trim()));}
+  let info:serde_json::Value=serde_json::from_slice(&probe.stdout).map_err(|e|e.to_string())?;
+  let stream=info["streams"].get(0).ok_or("Nessuna traccia video nel file scelto.")?;
+  let codec=stream["codec_name"].as_str().unwrap_or("sconosciuto").to_string();
+  let width=stream["width"].as_u64().unwrap_or(0) as u32;
+  let height=stream["height"].as_u64().unwrap_or(0) as u32;
+  let format=info["format"]["format_name"].as_str().unwrap_or("").to_string();
+  let duration=info["format"]["duration"].as_str().and_then(|d|d.parse::<f64>().ok()).unwrap_or(0.);
+  let size=std::fs::metadata(&video).map(|m|m.len()).unwrap_or(0);
+  let name=video.file_name().map(|n|n.to_string_lossy().into_owned()).unwrap_or_else(||"video".into());
+  std::fs::create_dir_all(&cache).map_err(|e|e.to_string())?;
+  let stem=video.file_stem().map(|s|s.to_string_lossy().into_owned()).unwrap_or_else(||"video".into());
+  let safe:String=stem.chars().map(|c|if c.is_alphanumeric()||c=='-'||c=='_'{c}else{'_'}).collect();
+  let proxy=cache.join(format!("{safe}-{size}.mp4"));
+  if !proxy.is_file() {
+   let tmp=cache.join(format!("{safe}-{size}.part.mp4"));
+   let out=Command::new("ffmpeg").args(["-nostdin","-y","-v","error","-i"]).arg(&video)
+    .args(["-map","0:v:0","-an","-vf","scale='min(1280,iw)':-2","-c:v","libx264","-preset","veryfast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart"]).arg(&tmp)
+    .output().map_err(|e|e.to_string())?;
+   if !out.status.success() {let _=std::fs::remove_file(&tmp);return Err(format!("FFmpeg non è riuscito a convertire ({codec}, {format}): {}",String::from_utf8_lossy(&out.stderr).trim()));}
+   std::fs::rename(&tmp,&proxy).map_err(|e|e.to_string())?;
+  }
+  Ok(Some(VideoProxy{name,size,duration,width,height,codec,format,proxy_path:proxy.display().to_string()}))
+ }).await.map_err(|e|e.to_string())?
+}
 fn manifest_text(app:&tauri::AppHandle)->Result<String,String>{
  let path=app.path().resolve("models/manifest.json",tauri::path::BaseDirectory::Resource).map_err(|e|e.to_string())?;
  #[cfg(debug_assertions)] let path=if path.is_file(){path}else{std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../models/manifest.json")};
@@ -134,10 +174,82 @@ async fn run_ball_trajectory(start:f64,end:f64,project_offset_seconds:f64,net_x:
    |p|{let _=app.emit("job-progress",p);}).map(Some).map_err(|e|format!("{e:#}"))
  }).await.map_err(|e|e.to_string())?
 }
+fn ort_library_name() -> &'static str {
+    if cfg!(windows) { "ort/onnxruntime.dll" }
+    else if cfg!(target_os = "macos") { "ort/libonnxruntime.dylib" }
+    else { "ort/libonnxruntime.so.1" }
+}
+fn init_bundled_runtime(app:&tauri::AppHandle)->Result<std::path::PathBuf,String>{
+    if let Some(lib)=rallylab_engine::ort_models::runtime_library(){return Ok(lib);}
+    let path=app.path().resolve(ort_library_name(),tauri::path::BaseDirectory::Resource).map_err(|e|e.to_string())?;
+    #[cfg(debug_assertions)]
+    let path=if path.is_file(){path}else{std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("resources").join(ort_library_name())};
+    rallylab_engine::ort_models::init_runtime(&path).map_err(|e|format!("{e:#}"))?;
+    Ok(path)
+}
+/// Installed-app smoke test: `rallylab --smoke-test VIDEO OUT.json`.
+/// Exercises the real installed paths: bundled ONNX Runtime resource,
+/// app-data model cache with first-start download + SHA verification,
+/// RF-DETR person proposals and VballNet ball trajectory on VIDEO
+/// (project time = file time, offset 0; person 65-67 s step 1,
+/// ball 60-70 s). Writes a JSON summary and exits 0/1. No file dialogs.
+fn smoke_test(app:&tauri::AppHandle,video:&std::path::Path,out:&std::path::Path)->Result<serde_json::Value,String>{
+    let started=std::time::Instant::now();
+    let ort=init_bundled_runtime(app)?;
+    let cache=model_cache(app)?;let list=specs(app)?;
+    let cancel=std::sync::atomic::AtomicBool::new(false);
+    let statuses=rallylab_engine::models::ensure_models(&cache,&list,&cancel,|_|{},
+        |spec,progress,cancel|rallylab_engine::models::fetch_https(spec,progress,cancel));
+    for st in &statuses{ if st.state!="ready" { return Err(format!("Model {} not ready: {:?}",st.id,st.error)); } }
+    let person_model=ready_model(app,"rfdetr-nano-quantized")?;
+    let ball_model=ready_model(app,"vballnet-gridv3")?;
+    let reference=rallylab_engine::ort_models::TimeReference::new(0.).map_err(|e|e.to_string())?;
+    let person=rallylab_engine::ort_models::run_person(video,&person_model,65.,67.,1.,0.3,reference,&cancel,|_|{}).map_err(|e|format!("{e:#}"))?;
+    let ball=rallylab_engine::ort_models::run_ball(video,&ball_model,60.,70.,None,reference,&cancel,|_|{}).map_err(|e|format!("{e:#}"))?;
+    let summary=serde_json::json!({
+        "schema":"rallylab-smoke-test/1","ok":true,
+        "ort_library":ort.display().to_string(),
+        "ffmpeg_available":available("ffmpeg"),"ffprobe_available":available("ffprobe"),
+        "model_cache":cache.display().to_string(),
+        "models":statuses.iter().map(|st|serde_json::json!({"id":st.id,"state":st.state,"path":st.path})).collect::<Vec<_>>(),
+        "person_frames":person["frames"].as_array().map(|f|f.iter().map(|fr|fr["people"].as_array().map(|p|p.len()).unwrap_or(0)).collect::<Vec<_>>()),
+        "ball_observed":ball["filtered_kept"],"ball_estimated":ball["filtered_estimated"],"ball_bridged":ball["bridged_estimated"],"ball_frames":ball["frames"],
+        "elapsed_seconds":started.elapsed().as_secs_f64(),
+    });
+    std::fs::write(out,serde_json::to_string_pretty(&summary).unwrap()).map_err(|e|e.to_string())?;
+    Ok(summary)
+}
+
 fn main() {
+    let args:Vec<String>=std::env::args().skip(1).collect();
     tauri::Builder::default()
+        .setup(move |app| {
+            if args.first().map(|a|a.as_str())==Some("--smoke-test") {
+                let (Some(video),Some(out))=(args.get(1),args.get(2)) else {
+                    eprintln!("Usage: rallylab --smoke-test VIDEO OUT.json"); std::process::exit(2);
+                };
+                match smoke_test(app.handle(),std::path::Path::new(video),std::path::Path::new(out)) {
+                    Ok(summary)=>{ println!("{}",serde_json::to_string_pretty(&summary).unwrap()); std::process::exit(0); }
+                    Err(e)=>{ eprintln!("smoke test failed: {e}"); std::process::exit(1); }
+                }
+            }
+            if let Err(e)=init_bundled_runtime(app.handle()) { eprintln!("ONNX Runtime: {e}"); }
+            // First start downloads the models (SHA-verified, cached in
+            // app-data) in the background; later starts reuse the cache.
+            // The wizard ensure_models command remains as retry/status.
+            let handle=app.handle().clone();
+            std::thread::spawn(move||{
+                let (Ok(cache),Ok(list))=(model_cache(&handle),specs(&handle)) else {return;};
+                let cancel=std::sync::atomic::AtomicBool::new(false);
+                let statuses=rallylab_engine::models::ensure_models(&cache,&list,&cancel,
+                    |p|{let _=handle.emit("model-progress",p);},
+                    |spec,progress,cancel|rallylab_engine::models::fetch_https(spec,progress,cancel));
+                for st in &statuses{ if st.state!="ready" { eprintln!("Model {} not ready: {:?}",st.id,st.error); } }
+            });
+            Ok(())
+        })
         .manage(JobState::default())
-        .invoke_handler(tauri::generate_handler![engine_status, save_project, analyze_clip, cancel_analysis, models_status, ensure_models, install_model_file, run_person_proposals, run_ball_trajectory])
+        .invoke_handler(tauri::generate_handler![engine_status, save_project, analyze_clip, cancel_analysis, models_status, ensure_models, install_model_file, run_person_proposals, run_ball_trajectory, prepare_video_proxy])
         .run(tauri::generate_context!())
         .expect("Cannot start RallyLab");
 }

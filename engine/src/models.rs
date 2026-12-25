@@ -62,6 +62,7 @@ pub fn ensure_models(cache: &Path, specs: &[ModelSpec], cancel: &AtomicBool,
     -> Vec<ModelStatus> {
     let _ = fs::create_dir_all(cache);
     specs.iter().map(|s| {
+        progress(ModelProgress{id:s.id.clone(),downloaded:0,total:s.size_bytes,fraction:0.,state:"preparing".into()});
         let dest = cache.join(&s.file);
         if is_valid(&dest, s) {
             progress(ModelProgress{id:s.id.clone(),downloaded:s.size_bytes,total:s.size_bytes,fraction:1.,state:"cached".into()});
@@ -71,6 +72,7 @@ pub fn ensure_models(cache: &Path, specs: &[ModelSpec], cancel: &AtomicBool,
             let bytes = fetch(s, &mut |done, total| progress(ModelProgress{
                 id:s.id.clone(),downloaded:done,total,fraction:if total>0{done as f64/total as f64}else{0.},state:"downloading".into()}), cancel)?;
             if cancel.load(Ordering::Relaxed) { bail!("Download cancelled"); }
+            progress(ModelProgress{id:s.id.clone(),downloaded:s.size_bytes,total:s.size_bytes,fraction:0.98,state:"verifying".into()});
             let hash = format!("{:x}", Sha256::digest(&bytes));
             if hash != s.sha256 { bail!("SHA-256 mismatch for {}: downloaded file rejected", s.id); }
             let tmp = cache.join(format!("{}.part", s.file));
@@ -81,8 +83,10 @@ pub fn ensure_models(cache: &Path, specs: &[ModelSpec], cancel: &AtomicBool,
         match result {
             Ok(()) => { progress(ModelProgress{id:s.id.clone(),downloaded:s.size_bytes,total:s.size_bytes,fraction:1.,state:"ready".into()});
                 ModelStatus{id:s.id.clone(),file:s.file.clone(),state:"ready".into(),path:Some(dest.display().to_string()),error:None} }
-            Err(e) => ModelStatus{id:s.id.clone(),file:s.file.clone(),state:"error".into(),path:None,
-                error:Some(format!("{e:#}. Check connection and retry, or install the model from a local file."))},
+            Err(e) => { let cancelled = format!("{e:#}").contains("cancelled");
+                progress(ModelProgress{id:s.id.clone(),downloaded:0,total:s.size_bytes,fraction:0.,state:if cancelled {"cancelled".into()} else {"error".into()}});
+                ModelStatus{id:s.id.clone(),file:s.file.clone(),state:"error".into(),path:None,
+                error:Some(format!("{e:#}. Check connection and retry, or install the model from a local file."))} },
         }
     }).collect()
 }

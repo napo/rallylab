@@ -1,0 +1,22 @@
+{
+  "build": {
+    "beforeBuildCommand": "npm run build && node scripts/prepare-ort.mjs"
+  },
+  "bundle": {
+    "targets": [
+      "deb"
+    ],
+    "resources": {
+      "resources/ort/libonnxruntime.so.1": "ort/libonnxruntime.so.1",
+      "resources/ort/LICENSE": "ort/LICENSE",
+      "resources/ort/ThirdPartyNotices.txt": "ort/ThirdPartyNotices.txt"
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "ffmpeg"
+        ]
+      }
+    }
+  }
+}

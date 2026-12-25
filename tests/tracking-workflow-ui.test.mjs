@@ -36,7 +36,7 @@ test('ordered demo journey: frame, proposed field, person, ball, identity, match
 test('personal video works without inference; manual person, unknown position and file re-selection survive restore',async()=>{
  const storage=new Map();let ui=await workflowDOM(storage);try{
   let {$}=ui;const file=Object.assign(new Blob(['manual-video']),{name:'personal.mp4'});$('wfVideoFile').files=[file];$('wfVideoFile').onchange();$('wfVideo').onloadedmetadata();
-  assert.equal(ui.phase(),'video');$('wfNext').click();assert.equal(ui.phase(),'frame');
+  assert.equal(ui.phase(),'frame');assert.equal($('workflowRoot').dataset.step,'frame');assert.match($('wfInstruction').textContent,/foto proposta.*barra sotto il video/);
   $('wfSeekTime').value='.4';$('wfSeek').click();$('wfVideo').onseeked();$('wfNext').click();assert.equal(ui.phase(),'calibrate');
   $('wfNext').click();ui.photoClick([.5,.7]);assert.equal(ui.phase(),'person');toIdentity($);assert.equal(person(ui).source,'human_point');
   $('wfJersey').value='7';$('wfRole').value='libero';$('wfNext').click();assert.equal(ui.phase(),'map');$('wfPositionUnknown').click();assert.equal(ui.phase(),'person');

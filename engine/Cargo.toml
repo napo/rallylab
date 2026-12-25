@@ -26,6 +26,11 @@ ort-ball = ["dep:ort"]
 [dependencies.ort]
 version = "=2.0.0-rc.10"
 optional = true
+# Load the native ONNX Runtime library explicitly at runtime
+# (init_runtime) so installers bundle it as a resource instead of
+# depending on a build-machine download or a system-wide library.
+default-features = false
+features = ["std", "ndarray", "load-dynamic"]
 
 [[bin]]
 name = "ball-grid"

@@ -520,8 +520,9 @@ function updateFooter(){
  let disabled=!matched()||!decoded();
  if(p==='frame')disabled=disabled||mediaTime()<0||Number.isFinite(mediaDuration())&&mediaTime()>=mediaDuration();
  if(['calibrate','person','ball','identity','map','review'].includes(p))disabled=disabled||!ready();
- if(p==='calibrate'){try{fieldOverlay(calibrationDraft(analysis));}catch{disabled=true;}if(courtBackground?.time!==currentFrame(analysis)?.t||sourceLooksBlack(courtBackground.source))disabled=true;}
- $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'?courtProposalFor===currentFrame(analysis)?.t?'Proposta rilevata sullo stesso fotogramma di sfondo: correggila, resta una bozza fino alla tua conferma.':'Bozza geometrica non ancora rilevata: correggila sul fotogramma scelto; Conferma campo è disabilitata se il fotogramma manca o è nero.':p==='map'||p==='identity'?'Persona, identità facoltativa e posizione: Salva e prossima.':p==='person'?'Una persona alla volta: pannelli riapribili, azioni sempre visibili.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
+ let orientationBlocked=false;
+ if(p==='calibrate'){try{fieldOverlay(calibrationDraft(analysis));orientationBlocked=syncOrientationControls()?.needs_reconfirmation===true;}catch{disabled=true;}if(orientationBlocked)disabled=true;if(courtBackground?.time!==currentFrame(analysis)?.t||sourceLooksBlack(courtBackground.source))disabled=true;}
+ $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'&&orientationBlocked?'Bozza da correggere: il bordo vicino scelto è incoerente con l’ordine degli angoli 1–4, quindi la conferma definitiva è bloccata. Dati precedenti conservati.':p==='calibrate'?courtProposalFor===currentFrame(analysis)?.t?'Proposta rilevata sullo stesso fotogramma di sfondo: correggila, resta una bozza fino alla tua conferma.':'Bozza geometrica non ancora rilevata: correggila sul fotogramma scelto; Conferma campo è disabilitata se il fotogramma manca o è nero.':p==='map'||p==='identity'?'Persona, identità facoltativa e posizione: Salva e prossima.':p==='person'?'Una persona alla volta: pannelli riapribili, azioni sempre visibili.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
 }
 
 // Court orientation: camera view + team A initial half are user
@@ -554,7 +555,7 @@ function syncOrientationControls(){
  if(nearSel&&nearSel.value!==nearSideline)nearSel.value=nearSideline;
  const wrap=$('wfNearSidelineWrap');if(wrap)wrap.hidden=cameraView!=='side';
  const resolved=resolveCourtOrientation(points,{cameraView,teamAViewHalf:halfSel?.value||teamAViewHalf,nearSideline:nearSel?.value||nearSideline,source:draft||saved?'human':'proposal'});
- const warn=$('wfOrientationWarning');if(warn){warn.hidden=resolved.orientation_consistent;warn.textContent=resolved.orientation_consistent?'':'Attenzione: con questo bordo vicino gli angoli 1–4 risultano specchiati rispetto alla foto. Controlla l’ordine degli angoli: coordinate e annotazioni esistenti non sono state riscritte, ma la calibrazione va riconfermata prima di fidarsi delle posizioni.';}
+ const warn=$('wfOrientationWarning');if(warn){warn.hidden=resolved.orientation_consistent;warn.textContent=resolved.orientation_consistent?'':'Attenzione: con questo bordo vicino gli angoli 1–4 risultano specchiati rispetto alla foto. Controlla l’ordine degli angoli: coordinate e annotazioni esistenti non sono state riscritte, quindi questa resta una bozza da correggere e la conferma definitiva è bloccata finché non correggi il bordo vicino o l’ordine degli angoli.';}
  const halfText=resolved.team_a_view_half==='near'?'vicina alla telecamera':resolved.team_a_view_half==='far'?'lontana dalla telecamera':resolved.team_a_view_half==='left'?'a sinistra nella foto':'a destra nella foto';
  $('wfOrientationProposal').textContent=`Proposta dalla geometria: telecamera ${proposal.cameraView==='side'?'di lato':'dietro un fondo'}; Squadra A inizialmente ${halfText}, Squadra B nell’altra metà. Cambia se non corrisponde alla foto.`;
  return resolved;
@@ -947,8 +948,8 @@ function drawPeople(ctx,canvas,people,view={x:0,y:0,width:1,height:1}){
   const selected=candidate.id===w().selected,identity=identityList(analysis).find(i=>i.id===candidate.identity),reviewState=analysis&&currentFrame(analysis)?.people.includes(candidate)?framePeopleReview(analysis).find(r=>r.person.id===candidate.id)?.state:null,color=selected?'#ffe09b':reviewState==='excluded'?'#87929b':reviewState==='confirmed'?'#78e3c2':reviewState==='to_verify'?'#ffae52':'#73b5b5';
   ctx.globalAlpha=selected||w().show_labels===true?1:.55;ctx.strokeStyle=color;ctx.lineWidth=(selected?3.5:1.5)/scale;ctx.setLineDash(reviewState==='proposal'||reviewState==='excluded'?[6/scale,4/scale]:[]);
   if(candidate.bbox&&(['person','identity','map','review'].includes(phase())||selected||identity)){const [x,y]=pixel(candidate.bbox.slice(0,2)),[r,b]=pixel(candidate.bbox.slice(2));ctx.strokeRect(x,y,r-x,b-y);}
-  if(!['person','identity','map','review'].includes(phase())&&w().show_labels!==true&&!selected&&!identity)continue;
-  const text=`${candidate.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${reviewState==='excluded'?' ×':reviewState==='to_verify'?' ?':''}`;
+  if(w().show_labels!==true&&!selected)continue;
+  const text=selected?personLabel(candidate)===candidate.id?candidate.id:`${candidate.id} · ${personLabel(candidate)}`:`${candidate.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${reviewState==='excluded'?' ×':reviewState==='to_verify'?' ?':''}`;
   const [x,y]=pixel(candidate.bbox?candidate.bbox.slice(0,2):candidate.point);ctx.font=`bold ${12/scale}px system-ui`;
   labels.push({x,y,anchorX:x,anchorY:y,text,selected,color,width:Math.min(canvas.width,ctx.measureText(text).width+10/scale),height:20/scale});
  }
@@ -1075,7 +1076,7 @@ function drawMap(){
   if(p.world[0]<-3||p.world[0]>12||p.world[1]<-3||p.world[1]>21)continue;
   const [x,y]=mapPixel(p.world),identity=identityList(analysis).find(i=>i.id===p.identity),selected=p.id===w().selected;
   ctx.beginPath();ctx.arc(x,y,(selected?7:4)/displayScale,0,Math.PI*2);ctx.fillStyle=p.review_state==='to_verify'?'#8b5a1f':identity?.team==='far'?'#375e8b':'#246f5c';ctx.fill();ctx.lineWidth=(selected?3:2)/displayScale;ctx.strokeStyle=selected?'#ffe09b':'#bbd5de';ctx.setLineDash(p.review_state==='confirmed'?[]:[4,3]);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#fff';ctx.font=`bold ${12/displayScale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';if(['person','identity','map','review'].includes(phase())||w().show_labels===true||selected||identity){const text=`${p.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${p.review_state==='to_verify'?' ?':''}`;mapLabels.push({x,y,anchorX:x,anchorY:y,text,selected,width:ctx.measureText(text).width+8/displayScale,height:18/displayScale});}
+  ctx.fillStyle='#fff';ctx.font=`bold ${12/displayScale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';if(w().show_labels===true||selected){const text=selected?personLabel(p)===p.id?p.id:`${p.id} · ${personLabel(p)}`:`${p.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${p.review_state==='to_verify'?' ?':''}`;mapLabels.push({x,y,anchorX:x,anchorY:y,text,selected,width:ctx.measureText(text).width+8/displayScale,height:18/displayScale});}
  }
  for(const label of compactLabels(mapLabels,map.width,map.height,{gap:3/displayScale})){if(Math.abs(label.y-label.anchorY)>1||Math.abs(label.x-label.anchorX)>1){ctx.strokeStyle='#fff';ctx.lineWidth=1.5/displayScale;ctx.beginPath();ctx.moveTo(label.x+4/displayScale,label.y+label.height/2);ctx.lineTo(label.anchorX,label.anchorY);ctx.stroke();}ctx.globalAlpha=label.selected||w().show_labels===true?1:.75;ctx.fillStyle='#0b141fe8';ctx.fillRect(label.x,label.y,label.width,label.height);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label.text,label.x+4/displayScale,label.y+label.height/2);}
 }
@@ -1298,7 +1299,7 @@ function renderCoverage(){
 }
 function renderTracking(){
  renderCoverage();
- $('wfToggleLabels').textContent=w().show_labels===true?'Nascondi etichette':'Mostra etichette';$('wfToggleLabels').setAttribute('aria-pressed',String(w().show_labels===true));
+ $('wfToggleLabels').textContent=w().show_labels===true?'Nascondi tutte le etichette':'Mostra tutte le etichette';$('wfToggleLabels').setAttribute('aria-pressed',String(w().show_labels===true));
  const visible=phase()==='review';$('wfTrackingPanel').hidden=!visible;if(!visible)return;
  $('wfTrack').disabled=!analysis.frames.length||!w().frames.some(f=>f.source_frame!==null&&f.people.some(p=>['human','human_legacy'].includes(p.identity_source)&&p.identity&&p.bbox));const queue=trackingQueue(analysis),list=$('wfTrackingQueue');list.replaceChildren();
  const names={conflict:'Conflitto',lost:'Persa',ambiguous:'Ambigua',unknown:'Da identificare',proposal:'Proposta da confermare'};

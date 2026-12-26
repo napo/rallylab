@@ -122,7 +122,7 @@ test('hourglass animates only while running and respects reduced motion; details
   assert.match(css, /prefers-reduced-motion:reduce\)\{\.job-feedback\[data-state=running\] \.hourglass\{animation:none\}/);
   assert.ok((html.match(/<details class="step-details">/g) || []).length >= 4, 'secondary info in closed details');
   assert.doesNotMatch(html, /<details class="step-details" open/);
-  assert.match(html, /aria-pressed="false">Mostra etichette/);
+  assert.match(html, /aria-pressed="false">Mostra tutte le etichette/);
 });
 
 test('ball pause/resume wiring: pause button, Riprendi, persistent progress', async () => {

@@ -127,7 +127,7 @@ test('after identifying players sequence review shows ordered annotated frames, 
   $('wfOtherFrame').click();$('wfSeekTime').value='.2';$('wfSeek').click();$('wfVideo').onseeked();$('wfNext').click();await settle();$('wfNext').click();ui.photoClick([.5,.7]);toIdentity($);$('wfJersey').value='8';$('wfSaveNextPerson').click();await settle();
   $('wfNext').click();assert.equal(ui.phase(),'ball');$('wfNext').click();assert.equal(ui.phase(),'review');assert.equal($('wfReviewTime').textContent,'2 / 2');assert.match($('wfReviewSummary').textContent,/2 persone controllate/);assert.equal($('wfMapPanel').hidden,false);
   $('wfReviewPrevious').click();$('wfVideo').onseeked();assert.equal(state(ui).time,132);assert.equal($('wfReviewTime').textContent,'1 / 2');assert.equal($('wfReviewPrevious').disabled,true);
-  const paints=$('wfPhoto').paintCalls;assert.ok(paints.some(c=>c.method==='fillText'&&/A #7/.test(c.args[0])));
+  const paints=$('wfPhoto').paintCalls;assert.ok(!paints.some(c=>c.method==='fillText'&&/#7/.test(c.args[0])),'toggle off: non-selected label hidden');assert.ok(paints.some(c=>c.method==='fillText'&&/#8/.test(c.args[0])),'toggle off: selected complete label shown');
   const out=await ui.exported();assert.equal(out.review_wizard.workflow.phase,'review');
   await new Promise(resolve=>setTimeout(resolve,700));ui.close();ui=await workflowDOM(storage);$=ui.$;await $('wfRestore').click();$('wfVideo').onseeked();assert.equal(ui.phase(),'review');assert.equal(state(ui).time,132);
   $('wfReviewNext').click();$('wfVideo').onseeked();assert.equal(state(ui).time,132.2);assert.equal($('wfReviewNext').disabled,true);

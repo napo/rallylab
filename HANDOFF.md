@@ -1,3 +1,13 @@
+> **26 dicembre 2026 — etichette selezionata e blocco riconferma:**
+> con “Mostra tutte le etichette” disattivato foto e mappa mostrano
+> l’etichetta completa solo della persona selezionata; riquadri e punti
+> degli altri restano visibili e selezionabili. Se
+> `needs_reconfirmation` è vero la conferma definitiva della
+> calibrazione è bloccata in UI e in `confirmCalibration`: resta bozza
+> da correggere, dati precedenti conservati, messaggio spiega bordo
+> vicino scelto vs coerente con ordine angoli 1–4. Niente build
+> installer/tag/release.
+>
 > **26 dicembre 2026 — lato vicino esplicito, CI asincrona, leggibilità:**
 > screenshot napo bordo 4–1 in alto in mappa: con gli angoli segnati il
 > bordo 3–2 è più basso nella foto, quindi è il lato vicino alla

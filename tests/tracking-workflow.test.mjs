@@ -110,3 +110,15 @@ test('person review states, optional identity, unprojectable list and reversible
  assert.equal(copy.review_wizard.workflow.frames[0].people[1].exclusion.previous.identity,excluded.person.exclusion.previous.identity);
  restorePerson(a);assert.equal(framePeopleReview(a)[1].state,'confirmed');assert.equal(currentPerson(a).placement.source,'human_confirmed_projection');
 });
+
+test('needs_reconfirmation blocks definitive calibration and preserves draft and previous data',()=>{
+ const a=manual();calibrate(a);selectPerson(a,[.25,.75]);identify(a,'near',24);confirmPosition(a);
+ const previous=structuredClone(currentFrame(a).calibration),placement=structuredClone(currentPerson(a).placement);
+ workflow(a).phase='calibrate';
+ workflow(a).fieldDraft={time:0,points:[[.83,.64],[.58,.71],[.22,.61],[.42,.58]]};
+ assert.throws(()=>confirmCalibration(a,{cameraView:'side',teamAViewHalf:'left',nearSideline:'x0',source:'human'}),/Calibrazione non confermata.*bordo 4–1.*bordo vicino coerente è 3–2.*bozza e i dati precedenti sono conservati/);
+ assert.equal(workflow(a).phase,'calibrate');
+ assert.deepEqual(workflow(a).fieldDraft.points,[[.83,.64],[.58,.71],[.22,.61],[.42,.58]]);
+ assert.deepEqual(currentFrame(a).calibration,previous);
+ assert.deepEqual(currentPerson(a).placement,placement);
+});

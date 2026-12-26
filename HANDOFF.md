@@ -15,7 +15,11 @@
 > le etichette” invariati. Pulsanti Persona precedente / Salta per
 > ora / Salva e prossima in zona footer riservata: contenuto
 > scheda scorrevole sopra, niente sticky che copre le risposte
-> “Partecipa al gioco?”. Test automatici: suite JS 219/219 (quattro
+> “Partecipa al gioco?”. Passo Palla: colonna mappa sparita, fotogramma riprende tutto lo
+> spazio (dimensioni inline del passo Persone azzerate). Prossimo
+> giocatore (Salva e prossima / Salta / Precedente / Non partecipa /
+> Posizione sconosciuta): foto si sposta e zooma sulla persona.
+> Test automatici: suite JS 221/221 (quattro
 > rotazioni, inversa clic, legenda, persistenza export/riapertura,
 > comandi/footer), build web e check-pages ok. Prova visiva reale
 > separata: smoke Tauri Linux Xvfb part-02 1440×1000 ok — rotazioni

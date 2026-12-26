@@ -174,3 +174,22 @@ test('manual map rotation controls, external team legends, reserved person foote
  assert.match(css,/\.person-footer \.person-nav\{position:static/);
  assert.match(css,/\.person-footer \.person-actions\{position:static/);
 });
+
+test('ball step frame reclaims map column space',async()=>{
+ const css=await read('tracking-workflow.css');
+ const ui=await read('tracking-workflow-ui.mjs');
+ assert.match(css,/#workflowRoot\[data-step=ball\] \.workspace\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+ assert.match(css,/#workflowRoot\[data-step=ball\] \.photo-panel\{[^}]*height:100%/);
+ // Inline person-step sizes cleared when leaving person review.
+ assert.match(ui,/wfPhotoPanel','wfMapPanel','wfTask/);
+ assert.match(ui,/el\.style\.width='';el\.style\.height=''/);
+});
+
+test('next player moves and zooms photo onto them',async()=>{
+ const ui=await read('tracking-workflow-ui.mjs');
+ assert.match(ui,/function advanceAndFocus/);
+ assert.match(ui,/focusPerson\(currentPerson\(analysis\)\)/);
+ for(const id of ['wfSaveNextPerson','wfPrevPerson','wfSkipPerson','wfPositionUnknown'])
+  assert.ok(ui.includes(id),id);
+ assert.ok((ui.match(/advanceAndFocus\(/g)||[]).length>=6);
+});

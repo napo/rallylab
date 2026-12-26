@@ -900,18 +900,21 @@ for(const [id,value] of [['wfTeamA','near'],['wfTeamB','far'],['wfTeamUnknown','
 $('wfRename').onclick=()=>action(()=>{if(team==='unknown')throw Error('Scegli prima Squadra A o B per rinominarla.');const name=$('wfTeamName').value.trim();if(!name||name.length>60)throw Error('Scrivi un nome da 1 a 60 caratteri.');const before=w().team_names[team];w().team_names[team]=name;record(analysis,'workflow_team_name',{team,name:before},{team,name});});
 $('wfNonPlayer').onclick=()=>{if(action(()=>markNonPlayer(analysis,$('wfAllowCorrection').checked))){formKey=null;message('Non partecipa al gioco in questo fotogramma: rilevazione, provenienza e scelta conservate. Ripristinabile dall’elenco; rigenerando qui non ricompare come nuova.');}};
 $('wfRestorePerson').onclick=()=>{if(action(()=>restorePerson(analysis))){formKey=null;message('Rilevazione ripristinata con identità e posizione precedenti, se c’erano.');}};
+// Advancing to the next player moves and zooms the photo onto them:
+// the frame follows the person, never leaves them off-screen.
+function advanceAndFocus(fn){return action(()=>{fn();focusPerson(currentPerson(analysis));});}
 const cardValues=()=>({team,jersey:$('wfJersey').value==='' ? null : Number($('wfJersey').value),role:$('wfRole').value,allowCorrection:$('wfAllowCorrection').checked,name:$('wfPersonName').value,nickname:$('wfPersonNickname').value,detectionNote:$('wfDetectionNote').value,stableNote:$('wfStableNote').value});
 $('wfSaveNextPerson').onclick=()=>{
  if(participation==='non_participant'){
-  if(action(()=>markNonPlayer(analysis,$('wfAllowCorrection').checked,{advance:true}))){formKey=null;message('Non partecipa al gioco: esclusione reversibile e conservata in questo fotogramma; rigenerando qui non ricompare come nuova.');}
+  if(advanceAndFocus(()=>markNonPlayer(analysis,$('wfAllowCorrection').checked,{advance:true}))){formKey=null;message('Non partecipa al gioco: esclusione reversibile e conservata in questo fotogramma; rigenerando qui non ricompare come nuova.');}
   return;
  }
- if(action(()=>savePersonReview(analysis,{...cardValues(),participation}))){formKey=null;message('Scheda salvata. Prossima persona nello stesso fotogramma, se c’è.');}
+ if(advanceAndFocus(()=>savePersonReview(analysis,{...cardValues(),participation}))){formKey=null;message('Scheda salvata. Prossima persona nello stesso fotogramma, se c’è.');}
 };
 $('wfUnrecognizable').onclick=()=>action(()=>markUnrecognizable(analysis));
-$('wfPositionUnknown').onclick=()=>{if(action(()=>savePersonReview(analysis,{...cardValues(),positionUnknown:true}))){formKey=null;message('Posizione sconosciuta salvata: resta da verificare, prossima rilevazione.');}};
-$('wfPrevPerson').onclick=()=>{if(action(()=>adjacentPerson(analysis,-1))){formKey=null;message('Persona precedente nello stesso fotogramma.');}};
-$('wfSkipPerson').onclick=()=>{if(action(()=>adjacentPerson(analysis,1,{skip:true}))){formKey=null;message('Saltata per ora: resta da rivedere, nessuna decisione registrata.');}};
+$('wfPositionUnknown').onclick=()=>{if(advanceAndFocus(()=>savePersonReview(analysis,{...cardValues(),positionUnknown:true}))){formKey=null;message('Posizione sconosciuta salvata: resta da verificare, prossima rilevazione.');}};
+$('wfPrevPerson').onclick=()=>{if(advanceAndFocus(()=>adjacentPerson(analysis,-1))){formKey=null;message('Persona precedente nello stesso fotogramma.');}};
+$('wfSkipPerson').onclick=()=>{if(advanceAndFocus(()=>adjacentPerson(analysis,1,{skip:true}))){formKey=null;message('Saltata per ora: resta da rivedere, nessuna decisione registrata.');}};
 $('wfLinkSame').onclick=()=>decideCrop('same');
 $('wfLinkDifferent').onclick=()=>decideCrop('different');
 $('wfLinkUndetermined').onclick=()=>decideCrop('undetermined');
@@ -924,7 +927,14 @@ $('wfCropFullFrame').onclick=()=>{if(!selectedCrop)return;const ref=selectedCrop
 // recomputed from the workspace box on render and on resize.
 function applyPersonReviewLayout(){
  const workspace=$('wfWorkspace');if(!workspace?.getBoundingClientRect)return;
- if(!['person','identity','map','review'].includes(phase())){workspace.style.gridTemplateColumns='';return;}
+ if(!['person','identity','map','review'].includes(phase())){
+  // Leaving person review (e.g. Palla, where the map column is gone):
+  // clear the inline photo/map/panel sizes so the frame reclaims the
+  // whole workspace width instead of keeping the person-step size.
+  workspace.style.gridTemplateColumns='';
+  for(const id of ['wfPhotoPanel','wfMapPanel','wfTask']){const el=$(id);if(el?.style){el.style.width='';el.style.height='';}}
+  return;
+ }
  const box=workspace.getBoundingClientRect();if(box.width<200||box.height<200)return;
  const aspect=mediaWidth()&&mediaHeight()?mediaWidth()/mediaHeight():16/9;
  const t=mapTransform();const layout=personReviewLayout({width:box.width,height:box.height,photoAspect:aspect,mapAspect:t.widthM/t.heightM});

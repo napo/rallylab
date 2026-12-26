@@ -1,7 +1,14 @@
-> **26 dicembre 2026 — due regressioni corrette:** (1) CI Linux prepara
-> le risorse ONNX Runtime (`npm run desktop:prepare-ort`, archivio
-> pinnato SHA-256) prima dei test nativi Tauri, che su checkout pulito
-> validano le risorse bundle. (2) Prima conferma attacco/battuta:
+> **26 dicembre 2026 — direzione corretta, CI Linux ancora da
+> correggere:** (1) NON ancora in `main`: in
+> `.github/workflows/build.yml` manca lo step Linux
+> `npm run desktop:prepare-ort` (archivio pinnato SHA-256) prima di
+> "Test native commands", che su checkout pulito valida le risorse
+> bundle. La GitHub App non può scrivere i workflow (403 verificato),
+> quindi la patch va applicata e pushata da napo dal suo PC
+> (`ci-linux-prepare-ort.patch`, si applica pulita su `c61e54a`).
+> CI verificata su `c61e54a` (run 43, "Web and desktop"): job
+> `desktop (ubuntu-24.04)` FALLITO su "Test native commands";
+> macOS/Windows quello step verde. (2) Prima conferma attacco/battuta:
 > `applyContactReview` (usato dal gestore tabella in
 > `tracking-workflow-ui.mjs`) conserva la direzione appena calcolata da
 > `enrichContacts` invece di sovrascriverla col null pre-enrich, e

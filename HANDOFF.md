@@ -1,3 +1,27 @@
+> **26 dicembre 2026 — sincronizzazione 6,000 s e layout Persona:**
+> R1 spostato non era un offset arbitrario dei riquadri: il decode
+> RF-DETR desktop usava il filtro FFmpeg `fps=1`, che arrotonda al tick
+> di uscita più vicino e su part-01/part-02 a 6,000 s restituiva il
+> frame a **6,467 s** etichettandolo 6,000 s (verificato byte per byte
+> contro still esatti; R1 vecchio bbox x 0,712–0,744, R1 esatto
+> 0,298–0,351). Ora selezione per PTS esatto
+> (`select=isnan(prev_selected_t)+gte(t-prev_selected_t,step)` +
+> `-fps_mode passthrough`, app e CLI), regressione Rust su entrambi i
+> video a 6,000/6,500/7,000 s identici agli still; `proposalsAt`
+> accetta solo lo stesso fotogramma (tolleranza 40 ms, non più 0,5 s),
+> `applyPersonProposals` rifiuta proposte di altro istante e registra
+> `proposal_t`/`proposal_delta_seconds`. Etichette declutterate hanno
+> linea guida al riquadro/punto esatto. Layout Persona per la finestra
+> reale: foto | mappa | pannello compatto affiancati, immagine intera
+> al suo aspect ratio senza bande né taglio, azioni
+> Conferma/Salva-e-prossima ed Escludi sempre visibili, elenco compatto
+> con scroll solo nell'elenco, rigenerazione/importazioni in Avanzate,
+> niente scroll pagina e niente Palla per persona. Prova reale Tauri
+> Linux Xvfb 1440×1000 (`--wizard-smoke` fino a Persona, part-02):
+> foto 773×435, mappa 272×435, pannello 338×716, azioni dentro la
+> finestra, scrollHeight = innerHeight. Suite JS 197/197, engine e
+> Tauri verdi. Niente build installer/tag/release.
+>
 > **26 dicembre 2026 — revisione persone unificata:** passo Persona con
 > foto e mappa grandi affiancate, selezione sincronizzata e stessi ID;
 > tutte le rilevazioni del fotogramma subito, stati proposta / atleta

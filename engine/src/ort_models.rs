@@ -83,11 +83,22 @@ fn session(model: &Path) -> Result<Session> {
         .context("Cannot load ONNX Runtime model (native library/model mismatch?)")?)
 }
 fn sha(path: &Path) -> Result<String> { Ok(format!("{:x}", Sha256::digest(std::fs::read(path)?))) }
+/// Exact person-frame selection by PTS. The `fps` filter rounds to the
+/// nearest output tick: at step 1 s it returned the frame at start+0.467 s
+/// on part-01/part-02 while labelling it `start`, shifting every box
+/// against the still shown in the wizard. `select` + passthrough emits the
+/// first frame at/after each requested instant, matching `-ss T -frames:v 1`.
+pub fn person_frame_filter(step: f64) -> String {
+    format!("select='isnan(prev_selected_t)+gte(t-prev_selected_t\\,{step})',scale={SIZE}:{SIZE},format=rgb24")
+}
 fn decode(video: &Path, start: f64, dur: f64, vf: String, frame_bytes: usize, max: usize, cancel: &AtomicBool)
     -> Result<Vec<Vec<u8>>> {
-    let mut child = Command::new("ffmpeg")
-        .args(["-nostdin","-v","error","-noautorotate","-ss",&start.to_string(),"-i"]).arg(video)
-        .args(["-t",&dur.to_string(),"-map","0:v:0","-an","-sn","-vf",&vf,"-f","rawvideo","pipe:1"])
+    let mut command = Command::new("ffmpeg");
+    command.args(["-nostdin","-v","error","-noautorotate","-ss",&start.to_string(),"-i"]).arg(video)
+        .args(["-t",&dur.to_string(),"-map","0:v:0","-an","-sn","-vf",&vf]);
+    // Selected frames must not be duplicated to a constant output rate.
+    if vf.starts_with("select=") { command.args(["-fps_mode","passthrough"]); }
+    let mut child = command.args(["-f","rawvideo","pipe:1"])
         .stdout(Stdio::piped()).spawn().context("FFmpeg not found: install FFmpeg and add it to PATH")?;
     let mut stdout = child.stdout.take().context("No decoder output")?;
     let mut frames = vec![];
@@ -172,7 +183,7 @@ pub fn run_person(video: &Path, model: &Path, start: f64, end: f64, step: f64, t
     let mut sess = session(model)?;
     progress(JobProgress{job:"person".into(),stage:"decoding".into(),frames:0,total:expected,fraction:0.05});
     let frames = decode(video, file_start, end - start + step,
-        format!("fps={},scale={SIZE}:{SIZE},format=rgb24", 1.0 / step), SIZE * SIZE * 3, expected, cancel)?;
+        person_frame_filter(step), SIZE * SIZE * 3, expected, cancel)?;
     let t0 = Instant::now(); let mut out = vec![];
     for (i, frame) in frames.iter().enumerate() {
         if cancel.load(Ordering::Relaxed) { bail!("Cancelled"); }
@@ -298,6 +309,28 @@ mod tests {
         }
         assert!(TimeReference::new(132.).unwrap().file_time(100.).is_err());
         assert!(TimeReference::new(-1.).is_err());
+    }
+    #[test]
+    fn person_frames_decode_at_requested_pts_not_fps_rounded() {
+        assert!(person_frame_filter(1.).starts_with("select="));
+        assert!(!person_frame_filter(1.).contains("fps="));
+        // Real footage regression: at 6.000 s the old fps=1 decode returned
+        // the 6.467 s frame on part-01/part-02. The selected frame must be
+        // byte-identical to the exact still decode at 6.000 s, and the next
+        // step-0.5 frame to the exact 6.500 s still.
+        for name in ["part-01.mp4", "part-02.mp4"] {
+            let video = Path::new(env!("CARGO_MANIFEST_DIR")).join("../web/media").join(name);
+            if !video.is_file() { continue; }
+            let cancel = AtomicBool::new(false);
+            let frames = decode(&video, 6., 1.5, person_frame_filter(0.5), SIZE * SIZE * 3, 3, &cancel).unwrap();
+            assert_eq!(frames.len(), 3, "{name}");
+            for (i, t) in [6., 6.5, 7.].iter().enumerate() {
+                let exact = decode(&video, *t, 0.1,
+                    format!("select='eq(n\\,0)',scale={SIZE}:{SIZE},format=rgb24"),
+                    SIZE * SIZE * 3, 1, &cancel).unwrap();
+                assert_eq!(frames[i], exact[0], "{name} frame {i} must be the {t:.3} s still");
+            }
+        }
     }
     #[test]
     fn ball_emitted_temporal_indices_exact() {

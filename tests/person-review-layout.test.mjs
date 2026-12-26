@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { personReviewLayout } from '../web/person-review-layout.mjs';
+
+test('person review fits default and minimum Tauri windows side by side without distortion', () => {
+  for (const [width, height] of [[1408, 760], [768, 400], [1200, 620]]) {
+    const layout = personReviewLayout({ width, height, photoAspect: 960 / 540 });
+    assert.ok(layout.photo.width + layout.map.width + layout.panel.width + layout.gap * 2 <= width);
+    assert.ok(layout.photo.height <= height && layout.map.height <= height);
+    assert.equal(layout.photo.height, layout.map.height);
+    assert.ok(Math.abs(layout.photo.width / layout.photo.height - 16 / 9) < 0.01);
+    assert.ok(Math.abs(layout.map.width / layout.map.height - 15 / 24) < 0.01);
+    assert.ok(layout.panel.width >= 248 && layout.panel.height === height);
+  }
+});
+
+test('person review markup keeps map beside photo, actions grouped and imports advanced', async () => {
+  const html = await readFile(new URL('../web/tracking.html', import.meta.url), 'utf8');
+  assert.ok(html.indexOf('id="wfPhotoPanel"') < html.indexOf('id="wfMapPanel"'));
+  assert.ok(html.indexOf('id="wfMapPanel"') < html.indexOf('id="wfTask"'));
+  assert.match(html, /class="person-actions"[\s\S]*id="wfSaveNextPerson"[\s\S]*id="wfNonPlayer"[\s\S]*id="wfRestorePerson"/);
+  assert.match(html, /class="person-advanced"[\s\S]*id="wfRunPerson"[\s\S]*id="wfPersonFile"/);
+  const css = await readFile(new URL('../web/tracking-workflow.css', import.meta.url), 'utf8');
+  assert.match(css, /body:has\(#workflowRoot\[data-step=person\]\)[^{]*\{height:100dvh;display:flex;flex-direction:column;overflow:hidden\}/);
+  assert.match(css, /\.people-list\{margin:6px 0;max-height:104px;overflow:auto/);
+  assert.match(css, /\.person-actions\{position:sticky;bottom:0/);
+});

@@ -43,13 +43,15 @@ fn main() -> Result<()> {
         .with_intra_threads(2)?
         .commit_from_file(model)?;
 
-    let fps = 1.0 / step;
+    // Exact PTS selection, never the fps filter: fps rounds to the nearest
+    // output tick and shifted boxes by ~0.467 s at step 1 on real footage.
     let mut child = Command::new("ffmpeg")
         .args(["-nostdin", "-v", "error", "-noautorotate", "-ss", &start.to_string(), "-i"])
         .arg(video)
         .args([
             "-t", &(end - start + step).to_string(), "-map", "0:v:0", "-an", "-sn",
-            "-vf", &format!("fps={fps},scale={SIZE}:{SIZE},format=rgb24"),
+            "-vf", &rallylab_engine::ort_models::person_frame_filter(step),
+            "-fps_mode", "passthrough",
             "-frames:v", &expected.to_string(),
             "-f", "rawvideo", "pipe:1",
         ])

@@ -19,6 +19,7 @@ import {frameSampleTimes,grayscaleFromImage,isBlankSample,rankFrameSuggestions,f
 import {reviewReport} from './review-data.mjs';
 import {runBrowserBall,runBrowserPerson,cancelBrowserModels} from './browser-models.mjs';
 import {exportTracking} from './tracking-workflow.mjs';
+import {personReviewLayout} from './person-review-layout.mjs';
 import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,restorePerson,markUnrecognizable,positionDraft,placeOnMap,placeOnPhoto,confirmPosition,savePersonReview,framePeopleReview,unprojectablePeople,mappedPeople,record} from './tracking-workflow.mjs';
 
 const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],setAttribute(){},append(){},replaceChildren(){}}:document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
@@ -555,7 +556,7 @@ function render(){
    if(key!==formKey){formKey=key;const draft=state.identityDraft?.key===key?state.identityDraft:null;team=draft?.team??identity?.team??'near';$('wfJersey').value=draft?.jersey??identity?.jersey??'';$('wfRole').value=draft?.role??(identity?.is_libero?'libero':identity?.role??'unknown');$('wfAllowCorrection').checked=false;}
    const review=reviews.find(r=>r.person.id===person?.id);
    $('wfSelectedPerson').textContent=person?`Persona ${person.id}`:'Seleziona una rilevazione';
-   $('wfSelectedState').textContent=person?`${review?.label??''}${person.source?' · provenienza '+person.source:''}${person.score!==undefined?' · punteggio '+Math.round(person.score*100)+'%':''}${person.non_player?' · esclusione reversibile, conservata in questo fotogramma':''}`:'Tutte le rilevazioni sono in foto e, se proiettabili, sulla mappa con lo stesso ID.';
+   $('wfSelectedState').textContent=person?`${review?.label??''}${person.source?' · provenienza '+person.source:''}${person.score!==undefined?' · punteggio '+Math.round(person.score*100)+'%':''}${person.proposal_t!==undefined?` · proposta a ${Number(person.proposal_t).toFixed(3)} s`:''}${person.non_player?' · esclusione reversibile, conservata in questo fotogramma':''}`:'Tutte le rilevazioni sono in foto e, se proiettabili, sulla mappa con lo stesso ID.';
    $('wfTeamA').textContent=state.team_names.near;$('wfTeamB').textContent=state.team_names.far;
    $('wfTeamA').setAttribute('aria-pressed',String(team==='near'));$('wfTeamB').setAttribute('aria-pressed',String(team==='far'));
    $('wfTeamName').value=state.team_names[team];$('wfCorrectionLabel').hidden=!['human','human_legacy'].includes(person?.identity_source);
@@ -569,6 +570,7 @@ function render(){
   if(p==='review')renderReview();
   renderTracking();
   $('wfMapNames').textContent=`${state.team_names.near} / ${state.team_names.far}`;
+  applyPersonReviewLayout();
   drawFrameOverlay();drawPhoto();drawMap();save();
  }
  updateFooter();
@@ -742,6 +744,21 @@ $('wfSaveNextPerson').onclick=()=>{if(action(()=>savePersonReview(analysis,{team
 $('wfUnrecognizable').onclick=()=>action(()=>markUnrecognizable(analysis));
 $('wfPositionUnknown').onclick=()=>{if(action(()=>savePersonReview(analysis,{team,jersey:$('wfJersey').value==='' ? null : Number($('wfJersey').value),role:$('wfRole').value,allowCorrection:$('wfAllowCorrection').checked,positionUnknown:true}))){formKey=null;message('Posizione sconosciuta salvata: resta da verificare, prossima rilevazione.');}};
 
+// Person review fits the real window: photo and map side by side at
+// their own aspect ratios, compact panel, no page scroll. Sizes are
+// recomputed from the workspace box on render and on resize.
+function applyPersonReviewLayout(){
+ const workspace=$('wfWorkspace');if(!workspace?.getBoundingClientRect)return;
+ if(!['person','identity','map'].includes(phase())){workspace.style.gridTemplateColumns='';return;}
+ const box=workspace.getBoundingClientRect();if(box.width<200||box.height<200)return;
+ const aspect=mediaWidth()&&mediaHeight()?mediaWidth()/mediaHeight():16/9;
+ const layout=personReviewLayout({width:box.width,height:box.height,photoAspect:aspect});
+ workspace.style.gridTemplateColumns=`${layout.photo.width}px ${layout.map.width}px ${layout.panel.width}px`;
+ const photoPanel=$('wfPhotoPanel'),mapPanel=$('wfMapPanel'),task=$('wfTask');
+ photoPanel.style.width=layout.photo.width+'px';photoPanel.style.height=layout.photo.height+'px';
+ mapPanel.style.width=layout.map.width+'px';mapPanel.style.height=layout.map.height+'px';
+ task.style.width=layout.panel.width+'px';task.style.height=layout.panel.height+'px';
+}
 function contentRect(canvas){
  const box=canvas.getBoundingClientRect(),scale=Math.min(box.width/canvas.width,box.height/canvas.height);
  return {left:box.left+(box.width-canvas.width*scale)/2,top:box.top+(box.height-canvas.height*scale)/2,width:canvas.width*scale,height:canvas.height*scale,scale};
@@ -769,9 +786,12 @@ function drawPeople(ctx,canvas,people,view={x:0,y:0,width:1,height:1}){
   if(!['person','identity','map','review'].includes(phase())&&w().show_labels!==true&&!selected&&!identity)continue;
   const text=`${candidate.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${reviewState==='excluded'?' ×':reviewState==='to_verify'?' ?':''}`;
   const [x,y]=pixel(candidate.bbox?candidate.bbox.slice(0,2):candidate.point);ctx.font=`bold ${12/scale}px system-ui`;
-  labels.push({x,y,text,selected,color,width:Math.min(canvas.width,ctx.measureText(text).width+10/scale),height:20/scale});
+  labels.push({x,y,anchorX:x,anchorY:y,text,selected,color,width:Math.min(canvas.width,ctx.measureText(text).width+10/scale),height:20/scale});
  }
  for(const label of compactLabels(labels,canvas.width,canvas.height,{gap:3/scale})){
+  // Declutter may move a label, never its box: draw a leader back to the
+  // exact bbox corner so the ID cannot look attached to another athlete.
+  if(Math.abs(label.y-label.anchorY)>1||Math.abs(label.x-label.anchorX)>1){ctx.strokeStyle=label.color;ctx.lineWidth=1.5/scale;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(label.x+4/scale,label.y+label.height/2);ctx.lineTo(label.anchorX,label.anchorY);ctx.stroke();}
   ctx.fillStyle='#0b141fe8';ctx.fillRect(label.x,label.y,label.width,label.height);ctx.fillStyle=label.color;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label.text,label.x+5/scale,label.y+label.height/2);
  }
  ctx.setLineDash([]);
@@ -855,9 +875,9 @@ function drawMap(){
   if(p.world[0]<-3||p.world[0]>12||p.world[1]<-3||p.world[1]>21)continue;
   const [x,y]=mapPixel(p.world),identity=identityList(analysis).find(i=>i.id===p.identity),selected=p.id===w().selected;
   ctx.beginPath();ctx.arc(x,y,(selected?7:4)/displayScale,0,Math.PI*2);ctx.fillStyle=p.review_state==='to_verify'?'#8b5a1f':identity?.team==='far'?'#375e8b':'#246f5c';ctx.fill();ctx.lineWidth=(selected?3:2)/displayScale;ctx.strokeStyle=selected?'#ffe09b':'#bbd5de';ctx.setLineDash(p.review_state==='confirmed'?[]:[4,3]);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#fff';ctx.font=`bold ${12/displayScale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';if(['person','identity','map','review'].includes(phase())||w().show_labels===true||selected||identity){const text=`${p.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${p.review_state==='to_verify'?' ?':''}`;mapLabels.push({x,y,text,selected,width:ctx.measureText(text).width+8/displayScale,height:18/displayScale});}
+  ctx.fillStyle='#fff';ctx.font=`bold ${12/displayScale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';if(['person','identity','map','review'].includes(phase())||w().show_labels===true||selected||identity){const text=`${p.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${p.review_state==='to_verify'?' ?':''}`;mapLabels.push({x,y,anchorX:x,anchorY:y,text,selected,width:ctx.measureText(text).width+8/displayScale,height:18/displayScale});}
  }
- for(const label of compactLabels(mapLabels,map.width,map.height,{gap:3/displayScale})){ctx.fillStyle='#0b141fe8';ctx.fillRect(label.x,label.y,label.width,label.height);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label.text,label.x+4/displayScale,label.y+label.height/2);}
+ for(const label of compactLabels(mapLabels,map.width,map.height,{gap:3/displayScale})){if(Math.abs(label.y-label.anchorY)>1||Math.abs(label.x-label.anchorX)>1){ctx.strokeStyle='#fff';ctx.lineWidth=1.5/displayScale;ctx.beginPath();ctx.moveTo(label.x+4/displayScale,label.y+label.height/2);ctx.lineTo(label.anchorX,label.anchorY);ctx.stroke();}ctx.fillStyle='#0b141fe8';ctx.fillRect(label.x,label.y,label.width,label.height);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label.text,label.x+4/displayScale,label.y+label.height/2);}
 }
 function camera(next){w().camera={zoom:next.zoom,cx:next.cx,cy:next.cy};drawPhoto();save();}
 $('wfZoomIn').onclick=()=>camera(zoomPreview(w().camera,previewWindow(w().camera).zoom+.5));
@@ -939,6 +959,7 @@ map.onkeydown=e=>{
 };
 new ResizeObserver(()=>{drawFrameOverlay();drawPhoto();drawMap();}).observe($('wfPhotoSurface'));
 new ResizeObserver(()=>drawMap()).observe($('wfMapSurface'));
+new ResizeObserver(()=>{applyPersonReviewLayout();drawPhoto();drawMap();}).observe($('wfWorkspace'));
 render();
 
 $('wfLineupImport').onchange=async()=>{

@@ -24,7 +24,10 @@ export function parsePersonProposals(json) {
 }
 
 export function proposalsAt(proposals, t, tolerance = null) {
-  const tol = tolerance ?? Math.max(0.5, (proposals.step_seconds ?? 1) / 2 + 0.01);
+  // Same-frame only: a proposal half a second away is another instant and
+  // its boxes visibly shift against the still. Generated proposals carry
+  // the exact frame time; 40 ms only absorbs timestamp rounding.
+  const tol = tolerance ?? 0.04;
   let best = null;
   for (const f of proposals.frames) {
     const d = Math.abs(f.t - t);
@@ -59,6 +62,8 @@ const sameExcludedDetection = (q, p) => {
 // Duplicates (IoU > 0.5 with an existing box) are skipped, never overwritten.
 export function applyPersonProposals(frame, proposalFrame) {
   if (!frame || !Array.isArray(frame.people) || !proposalFrame) throw Error('Fotogramma non valido.');
+  if (!Number.isFinite(frame.t) || !Number.isFinite(proposalFrame.t) || Math.abs(proposalFrame.t - frame.t) > 0.04)
+    throw Error(`Proposte a ${proposalFrame.t} s non applicabili al fotogramma ${frame.t} s: sarebbero spostate rispetto alla foto.`);
   let added = 0, skipped = 0, suppressedExcluded = 0;
   for (const p of proposalFrame.people) {
     if (frame.people.some(q => q.non_player && sameExcludedDetection(q, p))) { skipped++; suppressedExcluded++; continue; }
@@ -66,7 +71,8 @@ export function applyPersonProposals(frame, proposalFrame) {
     let id = 1;
     while (frame.people.some(q => q.id === `R${id}`)) id++;
     frame.people.push({ id: `R${id}`, track: null, bbox: [...p.bbox], point: [...p.point],
-      identity: null, identity_source: 'unknown', source: 'rfdetr_proposal', score: p.score });
+      identity: null, identity_source: 'unknown', source: 'rfdetr_proposal', score: p.score,
+      proposal_t: proposalFrame.t, proposal_delta_seconds: proposalFrame.t - frame.t });
     added++;
   }
   return { added, skipped, suppressedExcluded };

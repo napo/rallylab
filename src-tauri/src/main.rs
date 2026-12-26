@@ -390,7 +390,7 @@ fn main() {
                         if(/non riuscita|insecure/i.test(frameStatus+jobDetail))break;
                         if(i>0&&i%20===0&&!frameStatus)window.dispatchEvent(new CustomEvent('rallylab:open-desktop-video',{{detail:source}}));
                       }}
-                      let court='',photoReadable=false,photoNonBlack=0,photoError='',nextDisabled=null;
+                      let court='',photoReadable=false,photoNonBlack=0,photoError='',nextDisabled=null,personLayout=null;
                       if(suggestions>0){{
                         document.querySelector('#wfFrameSuggestions .frame-suggestion')?.click();
                         await sleep(800);
@@ -404,9 +404,35 @@ fn main() {
                           const d=ctx.getImageData(0,0,photo.width,photo.height).data;photoReadable=true;
                           for(let i=0;i<d.length;i+=16)if(d[i]+d[i+1]+d[i+2]>60)photoNonBlack++;
                         }}catch(e){{photoError=String(e&&e.message||e);}}
+                        // Continue into the real person review and measure the
+                        // shown window: photo | map | panel, no page scroll,
+                        // actions visible, list is the only scroller.
+                        if(!nextDisabled){{
+                          document.getElementById('wfNext')?.click();
+                          for(let i=0;i<120;i++){{await sleep(500);
+                            if(document.getElementById('workflowRoot')?.dataset.step==='person')break;
+                          }}
+                          await sleep(1200);
+                          const rect=id=>{{const r=document.getElementById(id)?.getBoundingClientRect();return r?{{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}}:null;}};
+                          const photo=rect('wfPhotoPanel'),map=rect('wfMapPanel'),task=rect('wfTask'),actions=rect('wfSaveNextPerson'),list=document.getElementById('wfPeople');
+                          const canvas=document.getElementById('wfPhoto');
+                          personLayout={{step:document.getElementById('workflowRoot')?.dataset.step,innerWidth,innerHeight,
+                            scrollHeight:document.documentElement.scrollHeight,bodyOverflow:getComputedStyle(document.body).overflow,
+                            photo,map,task,actions,peopleButtons:list?.children.length??0,
+                            listClientHeight:list?.clientHeight??null,listScrollHeight:list?.scrollHeight??null,
+                            listOverflow:list?getComputedStyle(list).overflowY:null,
+                            photoAspect:photo?photo.width/photo.height:null,canvasAspect:canvas?canvas.width/canvas.height:null,
+                            personInfo:document.getElementById('wfPersonInfo')?.textContent||''}};
+                          personLayout.ok=personLayout.step==='person'&&photo&&map&&task&&actions&&
+                            photo.right<=map.x+1&&map.right<=task.x+1&&
+                            photo.bottom<=innerHeight+1&&map.bottom<=innerHeight+1&&task.bottom<=innerHeight+1&&
+                            actions.bottom<=innerHeight+1&&actions.y>=0&&
+                            personLayout.scrollHeight<=innerHeight+1&&
+                            Math.abs(personLayout.photoAspect-personLayout.canvasAspect)<0.02;
+                        }}
                       }}
-                      const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100;
-                      await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError}})}});
+                      const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true;
+                      await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError,personLayout}})}});
                     }})()"#);
                     for attempt in 0..360 {
                         if attempt%10==0 { let _=window.eval(&js); }

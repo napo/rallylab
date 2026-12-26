@@ -25,7 +25,7 @@ import {homography,project} from './project.mjs';
 import {inverse} from './court-setup.mjs';
 import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,restorePerson,markUnrecognizable,positionDraft,placeOnMap,placeOnPhoto,confirmPosition,savePersonReview,framePeopleReview,unprojectablePeople,mappedPeople,record,personCard,jerseySuggestions,adjacentPerson,associationCandidates,decidePersonLink} from './tracking-workflow.mjs';
 
-const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],setAttribute(){},append(){},replaceChildren(){}}:document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
+const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],firstChild:null,parentElement:null,setAttribute(){},append(){},replaceChildren(){},insertBefore(){},addEventListener(){},removeEventListener(){},getBoundingClientRect:()=>({left:0,top:0,width:0,height:0})}:document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
 let trackingIssue=null;
 let courtProposalFor=null,lastMedianImage=null,courtBackground=null;
 let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel=false,frameScanToken=0;
@@ -46,7 +46,7 @@ const w=()=>analysis?workflow(analysis):null;
 // detection/drawing. Court, people and ball work without it; ball
 // bridges then run without a net constraint, declared in the UI.
 const netEnabled=()=>w()?.net_enabled===true;
-function syncNetToggle(){const on=netEnabled(),box=$('wfNetEnabled');if(box)box.checked=on;const controls=$('wfNetControls');if(controls)controls.hidden=!on;document.querySelectorAll?.('.net-legend')?.forEach(el=>el.hidden=!on);if(!on)for(const id of ['wfNet0','wfNet1','wfPost0','wfPost1']){const h=$(id);if(h)h.hidden=true;}}
+function syncNetToggle(){const on=netEnabled(),box=$('wfNetEnabled');if(box)box.checked=on;const controls=$('wfNetControls');if(controls)controls.hidden=!on;(typeof document==='undefined'?[]:document.querySelectorAll?.('.net-legend')??[])?.forEach(el=>el.hidden=!on);if(!on)for(const id of ['wfNet0','wfNet1','wfPost0','wfPost1']){const h=$(id);if(h)h.hidden=true;}}
 const matched=()=>!!analysis&&(media?.kind==='demo'||!!file&&file.name===analysis.video_name&&file.size===analysis.video_size);
 const phase=()=>!analysis||!matched()?'video':w().phase;
 // Desktop no-full-copy preview: if WebKitGTK renders the original black,
@@ -532,7 +532,7 @@ function updateFooter(){
 function orientationChoiceFromUi(){
  const cameraView=['end','side'].includes($('wfCameraView')?.value)?$('wfCameraView').value:'end';
  const teamAViewHalf=$('wfTeamAHalf')?.value||(cameraView==='side'?'left':'near');
- return {cameraView,teamAViewHalf,source:'human'};
+ return {cameraView,teamAViewHalf,nearSideline:$('wfNearSideline')?.value,source:'human'};
 }
 function syncOrientationControls(){
  if(!analysis||phase()!=='calibrate')return;
@@ -550,7 +550,11 @@ function syncOrientationControls(){
   if(current!==options.map(o=>o[0]).join(',')){halfSel.replaceChildren();for(const [value,label] of options){const o=document.createElement('option');o.value=value;o.textContent=label;halfSel.append(o);}}
   halfSel.value=options.some(o=>o[0]===teamAViewHalf)?teamAViewHalf:options[0][0];
  }
- const resolved=resolveCourtOrientation(points,{cameraView,teamAViewHalf:halfSel?.value||teamAViewHalf,source:draft||saved?'human':'proposal'});
+ const nearSel=$('wfNearSideline');const nearSideline=draft?.nearSideline??saved?.near_sideline??proposal.nearSideline;
+ if(nearSel&&nearSel.value!==nearSideline)nearSel.value=nearSideline;
+ const wrap=$('wfNearSidelineWrap');if(wrap)wrap.hidden=cameraView!=='side';
+ const resolved=resolveCourtOrientation(points,{cameraView,teamAViewHalf:halfSel?.value||teamAViewHalf,nearSideline:nearSel?.value||nearSideline,source:draft||saved?'human':'proposal'});
+ const warn=$('wfOrientationWarning');if(warn){warn.hidden=resolved.orientation_consistent;warn.textContent=resolved.orientation_consistent?'':'Attenzione: con questo bordo vicino gli angoli 1–4 risultano specchiati rispetto alla foto. Controlla l’ordine degli angoli: coordinate e annotazioni esistenti non sono state riscritte, ma la calibrazione va riconfermata prima di fidarsi delle posizioni.';}
  const halfText=resolved.team_a_view_half==='near'?'vicina alla telecamera':resolved.team_a_view_half==='far'?'lontana dalla telecamera':resolved.team_a_view_half==='left'?'a sinistra nella foto':'a destra nella foto';
  $('wfOrientationProposal').textContent=`Proposta dalla geometria: telecamera ${proposal.cameraView==='side'?'di lato':'dietro un fondo'}; Squadra A inizialmente ${halfText}, Squadra B nell’altra metà. Cambia se non corrisponde alla foto.`;
  return resolved;
@@ -561,12 +565,14 @@ function currentOrientation(){
  return f?.calibration?.court_orientation??w()?.court_orientation??null;
 }
 function halfCentresImage(points,orientation){
- // Project physical half centres back to the photo for A/B labels.
+ // A/B labels beyond the end lines, outside the court area occupied
+ // by people and detection labels.
  const inv=inverse(homography(points));
- const aY=orientation?.team_a_physical_half==='y18'?13.5:4.5;
- return {A:project(inv,[4.5,aY]),B:project(inv,[4.5,18-aY])};
+ const aEnd=orientation?.team_a_physical_half==='y18'?19.8:-1.8;
+ return {A:project(inv,[4.5,aEnd]),B:project(inv,[4.5,18-aEnd])};
 }
 function render(){
+ if(typeof document==='undefined')return;
  const p=phase(),index=visibleStep(p);$('workflowRoot').dataset.step=p;placeJobFeedback(p);
  $('wfTitle').textContent=TITLES[PHASES.indexOf(p)];$('wfStepCount').textContent=`Passo ${index+1} di 6`;$('wfInstruction').textContent=instructions[p];
  for(let i=0;i<6;i++)$('wfPhase'+i).setAttribute('aria-current',i===index?'step':'false');
@@ -812,9 +818,9 @@ async function cropSourceImage(projectTime){
   }
   if(Math.abs(projectTime-(currentFrame(analysis)?.t??-99))<.04)return mediaSource();
   const clone=document.createElement('video');clone.muted=true;clone.playsInline=true;clone.preload='auto';clone.src=video.currentSrc||video.src;
-  await new Promise((resolve,reject)=>{clone.onloadedmetadata=resolve;clone.onerror=reject;setTimeout(reject,4000);});
+  await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Timeout ritaglio')),4000);clone.onloadedmetadata=()=>{clearTimeout(t);resolve();};clone.onerror=e=>{clearTimeout(t);reject(e);};});
   clone.currentTime=Math.max(0,Math.min(projectTime-media.offset,(clone.duration||1)-.05));
-  await new Promise((resolve,reject)=>{clone.onseeked=resolve;clone.onerror=reject;setTimeout(reject,4000);});
+  await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Timeout ritaglio')),4000);clone.onseeked=()=>{clearTimeout(t);resolve();};clone.onerror=e=>{clearTimeout(t);reject(e);};});
   return clone;
  })();
  cropImageCache.set(key,promise);promise.catch(()=>cropImageCache.delete(key));return promise;
@@ -869,14 +875,14 @@ for(const [id,value] of [['wfPartAthlete','athlete'],['wfPartNon','non_participa
  render();
  if(value!=='non_participant')$('wfPanelIdentity').open=true;
 };
-for(const id of ['wfCameraView','wfTeamAHalf'])$(id).onchange=()=>{
+for(const id of ['wfCameraView','wfTeamAHalf','wfNearSideline'])$(id).onchange=()=>{
  if(!analysis)return;
  const cameraView=$('wfCameraView').value;
  let half=$('wfTeamAHalf').value;
  if(cameraView==='side'&&!['left','right'].includes(half))half='left';
  if(cameraView==='end'&&!['near','far'].includes(half))half='near';
  calibrationDraft(analysis);
- w().fieldDraft.court_orientation_choice={cameraView,teamAViewHalf:half,source:'human'};
+ w().fieldDraft.court_orientation_choice={cameraView,teamAViewHalf:half,nearSideline:$('wfNearSideline')?.value,source:'human'};
  save();render();
 };
 for(const [id,value] of [['wfTeamA','near'],['wfTeamB','far'],['wfTeamUnknown','unknown']])$(id).onclick=()=>{team=value;identityDraft();render();};
@@ -939,7 +945,7 @@ function drawPeople(ctx,canvas,people,view={x:0,y:0,width:1,height:1}){
  const scale=contentRect(canvas).scale||1,pixel=point=>[(point[0]-view.x)/view.width*canvas.width,(point[1]-view.y)/view.height*canvas.height],labels=[];
  for(const candidate of people){
   const selected=candidate.id===w().selected,identity=identityList(analysis).find(i=>i.id===candidate.identity),reviewState=analysis&&currentFrame(analysis)?.people.includes(candidate)?framePeopleReview(analysis).find(r=>r.person.id===candidate.id)?.state:null,color=selected?'#ffe09b':reviewState==='excluded'?'#87929b':reviewState==='confirmed'?'#78e3c2':reviewState==='to_verify'?'#ffae52':'#73b5b5';
-  ctx.strokeStyle=color;ctx.lineWidth=(selected?3:2)/scale;ctx.setLineDash(reviewState==='proposal'||reviewState==='excluded'?[6/scale,4/scale]:[]);
+  ctx.globalAlpha=selected||w().show_labels===true?1:.55;ctx.strokeStyle=color;ctx.lineWidth=(selected?3.5:1.5)/scale;ctx.setLineDash(reviewState==='proposal'||reviewState==='excluded'?[6/scale,4/scale]:[]);
   if(candidate.bbox&&(['person','identity','map','review'].includes(phase())||selected||identity)){const [x,y]=pixel(candidate.bbox.slice(0,2)),[r,b]=pixel(candidate.bbox.slice(2));ctx.strokeRect(x,y,r-x,b-y);}
   if(!['person','identity','map','review'].includes(phase())&&w().show_labels!==true&&!selected&&!identity)continue;
   const text=`${candidate.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${reviewState==='excluded'?' ×':reviewState==='to_verify'?' ?':''}`;
@@ -950,9 +956,9 @@ function drawPeople(ctx,canvas,people,view={x:0,y:0,width:1,height:1}){
   // Declutter may move a label, never its box: draw a leader back to the
   // exact bbox corner so the ID cannot look attached to another athlete.
   if(Math.abs(label.y-label.anchorY)>1||Math.abs(label.x-label.anchorX)>1){ctx.strokeStyle=label.color;ctx.lineWidth=1.5/scale;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(label.x+4/scale,label.y+label.height/2);ctx.lineTo(label.anchorX,label.anchorY);ctx.stroke();}
-  ctx.fillStyle='#0b141fe8';ctx.fillRect(label.x,label.y,label.width,label.height);ctx.fillStyle=label.color;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label.text,label.x+5/scale,label.y+label.height/2);
+  ctx.globalAlpha=label.selected||w().show_labels===true?1:.75;ctx.fillStyle='#0b141fe8';ctx.fillRect(label.x,label.y,label.width,label.height);ctx.fillStyle=label.color;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label.text,label.x+5/scale,label.y+label.height/2);
  }
- ctx.setLineDash([]);
+ ctx.setLineDash([]);ctx.globalAlpha=1;
 }
 function drawFrameOverlay(){
  const ctx=frameOverlay.getContext('2d');frameOverlay.width=mediaWidth()||960;frameOverlay.height=mediaHeight()||540;ctx.clearRect(0,0,frameOverlay.width,frameOverlay.height);
@@ -968,7 +974,7 @@ function drawHalfLabels(ctx,points,orientation){
   const centres=halfCentresImage(points,orientation),scale=contentRect(photo).scale||1;
   ctx.save();ctx.font=`bold ${14/scale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
   for(const [letter,point] of Object.entries(centres)){
-   const [x,y0]=imagePixel(point),y=y0+(letter==='A'?-30:30)/scale,label=letter==='A'?`A · ${w().team_names.near}`:`B · ${w().team_names.far}`;
+   const [x,y]=imagePixel(point),label=letter==='A'?`A · ${w().team_names.near}`:`B · ${w().team_names.far}`;
    const width=ctx.measureText(label).width+16/scale;
    ctx.fillStyle=letter==='A'?'rgba(20,90,70,.88)':'rgba(35,70,110,.88)';
    ctx.fillRect(x-width/2,y-14/scale,width,28/scale);
@@ -1055,7 +1061,7 @@ function drawMap(){
  for(const y of [6,9,12]){ctx.setLineDash(y===9?[6,4]:[]);ctx.lineWidth=y===9?3:1;ctx.beginPath();ctx.moveTo(...mapPixel([0,y]));ctx.lineTo(...mapPixel([9,y]));ctx.stroke();}ctx.setLineDash([]);
  const labelScale=contentRect(map).scale||1;
  ctx.font=`bold ${15/labelScale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
- for(const [letter,cy] of [['A',aY],['B',18-aY]]){
+ for(const [letter,cy] of [['A',aY===13.5?19.8:-1.8],['B',aY===13.5?-1.8:19.8]]){
   const [x,y]=mapPixel([4.5,cy]),label=letter==='A'?`A · ${w().team_names.near}`:`B · ${w().team_names.far}`;
   const width=ctx.measureText(label).width+14/labelScale;
   ctx.fillStyle='rgba(11,20,31,.82)';ctx.fillRect(x-width/2,y-13/labelScale,width,26/labelScale);
@@ -1071,7 +1077,7 @@ function drawMap(){
   ctx.beginPath();ctx.arc(x,y,(selected?7:4)/displayScale,0,Math.PI*2);ctx.fillStyle=p.review_state==='to_verify'?'#8b5a1f':identity?.team==='far'?'#375e8b':'#246f5c';ctx.fill();ctx.lineWidth=(selected?3:2)/displayScale;ctx.strokeStyle=selected?'#ffe09b':'#bbd5de';ctx.setLineDash(p.review_state==='confirmed'?[]:[4,3]);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle='#fff';ctx.font=`bold ${12/displayScale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';if(['person','identity','map','review'].includes(phase())||w().show_labels===true||selected||identity){const text=`${p.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${p.review_state==='to_verify'?' ?':''}`;mapLabels.push({x,y,anchorX:x,anchorY:y,text,selected,width:ctx.measureText(text).width+8/displayScale,height:18/displayScale});}
  }
- for(const label of compactLabels(mapLabels,map.width,map.height,{gap:3/displayScale})){if(Math.abs(label.y-label.anchorY)>1||Math.abs(label.x-label.anchorX)>1){ctx.strokeStyle='#fff';ctx.lineWidth=1.5/displayScale;ctx.beginPath();ctx.moveTo(label.x+4/displayScale,label.y+label.height/2);ctx.lineTo(label.anchorX,label.anchorY);ctx.stroke();}ctx.fillStyle='#0b141fe8';ctx.fillRect(label.x,label.y,label.width,label.height);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label.text,label.x+4/displayScale,label.y+label.height/2);}
+ for(const label of compactLabels(mapLabels,map.width,map.height,{gap:3/displayScale})){if(Math.abs(label.y-label.anchorY)>1||Math.abs(label.x-label.anchorX)>1){ctx.strokeStyle='#fff';ctx.lineWidth=1.5/displayScale;ctx.beginPath();ctx.moveTo(label.x+4/displayScale,label.y+label.height/2);ctx.lineTo(label.anchorX,label.anchorY);ctx.stroke();}ctx.globalAlpha=label.selected||w().show_labels===true?1:.75;ctx.fillStyle='#0b141fe8';ctx.fillRect(label.x,label.y,label.width,label.height);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label.text,label.x+4/displayScale,label.y+label.height/2);}
 }
 function camera(next){w().camera={zoom:next.zoom,cx:next.cx,cy:next.cy};drawPhoto();save();}
 $('wfZoomIn').onclick=()=>camera(zoomPreview(w().camera,previewWindow(w().camera).zoom+.5));
@@ -1478,13 +1484,13 @@ function setBallStatus(text,state='idle'){
 }
 async function runBallAll({manual=false,restart=false}={}){
  if(!analysis||!matched()){setBallStatus('Non sto calcolando: riapri lo stesso video per generare le traiettorie.','error');return;}
- if(!Number.isFinite(mediaDuration())||mediaDuration()<=0){const detail='Attendo la durata del video, poi genero automaticamente tutte le traiettorie.';$('wfBallInfo').textContent=detail;feedbackBar.start({title:'VballNet · palla',stage:'Non sto ancora calcolando: attendo il video…',fraction:null,detail},null);setTimeout(()=>{if(phase()==='ball')runBallAll({manual});},700);return;}
+ if(!Number.isFinite(mediaDuration())||mediaDuration()<=0){const detail='Attendo la durata del video, poi genero automaticamente tutte le traiettorie.';$('wfBallInfo').textContent=detail;feedbackBar.start({title:'VballNet · palla',stage:'Non sto ancora calcolando: attendo il video…',fraction:null,detail},null);ballRetryTimer=setTimeout(()=>{if(typeof document!=='undefined'&&phase()==='ball')runBallAll({manual});},700);return;}
  const start=media.offset,end=media.offset+mediaDuration();
  const key=`${analysis.video_name}:${analysis.video_size}:${start}:${end.toFixed(3)}`;
  if(ballComplete(start,end)&&!manual){const detail=`${ballSegments(analysis.ball.points)} segmenti · ${analysis.ball.observed} punti osservati · ${analysis.ball.estimated} stimati · ${analysis.ball.net_touch} possibile tocco nastro.`;$('wfBallInfo').textContent='Traiettorie già complete, non ricalcolo: '+detail;setBallStatus(`✓ Fatto: ${detail} Le vedi sul video scorri con la barra (verde osservata, arancione stimata), poi Continua: identità.`,'done');feedbackBar.finish({title:'VballNet · palla',stage:'Traiettorie già pronte per tutto il video.',fraction:1,detail,state:'done'});return;}
  if(activeFeedbackJob){
   $('wfBallInfo').textContent='Non sto ancora calcolando la palla: aspetto che finisca l’elaborazione in corso, poi parto automaticamente.';setBallStatus('⏳ Premuto: aspetto che finisca l’elaborazione in corso, poi calcolo le traiettorie.','running');
-  clearTimeout(ballRetryTimer);ballRetryTimer=setTimeout(()=>{if(phase()==='ball')runBallAll({manual});},700);return;
+  clearTimeout(ballRetryTimer);ballRetryTimer=ballRetryTimer=setTimeout(()=>{if(typeof document!=='undefined'&&phase()==='ball')runBallAll({manual});},700);return;
  }
  const chunks=ballChunks(start,end);
  if(restart){delete analysis.ball;delete analysis.ball_progress;save();}
@@ -1574,7 +1580,7 @@ function maybeRunBallAll(){
  // must never make entering the step feel frozen.
  const key=`${analysis.video_name}:${analysis.video_size}:${media.offset}:${Number.isFinite(mediaDuration())?mediaDuration().toFixed(3):''}`;
  if(ballAutoKey===key)return;ballAutoKey=key;
- setTimeout(()=>{if(phase()==='ball')runBallAll();},0);
+ setTimeout(()=>{if(typeof document!=='undefined'&&phase()==='ball')runBallAll();},0);
 }
 $('wfRunBall').onclick=()=>{setBallStatus('⏳ Premuto: preparo il calcolo di tutte le traiettorie…','running');$('wfBallInfo').textContent='';ballAutoAttempted=null;runBallAll({manual:true,restart:!!analysis?.ball?.complete});};
 $('wfPauseBall').onclick=async()=>{ballPauseRequested=true;setBallStatus('⏸ Pausa richiesta: salvo i blocchi completati…','running');await cancelNativeJob();};

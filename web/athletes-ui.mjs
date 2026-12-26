@@ -1,5 +1,5 @@
 import {ensureAthletes,referenceFrame,annotate,completeReference,bindAthlete,athleteState,proposeTracking,evaluate,validateAthletes} from './athletes.mjs';
-const $=id=>document.getElementById(id);
+const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],firstChild:null,parentElement:null,setAttribute(){},append(){},replaceChildren(){},insertBefore(){},addEventListener(){},removeEventListener(){},getBoundingClientRect:()=>({left:0,top:0,width:0,height:0}),getContext:()=>new Proxy({},{get:()=>()=>({width:0})})}:document.getElementById(id);
 const athleteName=p=>`${p.team==='near'?'Vicina':'Lontana'}${p.rotation_slot===null?'':' · posto iniziale '+p.rotation_slot}${p.jersey?' · maglia '+p.jersey:''}${p.is_libero?' · libero':''}`;
 const visibilityText={unreviewed:'Da controllare',visible:'Visibile',occluded:'Completamente nascosta',out_of_frame:'Fuori immagine'};
 const sourceText={human:'Confermato da te',iou_proposal:'Proposta del programma',no_observation:'Non ancora collegata',detection_changed:'Riquadro cambiato: ricontrolla'};

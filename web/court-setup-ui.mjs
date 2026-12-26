@@ -1,6 +1,6 @@
 import {courtLayout,courtPeople,halfPoint,calibrateCourt,assignShirt,fieldOverlay,initialField,moveFieldCorner,teamName,renameTeam} from './court-setup.mjs';
 import {frameReady,metadata} from './review-wizard.mjs';
-const $=id=>document.getElementById(id);
+const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],firstChild:null,parentElement:null,setAttribute(){},append(){},replaceChildren(){},insertBefore(){},addEventListener(){},removeEventListener(){},getBoundingClientRect:()=>({left:0,top:0,width:0,height:0}),getContext:()=>new Proxy({},{get:()=>()=>({width:0})})}:document.getElementById(id);
 
 export function mountCourtSetup({state,view,change,refresh,seek,notice,persist,focus,screenPoint,screenGeometry,redraw,enterSetup}){
  let draft=null,drag=null,editingKey=null,editingAnalysis=null;

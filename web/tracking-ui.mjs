@@ -5,7 +5,7 @@ import {mountReviewWizard} from './review-wizard-ui.mjs';
 import {ensureAthletes} from './athletes.mjs';
 import {prepareReview,draftConflicts,shirt} from './review-flow.mjs';
 import {initializeReview,nearestFrame,correctId} from './tracking.mjs';import {validateSession,project as floorProject,homography} from './project.mjs';
-const $=id=>document.getElementById(id),video=$('video'),canvas=$('overlay'),ctx=canvas.getContext('2d');let analysis=null,file=null,url=null,index=-1,selected=null,mode=null,drag=null,calibration=null,offset=0,isExample=false;
+const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],firstChild:null,parentElement:null,setAttribute(){},append(){},replaceChildren(){},insertBefore(){},addEventListener(){},removeEventListener(){},getBoundingClientRect:()=>({left:0,top:0,width:0,height:0}),getContext:()=>new Proxy({},{get:()=>()=>({width:0})})}:document.getElementById(id),video=$('video'),canvas=$('overlay'),ctx=canvas.getContext('2d');let analysis=null,file=null,url=null,index=-1,selected=null,mode=null,drag=null,calibration=null,offset=0,isExample=false;
 const sourceTime=()=>video.currentTime+offset;
 const status=t=>{$('status').textContent=t;$('editHelp').textContent=t;};
 function guidance(){

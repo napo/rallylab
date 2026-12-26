@@ -1,5 +1,5 @@
 import {createSession,validateSession,homography,project} from './project.mjs';
-const $=id=>document.getElementById(id);let session=createSession(),points=[],selecting=false,objectURL=null,activeSet=1;
+const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],firstChild:null,parentElement:null,setAttribute(){},append(){},replaceChildren(){},insertBefore(){},addEventListener(){},removeEventListener(){},getBoundingClientRect:()=>({left:0,top:0,width:0,height:0}),getContext:()=>new Proxy({},{get:()=>()=>({width:0})})}:document.getElementById(id);let session=createSession(),points=[],selecting=false,objectURL=null,activeSet=1;
 const video=$('video'),canvas=$('overlay'),ctx=canvas.getContext('2d');
 function status(s){$('status').textContent=s;$('videoGuide').textContent=s;}
 function current(){return session.sets.find(s=>s.number===activeSet);}

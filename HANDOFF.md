@@ -1,3 +1,30 @@
+> **26 dicembre 2026 — lato vicino esplicito, CI asincrona, leggibilità:**
+> screenshot napo bordo 4–1 in alto in mappa: con gli angoli segnati il
+> bordo 3–2 è più basso nella foto, quindi è il lato vicino alla
+> telecamera e in mappa sta in basso; 4–1 è il lato lontano, in alto.
+> Nessun ribaltamento fisso aggiunto. In Campo nuovo controllo visivo
+> “Bordo vicino alla telecamera” (3–2 / 4–1) con proposta dalla
+> geometria; se la scelta è incoerente con l’ordine angoli la
+> calibrazione è segnalata specchiata/da riconfermare
+> (`near_sideline`, `orientation_consistent`, `needs_reconfirmation`),
+> coordinate e annotazioni esistenti mai riscritte in silenzio.
+> Calibrazione usa lo spazio centrale: foto ingrandita, mappa nascosta
+> in quel passo. Etichette A/B fuori dal campo (oltre i fondi, foto e
+> mappa), persona selezionata evidenziata, altre attenuate ma
+> selezionabili, “Mostra tutte le etichette” invariato.
+> CI: `video.removeEventListener is not a function` e attività
+> asincrona dopo i test corretti alla radice — mock video con
+> add/removeEventListener, seek/metadata sincroni, timer ritagli
+> chiusi, done idempotente in browser-models, guard render/timer
+> senza document. Suite JS 215/215. Prova Tauri reale Xvfb part-02:
+> smoke ok, 5 fotogrammi, campo confidenza bassa, foto leggibile,
+> Persone 11 rilevazioni, mappa orizzontale rotazione 90, azioni
+> visibili, niente scroll pagina in revisione ordinaria. Limiti:
+> pannello compito può scorrere internamente; ritagli 0 nello smoke
+> singolo fotogramma (dichiarato in UI); calibrazione automatica
+> resta proposta a confidenza bassa da correggere. Niente build
+> installer/tag/release.
+>
 > **26 dicembre 2026 — mappa ruotata come la foto (screenshot napo):**
 > con telecamera di lato la mappa restava verticale (fondo vicino in
 > basso) mentre in foto il campo è orizzontale: numeretti 1-4 e A/B

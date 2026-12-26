@@ -19,14 +19,14 @@ test('end view with near y0: proposal, resolution, unrotated map',()=>{
  const proposal=courtOrientationProposal(END_NEAR_Y0);
  assert.deepEqual(proposal,{
   cameraView:'end',nearPhysicalEnd:'y0',farPhysicalEnd:'y18',
-  leftPhysicalEnd:'y0',rightPhysicalEnd:'y18',teamAViewHalfDefault:'near',
+  leftPhysicalEnd:'y0',rightPhysicalEnd:'y18',teamAViewHalfDefault:'near',nearSideline:'x9',expectedNearSideline:'x0',orientationConsistent:true,
  });
  const orientation=resolveCourtOrientation(END_NEAR_Y0,{source:'human'});
  assert.deepEqual(orientation,{
   camera_view:'end',team_a_view_half:'near',
   team_a_physical_half:'y0',team_b_physical_half:'y18',
   near_physical_end:'y0',far_physical_end:'y18',
-  left_physical_end:'y0',right_physical_end:'y18',source:'human',
+  left_physical_end:'y0',right_physical_end:'y18',near_sideline:'x9',expected_near_sideline:'x0',orientation_consistent:true,needs_reconfirmation:false,source:'human',
  });
  // Serializable as-is, no functions or class instances.
  assert.deepEqual(JSON.parse(JSON.stringify(orientation)),orientation);
@@ -100,7 +100,7 @@ test('side view: team A on the left or on the right',()=>{
  const proposal=courtOrientationProposal(SIDE_Y0_LEFT);
  assert.deepEqual(proposal,{
   cameraView:'side',nearPhysicalEnd:'y0',farPhysicalEnd:'y18',
-  leftPhysicalEnd:'y0',rightPhysicalEnd:'y18',teamAViewHalfDefault:'left',
+  leftPhysicalEnd:'y0',rightPhysicalEnd:'y18',teamAViewHalfDefault:'left',nearSideline:'x0',expectedNearSideline:'x0',orientationConsistent:true,
  });
 
  const left=resolveCourtOrientation(SIDE_Y0_LEFT,{});
@@ -223,4 +223,24 @@ test('side view map is horizontal, corners where the photo puts them',()=>{
  const aRight=resolveCourtOrientation(SIDE_Y18_LEFT,{teamAViewHalf:'right'});
  assert.deepEqual(mapViewTransform(aRight).toView(r1),map.toView(r1));
  assert.equal(halfForWorld(r1,aRight),'B');
+});
+
+test('near sideline: screenshot geometry 3-2 lower is consistent, opposite choice flags reconfirmation',()=>{
+ // napo screenshot corners approx: 1 right, 2 bottom, 3 left, 4 centre-top
+ const shot=[[.83,.64],[.58,.71],[.22,.61],[.42,.58]];
+ const proposal=courtOrientationProposal(shot);
+ assert.equal(proposal.cameraView,'side');
+ assert.equal(proposal.leftPhysicalEnd,'y18');
+ assert.equal(proposal.nearSideline,'x9'); // edge 3-2 lower in photo
+ assert.equal(proposal.orientationConsistent,true);
+ const ok=resolveCourtOrientation(shot,{cameraView:'side',teamAViewHalf:'left',nearSideline:'x9',source:'human'});
+ assert.equal(ok.needs_reconfirmation,false);
+ const map=mapViewTransform(ok);
+ // 4-1 far sideline on top, 3-2 near sideline at bottom of map
+ assert.ok(map.toView([0,9])[1]<map.toView([9,9])[1]);
+ const bad=resolveCourtOrientation(shot,{cameraView:'side',teamAViewHalf:'left',nearSideline:'x0',source:'human'});
+ assert.equal(bad.orientation_consistent,false);
+ assert.equal(bad.needs_reconfirmation,true);
+ // inverse click transform exact with zoom-independent view coords
+ for(const w of [[0,0],[9,0],[9,18],[0,18],[4.5,9]])assert.deepEqual(map.fromView(map.toView(w)),w);
 });

@@ -134,7 +134,7 @@ export function confirmCalibration(a,orientationChoice=null){
  // (for example after a set change), never the identity records.
  const choice=orientationChoice??w.fieldDraft?.court_orientation_choice??null;
  const proposal=courtOrientationProposal(points);
- const orientation=resolveCourtOrientation(points,choice?{cameraView:choice.cameraView??choice.camera_view,teamAViewHalf:choice.teamAViewHalf??choice.team_a_view_half,source:choice.source??'human'}:{cameraView:proposal.cameraView,teamAViewHalf:proposal.teamAViewHalfDefault,source:'proposal'});
+ const orientation=resolveCourtOrientation(points,choice?{cameraView:choice.cameraView??choice.camera_view,teamAViewHalf:choice.teamAViewHalf??choice.team_a_view_half,nearSideline:choice.nearSideline??choice.near_sideline,source:choice.source??'human'}:{cameraView:proposal.cameraView,teamAViewHalf:proposal.teamAViewHalfDefault,source:'proposal'});
  if(JSON.stringify(before?.points)!==JSON.stringify(points)||JSON.stringify(before?.court_orientation)!==JSON.stringify(orientation)){f.calibration={points:structuredClone(points),matrix,source:'human_confirmed',proposal_source:w.fieldDraft?.source??'previous',proposal_score_px:w.fieldDraft?.score_px??null,frame_t:f.t,court_orientation:orientation,net_enabled:w.net_enabled===true,net_height_m:w.net_enabled===true?(w.net_height_m??null):null,net:w.net_enabled===true&&w.fieldDraft?.net?structuredClone(w.fieldDraft.net):null};record(a,'workflow_calibration',before,f.calibration);}
  w.court_orientation=structuredClone(orientation);
  delete w.fieldDraft;w.phase='person';w.auto_select_person=true;w.camera={zoom:1,cx:.5,cy:.5};

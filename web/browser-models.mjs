@@ -68,8 +68,9 @@ async function seek(video, time, signal) {
   const target = Math.min(Math.max(0, time), Math.max(0, video.duration - 0.001));
   if (Math.abs(video.currentTime - target) > 0.0005 || video.readyState < 2) {
     await new Promise((resolve, reject) => {
+      let settled=false;
       const timer = setTimeout(() => done(Error('Timeout decodifica fotogramma nel browser.')), 15000);
-      const done = error => {
+      const done = error => { if(settled)return; settled=true;
         clearTimeout(timer);
         video.removeEventListener('seeked', onSeeked);
         video.removeEventListener('error', onError);
@@ -91,8 +92,9 @@ async function seek(video, time, signal) {
 async function ready(video, signal) {
   if (video.readyState >= 1 && Number.isFinite(video.duration)) return;
   await new Promise((resolve, reject) => {
+    let settled=false;
     const timer = setTimeout(() => done(Error('Timeout apertura video nel browser.')), 20000);
-    const done = error => {
+    const done = error => { if(settled)return; settled=true;
       clearTimeout(timer);
       video.removeEventListener('loadedmetadata', onReady);
       video.removeEventListener('error', onError);

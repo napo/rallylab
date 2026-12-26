@@ -2,7 +2,7 @@ import {teamName} from './court-setup.mjs';
 import {mountCourtSetup} from './court-setup-ui.mjs';
 import {SAVE_KEY,ROTATION_ORDER,cropRectangle,previewWindow,personPreview,zoomPreview,videoTime,frameReady,personAt,metadata,summary,proposals,classifyPerson,confirmPerson,markUnlocated,readSaved} from './review-wizard.mjs';
 import {prepareReview,shirt,pendingLibero,chooseLibero,pendingPeople,frameIssues,resumeCursor,acknowledgeDraft,draftConflicts} from './review-flow.mjs';
-const $=id=>document.getElementById(id);
+const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],firstChild:null,parentElement:null,setAttribute(){},append(){},replaceChildren(){},insertBefore(){},addEventListener(){},removeEventListener(){},getBoundingClientRect:()=>({left:0,top:0,width:0,height:0}),getContext:()=>new Proxy({},{get:()=>()=>({width:0})})}:document.getElementById(id);
 function node(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
 function button(text,action,parent,className){const el=node('button',text,className);el.type='button';el.onclick=action;parent.append(el);return el;}
 const playerLabel=(a,p)=>shirt(p).replace(/^(?:Vicina|Lontana)/,teamName(a,p.team));

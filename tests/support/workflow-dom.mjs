@@ -4,13 +4,20 @@ let counter=0;
 export async function workflowDOM(storage=new Map()){
  const elements=new Map();let exported;
  class Element{
-  constructor(tag='div',id=''){Object.assign(this,{tagName:tag,id,children:[],style:{},dataset:{},value:'',checked:false,files:[],clientWidth:960,clientHeight:540,videoWidth:960,videoHeight:540,duration:2,currentTime:0,readyState:2,seeking:false,width:960,height:540,drawCalls:[],paintCalls:[],paused:true});}
+  constructor(tag='div',id=''){Object.assign(this,{tagName:tag,id,children:[],style:{},dataset:{},value:'',checked:false,files:[],clientWidth:960,clientHeight:540,videoWidth:960,videoHeight:540,duration:2,_currentTime:0,readyState:2,seeking:false,width:960,height:540,drawCalls:[],paintCalls:[],paused:true,listeners:new Map()});}
   append(...children){for(const c of children){c.parentElement?.children.splice(c.parentElement.children.indexOf(c),1);c.parentElement=this;this.children.push(c);if(c.id)elements.set(c.id,c);}if(this.tagName==='select'&&this.value===''&&this.children.length)this.value=this.children[0].value;}
   insertBefore(child,before){child.parentElement?.children.splice(child.parentElement.children.indexOf(child),1);child.parentElement=this;const at=before?this.children.indexOf(before):-1;if(at<0)this.children.push(child);else this.children.splice(at,0,child);if(child.id)elements.set(child.id,child);return child;}
+  get currentTime(){return this._currentTime;}
+  set currentTime(value){this._currentTime=value;this.dispatchEvent({type:'seeked'});}
   get firstChild(){return this.children[0]??null;}
   replaceChildren(...children){this.children=[];this.append(...children);}
   setAttribute(name,value){this[name]=value;} removeAttribute(name){delete this[name];}
   pause(){this.paused=true;}
+  addEventListener(type,fn,opts){if(!this.listeners.has(type))this.listeners.set(type,new Set());this.listeners.get(type).add(fn);if(opts?.once){const wrap=ev=>{this.removeEventListener(type,wrap);fn(ev);};this.listeners.get(type).delete(fn);this.listeners.get(type).add(wrap);}}
+  removeEventListener(type,fn){this.listeners.get(type)?.delete(fn);}
+  dispatchEvent(event){const type=typeof event==='string'?event:event.type;for(const fn of [...(this.listeners.get(type)??[])])fn(event);const handler=this['on'+type];if(typeof handler==='function')handler(event);return true;}
+  load(){this.dispatchEvent({type:'loadedmetadata'});}
+  play(){this.paused=false;return Promise.resolve();}
   focus(){}
   setPointerCapture(){}
   getBoundingClientRect(){return {left:0,top:0,width:960,height:540};}

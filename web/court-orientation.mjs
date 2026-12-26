@@ -53,6 +53,16 @@ export function courtOrientationProposal(points){
  const cameraView=Math.abs(dy)>=Math.abs(dx)?'end':'side';
  const nearPhysicalEnd=centreY0[1]>=centreY18[1]?'y0':'y18';
  const leftPhysicalEnd=centreY0[0]<=centreY18[0]?'y0':'y18';
+ // Sidelines: x=0 is corner edge 4-1 (points[3]-points[0]), x=9 is
+ // edge 3-2 (points[2]-points[1]). The one lower in the image is the
+ // camera-side sideline. For a proper (non-mirrored) corner assignment
+ // in a side view, left end y18 implies near sideline x=9 and left end
+ // y0 implies near sideline x=0; the opposite pairing means the corner
+ // order is mirrored and needs human reconfirmation, never a silent flip.
+ const sidelineX0Y=(points[0][1]+points[3][1])/2;
+ const sidelineX9Y=(points[1][1]+points[2][1])/2;
+ const nearSideline=sidelineX9Y>=sidelineX0Y?'x9':'x0';
+ const expectedNearSideline=leftPhysicalEnd==='y18'?'x9':'x0';
  return {
   cameraView,
   nearPhysicalEnd,
@@ -60,6 +70,9 @@ export function courtOrientationProposal(points){
   leftPhysicalEnd,
   rightPhysicalEnd:otherEnd(leftPhysicalEnd),
   teamAViewHalfDefault:cameraView==='end'?'near':'left',
+  nearSideline,
+  expectedNearSideline,
+  orientationConsistent:cameraView!=='side'||nearSideline===expectedNearSideline,
  };
 }
 
@@ -69,7 +82,7 @@ export function courtOrientationProposal(points){
 // and 'left' for a side view, source 'proposal'. Valid combinations are
 // end + near/far and side + left/right; anything else is an error, never a
 // silent reinterpretation.
-export function resolveCourtOrientation(points,{cameraView,teamAViewHalf,source='proposal'}={}){
+export function resolveCourtOrientation(points,{cameraView,teamAViewHalf,nearSideline,source='proposal'}={}){
  const proposal=courtOrientationProposal(points);
  const view=cameraView??proposal.cameraView;
  if(view!=='end'&&view!=='side')
@@ -80,6 +93,9 @@ export function resolveCourtOrientation(points,{cameraView,teamAViewHalf,source=
   throw Error(`teamAViewHalf must be ${validHalves.map(h=>`'${h}'`).join(' or ')} for a '${view}' camera view.`);
  if(typeof source!=='string'||!source.trim())
   throw Error('source must be a non-empty string.');
+ const nearSide=nearSideline??proposal.nearSideline;
+ if(!['x0','x9'].includes(nearSide))throw Error("nearSideline must be 'x0' or 'x9'.");
+ const consistent=view!=='side'||nearSide===proposal.expectedNearSideline;
  const teamAPhysicalHalf={
   near:proposal.nearPhysicalEnd,
   far:proposal.farPhysicalEnd,
@@ -95,6 +111,10 @@ export function resolveCourtOrientation(points,{cameraView,teamAViewHalf,source=
   far_physical_end:proposal.farPhysicalEnd,
   left_physical_end:proposal.leftPhysicalEnd,
   right_physical_end:proposal.rightPhysicalEnd,
+  near_sideline:nearSide,
+  expected_near_sideline:proposal.expectedNearSideline,
+  orientation_consistent:consistent,
+  needs_reconfirmation:!consistent,
   source,
  };
 }

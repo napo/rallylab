@@ -322,3 +322,10 @@ body:has(#workflowRoot[data-step=review])>.app-header{flex-shrink:0;padding:8px 
 #wfPanelParticipation .muted{font-size:12px;line-height:1.4}
 .person-nav{position:sticky;bottom:58px;z-index:4;background:var(--panel);padding:6px 0}
 .person-actions{bottom:0}
+
+/* Calibration: use the central space (map hidden) to enlarge photo. */
+#workflowRoot[data-step=calibrate] .workspace{grid-template-columns:minmax(0,1fr) minmax(300px,380px)!important;width:100%}
+#workflowRoot[data-step=calibrate] .photo-panel{display:flex;flex-direction:column;min-height:0}
+#workflowRoot[data-step=calibrate] .map-panel{display:none!important}
+/* Zoom tools sit in panel header area, outside court rectangle. */
+.photo-tools,.map-tools{position:relative;z-index:3}

@@ -21,10 +21,10 @@ import {runBrowserBall,runBrowserPerson,cancelBrowserModels} from './browser-mod
 import {exportTracking} from './tracking-workflow.mjs';
 import {personReviewLayout} from './person-review-layout.mjs';
 import {courtOrientationProposal,resolveCourtOrientation,mapViewTransform,rotateMapRotation,mapTeamPositions} from './court-orientation.mjs';
-import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,restorePerson,markUnrecognizable,positionDraft,placeOnMap,placeOnPhoto,confirmPosition,savePersonReview,framePeopleReview,unprojectablePeople,mappedPeople,record,personCard,jerseySuggestions,adjacentPerson,associationCandidates,decidePersonLink} from './tracking-workflow.mjs';
+import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,restorePerson,markUnrecognizable,positionDraft,placeOnMap,placeOnPhoto,confirmPosition,savePersonReview,framePeopleReview,unprojectablePeople,mappedPeople,record,personCard,jerseySuggestions,adjacentPerson,associationCandidates,decidePersonLink,personQuestion,identityUsage} from './tracking-workflow.mjs';
 
 const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],firstChild:null,parentElement:null,setAttribute(){},append(){},replaceChildren(){},insertBefore(){},addEventListener(){},removeEventListener(){},getBoundingClientRect:()=>({left:0,top:0,width:0,height:0})}:document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
-let trackingIssue=null;
+let trackingIssue=null,guidedStep=null,guidedKey=null;
 let courtProposalFor=null,lastMedianImage=null,courtBackground=null;
 let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel=false,frameScanToken=0;
 let videoBroken=false,pendingNative=null,nativeFrame=null,nativeLoadToken=0,nativePlayTimer=null,nativeSeekTimer=null,frameCacheStatus=null;
@@ -575,13 +575,52 @@ function updateTeamLegends(){
  const aHalf=orientation.team_a_view_half;
  const aPhoto=aHalf==='near'?'vicina alla telecamera':aHalf==='far'?'lontana dalla telecamera':aHalf==='left'?'a sinistra nella foto':'a destra nella foto';
  const bPhoto=aHalf==='near'?'lontana dalla telecamera':aHalf==='far'?'vicina alla telecamera':aHalf==='left'?'a destra nella foto':'a sinistra nella foto';
- if(photoEl)photoEl.textContent=`A · ${state.team_names.near} ${aPhoto} / B · ${state.team_names.far} ${bPhoto}`;
+ if(photoEl)photoEl.textContent=`■ A · ${state.team_names.near} — squadra A ${aPhoto} / ■ B · ${state.team_names.far} ${bPhoto}`;
  try{
   const pos=mapTeamPositions(orientation,state.map_rotation_deg??null);
-  if(mapEl)mapEl.textContent=`A · ${state.team_names.near} ${POSITION_TEXT[pos.A]} / B · ${state.team_names.far} ${POSITION_TEXT[pos.B]} · vista ${pos.rotationDeg}°${state.map_rotation_deg===undefined||state.map_rotation_deg===null?' (proposta telecamera)':' (ruotata da te)'}`;
+  if(mapEl)mapEl.textContent=`■ A · ${state.team_names.near} ${POSITION_TEXT[pos.A]} in mappa (squadra A ${aPhoto}) / ■ B · ${state.team_names.far} ${POSITION_TEXT[pos.B]} · vista ${pos.rotationDeg}°${state.map_rotation_deg===undefined||state.map_rotation_deg===null?' (proposta telecamera)':' (ruotata da te)'}`;
  }catch{if(mapEl)mapEl.textContent='';}
  const reset=$('wfMapRotateReset');
  if(reset)reset.disabled=state.map_rotation_deg===undefined||state.map_rotation_deg===null;
+}
+
+const GUIDED_PANELS={participation:'wfPanelParticipation',identity:'wfPanelIdentity',position:'wfPanelPosition',comparison:'wfPanelComparison'};
+const GUIDED_ORDER=['participation','identity','position','comparison'];
+function guidedPrompt(person){
+ const t=currentFrame(analysis)?(currentFrame(analysis).t-media.offset):0,sec=Number.isInteger(t)?t:t.toFixed(1).replace('.',',');
+ return {participation:`${person.id} a ${sec} s: questa persona partecipa al gioco?`,
+  identity:`${person.id} a ${sec} s: squadra e identità facoltativa?`,
+  position:`${person.id} a ${sec} s: la posizione è giusta?`,
+  comparison:`${person.id} a ${sec} s: è la stessa persona degli altri fotogrammi?`,
+  done:`${person.id} a ${sec} s: nessuna domanda aperta. Salva e prossima persona.`}[guidedStep]??'';
+}
+function applyGuided(person,{focus=false}={}){
+ if(!person)return;
+ const key=`${currentFrame(analysis)?.t}:${person.id}`;
+ if(guidedKey!==key){guidedKey=key;const q=personQuestion(analysis).step;guidedStep=q==='done'?'done':q==='participation'?'participation':'identity';}
+ for(const [step,id] of Object.entries(GUIDED_PANELS)){const el=$(id);if(el)el.open=step===guidedStep;}
+ $('wfGuidedQuestion').textContent=guidedPrompt(person);
+ $('wfGuidedBack').disabled=guidedStep==='participation';
+ $('wfGuidedNext').textContent=guidedStep==='done'||guidedStep==='comparison'?'Avanti: salva →':'Avanti →';
+ updateAlreadyTagged(person);
+ if(focus){const panel=$(GUIDED_PANELS[guidedStep]);panel?.scrollIntoView?.({block:'nearest'});panel?.querySelector?.('button,input,select')?.focus?.({preventScroll:true});}
+}
+function updateAlreadyTagged(person=currentPerson(analysis)){
+ const box=$('wfAlreadyTagged');if(!box||!person||!analysis)return;
+ const jersey=$('wfJersey').value===''?null:Number($('wfJersey').value);
+ const usage=identityUsage(analysis,jersey&&team!=='unknown'?{team,jersey}:{identityId:person.identity});
+ if(!usage.identity||(!usage.otherFrames.length&&!usage.sameFrame.length)){box.hidden=true;return;}
+ const name=`${w().team_names[usage.identity.team]} #${usage.identity.jersey}`;
+ const list=uses=>uses.map(u=>`${u.person} a ${(u.t-media.offset).toFixed(3)} s`).join(', ');
+ box.hidden=false;box.dataset.conflict=String(!!usage.sameFrame.length);
+ $('wfAlreadyTaggedText').textContent=usage.sameFrame.length
+  ?`Conflitto: ${name} è già confermata in questo fotogramma su ${list(usage.sameFrame)}. Non sovrascrivo quella conferma: correggi maglia o apri il confronto.`
+  :`Già taggata: ${name} è la stessa identità già confermata a ${list(usage.otherFrames)}. Salvando qui riutilizzo quella identità, non creo un’altra atleta e non cancello le conferme precedenti.`;
+}
+function closeReviewExtras(){
+ for(const id of ['wfAllCases','wfTrackingTech','wfReviewSummaryDetails','wfAdvanced','wfSavedContext']){const el=$(id);if(el)el.open=false;}
+ const panel=$('wfDetectionsPanel');if(panel)panel.hidden=true;$('wfAllDetections')?.setAttribute?.('aria-expanded','false');
+ document.querySelectorAll?.('.rally-review,.identity-options,.person-advanced')?.forEach?.(el=>{el.open=false;});
 }
 function render(){
  if(typeof document==='undefined')return;
@@ -633,7 +672,7 @@ function render(){
    $('wfParticipationAnswer').textContent=participation==='athlete'?'· Atleta':participation==='non_participant'?'· Non partecipa al gioco':'· Non determinabile';
    $('wfIdentityAnswer').textContent=participation==='non_participant'?'· non necessaria':`· ${team==='near'?state.team_names.near:team==='far'?state.team_names.far:'Squadra sconosciuta'}${$('wfJersey').value?' #'+$('wfJersey').value:' · maglia facoltativa'}`;
    $('wfPositionAnswer').textContent=review?.projectable?'· sulla mappa, stesso ID':'· da posizionare';
-   $('wfPanelIdentity').hidden=participation==='non_participant';$('wfPanelPosition').hidden=participation==='non_participant';
+   $('wfPanelIdentity').hidden=participation==='non_participant';$('wfPanelPosition').hidden=participation==='non_participant';$('wfPanelComparison').hidden=participation==='non_participant';applyGuided(person);
    $('wfSaveNextPerson').textContent=participation==='non_participant'&&!person?.non_player?'Conferma: non partecipa · prossima':'Salva e prossima persona';
    $('wfTeamA').textContent=state.team_names.near;$('wfTeamB').textContent=state.team_names.far;
    $('wfTeamA').setAttribute('aria-pressed',String(team==='near'));$('wfTeamB').setAttribute('aria-pressed',String(team==='far'));$('wfTeamUnknown').setAttribute('aria-pressed',String(team==='unknown'));
@@ -874,17 +913,13 @@ function decideCrop(decision){
 }
 
 function identityDraft(){if(!analysis)return;w().identityDraft={key:formKey,team,participation,jersey:$('wfJersey').value,role:$('wfRole').value,name:$('wfPersonName').value,nickname:$('wfPersonNickname').value,detectionNote:$('wfDetectionNote').value,stableNote:$('wfStableNote').value};save();}
-$('wfJersey').oninput=identityDraft;$('wfRole').onchange=identityDraft;for(const id of ['wfPersonName','wfPersonNickname','wfDetectionNote','wfStableNote'])$(id).oninput=identityDraft;
+$('wfJersey').oninput=()=>{identityDraft();updateAlreadyTagged();};$('wfRole').onchange=identityDraft;for(const id of ['wfPersonName','wfPersonNickname','wfDetectionNote','wfStableNote'])$(id).oninput=identityDraft;
 
 $('wfAllDetections').onclick=()=>{const panel=$('wfDetectionsPanel');panel.hidden=!panel.hidden;$('wfAllDetections').setAttribute('aria-expanded',String(!panel.hidden));};
 $('wfCloseDetections').onclick=()=>{$('wfDetectionsPanel').hidden=true;$('wfAllDetections').setAttribute('aria-expanded','false');};
 for(const [id,value] of [['wfPartAthlete','athlete'],['wfPartNon','non_participant'],['wfPartUndetermined','undetermined']])$(id).onclick=()=>{
- participation=value;identityDraft();
- $('wfPanelParticipation').open=value==='non_participant';
- $('wfPanelIdentity').open=value!=='non_participant';
- $('wfPanelPosition').open=false;
- render();
- if(value!=='non_participant')$('wfPanelIdentity').open=true;
+ participation=value;identityDraft();guidedStep=value==='non_participant'?'participation':'identity';
+ render();applyGuided(currentPerson(analysis),{focus:value!=='non_participant'});
 };
 for(const id of ['wfCameraView','wfTeamAHalf','wfNearSideline'])$(id).onchange=()=>{
  if(!analysis)return;
@@ -904,6 +939,18 @@ $('wfRestorePerson').onclick=()=>{if(action(()=>restorePerson(analysis))){formKe
 // the frame follows the person, never leaves them off-screen.
 function advanceAndFocus(fn){return action(()=>{fn();focusPerson(currentPerson(analysis));});}
 const cardValues=()=>({team,jersey:$('wfJersey').value==='' ? null : Number($('wfJersey').value),role:$('wfRole').value,allowCorrection:$('wfAllowCorrection').checked,name:$('wfPersonName').value,nickname:$('wfPersonNickname').value,detectionNote:$('wfDetectionNote').value,stableNote:$('wfStableNote').value});
+
+$('wfGuidedBack').onclick=()=>{const i=GUIDED_ORDER.indexOf(guidedStep);guidedStep=GUIDED_ORDER[Math.max(0,i-1)]??'participation';render();applyGuided(currentPerson(analysis),{focus:true});};
+$('wfGuidedNext').onclick=()=>{
+ if(guidedStep==='participation'&&participation==='non_participant'){$('wfSaveNextPerson').click();return;}
+ if(guidedStep==='done'||guidedStep==='comparison'){$('wfSaveNextPerson').click();return;}
+ const candidates=associationCandidates(analysis).some(c=>c.link_status==='proposed');
+ const review=framePeopleReview(analysis).find(r=>r.person.id===currentPerson(analysis)?.id);
+ let next=guidedStep==='participation'?'identity':guidedStep==='identity'?(review&&!review.placementConfirmed&&currentFrame(analysis)?.calibration?'position':candidates?'comparison':'done'):'comparison';
+ if(next==='position'&&review?.placementConfirmed)next=candidates?'comparison':'done';
+ guidedStep=next;render();applyGuided(currentPerson(analysis),{focus:true});
+};
+$('wfAlreadyCompare').onclick=()=>{guidedStep='comparison';render();applyGuided(currentPerson(analysis),{focus:true});};
 $('wfSaveNextPerson').onclick=()=>{
  if(participation==='non_participant'){
   if(advanceAndFocus(()=>markNonPlayer(analysis,$('wfAllowCorrection').checked,{advance:true}))){formKey=null;message('Non partecipa al gioco: esclusione reversibile e conservata in questo fotogramma; rigenerando qui non ricompare come nuova.');}
@@ -1321,8 +1368,8 @@ function renderTracking(){
  $('wfTrack').disabled=!analysis.frames.length||!w().frames.some(f=>f.source_frame!==null&&f.people.some(p=>['human','human_legacy'].includes(p.identity_source)&&p.identity&&p.bbox));const queue=trackingQueue(analysis),list=$('wfTrackingQueue');list.replaceChildren();
  const names={conflict:'Conflitto',lost:'Persa',ambiguous:'Ambigua',unknown:'Da identificare',proposal:'Proposta da confermare'};
  $('wfTrackingStatus').textContent=`${queue.filter(i=>['conflict','lost','ambiguous'].includes(i.kind)).length} eccezioni · ${queue.filter(i=>i.kind==='proposal').length} proposte. Nessuna conferma automatica.`;
- for(const issue of queue){const identity=identityList(analysis).find(p=>p.id===issue.identity),b=document.createElement('button');b.type='button';b.textContent=`${names[issue.kind]} · ${(issue.t-media.offset).toFixed(3)} s · ${identity?'#'+identity.jersey:issue.person??''}`;b.onclick=()=>{trackingIssue=issue;reviewFrame(analysis,issue.t);w().selected=issue.person??null;go('review');};list.append(b);}
- $('wfNextCase').disabled=!queue.length;
+ for(const issue of queue){const identity=identityList(analysis).find(p=>p.id===issue.identity),b=document.createElement('button');b.type='button';b.textContent=`${names[issue.kind]} · ${(issue.t-media.offset).toFixed(3)} s · ${identity?'#'+identity.jersey:issue.person??''}`;b.onclick=()=>{trackingIssue=issue;reviewFrame(analysis,issue.t);w().selected=issue.person??null;guidedKey=null;formKey=null;closeReviewExtras();go('review');focusPerson(currentPerson(analysis));drawPhoto();drawMap();applyGuided(currentPerson(analysis),{focus:true});};list.append(b);}
+ $('wfNextCase').disabled=!queue.length;$('wfReviewDone').hidden=queue.length>0;
  $('wfMissing').hidden=!trackingIssue||!['lost','ambiguous'].includes(trackingIssue.kind)||trackingIssue.t!==w().time;$('wfMissing').disabled=!ready();
 }
 $('wfToggleLabels').onclick=()=>{if(!analysis)return;w().show_labels=w().show_labels!==true;render();};
@@ -1331,10 +1378,13 @@ $('wfPlayVideo').onclick=()=>go('frame');
 $('wfMissing').onclick=()=>action(()=>{markTrackingMissing(analysis,trackingIssue.identity,trackingIssue.t);if(w().tracking)proposeWorkflowTracking(analysis);trackingIssue=null;});
 
 $('wfNextCase').onclick=()=>{
- const queue=trackingQueue(analysis);if(!queue.length)return;
+ const queue=trackingQueue(analysis);if(!queue.length){render();return;}
  const at=trackingIssue?queue.findIndex(i=>i.kind===trackingIssue.kind&&i.t===trackingIssue.t&&i.person===trackingIssue.person&&i.identity===trackingIssue.identity):-1;
- trackingIssue=queue[(at+1)%queue.length];reviewFrame(analysis,trackingIssue.t);w().selected=trackingIssue.person??null;go('review');
+ trackingIssue=queue[(at+1)%queue.length];reviewFrame(analysis,trackingIssue.t);w().selected=trackingIssue.person??null;guidedKey=null;formKey=null;closeReviewExtras();go('review');
+ focusPerson(currentPerson(analysis));drawPhoto();drawMap();applyGuided(currentPerson(analysis),{focus:true});
 };
+$('wfDoneSummary').onclick=()=>{const el=$('wfReviewSummaryDetails');if(el){el.open=true;el.scrollIntoView?.({block:'nearest'});}};
+$('wfDoneExport').onclick=()=>$('wfExport').click();
 
 
 function drawBall(ctx){const b=analysis?.ball;if(!b||!f_time())return;const t=f_time();

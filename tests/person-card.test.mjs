@@ -129,3 +129,26 @@ test('court orientation: camera and team A half saved; set change updates half, 
  assert.equal(exported.review_wizard.workflow.frames[0].calibration.court_orientation.team_a_physical_half,'y18');
 });
 function currentFrameOrientation(a){return workflow(a).frames.find(f=>f.t===workflow(a).time).calibration.court_orientation;}
+
+import {personQuestion,identityUsage} from '../web/tracking-workflow.mjs';
+test('guided question: saved decisions are not re-asked; same identity reused across frames, conflict only same frame',()=>{
+ const a=synthetic();workflow(a).selected='T4';
+ assert.equal(personQuestion(a).step,'participation');
+ savePersonReview(a,{team:'near',jersey:7,name:'Anna',stableNote:'capitana',advance:false});
+ assert.notEqual(personQuestion(a).step,'participation');
+ // second frame, same athlete tagged again: reuse, no duplicate, no blanking
+ chooseFrame(a,1/3);workflow(a).fieldDraft={time:1/3,points:[[0,1],[1,1],[1,0],[0,0]]};confirmCalibration(a);
+ workflow(a).selected='T4';
+ const before=identityUsage(a,{team:'near',jersey:7});
+ assert.equal(before.otherFrames.length,1);assert.equal(before.sameFrame.length,0);
+ const identitiesBefore=workflow(a).identities.filter(i=>i.jersey===7).length;
+ savePersonReview(a,{team:'near',jersey:7,advance:false});
+ assert.equal(workflow(a).identities.filter(i=>i.jersey===7).length,identitiesBefore,'no second athlete created');
+ assert.equal(workflow(a).identities.find(i=>i.jersey===7).name,'Anna','saved name not blanked');
+ assert.equal(person(a,0,'T4').identity,person(a,1/3,'T4').identity);
+ // same frame conflict is reported and save is blocked, prior confirmation intact
+ workflow(a).selected='T5';
+ assert.equal(identityUsage(a,{team:'near',jersey:7}).sameFrame.length,1);
+ assert.throws(()=>savePersonReview(a,{team:'near',jersey:7,advance:false}),/già confermata su un’altra persona/);
+ assert.equal(person(a,1/3,'T4').identity,before.identity.id);
+});

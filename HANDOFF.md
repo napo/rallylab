@@ -1,3 +1,24 @@
+> **26 dicembre 2026 — Prossimo caso guidato, già taggata, legenda A:**
+> “Prossimo caso da controllare” seleziona la rilevazione, aggiorna
+> foto/mappa (zoom sulla persona), chiude elenchi/riepiloghi/diagnostica
+> e porta in vista una sola domanda concreta (“R4 a 52 s: questa
+> persona partecipa al gioco?”). Una domanda alla volta: partecipazione,
+> squadra/identità facoltativa, posizione se da verificare, confronto
+> solo con associazioni dubbie; decisioni salvate non richieste di nuovo
+> (`personQuestion`). Indietro/Salta per ora/Avanti sempre visibili,
+> Salva e prossima persona a fine scheda; Tutti i casi, tecnici e
+> riepilogo su richiesta; nessun caso = “Revisione completata” con
+> riepilogo ed esportazione. Stessa squadra+maglia in fotogrammi diversi:
+> avviso “Già taggata” con ID e timestamp, confronto apribile, identità
+> riutilizzata senza creare altra atleta né cancellare/sovrascrivere
+> conferme (campi stabili vuoti non azzerano quelli salvati); conflitto
+> solo stesso fotogramma, segnalato e bloccato. Legende esterne con
+> colori A/B: squadra A vicino alla telecamera oppure a sinistra laterale
+> scritta in legenda foto e mappa. Test automatici 222/222 (regressione
+> due fotogrammi). Prova Tauri Linux reale part-02: clic Prossimo caso →
+> “R1 a 6 s: questa persona partecipa al gioco?” in vista, un solo
+> pannello aperto, extra chiusi, ok:true. Niente build installer/tag.
+>
 > **26 dicembre 2026 — rotazione manuale mappa e sovrapposizioni:**
 > comandi sempre visibili fuori dal rettangolo del campo
 > “↶ Ruota 90°” / “↷ Ruota 90°” / “Ripristina orientamento”

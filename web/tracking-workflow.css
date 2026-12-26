@@ -368,3 +368,10 @@ body:has(#workflowRoot[data-step=ball])>.app-header{flex-shrink:0;padding:8px 20
 #workflowRoot[data-step=ball] .task-panel{height:100%;max-height:100%;min-height:0;overflow-y:auto}
 #workflowRoot[data-step=ball] .workflow-footer{flex-shrink:0;padding:6px 0 2px}
 @media(max-width:849px){#workflowRoot[data-step=ball] .workspace{grid-template-columns:minmax(0,1fr) minmax(210px,300px);gap:7px}#workflowRoot[data-step=ball] .phases{display:none}}
+.guided-question{font-size:17px;font-weight:700;line-height:1.35;margin:8px 0}
+.already-tagged{border:1px solid #ffcf5c;border-radius:10px;padding:8px 10px;margin:8px 0}
+.already-tagged[data-conflict="true"]{border-color:#ff5f57}
+.already-tagged p{margin:0 0 6px}
+.person-nav{grid-template-columns:1fr 1fr 1fr}
+.person-nav-secondary{grid-template-columns:1fr}
+#wfNextCase{font-size:16px;padding:10px 14px}

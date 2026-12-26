@@ -534,14 +534,25 @@ fn main() {
                         document.getElementById('wfNext')?.click();await sleep(800);
                         const reviewStep=document.getElementById('workflowRoot')?.dataset.step;
                         const reviewScheda=!document.getElementById('wfIdentityTask')?.hidden&&!!document.getElementById('wfPersonCrops');
+                        // Next case: one concrete question brought
+                        // into view, extras closed, no scroll hunt.
+                        document.getElementById('wfNextCase')?.click();await sleep(600);
+                        const guidedQ=document.getElementById('wfGuidedQuestion');
+                        const guidedRect=guidedQ?.getBoundingClientRect();
+                        const openPanels=['wfPanelParticipation','wfPanelIdentity','wfPanelPosition','wfPanelComparison'].filter(id=>document.getElementById(id)?.open);
+                        const guided={{text:guidedQ?.textContent||'',top:guidedRect?.top,bottom:guidedRect?.bottom,openPanels,
+                          allCasesOpen:document.getElementById('wfAllCases')?.open,techOpen:document.getElementById('wfTrackingTech')?.open,
+                          summaryOpen:document.getElementById('wfReviewSummaryDetails')?.open,
+                          nav:['wfGuidedBack','wfSkipPerson','wfGuidedNext'].map(id=>document.getElementById(id)?.textContent||''),
+                          selected:document.getElementById('wfSelectedPerson')?.textContent||''}};
                         const oldTrackInterface=!!document.getElementById('wfTrackConfirm');
                         personWizard={{zoomAfterSave,selectedAfterSave,rotations,rotationCw,rotationReset,legendRotated,legendReset,photoLegend,footerCoversAnswers,rotateOutsideCourt,footerTop:footerRect?.top,scrollBottom:scrollRect?.bottom,detectionsPanel,selectedBefore,saveMessage,backTo,noteBack,cropChildren:crops?.children.length??0,cropStatus,linkButtons,
                           actionsVisible:!!actionsRect&&actionsRect.bottom<=innerHeight+1&&actionsRect.y>=0,
                           scrollHeight:document.documentElement.scrollHeight,innerHeight,ballStep,ballLayout,reviewStep,reviewScheda,oldTrackInterface,
-                          photoTime:document.getElementById('wfPhotoTime')?.textContent||''}};
+                          guided,photoTime:document.getElementById('wfPhotoTime')?.textContent||''}};
                         personWizard.ok=detectionsPanel.hidden===false&&detectionsPanel.width>=420&&detectionsPanel.firstButtonHeight>=36&&/Scheda salvata/.test(saveMessage)&&noteBack==='smoke: nota rilevazione'&&
                           linkButtons.join(' ').includes('Stessa persona')&&linkButtons.join(' ').includes('Persona diversa')&&
-                          personWizard.actionsVisible&&reviewStep==='review'&&reviewScheda&&!oldTrackInterface&&rotations.length===5&&rotations[0]===rotations[4]&&new Set(rotations.slice(0,4)).size===4&&rotationReset===rotations[0]&&/proposta telecamera/.test(legendReset)&&/A ·/.test(photoLegend)&&!footerCoversAnswers&&rotateOutsideCourt&&ballLayout.mapHidden===true&&ballLayout.photoWidth>personLayout.photo.width*1.4&&parseFloat(zoomAfterSave)>1&&selectedAfterSave!==selectedBefore;
+                          personWizard.actionsVisible&&reviewStep==='review'&&reviewScheda&&!oldTrackInterface&&rotations.length===5&&rotations[0]===rotations[4]&&new Set(rotations.slice(0,4)).size===4&&rotationReset===rotations[0]&&/proposta telecamera/.test(legendReset)&&/A ·/.test(photoLegend)&&!footerCoversAnswers&&rotateOutsideCourt&&ballLayout.mapHidden===true&&ballLayout.photoWidth>personLayout.photo.width*1.4&&parseFloat(zoomAfterSave)>1&&selectedAfterSave!==selectedBefore&&/a [\d,]+ s:/.test(guided.text)&&guided.openPanels.length===1&&!guided.allCasesOpen&&!guided.techOpen&&!guided.summaryOpen&&guided.bottom<=innerHeight+1&&guided.top>=0;
                       }}catch(e){{personWizard={{ok:false,error:String(e&&e.stack||e)}};}} }}
                       const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true&&personWizard?.ok===true&&orientationUi?.phases?.length===6&&!orientationUi.phases.join(' ').includes('Identità')&&!!orientationUi.cameraView&&!!orientationUi.teamAHalf;
                       await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError,orientationUi,personLayout,personWizard}})}});

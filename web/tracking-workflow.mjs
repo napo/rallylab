@@ -264,7 +264,8 @@ export function savePersonReview(a,{team='unknown',jersey=null,role='unknown',al
  if(identity&&['human','human_legacy'].includes(p.identity_source)){
   let local=w.identities.find(i=>i.id===identity.id);
   if(!local){local={id:identity.id,team:identity.team,jersey:identity.jersey,role:identity.role??'unknown'};w.identities.push(local);}
-  local.name=p.review_card.name;local.nickname=p.review_card.nickname;local.stable_note=cleanText(stableNote,500);
+  // Reusing an already-tagged identity never blanks its saved fields.
+  if(p.review_card.name)local.name=p.review_card.name;if(p.review_card.nickname)local.nickname=p.review_card.nickname;if(cleanText(stableNote,500))local.stable_note=cleanText(stableNote,500);
  }
  record(a,'workflow_person_card',before,{person:p.id,review_card:structuredClone(p.review_card),identity:p.identity});
  // Without a confirmed court (Controlla tutto on analyzed frames) the
@@ -364,4 +365,28 @@ export function mappedPeople(a){
   const image=draft?.image??p.placement?.image??p.point;
   try{const world=project(f.calibration.matrix,image);return worldInMap(world)?[{...p,image,world,confirmed:!!p.placement&&!draft&&JSON.stringify(p.placement.matrix)===JSON.stringify(f.calibration.matrix),review_state:personReview(a,p).state}]:[];}catch{return [];}
  });
+}
+
+// Guided next-case review: exactly one unresolved question at a time,
+// derived from saved decisions so answered questions are never re-asked.
+export function identityUsage(a,{team=null,jersey=null,identityId=null}={}){
+ const w=workflow(a),identity=identityId?identityList(a).find(i=>i.id===identityId):identityList(a).find(i=>i.team===team&&i.jersey===Number(jersey));
+ if(!identity)return {identity:null,uses:[],sameFrame:[],otherFrames:[]};
+ const uses=[];
+ for(const f of w.frames)for(const q of f.people)
+  if(q.identity===identity.id&&['human','human_legacy'].includes(q.identity_source))
+   uses.push({t:f.t,person:q.id,current:f.t===w.time&&q.id===w.selected,same_frame:f.t===w.time});
+ return {identity,uses,sameFrame:uses.filter(u=>u.same_frame&&!u.current),otherFrames:uses.filter(u=>!u.same_frame)};
+}
+export function personQuestion(a){
+ const f=currentFrame(a),p=currentPerson(a);
+ if(!f||!p)return {step:'done',person:null,t:f?.t??null};
+ const card=p.review_card,decided=card&&!card.skipped;
+ if(p.non_player)return {step:'done',person:p.id,t:f.t};
+ if(!decided)return {step:'participation',person:p.id,t:f.t};
+ if(f.calibration&&!personReview(a,p).placementConfirmed&&p.placement?.source!=='human_unknown')
+  return {step:'position',person:p.id,t:f.t};
+ if(associationCandidates(a).some(c=>c.link_status==='proposed'))
+  return {step:'comparison',person:p.id,t:f.t};
+ return {step:'done',person:p.id,t:f.t};
 }

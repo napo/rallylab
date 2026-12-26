@@ -329,3 +329,26 @@ body:has(#workflowRoot[data-step=review])>.app-header{flex-shrink:0;padding:8px 
 #workflowRoot[data-step=calibrate] .map-panel{display:none!important}
 /* Zoom tools sit in panel header area, outside court rectangle. */
 .photo-tools,.map-tools{position:relative;z-index:3}
+
+/* Manual map rotation + legends outside surfaces + reserved person
+   footer (napo screenshot): rotate commands sit in their own bar
+   above the map surface, distinct from zoom/fit tools; team names
+   are header legends, never drawn over people or court; previous /
+   skip / save-next occupy a reserved footer zone and the scrollable
+   scheda content ends above it, so buttons never cover answers. */
+.map-rotate{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 2px;flex:0 0 auto}
+.map-rotate button{font-size:12px;padding:7px 9px}
+.map-rotate #wfMapRotateReset{margin-left:auto}
+.team-legend{font-size:11px;color:var(--muted)}
+#wfPhotoNames{flex:1;text-align:center}
+#wfIdentityTask{display:flex;flex-direction:column;min-height:0}
+.person-scroll{overflow-y:auto;overflow-x:hidden;flex:1 1 auto;min-height:0;scrollbar-width:thin;padding-right:2px}
+.person-footer{flex:0 0 auto;border-top:1px solid var(--line);margin-top:8px;padding-top:4px;background:var(--panel)}
+.person-footer .person-nav{position:static;margin-top:4px;padding:0;background:transparent}
+.person-footer .person-actions{position:static;margin-top:7px;padding:0;background:transparent}
+#workflowRoot[data-step=person] .task-panel,#workflowRoot[data-step=identity] .task-panel,#workflowRoot[data-step=map] .task-panel{overflow:hidden}
+#workflowRoot[data-step=person] #wfIdentityTask,#workflowRoot[data-step=identity] #wfIdentityTask,#workflowRoot[data-step=map] #wfIdentityTask{flex:1 1 auto;min-height:0}
+#workflowRoot[data-step=person] .photo-heading,#workflowRoot[data-step=identity] .photo-heading,#workflowRoot[data-step=map] .photo-heading,#workflowRoot[data-step=review] .photo-heading{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+#wfPhotoNames{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#wfPhotoTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map-heading .team-legend{white-space:normal}

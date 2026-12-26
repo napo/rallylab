@@ -1,3 +1,32 @@
+> **26 dicembre 2026 — rotazione manuale mappa e sovrapposizioni:**
+> comandi sempre visibili fuori dal rettangolo del campo
+> “↶ Ruota 90°” / “↷ Ruota 90°” / “Ripristina orientamento”
+> (barra sopra la superficie mappa, distinti da zoom/inquadratura).
+> Rotazione solo di vista (`map_rotation_deg` nel workflow, salvata
+> nel progetto, preservata a cambio persona/fotogramma, riapertura
+> ed export/import; vecchi lavori senza campo = proposta telecamera):
+> calibrazione, coordinate fisiche, identità A/B, metà occupate,
+> posizioni e annotazioni intatte; campo, punti, angoli 1–4 ed
+> etichette ruotano insieme, clic/trascinamento/zoom/centratura e
+> trasformazione inversa seguono la vista. Nomi squadre spostati in
+> legende esterne a foto e mappa (mai disegnati su atlete, punti o
+> angoli; legenda mappa aggiornata a ogni rotazione, foto segue la
+> telecamera); etichetta completa solo selezionata e “Mostra tutte
+> le etichette” invariati. Pulsanti Persona precedente / Salta per
+> ora / Salva e prossima in zona footer riservata: contenuto
+> scheda scorrevole sopra, niente sticky che copre le risposte
+> “Partecipa al gioco?”. Test automatici: suite JS 219/219 (quattro
+> rotazioni, inversa clic, legenda, persistenza export/riapertura,
+> comandi/footer), build web e check-pages ok. Prova visiva reale
+> separata: smoke Tauri Linux Xvfb part-02 1440×1000 ok — rotazioni
+> 90→180→270→0→90, orario e ripristino alla proposta 90°, legenda
+> aggiornata, comandi fuori dal campo, footer non copre risposte,
+> foto/mappa affiancate senza scroll pagina in Persone. Limiti:
+> pannello compito può scorrere internamente (contenuto scheda);
+> ritagli 0 nello smoke singolo fotogramma; calibrazione automatica
+> resta proposta a confidenza bassa. Niente build
+> installer/tag/release.
+>
 > **26 dicembre 2026 — etichette selezionata e blocco riconferma:**
 > con “Mostra tutte le etichette” disattivato foto e mappa mostrano
 > l’etichetta completa solo della persona selezionata; riquadri e punti

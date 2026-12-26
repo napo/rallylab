@@ -150,3 +150,27 @@ test('person panels: expandable answers, Non partecipa al gioco, wide detections
  assert.match(css,/\.people-list-wide button\{font-size:14px/);
  assert.doesNotMatch(css.slice(css.indexOf('Person panels without further compression')),/max-height:44px/);
 });
+
+test('manual map rotation controls, external team legends, reserved person footer',async()=>{
+ const html=await read('tracking.html');
+ const css=await read('tracking-workflow.css');
+ const ui=await read('tracking-workflow-ui.mjs');
+ for(const id of ['wfMapRotate','wfMapRotateCcw','wfMapRotateCw','wfMapRotateReset','wfPhotoNames','wfMapNames'])
+  assert.ok(html.includes(`id="${id}"`),id);
+ assert.match(html,/↶ Ruota 90°/);assert.match(html,/↷ Ruota 90°/);
+ assert.match(html,/Ripristina orientamento/);
+ // Rotate bar is outside the map surface, before it in the panel.
+ assert.ok(html.indexOf('id="wfMapRotate"')<html.indexOf('id="wfMapSurface"'));
+ // Team names are legends, not canvas text over people/court.
+ assert.doesNotMatch(ui,/drawHalfLabels/);
+ assert.match(ui,/updateTeamLegends/);
+ // Scrollable scheda ends above a reserved footer: no sticky overlap.
+ assert.ok(html.indexOf('class="person-scroll"')<html.indexOf('class="person-footer"'));
+ assert.ok(html.indexOf('id="wfPartAthlete"')<html.indexOf('class="person-footer"'));
+ assert.ok(html.indexOf('id="wfPrevPerson"')>html.indexOf('class="person-footer"'));
+ assert.ok(html.indexOf('id="wfSaveNextPerson"')>html.indexOf('class="person-footer"'));
+ assert.match(css,/\.person-scroll\{overflow-y:auto[^}]*min-height:0/);
+ assert.match(css,/\.person-footer\{flex:0 0 auto/);
+ assert.match(css,/\.person-footer \.person-nav\{position:static/);
+ assert.match(css,/\.person-footer \.person-actions\{position:static/);
+});

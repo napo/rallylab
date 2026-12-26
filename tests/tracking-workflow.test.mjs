@@ -122,3 +122,19 @@ test('needs_reconfirmation blocks definitive calibration and preserves draft and
  assert.deepEqual(currentFrame(a).calibration,previous);
  assert.deepEqual(currentPerson(a).placement,placement);
 });
+
+test('manual map rotation preference persists export/reopen, old works compatible',async()=>{
+ const {exportTracking}=await import('../web/tracking-workflow.mjs');
+ const a=manual();calibrate(a);selectPerson(a,[.3,.7]);identify(a,'near',7);confirmPosition(a);
+ const before=structuredClone(currentFrame(a));
+ workflow(a).map_rotation_deg=270;
+ const out=exportTracking(a),reopened=JSON.parse(JSON.stringify(out));
+ assert.equal(workflow(reopened).map_rotation_deg,270);
+ assert.deepEqual(exportTracking(reopened),out);
+ assert.deepEqual(currentFrame(reopened).people,before.people);
+ assert.deepEqual(currentFrame(reopened).calibration,before.calibration);
+ delete workflow(a).map_rotation_deg; // reset to camera proposal
+ assert.ok(exportTracking(a));
+ workflow(a).map_rotation_deg=45;
+ assert.throws(()=>workflow(a),/Rotazione mappa/);
+});

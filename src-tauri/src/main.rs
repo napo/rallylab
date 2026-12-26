@@ -496,6 +496,32 @@ fn main() {
                         const crops=document.getElementById('wfPersonCrops');
                         const cropStatus=document.getElementById('wfCropStatus')?.textContent||'';
                         const linkButtons=['wfLinkSame','wfLinkDifferent','wfLinkUndetermined'].map(id=>document.getElementById(id)?.textContent||'');
+                        // Manual map rotation in the real WebView:
+                        // four quarter turns return to the initial
+                        // view, legend follows, reset restores the
+                        // camera proposal. Footer must not cover the
+                        // participation answers.
+                        const mapEl=document.getElementById('wfMap');
+                        const rotationStart=mapEl?.dataset.mapRotation||'';
+                        const rotations=[rotationStart];
+                        for(let i=0;i<4;i++){{document.getElementById('wfMapRotateCcw')?.click();await sleep(250);rotations.push(mapEl?.dataset.mapRotation||'');}}
+                        const legendRotated=document.getElementById('wfMapNames')?.textContent||'';
+                        document.getElementById('wfMapRotateCw')?.click();await sleep(250);
+                        const rotationCw=mapEl?.dataset.mapRotation||'';
+                        document.getElementById('wfMapRotateReset')?.click();await sleep(250);
+                        const rotationReset=mapEl?.dataset.mapRotation||'';
+                        const legendReset=document.getElementById('wfMapNames')?.textContent||'';
+                        const photoLegend=document.getElementById('wfPhotoNames')?.textContent||'';
+                        const scrollEl=document.querySelector('.person-scroll');
+                        if(scrollEl)scrollEl.scrollTop=0;
+                        await sleep(200);
+                        const footerRect=document.querySelector('.person-footer')?.getBoundingClientRect();
+                        const scrollRect=scrollEl?.getBoundingClientRect();
+                        const answerRects=['wfPartAthlete','wfPartNon','wfPartUndetermined'].map(id=>document.getElementById(id)?.getBoundingClientRect());
+                        const footerCoversAnswers=!!footerRect&&answerRects.some(r=>r&&r.bottom>footerRect.top+1&&r.y<footerRect.bottom-1);
+                        const mapRotateRect=document.getElementById('wfMapRotate')?.getBoundingClientRect();
+                        const mapSurfaceRect=document.getElementById('wfMapSurface')?.getBoundingClientRect();
+                        const rotateOutsideCourt=!!mapRotateRect&&!!mapSurfaceRect&&mapRotateRect.bottom<=mapSurfaceRect.y+1;
                         const actionsRect=document.getElementById('wfSaveNextPerson')?.getBoundingClientRect();
                         // Palla -> Controlla tutto: same scheda there.
                         document.getElementById('wfNext')?.click();await sleep(600);
@@ -504,13 +530,13 @@ fn main() {
                         const reviewStep=document.getElementById('workflowRoot')?.dataset.step;
                         const reviewScheda=!document.getElementById('wfIdentityTask')?.hidden&&!!document.getElementById('wfPersonCrops');
                         const oldTrackInterface=!!document.getElementById('wfTrackConfirm');
-                        personWizard={{detectionsPanel,selectedBefore,saveMessage,backTo,noteBack,cropChildren:crops?.children.length??0,cropStatus,linkButtons,
+                        personWizard={{rotations,rotationCw,rotationReset,legendRotated,legendReset,photoLegend,footerCoversAnswers,rotateOutsideCourt,footerTop:footerRect?.top,scrollBottom:scrollRect?.bottom,detectionsPanel,selectedBefore,saveMessage,backTo,noteBack,cropChildren:crops?.children.length??0,cropStatus,linkButtons,
                           actionsVisible:!!actionsRect&&actionsRect.bottom<=innerHeight+1&&actionsRect.y>=0,
                           scrollHeight:document.documentElement.scrollHeight,innerHeight,ballStep,reviewStep,reviewScheda,oldTrackInterface,
                           photoTime:document.getElementById('wfPhotoTime')?.textContent||''}};
                         personWizard.ok=detectionsPanel.hidden===false&&detectionsPanel.width>=420&&detectionsPanel.firstButtonHeight>=36&&/Scheda salvata/.test(saveMessage)&&noteBack==='smoke: nota rilevazione'&&
                           linkButtons.join(' ').includes('Stessa persona')&&linkButtons.join(' ').includes('Persona diversa')&&
-                          personWizard.actionsVisible&&reviewStep==='review'&&reviewScheda&&!oldTrackInterface;
+                          personWizard.actionsVisible&&reviewStep==='review'&&reviewScheda&&!oldTrackInterface&&rotations.length===5&&rotations[0]===rotations[4]&&new Set(rotations.slice(0,4)).size===4&&rotationReset===rotations[0]&&/proposta telecamera/.test(legendReset)&&/A ·/.test(photoLegend)&&!footerCoversAnswers&&rotateOutsideCourt;
                       }}catch(e){{personWizard={{ok:false,error:String(e&&e.stack||e)}};}} }}
                       const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true&&personWizard?.ok===true&&orientationUi?.phases?.length===6&&!orientationUi.phases.join(' ').includes('Identità')&&!!orientationUi.cameraView&&!!orientationUi.teamAHalf;
                       await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError,orientationUi,personLayout,personWizard}})}});

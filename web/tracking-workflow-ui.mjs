@@ -20,9 +20,7 @@ import {reviewReport} from './review-data.mjs';
 import {runBrowserBall,runBrowserPerson,cancelBrowserModels} from './browser-models.mjs';
 import {exportTracking} from './tracking-workflow.mjs';
 import {personReviewLayout} from './person-review-layout.mjs';
-import {courtOrientationProposal,resolveCourtOrientation,mapViewTransform} from './court-orientation.mjs';
-import {homography,project} from './project.mjs';
-import {inverse} from './court-setup.mjs';
+import {courtOrientationProposal,resolveCourtOrientation,mapViewTransform,rotateMapRotation,mapTeamPositions} from './court-orientation.mjs';
 import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,restorePerson,markUnrecognizable,positionDraft,placeOnMap,placeOnPhoto,confirmPosition,savePersonReview,framePeopleReview,unprojectablePeople,mappedPeople,record,personCard,jerseySuggestions,adjacentPerson,associationCandidates,decidePersonLink} from './tracking-workflow.mjs';
 
 const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],firstChild:null,parentElement:null,setAttribute(){},append(){},replaceChildren(){},insertBefore(){},addEventListener(){},removeEventListener(){},getBoundingClientRect:()=>({left:0,top:0,width:0,height:0})}:document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
@@ -565,12 +563,25 @@ function currentOrientation(){
  if(phase()==='calibrate'){try{return syncOrientationControls();}catch{return null;}}
  return f?.calibration?.court_orientation??w()?.court_orientation??null;
 }
-function halfCentresImage(points,orientation){
- // A/B labels beyond the end lines, outside the court area occupied
- // by people and detection labels.
- const inv=inverse(homography(points));
- const aEnd=orientation?.team_a_physical_half==='y18'?19.8:-1.8;
- return {A:project(inv,[4.5,aEnd]),B:project(inv,[4.5,18-aEnd])};
+// Team names live in legends outside the photo/map surfaces, never
+// drawn over athletes, points or corners. The photo legend follows
+// the camera view; the map legend follows the current (possibly
+// manually rotated) map view. Identity A/B never changes.
+const POSITION_TEXT={left:'a sinistra',right:'a destra',top:'in alto',bottom:'in basso'};
+function updateTeamLegends(){
+ const orientation=analysis?currentOrientation():null,state=analysis?w():null;
+ const photoEl=$('wfPhotoNames'),mapEl=$('wfMapNames');
+ if(!orientation||!state){if(photoEl)photoEl.textContent='';if(mapEl)mapEl.textContent='';return;}
+ const aHalf=orientation.team_a_view_half;
+ const aPhoto=aHalf==='near'?'vicina alla telecamera':aHalf==='far'?'lontana dalla telecamera':aHalf==='left'?'a sinistra nella foto':'a destra nella foto';
+ const bPhoto=aHalf==='near'?'lontana dalla telecamera':aHalf==='far'?'vicina alla telecamera':aHalf==='left'?'a destra nella foto':'a sinistra nella foto';
+ if(photoEl)photoEl.textContent=`A · ${state.team_names.near} ${aPhoto} / B · ${state.team_names.far} ${bPhoto}`;
+ try{
+  const pos=mapTeamPositions(orientation,state.map_rotation_deg??null);
+  if(mapEl)mapEl.textContent=`A · ${state.team_names.near} ${POSITION_TEXT[pos.A]} / B · ${state.team_names.far} ${POSITION_TEXT[pos.B]} · vista ${pos.rotationDeg}°${state.map_rotation_deg===undefined||state.map_rotation_deg===null?' (proposta telecamera)':' (ruotata da te)'}`;
+ }catch{if(mapEl)mapEl.textContent='';}
+ const reset=$('wfMapRotateReset');
+ if(reset)reset.disabled=state.map_rotation_deg===undefined||state.map_rotation_deg===null;
 }
 function render(){
  if(typeof document==='undefined')return;
@@ -582,7 +593,7 @@ function render(){
  try{$('wfRestorePrevious').hidden=!storage?.getItem(WORKFLOW_KEY+'.previous');}catch{$('wfRestorePrevious').hidden=true;}
  $('wfVideo').hidden=p!=='frame'||!!nativeFrame;$('wfVideoNav').hidden=p!=='frame';$('wfPhoto').hidden=p==='frame'&&!nativeFrame;frameOverlay.hidden=p!=='frame';$('wfPhotoTools').hidden=p==='frame';$('wfPhotoHint').hidden=p==='frame';
  for(const [id,which] of [['wfCourtTask','calibrate'],['wfFrameTask','frame'],['wfBallTask','ball'],['wfReviewTask','review']])$(id).hidden=p!==which;$('wfPersonTask').hidden=!['person','identity','map','review'].includes(p);$('wfIdentityTask').hidden=!['person','identity','map','review'].includes(p);$('wfMapTask').hidden=true;syncNetToggle();
- $('wfTask').hidden=false;const personReview=['person','identity','map','review'].includes(p);$('wfMapTools').hidden=!personReview;$('wfMapActions').hidden=!personReview;$('wfMapLegend').hidden=personReview;
+ $('wfTask').hidden=false;const personReview=['person','identity','map','review'].includes(p);$('wfMapTools').hidden=!personReview;$('wfMapRotate').hidden=!personReview;$('wfMapActions').hidden=!personReview;$('wfMapLegend').hidden=personReview;
  $('wfPhotoHint').textContent=personReview?'Stesso ID in foto e mappa: clicca una rilevazione per selezionarla, clicca fuori per correggere i piedi.':'Usa +/− o la rotellina per ingrandire; trascina lo sfondo per spostare la foto.';$('wfMapPanel').hidden=!['person','identity','map','review'].includes(p)||p==='review'&&!currentFrame(analysis)?.calibration;
  for(let i=0;i<4;i++)$('wfCorner'+i).hidden=p!=='calibrate'||!ready();
  if(p!=='calibrate')for(let i=0;i<2;i++){$('wfPost'+i).hidden=true;const nh=$('wfNet'+i);if(nh)nh.hidden=true;}
@@ -640,8 +651,7 @@ function render(){
   if(p==='ball')maybeRunBallAll();
   if(p==='review')renderReview();
   renderTracking();
-  const orientation=currentOrientation();
-  $('wfMapNames').textContent=orientation?`A ${state.team_names.near} · metà ${orientation.team_a_view_half==='near'?'vicina':orientation.team_a_view_half==='far'?'lontana':orientation.team_a_view_half==='left'?'sinistra':'destra'} / B ${state.team_names.far}`:`${state.team_names.near} / ${state.team_names.far}`;
+  updateTeamLegends();
   applyPersonReviewLayout();
   drawFrameOverlay();drawPhoto();drawMap();save();
  }
@@ -969,21 +979,6 @@ function drawFrameOverlay(){
  else $('wfFrameStatus').textContent='Nessuna persona rilevata in questo fotogramma. Dopo la calibrazione puoi indicare i piedi a mano; i riquadri automatici richiedono risultati di analisi.';
 }
 
-function drawHalfLabels(ctx,points,orientation){
- if(!points||!orientation)return;
- try{
-  const centres=halfCentresImage(points,orientation),scale=contentRect(photo).scale||1;
-  ctx.save();ctx.font=`bold ${14/scale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
-  for(const [letter,point] of Object.entries(centres)){
-   const [x,y]=imagePixel(point),label=letter==='A'?`A · ${w().team_names.near}`:`B · ${w().team_names.far}`;
-   const width=ctx.measureText(label).width+16/scale;
-   ctx.fillStyle=letter==='A'?'rgba(20,90,70,.88)':'rgba(35,70,110,.88)';
-   ctx.fillRect(x-width/2,y-14/scale,width,28/scale);
-   ctx.fillStyle='#fff';ctx.fillText(label,x,y);
-  }
-  ctx.restore();
- }catch{}
-}
 function drawPhoto(){
  if(!analysis)return;const ctx=photo.getContext('2d');
  if(mediaWidth()&&mediaHeight()&&(photo.width!==mediaWidth()||photo.height!==mediaHeight())){photo.width=mediaWidth();photo.height=mediaHeight();}
@@ -1025,15 +1020,15 @@ function drawPhoto(){
    posts.forEach((point,i)=>{const h=$('wfPost'+i),r2=contentRect(photo),outer2=$('wfPhotoSurface').getBoundingClientRect(),left=(r2.left-outer2.left+(point[0]-c.x)/c.width*r2.width)/outer2.width*100,top=(r2.top-outer2.top+(point[1]-c.y)/c.height*r2.height)/outer2.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
    }else{for(const id of ['wfNet0','wfNet1','wfPost0','wfPost1']){const h=$(id);if(h)h.hidden=true;}}
   }catch{for(let i=0;i<2;i++){$('wfPost'+i).hidden=true;const nh=$('wfNet'+i);if(nh)nh.hidden=true;}ctx.beginPath();points.forEach((point,i)=>{const [x,y]=imagePixel(point);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.closePath();ctx.strokeStyle='#ff9f91';ctx.stroke();}
-  ctx.restore();drawHalfLabels(ctx,points,currentOrientation());const r=contentRect(photo),outer=$('wfPhotoSurface').getBoundingClientRect();
+  ctx.restore();const r=contentRect(photo),outer=$('wfPhotoSurface').getBoundingClientRect();
   points.forEach((point,i)=>{const h=$('wfCorner'+i),left=(r.left-outer.left+(point[0]-c.x)/c.width*r.width)/outer.width*100,top=(r.top-outer.top+(point[1]-c.y)/c.height*r.height)/outer.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
   return;
  }
- const f=currentFrame(analysis),person=currentPerson(analysis);if(f?.calibration)drawHalfLabels(ctx,f.calibration.points,currentOrientation());drawBall(ctx);drawPeople(ctx,photo,f.people,c);
+ const f=currentFrame(analysis),person=currentPerson(analysis);drawBall(ctx);drawPeople(ctx,photo,f.people,c);
  if(person&&!person.non_player){const point=['person','identity','map'].includes(phase())?positionDraft(analysis)?.image:person.placement?.image;if(point)cross(ctx,point);}
 }
 function mapView(){const v=w()?.mapView;return previewWindow(['person','identity','map'].includes(phase())&&v?.time===w().time&&v?.person===w().selected?v:{});}
-function mapTransform(){const o=currentOrientation();return mapViewTransform(o??{near_physical_end:'y0',team_a_physical_half:'y0',team_b_physical_half:'y18'});}
+function mapTransform(){const o=currentOrientation();return mapViewTransform(o??{near_physical_end:'y0',team_a_physical_half:'y0',team_b_physical_half:'y18'},w()?.map_rotation_deg??null);}
 function mapGeometry(){const t=mapTransform(),base=Math.min((map.width-32)/t.widthM,(map.height-32)/t.heightM),view=mapView(),scale=base*view.zoom;return {scale,transform:t,x:(map.width-t.widthM*base)/2-view.x*t.widthM*scale,y:(map.height-t.heightM*base)/2-view.y*t.heightM*scale};}
 function mapCamera(next,persist=true){
  if(!['person','identity','map'].includes(phase())||!ready())return;const c=previewWindow(next);w().mapView={time:w().time,person:w().selected,zoom:c.zoom,cx:c.cx,cy:c.cy};drawMap();if(persist)save();
@@ -1041,6 +1036,25 @@ function mapCamera(next,persist=true){
 $('wfMapZoomIn').onclick=()=>mapCamera(zoomPreview(mapView(),mapView().zoom+.5));
 $('wfMapZoomOut').onclick=()=>mapCamera(zoomPreview(mapView(),mapView().zoom-.5));
 $('wfMapFit').onclick=()=>mapCamera({zoom:1,cx:.5,cy:.5});
+// Manual map rotation: view only. Calibration, physical coordinates,
+// team identity/halves, positions and annotations are untouched; the
+// choice is saved in the project and survives person/frame changes,
+// reopening and export/import. Reset returns to the camera proposal.
+function rotateMap(delta){
+ if(!analysis||!ready())return;
+ w().map_rotation_deg=rotateMapRotation(mapTransform().rotationDeg,delta);
+ delete w().mapView; // recentre: zoom window axes changed with the view
+ applyPersonReviewLayout();updateTeamLegends();drawMap();save();
+ message(`Mappa ruotata a ${w().map_rotation_deg}°: cambia solo la vista, coordinate e annotazioni intatte.`);
+}
+$('wfMapRotateCcw').onclick=()=>rotateMap(90);
+$('wfMapRotateCw').onclick=()=>rotateMap(-90);
+$('wfMapRotateReset').onclick=()=>{
+ if(!analysis||!ready())return;
+ delete w().map_rotation_deg;delete w().mapView;
+ applyPersonReviewLayout();updateTeamLegends();drawMap();save();
+ message('Orientamento mappa ripristinato alla proposta della telecamera; annotazioni intatte.');
+};
 $('wfMapFocus').onclick=()=>{if(!ready()||!['person','identity','map'].includes(phase()))return;const point=positionDraft(analysis).world,t=mapTransform(),v=t.toView(point);mapCamera({zoom:Math.max(2,mapView().zoom),cx:v[0]/t.widthM,cy:v[1]/t.heightM});};
 function mapPixel(world){const g=mapGeometry(),v=g.transform.toView(world);return [g.x+v[0]*g.scale,g.y+v[1]*g.scale];}
 function worldPoint(e){const r=contentRect(map),g=mapGeometry(),x=(e.clientX-r.left)/r.scale,y=(e.clientY-r.top)/r.scale;return g.transform.fromView([(x-g.x)/g.scale,(y-g.y)/g.scale]);}
@@ -1061,13 +1075,6 @@ function drawMap(){
  ctx.strokeStyle='#c1d8df';ctx.lineWidth=2;ctx.strokeRect(left,top,right-left,bottom-top);
  for(const y of [6,9,12]){ctx.setLineDash(y===9?[6,4]:[]);ctx.lineWidth=y===9?3:1;ctx.beginPath();ctx.moveTo(...mapPixel([0,y]));ctx.lineTo(...mapPixel([9,y]));ctx.stroke();}ctx.setLineDash([]);
  const labelScale=contentRect(map).scale||1;
- ctx.font=`bold ${15/labelScale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
- for(const [letter,cy] of [['A',aY===13.5?19.8:-1.8],['B',aY===13.5?-1.8:19.8]]){
-  const [x,y]=mapPixel([4.5,cy]),label=letter==='A'?`A · ${w().team_names.near}`:`B · ${w().team_names.far}`;
-  const width=ctx.measureText(label).width+14/labelScale;
-  ctx.fillStyle='rgba(11,20,31,.82)';ctx.fillRect(x-width/2,y-13/labelScale,width,26/labelScale);
-  ctx.fillStyle='#fff';ctx.fillText(label,x,y);
- }
  // Same corner numbers as the photo handles: 1=[0,0] 2=[9,0] 3=[9,18] 4=[0,18].
  ctx.font=`bold ${12/labelScale}px system-ui`;
  corners.forEach((corner,i)=>{const [x,y]=mapPixel(corner);ctx.beginPath();ctx.arc(x,y,10/labelScale,0,Math.PI*2);ctx.fillStyle='#1a745e';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5/labelScale;ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(String(i+1),x,y);});

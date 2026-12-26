@@ -127,39 +127,73 @@ export function resolveCourtOrientation(points,{cameraView,teamAViewHalf,nearSid
 //   the end that is on the left of the photo on the left of the map and
 //   the camera-side sideline at the bottom, so corner numbers 1-4 sit in
 //   the same relative places as in the photo (90/270-degree rotation).
-// View coordinates are metres with the origin at the map's top-left corner,
-// x to the right and y downwards, so a pixel is origin + view * scale.
-// The map covers the court plus 3 m margins: world x in [-3,12] and world
-// y in [-3,21]. toView/fromView are exact inverses over the whole extent,
-// margins included, and neither mutates its input. Every case is a proper
-// rotation (determinant +1), never a mirror.
-export function mapViewTransform(orientation){
+// The user may override the proposed rotation in 90-degree steps
+// (manualRotationDeg): still view-only, a proper rotation, never a
+// mirror, and the physical world point of every person is unchanged.
+// View coordinates are metres with the origin at the map's top-left
+// corner, x to the right and y downwards, so a pixel is origin +
+// view * scale. The map covers the court plus 3 m margins: world x in
+// [-3,12] and world y in [-3,21]. toView/fromView are exact inverses
+// over the whole extent, margins included, and neither mutates input.
+export const MAP_ROTATIONS=[0,90,180,270];
+export function normalizeMapRotation(deg){
+ if(!Number.isFinite(deg)||deg%90!==0)
+  throw Error('Map rotation must be a multiple of 90 degrees.');
+ return ((deg%360)+360)%360;
+}
+// Quarter turns of the drawing: +90 turns it counterclockwise on
+// screen (the top edge goes to the left), matching rotationDeg 90 for
+// napo's side view; -90 turns it clockwise.
+export function rotateMapRotation(current,delta){
+ return normalizeMapRotation(normalizeMapRotation(current)+delta);
+}
+function rotationTransform(rotationDeg){
+ // u across the court width (world x -3..12), v along its length
+ // from the y18 end (world y 21..-3): rotation 0 view is [u,v].
+ const horizontal=rotationDeg===90||rotationDeg===270;
+ return {widthM:horizontal?24:15,heightM:horizontal?15:24,rotationDeg,
+  toView:world=>{
+   const [x,y]=checkPoint(world,'world'),u=x+3,v=21-y;
+   return rotationDeg===0?[u,v]:rotationDeg===90?[v,u]:
+    rotationDeg===180?[15-u,24-v]:[24-v,15-u];
+  },
+  fromView:view=>{
+   const [a,b]=checkPoint(view,'view');
+   const [u,v]=rotationDeg===0?[a,b]:rotationDeg===90?[b,a]:
+    rotationDeg===180?[15-a,24-b]:[15-b,24-a];
+   return [u-3,21-v];
+  }};
+}
+export function proposedMapRotation(orientation){
  const cameraView=orientationField(orientation,'camera_view','cameraView')??'end';
  if(cameraView==='side'){
   const left=checkEnd(orientationField(orientation,'left_physical_end','leftPhysicalEnd'),
    'left_physical_end');
-  // y18 end on the left of the photo (napo's side view): 1=[0,0] top-right,
-  // 2=[9,0] bottom-right, 3=[9,18] bottom-left, 4=[0,18] top-left.
-  if(left==='y18')return {widthM:24,heightM:15,rotationDeg:90,
-   toView:world=>{const [x,y]=checkPoint(world,'world');return [21-y,x+3];},
-   fromView:view=>{const [x,y]=checkPoint(view,'view');return [y-3,21-x];}};
-  return {widthM:24,heightM:15,rotationDeg:270,
-   toView:world=>{const [x,y]=checkPoint(world,'world');return [y+3,12-x];},
-   fromView:view=>{const [x,y]=checkPoint(view,'view');return [12-y,x-3];}};
+  return left==='y18'?90:270;
  }
  if(cameraView!=='end')throw Error("camera_view must be 'end' or 'side'.");
  const near=checkEnd(orientationField(orientation,'near_physical_end','nearPhysicalEnd'),
   'near_physical_end');
- const rotationDeg=near==='y18'?180:0;
- const toView=world=>{
-  const [x,y]=checkPoint(world,'world');
-  return rotationDeg===180?[12-x,3+y]:[x+3,21-y];
- };
- const fromView=view=>{
-  const [x,y]=checkPoint(view,'view');
-  return rotationDeg===180?[12-x,y-3]:[x-3,21-y];
- };
- return {widthM:15,heightM:24,rotationDeg,toView,fromView};
+ return near==='y18'?180:0;
+}
+export function mapViewTransform(orientation,manualRotationDeg=null){
+ const proposed=proposedMapRotation(orientation);
+ return rotationTransform(manualRotationDeg===null||manualRotationDeg===undefined
+  ?proposed:normalizeMapRotation(manualRotationDeg));
+}
+// Where each team's half sits in the current map view, for legends
+// outside the court surface: 'left'/'right' when the halves are side
+// by side, 'top'/'bottom' when stacked. Rotating the view updates the
+// legend; team identity and physical halves never change.
+export function mapTeamPositions(orientation,manualRotationDeg=null){
+ const t=mapViewTransform(orientation,manualRotationDeg);
+ const teamA=checkEnd(orientationField(orientation,'team_a_physical_half','teamAPhysicalHalf'),
+  'team_a_physical_half');
+ const centreA=t.toView([4.5,teamA==='y18'?13.5:4.5]);
+ const dx=centreA[0]-t.widthM/2,dy=centreA[1]-t.heightM/2;
+ const a=Math.abs(dx)>=Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'top':'bottom');
+ const b={left:'right',right:'left',top:'bottom',bottom:'top'}[a];
+ return {A:a,B:b,rotationDeg:t.rotationDeg};
 }
 
 // Which team's half a world point is in, from team A's physical half.

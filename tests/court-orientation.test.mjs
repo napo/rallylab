@@ -244,3 +244,44 @@ test('near sideline: screenshot geometry 3-2 lower is consistent, opposite choic
  // inverse click transform exact with zoom-independent view coords
  for(const w of [[0,0],[9,0],[9,18],[0,18],[4.5,9]])assert.deepEqual(map.fromView(map.toView(w)),w);
 });
+
+test('manual map rotation: four quarter turns, view only, legend follows',async()=>{
+ const {rotateMapRotation,normalizeMapRotation,mapTeamPositions,proposedMapRotation}=
+  await import('../web/court-orientation.mjs');
+ const orientation=resolveCourtOrientation(SIDE_Y18_LEFT,{teamAViewHalf:'left'});
+ assert.equal(proposedMapRotation(orientation),90);
+ const person={id:'R1',world:[7.5,13.5]},snapshot=structuredClone(person);
+ const orientationSnapshot=structuredClone(orientation);
+ let rotation=proposedMapRotation(orientation);
+ const seen=[rotation];
+ for(let i=0;i<4;i++){rotation=rotateMapRotation(rotation,90);seen.push(rotation);}
+ assert.deepEqual(seen,[90,180,270,0,90]); // four turns: initial view
+ assert.equal(rotateMapRotation(90,-90),0);
+ assert.equal(normalizeMapRotation(-90),270);
+ assert.throws(()=>normalizeMapRotation(45),/multiple of 90/);
+ assert.throws(()=>mapViewTransform(orientation,45),/multiple of 90/);
+ const positions={0:['top','bottom'],90:['left','right'],180:['bottom','top'],270:['right','left']};
+ for(const deg of [0,90,180,270]){
+  const map=mapViewTransform(orientation,deg);
+  assert.equal(map.rotationDeg,deg);
+  assert.equal(map.widthM,deg%180?24:15);
+  assert.equal(map.heightM,deg%180?15:24);
+  // Same physical point selectable: click inverse exact at every turn.
+  for(const world of [[-3,-3],[12,21],[0,0],[9,0],[9,18],[0,18],person.world,[4.5,9]]){
+   assert.deepEqual(map.fromView(map.toView(world)),world);
+   const view=map.toView(world);
+   assert.deepEqual(map.toView(map.fromView(view)),view);
+  }
+  const pos=mapTeamPositions(orientation,deg);
+  assert.deepEqual([pos.A,pos.B],positions[deg]);
+  // Corner numbers rotate with the court, never mirror.
+  const corners=[[0,0],[9,0],[9,18],[0,18]].map(c=>map.toView(c));
+  assert.equal(new Set(corners.map(c=>c.join(','))).size,4);
+ }
+ // Reset = no manual override: back to the camera proposal.
+ assert.deepEqual(mapViewTransform(orientation,null).toView(person.world),
+  mapViewTransform(orientation,90).toView(person.world));
+ assert.deepEqual(person,snapshot);
+ assert.deepEqual(orientation,orientationSnapshot);
+ assert.equal(halfForWorld(person.world,orientation),'A');
+});

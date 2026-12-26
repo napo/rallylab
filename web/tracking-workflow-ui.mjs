@@ -597,13 +597,13 @@ function guidedPrompt(person){
 function applyGuided(person,{focus=false}={}){
  if(!person)return;
  const key=`${currentFrame(analysis)?.t}:${person.id}`;
- if(guidedKey!==key){guidedKey=key;const q=personQuestion(analysis).step;guidedStep=q==='done'?'done':q==='participation'?'participation':'identity';}
+ if(guidedKey!==key){guidedKey=key;guidedStep=personQuestion(analysis).step;}
  for(const [step,id] of Object.entries(GUIDED_PANELS)){const el=$(id);if(el)el.open=step===guidedStep;}
  $('wfGuidedQuestion').textContent=guidedPrompt(person);
  $('wfGuidedBack').disabled=guidedStep==='participation';
  $('wfGuidedNext').textContent=guidedStep==='done'||guidedStep==='comparison'?'Avanti: salva →':'Avanti →';
  updateAlreadyTagged(person);
- if(focus){const panel=$(GUIDED_PANELS[guidedStep]);panel?.scrollIntoView?.({block:'nearest'});panel?.querySelector?.('button,input,select')?.focus?.({preventScroll:true});}
+ if(focus){const panelId=GUIDED_PANELS[guidedStep],panel=panelId?$(panelId):null;if(panel){panel.scrollIntoView?.({block:'nearest'});panel.querySelector?.('button,input,select')?.focus?.({preventScroll:true});}else $('wfSaveNextPerson')?.focus?.({preventScroll:true});}
 }
 function updateAlreadyTagged(person=currentPerson(analysis)){
  const box=$('wfAlreadyTagged');if(!box||!person||!analysis)return;
@@ -940,13 +940,13 @@ $('wfRestorePerson').onclick=()=>{if(action(()=>restorePerson(analysis))){formKe
 function advanceAndFocus(fn){return action(()=>{fn();focusPerson(currentPerson(analysis));});}
 const cardValues=()=>({team,jersey:$('wfJersey').value==='' ? null : Number($('wfJersey').value),role:$('wfRole').value,allowCorrection:$('wfAllowCorrection').checked,name:$('wfPersonName').value,nickname:$('wfPersonNickname').value,detectionNote:$('wfDetectionNote').value,stableNote:$('wfStableNote').value});
 
-$('wfGuidedBack').onclick=()=>{const i=GUIDED_ORDER.indexOf(guidedStep);guidedStep=GUIDED_ORDER[Math.max(0,i-1)]??'participation';render();applyGuided(currentPerson(analysis),{focus:true});};
+$('wfGuidedBack').onclick=()=>{if(guidedStep==='done')guidedStep=associationCandidates(analysis).some(c=>c.link_status==='proposed')?'comparison':currentFrame(analysis)?.calibration?'position':'identity';else{const i=GUIDED_ORDER.indexOf(guidedStep);guidedStep=GUIDED_ORDER[Math.max(0,i-1)]??'participation';}render();applyGuided(currentPerson(analysis),{focus:true});};
 $('wfGuidedNext').onclick=()=>{
  if(guidedStep==='participation'&&participation==='non_participant'){$('wfSaveNextPerson').click();return;}
  if(guidedStep==='done'||guidedStep==='comparison'){$('wfSaveNextPerson').click();return;}
  const candidates=associationCandidates(analysis).some(c=>c.link_status==='proposed');
  const review=framePeopleReview(analysis).find(r=>r.person.id===currentPerson(analysis)?.id);
- let next=guidedStep==='participation'?'identity':guidedStep==='identity'?(review&&!review.placementConfirmed&&currentFrame(analysis)?.calibration?'position':candidates?'comparison':'done'):'comparison';
+ let next=guidedStep==='participation'?'identity':guidedStep==='identity'?(review&&!review.placementConfirmed&&currentFrame(analysis)?.calibration?'position':candidates?'comparison':'done'):candidates?'comparison':'done';
  if(next==='position'&&review?.placementConfirmed)next=candidates?'comparison':'done';
  guidedStep=next;render();applyGuided(currentPerson(analysis),{focus:true});
 };

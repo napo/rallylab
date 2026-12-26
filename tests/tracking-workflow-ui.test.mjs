@@ -168,3 +168,77 @@ test('map zoom anchors the pointer, supports keyboard precision and restores the
   $('wfMapZoomIn').click();$('wfMapFit').click();assert.equal($('wfMapZoom').textContent,'1×');$('wfMapZoomOut').click();assert.equal($('wfMapZoom').textContent,'1×');
  await new Promise(resolve=>setTimeout(resolve,700));}finally{ui.close();}
 });
+
+// Guided navigation UI path: applyGuided must honour the personQuestion
+// step (position/comparison never collapse to identity), and advancing
+// from position reaches comparison only with dubious associations.
+test('guided UI: already identified person opens comparison, then position on reopen, never identity again',async()=>{
+ const ui=await workflowDOM();try{
+  const {$}=ui;await demo(ui);$('wfNext').click();await settle();$('wfNext').click();
+  const detection=ui.saved().analysis.frames[0].detections[0];
+  ui.photoClick([(detection.bbox[0]+detection.bbox[2])/2,(detection.bbox[1]+detection.bbox[3])/2]);
+  const selected=person(ui).id;
+  $('wfJersey').value='24';$('wfRole').value='unknown';ui.mapClick([3,6]);$('wfSaveNextPerson').click();
+  assert.equal(frame(ui).people.find(p=>p.id===selected).placement.source,'human_map');
+  // Reselecting the saved person: participation and identity are already
+  // answered, placement is confirmed, tracker associations are proposed,
+  // so the open question is the comparison, not identity.
+  $('wfPeople').children.find(b=>b.textContent.startsWith(selected)).click();
+  assert.equal(person(ui).id,selected);
+  assert.equal($('wfPanelComparison').open,true);
+  assert.equal($('wfPanelIdentity').open,false);
+  assert.equal($('wfPanelParticipation').open,false);
+  assert.equal($('wfPanelPosition').open,false);
+  assert.match($('wfGuidedQuestion').textContent,/stessa persona degli altri fotogrammi/);
+  assert.equal(String($('wfJersey').value),'24','saved identity answer preserved');
+  // Reopen the same saved work with only the placement removed
+  // (identity and card preserved), visit another person, come back:
+  // the open question is now the position, still not identity.
+  const reopened=await ui.exported();
+  delete reopened.review_wizard.workflow.frames[0].people.find(p=>p.id===selected).placement;
+  $('wfImport').files=[{text:async()=>JSON.stringify(reopened)}];await $('wfImport').onchange();$('wfVideo').onseeked();
+  assert.equal(person(ui).placement,undefined);
+  assert.equal(String($('wfJersey').value),'24','identity preserved on reopen');
+  $('wfPeople').children.find(b=>!b.textContent.startsWith(selected)).click();
+  assert.notEqual(person(ui).id,selected);
+  $('wfPeople').children.find(b=>b.textContent.startsWith(selected)).click();
+  assert.equal($('wfPanelPosition').open,true);
+  assert.equal($('wfPanelIdentity').open,false);
+  assert.equal($('wfPanelParticipation').open,false);
+  assert.match($('wfGuidedQuestion').textContent,/la posizione è giusta/);
+  // Dubious tracker associations exist, so Avanti from position does
+  // reach the comparison.
+  $('wfGuidedNext').click();
+  assert.equal($('wfPanelComparison').open,true);
+  assert.match($('wfGuidedQuestion').textContent,/stessa persona degli altri fotogrammi/);
+ await new Promise(resolve=>setTimeout(resolve,700));}finally{ui.close();}
+});
+
+test('guided UI: advancing from position without associations ends the card, skipping comparison',async()=>{
+ const ui=await workflowDOM();try{
+  const {$}=ui;const file=Object.assign(new Blob(['manual-video']),{name:'personal.mp4'});
+  $('wfVideoFile').files=[file];$('wfVideoFile').onchange();$('wfVideo').onloadedmetadata();
+  $('wfSeekTime').value='.4';$('wfSeek').click();$('wfVideo').onseeked();$('wfNext').click();await settle();$('wfNext').click();
+  ui.photoClick([.5,.7]);assert.equal(person(ui).source,'human_point');
+  assert.equal($('wfPanelParticipation').open,true);
+  $('wfPartAthlete').click();
+  assert.equal($('wfPanelIdentity').open,true);
+  $('wfJersey').value='7';$('wfRole').value='libero';
+  $('wfGuidedNext').click();
+  assert.equal($('wfPanelPosition').open,true,'identity advances to the unverified position');
+  assert.equal($('wfPanelComparison').open,false);
+  // Manual person, no tracker/identity associations: Avanti from
+  // position concludes the card instead of opening an empty comparison.
+  $('wfGuidedNext').click();
+  assert.equal($('wfPanelComparison').open,false);
+  assert.equal($('wfPanelPosition').open,false);
+  assert.equal($('wfPanelIdentity').open,false);
+  assert.match($('wfGuidedQuestion').textContent,/nessuna domanda aperta/);
+  assert.equal($('wfGuidedNext').textContent,'Avanti: salva →');
+  assert.equal(String($('wfJersey').value),'7','saved answers preserved through guided advance');
+  // Indietro from the conclusion returns to position, not participation.
+  $('wfGuidedBack').click();
+  assert.equal($('wfPanelPosition').open,true);
+  assert.equal($('wfPanelParticipation').open,false);
+ await new Promise(resolve=>setTimeout(resolve,700));}finally{ui.close();}
+});

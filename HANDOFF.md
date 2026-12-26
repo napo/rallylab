@@ -1,3 +1,16 @@
+> **26 dicembre 2026 — navigazione guidata completata:** `applyGuided`
+> rispetta lo step di `personQuestion`: selezionando una persona già
+> identificata si apre la domanda aperta (posizione o confronto), mai
+> di nuovo identità/partecipazione. Avanti da posizione passa a
+> confronto solo con associazioni dubbie, altrimenti conclude la
+> scheda (“nessuna domanda aperta”, focus su Salva e prossima);
+> Indietro dalla conclusione torna a confronto/posizione. Risposte
+> salvate preservate. Test UI sul percorso (non solo `personQuestion`):
+> persona già identificata → confronto, riapertura senza placement →
+> posizione, manuale senza associazioni posizione → conclusione.
+> Suite JS 224/224, build e check-pages verdi. Niente build
+> installer/tag/release.
+>
 > **26 dicembre 2026 — Prossimo caso guidato, già taggata, legenda A:**
 > “Prossimo caso da controllare” seleziona la rilevazione, aggiorna
 > foto/mappa (zoom sulla persona), chiude elenchi/riepiloghi/diagnostica

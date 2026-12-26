@@ -207,7 +207,13 @@ async function extractNativeFrames(times,width){
  if(last)frameCacheStatus={bytes:last.cache_bytes,files:last.cache_files,limit_bytes:last.cache_limit_bytes,legacy_proxy_bytes:frameCacheStatus?.legacy_proxy_bytes??0};
  renderFrameCache();return frames;
 }
-function loadImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error(`still FFmpeg non caricabile (${String(src).split('/').at(-1)||'percorso sconosciuto'})`));img.src=src;});}
+function loadImage(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('still FFmpeg non caricabile'));img.src=src;});}
+// Native stills arrive as data URLs (same origin): drawing them on a
+// canvas keeps getImageData readable. convertFileSrc asset URLs are a
+// different origin and taint the canvas on Linux WebKitGTK
+// ("The operation is insecure", 0 readable thumbnails). No CORS
+// weakening and no global WebView protection disabled.
+function loadNativeStill(frame){if(!frame?.data_url?.startsWith('data:image/jpeg;base64,'))throw Error('still FFmpeg senza data URL leggibile su canvas');return loadImage(frame.data_url);}
 async function loadNativeScanImages(times,onProgress=()=>{}){
  const images=new Array(times.length).fill(null),errors=[];
  // Chunked extraction with per-frame fallback: one bad timestamp must
@@ -217,13 +223,13 @@ async function loadNativeScanImages(times,onProgress=()=>{}){
   try{
    const frames=await extractNativeFrames(chunk,320);
    if(frames.length!==chunk.length)throw Error(`FFmpeg ha restituito ${frames.length} still su ${chunk.length} richiesti`);
-   await Promise.all(frames.map(async(frame,index)=>{images[start+index]=await loadImage(window.__TAURI__.core.convertFileSrc(frame.path));}));
+   await Promise.all(frames.map(async(frame,index)=>{images[start+index]=await loadNativeStill(frame);}));
   }catch(chunkError){
    for(let index=0;index<chunk.length;index++){
     try{
      const [frame]=await extractNativeFrames([chunk[index]],320);
      if(!frame)throw Error('nessuno still restituito');
-     images[start+index]=await loadImage(window.__TAURI__.core.convertFileSrc(frame.path));
+     images[start+index]=await loadNativeStill(frame);
     }catch(e){errors.push(`${chunk[index].toFixed(1)} s: ${e.message||e}`);}
    }
    if(!images.some(Boolean)&&start===0&&errors.length===chunk.length)throw Error(`still FFmpeg non disponibili: ${errors[0]}`);
@@ -241,7 +247,7 @@ async function loadNativeFrame(time){
  if(token!==nativeLoadToken||!nativeFrame)return false;
  try{
   const [frame]=await extractNativeFrames([nativeFrame.time],1280);
-  const image=await loadImage(window.__TAURI__.core.convertFileSrc(frame.path));
+  const image=await loadNativeStill(frame);
   if(token!==nativeLoadToken||!nativeFrame)return false;
   nativeFrame.image=image;nativeFrame.loading=false;videoBroken=false;
   if(analysis)renderCoverage();
@@ -957,7 +963,7 @@ async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false,chose
   let nativeImages=null;
   if(nativeFrame){
    const frames=await extractNativeFrames(Array.from({length:9},(_,i)=>mediaDuration()*(i+.5)/9),320);
-   nativeImages=await Promise.all(frames.map(f=>loadImage(window.__TAURI__.core.convertFileSrc(f.path))));
+   nativeImages=await Promise.all(frames.map(f=>loadNativeStill(f)));
   }
   for(let i=0;i<9;i++){
    if(shouldCancel())throw Error('Cancelled');

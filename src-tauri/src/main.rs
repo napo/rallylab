@@ -98,7 +98,23 @@ async fn analyze_clip(start:f64,end:f64,fps:f64,use_custom_model:Option<bool>,ap
 #[derive(Serialize,Clone)]
 struct VideoSource { name:String, size:u64, duration:f64, width:u32, height:u32, codec:String, format:String, original_path:String, frame_cache_bytes:u64, frame_cache_files:u64, frame_cache_limit_bytes:u64 }
 #[derive(Serialize,Clone)]
-struct VideoFrame { time:f64, path:String, bytes:u64, cached:bool, cache_bytes:u64, cache_files:u64, cache_limit_bytes:u64 }
+struct VideoFrame { time:f64, path:String, data_url:String, bytes:u64, cached:bool, cache_bytes:u64, cache_files:u64, cache_limit_bytes:u64 }
+/// JPEG still as a data URL: same-origin for the WebView, so canvas
+/// getImageData stays readable. The asset protocol is a different
+/// origin and taints the canvas ("The operation is insecure") on
+/// Linux WebKitGTK; data URLs need no CORS and no weakened CSP.
+fn jpeg_data_url(path:&std::path::Path)->Result<String,String>{
+ const B:&[u8]=b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+ let data=std::fs::read(path).map_err(|e|e.to_string())?;
+ let mut out=String::with_capacity(data.len()*4/3+32);out.push_str("data:image/jpeg;base64,");
+ for chunk in data.chunks(3){
+  let b=[chunk[0],*chunk.get(1).unwrap_or(&0),*chunk.get(2).unwrap_or(&0)];
+  out.push(B[(b[0]>>2)as usize]as char);out.push(B[(((b[0]&3)<<4)|(b[1]>>4))as usize]as char);
+  out.push(if chunk.len()>1{B[(((b[1]&15)<<2)|(b[2]>>6))as usize]as char}else{'='});
+  out.push(if chunk.len()>2{B[(b[2]&63)as usize]as char}else{'='});
+ }
+ Ok(out)
+}
 #[derive(Serialize,Clone)]
 struct FrameCacheStatus { bytes:u64, files:u64, limit_bytes:u64, legacy_proxy_bytes:u64 }
 const FRAME_CACHE_LIMIT_BYTES:u64=64*1024*1024;
@@ -183,7 +199,7 @@ fn extract_frame(app:&tauri::AppHandle,video:&std::path::Path,time:f64,width:u32
  }
  prune_frame_cache(&frame_cache_dir(app)?,&path);
  let status=cache_status(app)?;
- Ok(VideoFrame{time,path:path.display().to_string(),bytes:std::fs::metadata(&path).map(|m|m.len()).unwrap_or(0),cached,cache_bytes:status.bytes,cache_files:status.files,cache_limit_bytes:status.limit_bytes})
+ Ok(VideoFrame{time,path:path.display().to_string(),data_url:jpeg_data_url(&path)?,bytes:std::fs::metadata(&path).map(|m|m.len()).unwrap_or(0),cached,cache_bytes:status.bytes,cache_files:status.files,cache_limit_bytes:status.limit_bytes})
 }
 /// Still frames on demand from the remembered original. This is the
 /// no-full-copy preview path when WebKitGTK renders the video black.
@@ -192,6 +208,14 @@ async fn extract_video_frames(times:Vec<f64>,width:u32,video_name:Option<String>
  if times.is_empty()||times.len()>128 {return Err("Richiesta fotogrammi non valida.".into());}
  let Some(video)=remembered_video(&state,video_name.as_deref(),video_size) else {return Err("NATIVE_PATH_UNKNOWN".into())};
  tauri::async_runtime::spawn_blocking(move||times.iter().map(|t|extract_frame(&app,&video,*t,width)).collect()).await.map_err(|e|e.to_string())?
+}
+#[tauri::command]
+fn still_canvas_smoke_result(result:String)->Result<bool,String>{
+ let Ok(out)=std::env::var("RALLYLAB_STILL_SMOKE_OUT") else {return Ok(false)};
+ std::fs::write(&out,&result).map_err(|e|e.to_string())?;
+ println!("{result}");
+ let ok=serde_json::from_str::<serde_json::Value>(&result).map(|v|v["readable"]==v["total"]&&v["total"]==70).unwrap_or(false);
+ std::process::exit(if ok{0}else{1});
 }
 #[tauri::command]
 fn video_frame_cache_status(app:tauri::AppHandle)->Result<FrameCacheStatus,String>{cache_status(&app)}
@@ -325,6 +349,33 @@ fn main() {
                     Err(e)=>{ eprintln!("smoke test failed: {e}"); std::process::exit(1); }
                 }
             }
+            if args.first().map(|a|a.as_str())==Some("--still-canvas-smoke") {
+                // Real WebView proof (Linux WebKitGTK): native stills as
+                // data URLs must stay readable on canvas. Extracts the
+                // 61 frame-scan thumbnails plus 9 court-median stills,
+                // draws each in the actual webview and reads pixels.
+                let (Some(video),Some(out))=(args.get(1).cloned(),args.get(2).cloned()) else {
+                    eprintln!("Usage: rallylab --still-canvas-smoke VIDEO OUT.json"); std::process::exit(2);
+                };
+                std::env::set_var("RALLYLAB_STILL_SMOKE_OUT",&out);
+                let handle=app.handle().clone();
+                std::thread::spawn(move||{
+                    let video=std::path::PathBuf::from(video);
+                    let mut urls=Vec::new();
+                    for i in 0..61 { match extract_frame(&handle,&video,i as f64*2.0,320) { Ok(f)=>urls.push(f.data_url), Err(e)=>{ eprintln!("still smoke extract failed: {e}"); std::process::exit(1); } } }
+                    for i in 0..9 { match extract_frame(&handle,&video,10.0+i as f64*30.0,320) { Ok(f)=>urls.push(f.data_url), Err(e)=>{ eprintln!("still smoke extract failed: {e}"); std::process::exit(1); } } }
+                    std::thread::sleep(std::time::Duration::from_millis(1500));
+                    let Some(window)=handle.get_webview_window("main") else { eprintln!("still smoke: no main window"); std::process::exit(1); };
+                    let js=format!("document.title='eval-started';(async()=>{{const urls={};let ok=0,err='';for(const u of urls){{try{{const img=new Image();await new Promise((res,rej)=>{{img.onload=res;img.onerror=rej;img.src=u;}});const c=document.createElement('canvas');c.width=160;c.height=90;const x=c.getContext('2d');x.drawImage(img,0,0,160,90);const d=x.getImageData(0,0,160,90);if(d.data.length===160*90*4)ok++;}}catch(e){{err=String(e&&e.message||e);}}}}await window.__TAURI__.core.invoke('still_canvas_smoke_result',{{result:JSON.stringify({{total:urls.length,readable:ok,error:err}})}});}})()",serde_json::to_string(&urls).unwrap());
+                    for attempt in 0..120 {
+                        if attempt%10==0 { let _=window.eval(&js); }
+                        std::thread::sleep(std::time::Duration::from_millis(500));
+                        if std::path::Path::new(&out).exists() { return; }
+                    }
+                    eprintln!("still smoke timed out");std::process::exit(1);
+                });
+                return Ok(());
+            }
             if let Err(e)=init_bundled_runtime(app.handle()) { eprintln!("ONNX Runtime: {e}"); }
             // First start downloads the models (SHA-verified, cached in
             // app-data) in the background; later starts reuse the cache.
@@ -341,7 +392,7 @@ fn main() {
             Ok(())
         })
         .manage(JobState::default())
-        .invoke_handler(tauri::generate_handler![engine_status, save_project, analyze_clip, cancel_analysis, models_status, ensure_models, install_model_file, run_person_proposals, run_ball_trajectory, pick_video_source, extract_video_frames, video_frame_cache_status, clear_video_frame_cache])
+        .invoke_handler(tauri::generate_handler![engine_status, save_project, analyze_clip, cancel_analysis, models_status, ensure_models, install_model_file, run_person_proposals, run_ball_trajectory, pick_video_source, extract_video_frames, still_canvas_smoke_result, video_frame_cache_status, clear_video_frame_cache])
         .run(tauri::generate_context!())
         .expect("Cannot start RallyLab");
 }
@@ -358,6 +409,14 @@ mod tests {
         assert_eq!(remembered_video(&state,Some("part-02.mp4"),Some(5)),Some(video));
         assert_eq!(remembered_video(&state,Some("other.mp4"),Some(5)),None);
         assert_eq!(remembered_video(&state,Some("part-02.mp4"),Some(6)),None);
+        let _=std::fs::remove_dir_all(dir);
+    }
+    #[test]
+    fn jpeg_data_url_is_same_origin_for_canvas() {
+        let dir=std::env::temp_dir().join(format!("rallylab-dataurl-{}",std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let f=dir.join("still.jpg");std::fs::write(&f,[0xff,0xd8,0xff,0x00,0x01]).unwrap();
+        assert_eq!(jpeg_data_url(&f).unwrap(),"data:image/jpeg;base64,/9j/AAE=");
         let _=std::fs::remove_dir_all(dir);
     }
     #[test]

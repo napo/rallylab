@@ -1,3 +1,15 @@
+> **26 dicembre 2026 — still desktop leggibili su canvas:** gli still
+> FFmpeg non passano più da `convertFileSrc` (asset protocol, origine
+> diversa: canvas contaminato su Linux WebKitGTK, "The operation is
+> insecure", 0 miniature su 61). `extract_video_frames` restituisce
+> anche `data_url` JPEG stessa origine; scansione Fotogramma, anteprima
+> nativa e fondo mediano Campo caricano via `loadNativeStill`. Nessuna
+> protezione WebView disabilitata, CSP invariata. Prova reale Tauri
+> Linux (Xvfb, part-02): `--still-canvas-smoke` disegna nella WebView
+> 61 miniature scansione + 9 still fondo mediano e legge i pixel:
+> 70/70 leggibili, nessun errore. CI Linux ORT applicata da napo in
+> `17b1251`. Niente build installer/tag/release.
+>
 > **26 dicembre 2026 — direzione corretta, CI Linux ancora da
 > correggere:** (1) NON ancora in `main`: in
 > `.github/workflows/build.yml` manca lo step Linux

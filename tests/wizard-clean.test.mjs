@@ -119,4 +119,10 @@ test('desktop frame suggestions use FFmpeg stills with detailed failure',async()
  assert.match(ui,/Ricerca fotogrammi ottimali non riuscita/);
  assert.match(ui,/miniature leggibili su/);
  assert.match(ui,/frameScanFor=null;const detail=/);
+ // Asset-protocol stills taint the canvas on Linux WebKitGTK
+ // ("The operation is insecure", 0 readable thumbnails): native
+ // stills must load from same-origin data URLs, scan and court alike.
+ assert.match(ui,/loadNativeStill\(frame\)/);
+ assert.match(ui,/frames\.map\(f=>loadNativeStill\(f\)\)/);
+ assert.doesNotMatch(ui,/loadImage\(window\.__TAURI__\.core\.convertFileSrc\(f/);
 });

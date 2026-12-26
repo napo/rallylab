@@ -86,3 +86,27 @@ test('sequence review counts unresolved people without promoting proposals or in
  workflow(a).phase='calibrate';workflow(a).fieldDraft={time:0,points:[[.1,1],[1,1],[1,0],[.1,0]]};confirmCalibration(a);
  assert.equal(frameProgress(currentFrame(a)).checked,0);assert.equal(frameProgress(currentFrame(a)).pending,3);
 });
+
+test('person review states, optional identity, unprojectable list and reversible exclusion preserve work',async()=>{
+ const {framePeopleReview,unprojectablePeople,savePersonReview,markNonPlayer,restorePerson,exportTracking}=await import('../web/tracking-workflow.mjs');
+ const a=manual();chooseFrame(a,0);calibrationDraft(a);workflow(a).fieldDraft.points=[[.4,1],[.6,1],[.6,0],[.4,0]];confirmCalibration(a);
+ const f=currentFrame(a);
+ f.people.push(
+  {id:'R1',track:null,bbox:[.42,.2,.48,.7],point:[.45,.7],identity:null,identity_source:'unknown',source:'rfdetr_proposal',score:.9},
+  {id:'R2',track:null,bbox:[.5,.2,.56,.7],point:[.53,.7],identity:null,identity_source:'unknown',source:'rfdetr_proposal',score:.8},
+  {id:'R3',track:null,bbox:[.95,.2,1,.7],point:[.99,.7],identity:null,identity_source:'unknown',source:'rfdetr_proposal',score:.7});
+ workflow(a).selected='R1';
+ assert.deepEqual(framePeopleReview(a).map(r=>r.state),['proposal','proposal','to_verify']);
+ assert.deepEqual(unprojectablePeople(a).map(r=>r.person.id),['R3']);
+ savePersonReview(a,{jersey:null});
+ assert.equal(framePeopleReview(a)[0].state,'to_verify'); // position saved, identity optional and still unassigned
+ assert.equal(currentPerson(a).id,'R2'); // Salva e prossima
+ savePersonReview(a,{team:'near',jersey:7});
+ assert.equal(framePeopleReview(a)[1].state,'confirmed');
+ workflow(a).selected='R2';markNonPlayer(a,true);
+ const excluded=framePeopleReview(a)[1];assert.equal(excluded.state,'excluded');
+ assert.equal(excluded.person.exclusion.source,'rfdetr_proposal');assert.equal(excluded.person.exclusion.previous.placement.source,'human_confirmed_projection');
+ const exported=exportTracking(a),copy=JSON.parse(JSON.stringify(exported));workflow(copy);
+ assert.equal(copy.review_wizard.workflow.frames[0].people[1].exclusion.previous.identity,excluded.person.exclusion.previous.identity);
+ restorePerson(a);assert.equal(framePeopleReview(a)[1].state,'confirmed');assert.equal(currentPerson(a).placement.source,'human_confirmed_projection');
+});

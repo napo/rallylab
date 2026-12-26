@@ -55,8 +55,18 @@ Il percorso segue sette passi, uno alla volta:
    e pan, opacità righe 75%; **Ripristina proposta**
    ripete il rilievo. La proposta può essere imprecisa e resta una bozza
    finché non premi **Conferma campo**.
-4. **Persona.** Le proposte RF-DETR si generano automaticamente entrando nel passo; controllale ed
-   escludi arbitri e panchina; clicca una persona per selezionarla.
+4. **Persona.** Foto e mappa grandi affiancate, selezione sincronizzata e
+   stessi ID. Tutte le rilevazioni del fotogramma compaiono subito, anche
+   senza identità confermata, distinte in **proposta**, **atleta
+   confermata**, **esclusa** e **posizione da verificare**; le non
+   proiettabili sono elencate in **Rilevate, da posizionare**. Persona,
+   identità facoltativa e posizione stanno nello stesso pannello:
+   **Salva e prossima** passa alla rilevazione successiva dello stesso
+   fotogramma. **Escludi** conserva rilevazione, provenienza e scelta in
+   quel fotogramma, è reversibile con **Ripristina** e rigenerando le
+   proposte dello stesso fotogramma la persona non ricompare come nuova;
+   l'esclusione non si propaga ad altri fotogrammi senza associazione
+   affidabile. La palla è fuori da questo ciclo.
 5. **Palla.** Entrando nel passo, l'app genera automaticamente
    tutte le traiettorie VballNet dell'intero video, in blocchi sequenziali
    per i video lunghi: verde osservata, arancione stimata, rosso possibile
@@ -66,8 +76,9 @@ Il percorso segue sette passi, uno alla volta:
    nessun server e il video non lascia il dispositivo. Al primo uso il
    modello viene scaricato, verificato SHA-256 e tenuto nella Cache Storage
    del browser. L'import JSON resta come percorso avanzato.
-6. **Identità.** Squadra e maglia, oppure **Non riconoscibile** o **Non è un
-   giocatore**; poi segna la posizione sulla mappa e confermala.
+6. **Identità.** Già rivista nel passo Persona con foto e mappa sincronizzate;
+   lavori salvati nelle vecchie fasi identità/mappa si riaprono nello stesso
+   pannello unico, senza perdere conferme, esclusioni o bozze.
 7. **Controlla.** Scorri i fotogrammi del lavoro, correggi associazioni e
    posizioni, aggiungi fotogrammi oppure esporta il lavoro. Qui scegli anche
    un singolo scambio (inizio/fine): l'app genera le persone RF-DETR
@@ -99,7 +110,9 @@ Il percorso segue sette passi, uno alla volta:
    progetto e nel CSV. Audit del riuso OpenVolleyScout:
    `docs/OPEN-VOLLEYSCOUT-REUSE.md`.
 
-Identità e posizione hanno conferme distinte. Una proposta non diventa una
+Identità facoltativa e posizione si salvano insieme con **Salva e prossima**;
+una posizione salvata senza maglia resta da verificare, non diventa atleta
+confermata. Una proposta non diventa una
 conferma automaticamente; una maglia duplicata nella stessa squadra e nello
 stesso fotogramma viene segnalata. Ogni fotogramma richiede una calibrazione
 confermata: quella precedente è soltanto una bozza riutilizzabile. Cambiare

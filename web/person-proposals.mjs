@@ -42,12 +42,26 @@ const iou = (a, b) => {
   return union > 0 ? inter / union : 0;
 };
 
+const center = bbox => [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2];
+// Same-frame regeneration only: an excluded detection must not come back as
+// new when the model box shifts a little. This association is deliberately
+// local to this frame; exclusions never propagate across frames by proximity.
+const sameExcludedDetection = (q, p) => {
+  const box = q.exclusion?.bbox ?? q.bbox;
+  if (!box) return false;
+  if (iou(box, p.bbox) > 0.25) return true;
+  const [ax, ay] = center(box), [bx, by] = center(p.bbox);
+  const tolerance = Math.max(0.03, Math.min(box[2] - box[0], p.bbox[2] - p.bbox[0]) / 2);
+  return Math.hypot(ax - bx, ay - by) <= tolerance;
+};
+
 // Merge proposals into one workflow frame without touching confirmed people.
 // Duplicates (IoU > 0.5 with an existing box) are skipped, never overwritten.
 export function applyPersonProposals(frame, proposalFrame) {
   if (!frame || !Array.isArray(frame.people) || !proposalFrame) throw Error('Fotogramma non valido.');
-  let added = 0, skipped = 0;
+  let added = 0, skipped = 0, suppressedExcluded = 0;
   for (const p of proposalFrame.people) {
+    if (frame.people.some(q => q.non_player && sameExcludedDetection(q, p))) { skipped++; suppressedExcluded++; continue; }
     if (frame.people.some(q => q.bbox && iou(q.bbox, p.bbox) > 0.5)) { skipped++; continue; }
     let id = 1;
     while (frame.people.some(q => q.id === `R${id}`)) id++;
@@ -55,5 +69,5 @@ export function applyPersonProposals(frame, proposalFrame) {
       identity: null, identity_source: 'unknown', source: 'rfdetr_proposal', score: p.score });
     added++;
   }
-  return { added, skipped };
+  return { added, skipped, suppressedExcluded };
 }

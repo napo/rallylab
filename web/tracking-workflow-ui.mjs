@@ -19,9 +19,9 @@ import {frameSampleTimes,grayscaleFromImage,isBlankSample,rankFrameSuggestions,f
 import {reviewReport} from './review-data.mjs';
 import {runBrowserBall,runBrowserPerson,cancelBrowserModels} from './browser-models.mjs';
 import {exportTracking} from './tracking-workflow.mjs';
-import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,markUnrecognizable,positionDraft,placeOnMap,confirmPosition,mappedPeople,record} from './tracking-workflow.mjs';
+import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,restorePerson,markUnrecognizable,positionDraft,placeOnMap,placeOnPhoto,confirmPosition,savePersonReview,framePeopleReview,unprojectablePeople,mappedPeople,record} from './tracking-workflow.mjs';
 
-const $=id=>document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
+const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],setAttribute(){},append(){},replaceChildren(){}}:document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
 let trackingIssue=null;
 let courtProposalFor=null,lastMedianImage=null,courtBackground=null;
 let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel=false,frameScanToken=0;
@@ -508,16 +508,16 @@ $('wfExport').onclick=async()=>{
  const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='rallylab-tracking.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
-const instructions={video:'Apri un video dal computer oppure riprendi un lavoro.',frame:'Scegli una foto proposta oppure scorri con la barra sotto il video. Poi premi “Usa questo fotogramma”.',calibrate:'Non segnare gli angoli da zero: questa è la proposta rilevata. Trascina solo ciò che è fuori posto, con zoom, poi conferma.',person:'Genero automaticamente le proposte RF-DETR: controllale ed escludi arbitri e panchina. Clicca una persona per selezionarla.',ball:'Genero automaticamente tutte le traiettorie del video: verde osservata, arancione stimata. Puoi annullare o continuare.',identity:'Indica squadra e maglia, oppure scegli “Non riconoscibile” o “Non è un giocatore”.',map:'La persona resta selezionata nella foto. Usa la mappa a destra per posizionare il suo pallino, poi conferma.',review:'Scorri i fotogrammi, controlla foto e mappa e correggi le associazioni. Poi esporta il lavoro.'};
+const instructions={video:'Apri un video dal computer oppure riprendi un lavoro.',frame:'Scegli una foto proposta oppure scorri con la barra sotto il video. Poi premi “Usa questo fotogramma”.',calibrate:'Non segnare gli angoli da zero: questa è la proposta rilevata. Trascina solo ciò che è fuori posto, con zoom, poi conferma.',person:'Foto e mappa affiancate, stessi ID: rivedi tutte le rilevazioni, identità facoltativa e posizione nello stesso pannello. La palla è fuori da questo ciclo.',ball:'Genero automaticamente tutte le traiettorie del video: verde osservata, arancione stimata. Puoi annullare o continuare.',identity:'Foto e mappa affiancate, stessi ID: identità facoltativa e posizione nello stesso pannello.',map:'Foto e mappa affiancate, stessi ID: identità facoltativa e posizione nello stesso pannello.',review:'Scorri i fotogrammi, controlla foto e mappa e correggi le associazioni. Poi esporta il lavoro.'};
 function updateFooter(){
  const p=phase(),index=visibleStep(p);$('wfBack').hidden=index===0;$('wfUndo').disabled=!history.length;
  $('wfOtherFrame').hidden=!['person','ball','identity','map','review'].includes(p);$('wfOtherFrame').textContent=p==='review'?'Aggiungi fotogramma':'Altro fotogramma';$('wfNext').hidden=false;
- $('wfNext').textContent=({video:'Scegli il fotogramma →',frame:'Usa questo fotogramma →',calibrate:'Conferma campo →',person:'Continua: palla →',ball:'Continua: identità →',identity:'Conferma identità →',map:'Conferma posizione →',review:'Correggi fotogramma →'})[p];
+ $('wfNext').textContent=({video:'Scegli il fotogramma →',frame:'Usa questo fotogramma →',calibrate:'Conferma campo →',person:'Continua: palla →',ball:'Continua: controlla →',identity:'Salva e prossima →',map:'Salva e prossima →',review:'Correggi fotogramma →'})[p];
  let disabled=!matched()||!decoded();
  if(p==='frame')disabled=disabled||mediaTime()<0||Number.isFinite(mediaDuration())&&mediaTime()>=mediaDuration();
  if(['calibrate','person','ball','identity','map','review'].includes(p))disabled=disabled||!ready();
  if(p==='calibrate'){try{fieldOverlay(calibrationDraft(analysis));}catch{disabled=true;}if(courtBackground?.time!==currentFrame(analysis)?.t||sourceLooksBlack(courtBackground.source))disabled=true;}
- $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'?courtProposalFor===currentFrame(analysis)?.t?'Proposta rilevata sullo stesso fotogramma di sfondo: correggila, resta una bozza fino alla tua conferma.':'Bozza geometrica non ancora rilevata: correggila sul fotogramma scelto; Conferma campo è disabilitata se il fotogramma manca o è nero.':p==='map'?'Identità e posizione si salvano separatamente.':p==='person'?'Proposte da confermare una a una nelle identità.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
+ $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'?courtProposalFor===currentFrame(analysis)?.t?'Proposta rilevata sullo stesso fotogramma di sfondo: correggila, resta una bozza fino alla tua conferma.':'Bozza geometrica non ancora rilevata: correggila sul fotogramma scelto; Conferma campo è disabilitata se il fotogramma manca o è nero.':p==='map'||p==='identity'?'Persona, identità facoltativa e posizione: Salva e prossima.':p==='person'?'Tutte le rilevazioni subito: proposta, confermata, esclusa o da verificare.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
 }
 function render(){
  const p=phase(),index=visibleStep(p);$('workflowRoot').dataset.step=p;placeJobFeedback(p);
@@ -527,9 +527,9 @@ function render(){
  $('wfNewVideo').hidden=!analysis||!file||matched();
  try{$('wfRestorePrevious').hidden=!storage?.getItem(WORKFLOW_KEY+'.previous');}catch{$('wfRestorePrevious').hidden=true;}
  $('wfVideo').hidden=p!=='frame'||!!nativeFrame;$('wfVideoNav').hidden=p!=='frame';$('wfPhoto').hidden=p==='frame'&&!nativeFrame;frameOverlay.hidden=p!=='frame';$('wfPhotoTools').hidden=p==='frame';$('wfPhotoHint').hidden=p==='frame';
- for(const [id,which] of [['wfCourtTask','calibrate'],['wfFrameTask','frame'],['wfPersonTask','person'],['wfBallTask','ball'],['wfIdentityTask','identity'],['wfMapTask','map'],['wfReviewTask','review']])$(id).hidden=p!==which;syncNetToggle();
- $('wfTask').hidden=false;$('wfMapTools').hidden=p!=='map';$('wfMapActions').hidden=p!=='map';$('wfMapLegend').hidden=p==='map';
- $('wfPhotoHint').textContent=p==='map'?'Persona bloccata: la foto è il riferimento. Sposta il pallino sulla mappa a destra.':'Usa +/− o la rotellina per ingrandire; trascina lo sfondo per spostare la foto.';$('wfMapPanel').hidden=!['identity','map','review'].includes(p)||p==='review'&&!currentFrame(analysis)?.calibration;
+ for(const [id,which] of [['wfCourtTask','calibrate'],['wfFrameTask','frame'],['wfBallTask','ball'],['wfReviewTask','review']])$(id).hidden=p!==which;$('wfPersonTask').hidden=!['person','identity','map'].includes(p);$('wfIdentityTask').hidden=!['person','identity','map'].includes(p);$('wfMapTask').hidden=true;syncNetToggle();
+ $('wfTask').hidden=false;const personReview=['person','identity','map'].includes(p);$('wfMapTools').hidden=!personReview;$('wfMapActions').hidden=!personReview;$('wfMapLegend').hidden=personReview;
+ $('wfPhotoHint').textContent=personReview?'Stesso ID in foto e mappa: clicca una rilevazione per selezionarla, clicca fuori per correggere i piedi.':'Usa +/− o la rotellina per ingrandire; trascina lo sfondo per spostare la foto.';$('wfMapPanel').hidden=!['person','identity','map','review'].includes(p)||p==='review'&&!currentFrame(analysis)?.calibration;
  for(let i=0;i<4;i++)$('wfCorner'+i).hidden=p!=='calibrate'||!ready();
  if(p!=='calibrate')for(let i=0;i<2;i++){$('wfPost'+i).hidden=true;const nh=$('wfNet'+i);if(nh)nh.hidden=true;}
  if(p==='calibrate')maybeProposeCourt();
@@ -537,31 +537,34 @@ function render(){
   const state=w(),f=currentFrame(analysis),person=currentPerson(analysis),identity=currentIdentity(analysis);
   renderSavedContext();
   $('wfPhotoTime').textContent=p==='frame'?`${mediaTime().toFixed(3)} s nella clip`:f?`${(f.t-media.offset).toFixed(3)} s nella clip`:'Scegli il tempo nel video';
-  $('wfPhotoTitle').textContent=p==='calibrate'?'Allinea il campo alla foto':person&&['identity','map'].includes(p)?`Persona ${person.id}${p==='map'?' · selezione bloccata':''}`:'Fotogramma di riferimento';
+  $('wfPhotoTitle').textContent=p==='calibrate'?'Allinea il campo alla foto':person&&['person','identity','map'].includes(p)?`Persona ${person.id} · foto e mappa sincronizzate`:'Fotogramma di riferimento';
   if(p==='frame'){
    const list=$('wfFrameList');list.replaceChildren();const times=[...new Set([...analysis.frames.map(f=>f.t),...state.frames.map(f=>f.t)])].sort((a,b)=>a-b);
    const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=times.length?'Fotogramma libero nel video':'Nessun fotogramma registrato';placeholder.disabled=true;list.append(placeholder);for(const time of times){const option=document.createElement('option');option.value=String(time-media.offset);option.textContent=`${(time-media.offset).toFixed(3)} s nella clip`;list.append(option);}const selectedTime=times.find(t=>Math.abs(t-media.offset-mediaTime())<.001);list.value=selectedTime===undefined?'':String(selectedTime-media.offset);list.disabled=!times.length;
    if(!frameSuggestions.length&&!frameScanRunning)$('wfFrameStatus').textContent='Cerco fotogrammi ottimali nei primi 2 minuti; intanto puoi usare la barra sotto il video.';
    $('wfSeekTime').value=mediaTime().toFixed(3);syncVideoNav();renderFrameSuggestions();maybeRunFrameScan();
   }
-  if(p==='person'){
-   const list=$('wfPeople');list.replaceChildren();for(const candidate of f?.people??[]){const info=identityList(analysis).find(i=>i.id===candidate.identity),b=document.createElement('button');b.type='button';b.textContent=candidate.non_player?`${candidate.id} · Non giocatore`:info?'#'+info.jersey:candidate.source==='rfdetr_proposal'?`${candidate.id} · proposta ${Math.round((candidate.score??0)*100)}%`:candidate.id;b.setAttribute('aria-label',`${candidate.id}${candidate.non_player?' · Non giocatore':''}${info?' · '+state.team_names[info.team]+' #'+info.jersey:''}`);b.setAttribute('aria-pressed',String(state.selected===candidate.id));b.onclick=()=>{if(!ready())return;state.selected=candidate.id;explicitPersonSelection=true;render();};list.append(b);}
-   $('wfPeopleCount').textContent=`${f?.people.filter(p=>p.placement).length??0} posizioni controllate · ${f?.people.filter(p=>!p.non_player).length??0} possibili giocatori · ${f?.people.filter(p=>p.non_player).length??0} esclusi`;
-  }
-  if(p==='identity'){
+  if(['person','identity','map'].includes(p)){
+   const reviews=framePeopleReview(analysis),list=$('wfPeople');list.replaceChildren();
+   for(const review of reviews){const candidate=review.person,info=identityList(analysis).find(i=>i.id===candidate.identity),b=document.createElement('button');b.type='button';b.dataset.state=review.state;b.textContent=`${candidate.id} · ${review.label}${info?' · #'+info.jersey:''}${candidate.source==='rfdetr_proposal'&&candidate.score!==undefined?' · '+Math.round(candidate.score*100)+'%':''}`;b.setAttribute('aria-label',`${candidate.id} · ${review.label}${info?' · '+state.team_names[info.team]+' #'+info.jersey:''}`);b.setAttribute('aria-pressed',String(state.selected===candidate.id));b.onclick=()=>{if(!ready())return;state.selected=candidate.id;explicitPersonSelection=true;formKey=null;render();};list.append(b);}
+   const counts=Object.fromEntries(['proposal','confirmed','excluded','to_verify'].map(k=>[k,reviews.filter(r=>r.state===k).length]));
+   $('wfPeopleCount').textContent=`${reviews.length} rilevazioni · ${counts.proposal} proposte · ${counts.confirmed} atlete confermate · ${counts.excluded} escluse · ${counts.to_verify} posizioni da verificare`;
+   const unprojectable=unprojectablePeople(analysis),wrap=$('wfUnprojectableWrap'),ulist=$('wfUnprojectable');wrap.hidden=!unprojectable.length;ulist.replaceChildren();
+   for(const review of unprojectable){const b=document.createElement('button');b.type='button';b.dataset.state=review.state;b.textContent=`${review.person.id} · ${review.label}`;b.setAttribute('aria-pressed',String(state.selected===review.person.id));b.onclick=()=>{state.selected=review.person.id;explicitPersonSelection=true;formKey=null;render();};ulist.append(b);}
    const key=`${f.t}:${person?.id}`;
    if(key!==formKey){formKey=key;const draft=state.identityDraft?.key===key?state.identityDraft:null;team=draft?.team??identity?.team??'near';$('wfJersey').value=draft?.jersey??identity?.jersey??'';$('wfRole').value=draft?.role??(identity?.is_libero?'libero':identity?.role??'unknown');$('wfAllowCorrection').checked=false;}
-   $('wfSelectedPerson').textContent=`Chi è la persona ${person?.id??''}?`;
+   const review=reviews.find(r=>r.person.id===person?.id);
+   $('wfSelectedPerson').textContent=person?`Persona ${person.id}`:'Seleziona una rilevazione';
+   $('wfSelectedState').textContent=person?`${review?.label??''}${person.source?' · provenienza '+person.source:''}${person.score!==undefined?' · punteggio '+Math.round(person.score*100)+'%':''}${person.non_player?' · esclusione reversibile, conservata in questo fotogramma':''}`:'Tutte le rilevazioni sono in foto e, se proiettabili, sulla mappa con lo stesso ID.';
    $('wfTeamA').textContent=state.team_names.near;$('wfTeamB').textContent=state.team_names.far;
    $('wfTeamA').setAttribute('aria-pressed',String(team==='near'));$('wfTeamB').setAttribute('aria-pressed',String(team==='far'));
    $('wfTeamName').value=state.team_names[team];$('wfCorrectionLabel').hidden=!['human','human_legacy'].includes(person?.identity_source);
+   $('wfNonPlayer').hidden=!person||person.non_player;$('wfRestorePerson').hidden=!person?.non_player;$('wfSaveNextPerson').disabled=!person||person.non_player;$('wfUnrecognizable').disabled=!person||person.non_player;
    const known=$('wfKnownIdentities');known.replaceChildren();for(const candidate of identityList(analysis).filter(i=>i.team===team)){const b=document.createElement('button');b.type='button';b.textContent='#'+candidate.jersey;b.setAttribute('aria-label','Usa maglia '+candidate.jersey);b.onclick=()=>{$('wfJersey').value=candidate.jersey;$('wfRole').value=candidate.is_libero?'libero':candidate.role??'unknown';identityDraft();};known.append(b);}
+   if(person&&!person.non_player){const draft=positionDraft(analysis);$('wfPositionStatus').textContent=!review?.projectable&&!draft?'Rilevata, da posizionare: correggi il punto dei piedi nella foto.':draft&&(draft.world[0]<-3||draft.world[0]>12||draft.world[1]<-3||draft.world[1]>21)?'La proposta è fuori dalla pianta: correggila o scegli “Posizione sconosciuta”.':draft?.source==='foot_projection'?'Punto proposto dai piedi: controllalo, poi Salva e prossima.':'Punto collegato a foto e mappa: Salva e prossima quando corrisponde.';}
+   else $('wfPositionStatus').textContent=person?.non_player?'Esclusa: rilevazione e provenienza conservate, ripristinabile.':'Seleziona una rilevazione in foto, mappa o elenco.';
   }
-  if(p==='map'){
-   const draft=positionDraft(analysis);$('wfMapPerson').textContent=identity?`${state.team_names[identity.team]} · #${identity.jersey}`:'Persona non riconoscibile';
-   $('wfPositionStatus').textContent=draft&&(draft.world[0]<-3||draft.world[0]>12||draft.world[1]<-3||draft.world[1]>21)?'La proposta è fuori dalla pianta: correggila o scegli “Posizione sconosciuta”.':draft?.source==='foot_projection'?'Punto proposto dai piedi: controllalo e confermalo.':'Punto collegato alla foto: conferma quando corrisponde alla persona.';
-  }
-  if(p==='person')maybeRunPerson();else {personAutoToken++;clearTimeout(personRetryTimer);}
+  if(['person','identity','map'].includes(p))maybeRunPerson();else {personAutoToken++;clearTimeout(personRetryTimer);}
   if(p==='ball')maybeRunBallAll();
   if(p==='review')renderReview();
   renderTracking();
@@ -576,12 +579,11 @@ $('wfNext').onclick=()=>{
  if(p==='frame'){pauseMedia();action(()=>{chooseFrame(analysis,mediaTime()+media.offset);calibrationDraft(analysis);});return;}
  if(p==='calibrate'){action(()=>confirmCalibration(analysis));return;}
  if(p==='person'){go('ball');return;}
- if(p==='ball'){const f=currentFrame(analysis),pending=f.people.find(q=>!q.non_player&&!q.placement),selected=currentPerson(analysis);if(selected?.non_player||explicitPersonSelection){explicitPersonSelection=false;go('identity');}else if(pending){if(!selected||selected.placement)w().selected=pending.id;go('identity');}else go('review');return;}
+ if(p==='ball'){go('review');return;}
  if(p==='review'){go(currentFrame(analysis)?.calibration?'person':'calibrate');return;}
- if(p==='identity'){action(()=>identify(analysis,team,$('wfJersey').value===''?null:Number($('wfJersey').value),$('wfRole').value,$('wfAllowCorrection').checked));return;}
- if(p==='map'&&action(()=>confirmPosition(analysis)))message('Posizione salvata. Scegli un’altra persona oppure premi “Controlla sequenza”.');
+ if(['identity','map'].includes(p)){$('wfSaveNextPerson').click();return;}
 };
-$('wfBack').onclick=()=>{const p=phase();if(p==='calibrate')delete w().fieldDraft;go(({frame:'video',calibrate:'frame',person:'calibrate',ball:'person',identity:'ball',map:'identity',review:currentFrame(analysis)?.calibration?'identity':'frame'})[p]??'video');};
+$('wfBack').onclick=()=>{const p=phase();if(p==='calibrate')delete w().fieldDraft;go(({frame:'video',calibrate:'frame',person:'calibrate',ball:'person',identity:'person',map:'person',review:currentFrame(analysis)?.calibration?'person':'frame'})[p]??'video');};
 $('wfOtherFrame').onclick=()=>go('frame');
 function showReviewFrame(time){trackingIssue=null;$('wfTrackCorrection').checked=false;reviewFrame(analysis,time);go('review');}
 function stepReview(delta){const frames=[...w().frames].sort((a,b)=>a.t-b.t),index=frames.findIndex(f=>f.t===w().time);const next=frames[index+delta];if(next)showReviewFrame(next.t);}
@@ -734,9 +736,11 @@ function identityDraft(){if(!analysis)return;w().identityDraft={key:formKey,team
 $('wfJersey').oninput=identityDraft;$('wfRole').onchange=identityDraft;
 for(const [id,value] of [['wfTeamA','near'],['wfTeamB','far']])$(id).onclick=()=>{team=value;identityDraft();render();};
 $('wfRename').onclick=()=>action(()=>{const name=$('wfTeamName').value.trim();if(!name||name.length>60)throw Error('Scrivi un nome da 1 a 60 caratteri.');const before=w().team_names[team];w().team_names[team]=name;record(analysis,'workflow_team_name',{team,name:before},{team,name});});
-$('wfNonPlayer').onclick=()=>{if(action(()=>markNonPlayer(analysis,$('wfAllowCorrection').checked)))message('Persona esclusa dai giocatori. Puoi riselezionarla per correggere la scelta.');};
+$('wfNonPlayer').onclick=()=>{if(action(()=>markNonPlayer(analysis,$('wfAllowCorrection').checked))){formKey=null;message('Esclusa in questo fotogramma: rilevazione, provenienza e scelta conservate. Ripristinabile dall’elenco; rigenerando qui non ricompare come nuova.');}};
+$('wfRestorePerson').onclick=()=>{if(action(()=>restorePerson(analysis))){formKey=null;message('Rilevazione ripristinata con identità e posizione precedenti, se c’erano.');}};
+$('wfSaveNextPerson').onclick=()=>{if(action(()=>savePersonReview(analysis,{team,jersey:$('wfJersey').value==='' ? null : Number($('wfJersey').value),role:$('wfRole').value,allowCorrection:$('wfAllowCorrection').checked}))){formKey=null;message('Salvata. Prossima rilevazione da rivedere nello stesso fotogramma, se c’è.');}};
 $('wfUnrecognizable').onclick=()=>action(()=>markUnrecognizable(analysis));
-$('wfPositionUnknown').onclick=()=>action(()=>confirmPosition(analysis,true));
+$('wfPositionUnknown').onclick=()=>{if(action(()=>savePersonReview(analysis,{team,jersey:$('wfJersey').value==='' ? null : Number($('wfJersey').value),role:$('wfRole').value,allowCorrection:$('wfAllowCorrection').checked,positionUnknown:true}))){formKey=null;message('Posizione sconosciuta salvata: resta da verificare, prossima rilevazione.');}};
 
 function contentRect(canvas){
  const box=canvas.getBoundingClientRect(),scale=Math.min(box.width/canvas.width,box.height/canvas.height);
@@ -759,12 +763,11 @@ function personLabel(p){
 function drawPeople(ctx,canvas,people,view={x:0,y:0,width:1,height:1}){
  const scale=contentRect(canvas).scale||1,pixel=point=>[(point[0]-view.x)/view.width*canvas.width,(point[1]-view.y)/view.height*canvas.height],labels=[];
  for(const candidate of people){
-  const selected=candidate.id===w().selected,color=selected?'#ffe09b':candidate.non_player?'#87929b':['human','human_legacy'].includes(candidate.identity_source)?'#78e3c2':'#73b5b5';
-  ctx.strokeStyle=color;ctx.lineWidth=2/scale;ctx.setLineDash([]);
-  if(selected&&candidate.bbox){const [x,y]=pixel(candidate.bbox.slice(0,2)),[r,b]=pixel(candidate.bbox.slice(2));ctx.strokeRect(x,y,r-x,b-y);}
-  const identity=identityList(analysis).find(i=>i.id===candidate.identity);
-  if(w().show_labels!==true&&!selected&&!identity)continue; // raw R/T labels hidden by default
-  const text=identity?`${identity.team==='near'?'A':'B'} #${identity.jersey}${candidate.identity_source==='proposal'?' ?':''}`:candidate.non_player?`${candidate.id} ×`:candidate.id;
+  const selected=candidate.id===w().selected,identity=identityList(analysis).find(i=>i.id===candidate.identity),reviewState=analysis&&currentFrame(analysis)?.people.includes(candidate)?framePeopleReview(analysis).find(r=>r.person.id===candidate.id)?.state:null,color=selected?'#ffe09b':reviewState==='excluded'?'#87929b':reviewState==='confirmed'?'#78e3c2':reviewState==='to_verify'?'#ffae52':'#73b5b5';
+  ctx.strokeStyle=color;ctx.lineWidth=(selected?3:2)/scale;ctx.setLineDash(reviewState==='proposal'||reviewState==='excluded'?[6/scale,4/scale]:[]);
+  if(candidate.bbox&&(['person','identity','map','review'].includes(phase())||selected||identity)){const [x,y]=pixel(candidate.bbox.slice(0,2)),[r,b]=pixel(candidate.bbox.slice(2));ctx.strokeRect(x,y,r-x,b-y);}
+  if(!['person','identity','map','review'].includes(phase())&&w().show_labels!==true&&!selected&&!identity)continue;
+  const text=`${candidate.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${reviewState==='excluded'?' ×':reviewState==='to_verify'?' ?':''}`;
   const [x,y]=pixel(candidate.bbox?candidate.bbox.slice(0,2):candidate.point);ctx.font=`bold ${12/scale}px system-ui`;
   labels.push({x,y,text,selected,color,width:Math.min(canvas.width,ctx.measureText(text).width+10/scale),height:20/scale});
  }
@@ -825,25 +828,25 @@ function drawPhoto(){
   points.forEach((point,i)=>{const h=$('wfCorner'+i),left=(r.left-outer.left+(point[0]-c.x)/c.width*r.width)/outer.width*100,top=(r.top-outer.top+(point[1]-c.y)/c.height*r.height)/outer.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
   return;
  }
- const f=currentFrame(analysis),person=currentPerson(analysis);drawBall(ctx);drawPeople(ctx,photo,phase()==='map'?f.people.filter(p=>p.id===w().selected):f.people,c);
- if(person&&!person.non_player){const point=phase()==='map'?positionDraft(analysis)?.image:person.placement?.image;if(point)cross(ctx,point);}
+ const f=currentFrame(analysis),person=currentPerson(analysis);drawBall(ctx);drawPeople(ctx,photo,f.people,c);
+ if(person&&!person.non_player){const point=['person','identity','map'].includes(phase())?positionDraft(analysis)?.image:person.placement?.image;if(point)cross(ctx,point);}
 }
-function mapView(){const v=w()?.mapView;return previewWindow(phase()==='map'&&v?.time===w().time&&v?.person===w().selected?v:{});}
+function mapView(){const v=w()?.mapView;return previewWindow(['person','identity','map'].includes(phase())&&v?.time===w().time&&v?.person===w().selected?v:{});}
 function mapGeometry(){const base=Math.min((map.width-32)/15,(map.height-32)/24),view=mapView(),scale=base*view.zoom;return {scale,x:(map.width-15*base)/2-view.x*15*scale,y:(map.height-24*base)/2-view.y*24*scale};}
 function mapCamera(next,persist=true){
- if(phase()!=='map'||!ready())return;const c=previewWindow(next);w().mapView={time:w().time,person:w().selected,zoom:c.zoom,cx:c.cx,cy:c.cy};drawMap();if(persist)save();
+ if(!['person','identity','map'].includes(phase())||!ready())return;const c=previewWindow(next);w().mapView={time:w().time,person:w().selected,zoom:c.zoom,cx:c.cx,cy:c.cy};drawMap();if(persist)save();
 }
 $('wfMapZoomIn').onclick=()=>mapCamera(zoomPreview(mapView(),mapView().zoom+.5));
 $('wfMapZoomOut').onclick=()=>mapCamera(zoomPreview(mapView(),mapView().zoom-.5));
 $('wfMapFit').onclick=()=>mapCamera({zoom:1,cx:.5,cy:.5});
-$('wfMapFocus').onclick=()=>{if(!ready()||phase()!=='map')return;const point=positionDraft(analysis).world;mapCamera({zoom:Math.max(2,mapView().zoom),cx:(point[0]+3)/15,cy:(21-point[1])/24});};
+$('wfMapFocus').onclick=()=>{if(!ready()||!['person','identity','map'].includes(phase()))return;const point=positionDraft(analysis).world;mapCamera({zoom:Math.max(2,mapView().zoom),cx:(point[0]+3)/15,cy:(21-point[1])/24});};
 function mapPixel(world){const g=mapGeometry();return [g.x+(world[0]+3)*g.scale,g.y+(21-world[1])*g.scale];}
 function worldPoint(e){const r=contentRect(map),g=mapGeometry(),x=(e.clientX-r.left)/r.scale,y=(e.clientY-r.top)/r.scale;return [(x-g.x)/g.scale-3,21-(y-g.y)/g.scale];}
 function drawMap(){
  const box=$('wfMapSurface').getBoundingClientRect();if(box.width>0&&box.height>0){const width=Math.max(64,Math.round(box.width)),height=Math.max(64,Math.round(box.height));if(map.width!==width||map.height!==height){map.width=width;map.height=height;}}
  const ctx=map.getContext('2d');ctx.clearRect(0,0,map.width,map.height);if(!analysis)return;
  const view=mapView(),available=ready();$('wfMapZoom').textContent=view.zoom.toFixed(view.zoom%1?1:0)+'×';$('wfMapZoomOut').disabled=!available||view.zoom<=1;$('wfMapZoomIn').disabled=!available||view.zoom>=6;
- $('wfMapFit').disabled=!available;$('wfMapFocus').disabled=!available;map.style.cursor=phase()==='map'&&view.zoom>1?'grab':'crosshair';
+ $('wfMapFit').disabled=!available;$('wfMapFocus').disabled=!available;map.style.cursor=['person','identity','map'].includes(phase())&&view.zoom>1?'grab':'crosshair';
  if(!currentFrame(analysis)?.calibration||!available)return;
  const [left,top]=mapPixel([0,18]),[right,bottom]=mapPixel([9,0]);ctx.fillStyle='#224e56';ctx.fillRect(left,top,right-left,bottom-top);ctx.strokeStyle='#c1d8df';ctx.lineWidth=2;ctx.strokeRect(left,top,right-left,bottom-top);
  for(const y of [6,9,12]){ctx.setLineDash(y===9?[6,4]:[]);ctx.lineWidth=y===9?3:1;ctx.beginPath();ctx.moveTo(...mapPixel([0,y]));ctx.lineTo(...mapPixel([9,y]));ctx.stroke();}ctx.setLineDash([]);
@@ -851,8 +854,8 @@ function drawMap(){
  for(const p of mappedPeople(analysis).sort((a,b)=>Number(a.id===w().selected)-Number(b.id===w().selected))){
   if(p.world[0]<-3||p.world[0]>12||p.world[1]<-3||p.world[1]>21)continue;
   const [x,y]=mapPixel(p.world),identity=identityList(analysis).find(i=>i.id===p.identity),selected=p.id===w().selected;
-  ctx.beginPath();ctx.arc(x,y,(selected?7:4)/displayScale,0,Math.PI*2);ctx.fillStyle=identity?.team==='far'?'#375e8b':'#246f5c';ctx.fill();ctx.lineWidth=(selected?3:2)/displayScale;ctx.strokeStyle=selected?'#ffe09b':'#bbd5de';ctx.setLineDash(p.confirmed?[]:[4,3]);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#fff';ctx.font=`bold ${12/displayScale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';if(w().show_labels===true||selected||identity){const text=identity?`${identity.team==='near'?'A':'B'} #${identity.jersey}${p.identity_source==='proposal'?' ?':''}`:p.id;mapLabels.push({x,y,text,selected,width:ctx.measureText(text).width+8/displayScale,height:18/displayScale});}
+  ctx.beginPath();ctx.arc(x,y,(selected?7:4)/displayScale,0,Math.PI*2);ctx.fillStyle=p.review_state==='to_verify'?'#8b5a1f':identity?.team==='far'?'#375e8b':'#246f5c';ctx.fill();ctx.lineWidth=(selected?3:2)/displayScale;ctx.strokeStyle=selected?'#ffe09b':'#bbd5de';ctx.setLineDash(p.review_state==='confirmed'?[]:[4,3]);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#fff';ctx.font=`bold ${12/displayScale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';if(['person','identity','map','review'].includes(phase())||w().show_labels===true||selected||identity){const text=`${p.id}${identity?' · '+(identity.team==='near'?'A':'B')+' #'+identity.jersey:''}${p.review_state==='to_verify'?' ?':''}`;mapLabels.push({x,y,text,selected,width:ctx.measureText(text).width+8/displayScale,height:18/displayScale});}
  }
  for(const label of compactLabels(mapLabels,map.width,map.height,{gap:3/displayScale})){ctx.fillStyle='#0b141fe8';ctx.fillRect(label.x,label.y,label.width,label.height);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label.text,label.x+4/displayScale,label.y+label.height/2);}
 }
@@ -870,7 +873,7 @@ photo.onpointerup=e=>{
  if(!drag)return;const moved=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5;drag=null;if(moved){save();return;}if(!ready())return;
  const point=imagePoint(e);if(point.some(n=>n<0||n>1))return;
  if(phase()==='review'&&w().tracking){const f=currentFrame(analysis),candidate=f.people.filter(p=>p.bbox&&point[0]>=p.bbox[0]&&point[0]<=p.bbox[2]&&point[1]>=p.bbox[1]&&point[1]<=p.bbox[3]).sort((a,b)=>(a.bbox[2]-a.bbox[0])-(b.bbox[2]-b.bbox[0]))[0];if(candidate){w().selected=candidate.id;render();}return;}
- if(['person','review'].includes(phase()))action(()=>{const r=contentRect(photo),c=previewWindow(w().camera);explicitPersonSelection=phase()==='person';const selected=selectPerson(analysis,point,{radius:8/Math.min(r.width,r.height)*c.width,phase:phase()==='person'?'person':'identity'});if(phase()==='identity')focusPerson(selected);formKey=null;});
+ if(['person','identity','map','review'].includes(phase()))action(()=>{const r=contentRect(photo),c=previewWindow(w().camera),f=currentFrame(analysis),hit=f.people.filter(p=>p.bbox&&point[0]>=p.bbox[0]&&point[0]<=p.bbox[2]&&point[1]>=p.bbox[1]&&point[1]<=p.bbox[3]).sort((a,b)=>(a.bbox[2]-a.bbox[0])*(a.bbox[3]-a.bbox[1])-(b.bbox[2]-b.bbox[0])*(b.bbox[3]-b.bbox[1]))[0];explicitPersonSelection=true;if(hit){w().selected=hit.id;if(phase()==='review')w().phase='person';}else if(phase()!=='review'&&currentPerson(analysis)&&!currentPerson(analysis).non_player){if(Math.hypot(currentPerson(analysis).point[0]-point[0],currentPerson(analysis).point[1]-point[1])>.01)placeOnPhoto(analysis,point);}else{selectPerson(analysis,point,{radius:8/Math.min(r.width,r.height)*c.width,phase:'person'});}formKey=null;});
 
 };
 photo.onpointercancel=()=>{drag=null;};
@@ -908,15 +911,15 @@ for(let i=0;i<2;i++){
   moveNet([net.tape[i][0]+d[0]*step*c.width/r.width,net.tape[i][1]+d[1]*step*c.height/r.height]);save();};
 }
 map.onwheel=e=>{
- if(!ready()||phase()!=='map')return;const point=worldPoint(e),view=mapView();e.preventDefault();
+ if(!ready()||!['person','identity','map'].includes(phase()))return;const point=worldPoint(e),view=mapView();e.preventDefault();
  mapCamera(zoomPreview(view,view.zoom+(e.deltaY<0?.5:-.5),[((point[0]+3)/15-view.x)/view.width,((21-point[1])/24-view.y)/view.height]),false);clearTimeout(wheelTimer);wheelTimer=setTimeout(save,150);
 };
 map.onpointerdown=e=>{
- suppressMapClick=false;if(!ready()||phase()!=='map'||e.button!==undefined&&e.button!==0)return;
+ suppressMapClick=false;if(!ready()||!['person','identity','map'].includes(phase())||e.button!==undefined&&e.button!==0)return;
  mapDrag={x:e.clientX,y:e.clientY,view:mapView(),geometry:mapGeometry(),scale:contentRect(map).scale,moved:false};map.setPointerCapture(e.pointerId);
 };
 map.onpointermove=e=>{
- if(!mapDrag||!ready()||phase()!=='map')return;
+ if(!mapDrag||!ready()||!['person','identity','map'].includes(phase()))return;
  const dx=e.clientX-mapDrag.x,dy=e.clientY-mapDrag.y;mapDrag.moved||=Math.hypot(dx,dy)>5;
  if(!mapDrag.moved||mapDrag.view.zoom<=1)return;
  const {view,geometry,scale}=mapDrag;mapCamera({...view,cx:view.cx-dx/(15*geometry.scale*scale),cy:view.cy-dy/(24*geometry.scale*scale)},false);map.style.cursor='grabbing';
@@ -926,14 +929,12 @@ map.onpointercancel=()=>{mapDrag=null;suppressMapClick=true;drawMap();save();};
 map.onclick=e=>{
  if(suppressMapClick){suppressMapClick=false;return;}
  if(!ready())return;const world=worldPoint(e);
- if(phase()==='map')action(()=>placeOnMap(analysis,world));
- else{
-  const p=mappedPeople(analysis).filter(p=>Math.hypot(p.world[0]-world[0],p.world[1]-world[1])*mapGeometry().scale<18/(contentRect(map).scale||1)).sort((a,b)=>Math.hypot(a.world[0]-world[0],a.world[1]-world[1])-Math.hypot(b.world[0]-world[0],b.world[1]-world[1]))[0];
-  if(p){w().selected=p.id;focusPerson(p);go('identity');}
- }
+ const displayScale=contentRect(map).scale||1,selectedDraft=currentPerson(analysis)&&!currentPerson(analysis).non_player?positionDraft(analysis):null,nearSelected=selectedDraft&&Math.hypot(selectedDraft.world[0]-world[0],selectedDraft.world[1]-world[1])*mapGeometry().scale*displayScale<18,p=nearSelected?null:mappedPeople(analysis).filter(q=>q.id!==w().selected&&Math.hypot(q.world[0]-world[0],q.world[1]-world[1])*mapGeometry().scale*displayScale<12).sort((a,b)=>Math.hypot(a.world[0]-world[0],a.world[1]-world[1])-Math.hypot(b.world[0]-world[0],b.world[1]-world[1]))[0];
+ if(p&&phase()==='review'){w().selected=p.id;explicitPersonSelection=true;formKey=null;go('person');return;}
+ if(['person','identity','map'].includes(phase())&&currentPerson(analysis)&&!currentPerson(analysis).non_player)action(()=>placeOnMap(analysis,world));
 };
 map.onkeydown=e=>{
- if(phase()!=='map'||!ready())return;const control={'+':'wfMapZoomIn','=':'wfMapZoomIn','-':'wfMapZoomOut','0':'wfMapFit',Home:'wfMapFit'}[e.key];if(control){e.preventDefault();$(control).click();return;}
+ if(!['person','identity','map'].includes(phase())||!ready())return;const control={'+':'wfMapZoomIn','=':'wfMapZoomIn','-':'wfMapZoomOut','0':'wfMapFit',Home:'wfMapFit'}[e.key];if(control){e.preventDefault();$(control).click();return;}
  const delta={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.key];if(!delta)return;e.preventDefault();const point=positionDraft(analysis).world;action(()=>placeOnMap(analysis,[point[0]+delta[0],point[1]+delta[1]]));
 };
 new ResizeObserver(()=>{drawFrameOverlay();drawPhoto();drawMap();}).observe($('wfPhotoSurface'));
@@ -1131,7 +1132,7 @@ $('wfNetHeight').onchange=e=>{if(!analysis||!netEnabled())return;const netH=Numb
  else message(`Altezza rete ${netH.toFixed(2).replace('.',',')} m confermata: il rettangolo osservato resta, correggilo con le maniglie R se serve.`);
  save();drawPhoto();};
 $('wfBallFile').onchange=async e=>{try{const f=e.target.files[0];if(!f||!analysis)return;const owner=analysis,parsed=parseBall(JSON.parse(await f.text()));if(analysis!==owner)return;analysis.ball=parsed;$('wfBallInfo').textContent=`Palla: ${analysis.ball.observed} osservati, ${analysis.ball.estimated} stimati, ${analysis.ball.net_touch} possibile tocco nastro.`;save();drawPhoto();}catch(err){$('wfBallInfo').textContent='Palla non caricata: '+err.message;}};
-$('wfPersonFile').onchange=async e=>{try{const file=e.target.files[0];if(!file||!analysis)return;const owner=analysis,proposals=parsePersonProposals(JSON.parse(await file.text()));if(analysis!==owner)return;const frame=currentFrame(analysis);const pf=frame&&proposalsAt(proposals,frame.t);if(!pf)throw Error('Nessuna proposta vicino a questo fotogramma: genera le proposte per questo tempo o intervallo.');let result;if(!action(()=>{result=applyPersonProposals(frame,pf);record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;$('wfPersonInfo').textContent=`Proposte RF-DETR a ${pf.t.toFixed(3)} s: ${result.added} aggiunte, ${result.skipped} già presenti. Conferma ogni persona; arbitri e panchina vanno esclusi.`;}catch(err){$('wfPersonInfo').textContent='Proposte non caricate: '+err.message;}};
+$('wfPersonFile').onchange=async e=>{try{const file=e.target.files[0];if(!file||!analysis)return;const owner=analysis,proposals=parsePersonProposals(JSON.parse(await file.text()));if(analysis!==owner)return;const frame=currentFrame(analysis);const pf=frame&&proposalsAt(proposals,frame.t);if(!pf)throw Error('Nessuna proposta vicino a questo fotogramma: genera le proposte per questo tempo o intervallo.');let result;if(!action(()=>{result=applyPersonProposals(frame,pf);record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;$('wfPersonInfo').textContent=`Proposte RF-DETR a ${pf.t.toFixed(3)} s: ${result.added} aggiunte, ${result.skipped} già presenti. Rivedi foto e mappa: escludi arbitri e panchina, Salva e prossima.`;}catch(err){$('wfPersonInfo').textContent='Proposte non caricate: '+err.message;}};
 // First-start model manager + in-app RF-DETR/VballNet. Desktop uses the
 // native engine; web runs the same models locally with ONNX Runtime Web
 // WASM CPU (download once, SHA-256 verified, Cache Storage, no server).
@@ -1227,7 +1228,7 @@ function runPersonProposals({manual=false}={}){
  const frame=currentFrame(analysis);if(!frame||!matched())return;
  if(activeFeedbackJob){
   $('wfPersonInfo').textContent='Non sto ancora calcolando le persone: aspetto che finisca l’elaborazione in corso, poi parto automaticamente.';
-  clearTimeout(personRetryTimer);personRetryTimer=setTimeout(()=>{if(phase()==='person')runPersonProposals({manual});},700);return;
+  clearTimeout(personRetryTimer);personRetryTimer=setTimeout(()=>{if(typeof document!=='undefined'&&['person','identity','map'].includes(phase()))runPersonProposals({manual});},700);return;
  }
  const key=`${analysis.video_name}:${analysis.video_size}:${frame.t}:${media.offset}`;
  if(!manual&&personAutoKey===key)return;
@@ -1241,7 +1242,7 @@ function runPersonProposals({manual=false}={}){
   if(!pf)throw Error('Nessuna proposta per questo fotogramma.');
   let result;if(!action(()=>{result=applyPersonProposals(frame,pf);
    record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;
-  $('wfPersonInfo').textContent=`Proposte RF-DETR generate nell’app: ${result.added} aggiunte, ${result.skipped} già presenti. Conferma ogni persona; arbitri e panchina vanno esclusi.`;
+  $('wfPersonInfo').textContent=`Proposte RF-DETR generate nell’app: ${result.added} aggiunte, ${result.skipped} già presenti. Rivedi foto e mappa: escludi arbitri e panchina, Salva e prossima.`;
  },'wfPersonInfo','person',({onProgress,signal})=>runBrowserPerson({sourceVideo:video,projectTime:frame.t,offset:media.offset,onProgress:progress=>onProgress({job:'person',...progress}),signal}));
 }
 function maybeRunPerson(){
@@ -1255,7 +1256,7 @@ function maybeRunPerson(){
  const key=`${analysis.video_name}:${analysis.video_size}:${frame.t}:${media.offset}`;
  if(personAutoKey===key)return;
  const token=++personAutoToken;
- setTimeout(()=>{if(token===personAutoToken&&phase()==='person')runPersonProposals();},0);
+ setTimeout(()=>{if(typeof document!=='undefined'&&token===personAutoToken&&phase()==='person')runPersonProposals();},0);
 }
 $('wfRunPerson').onclick=()=>{personAutoKey=null;runPersonProposals({manual:true});};
 function ballComplete(start,end){

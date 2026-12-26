@@ -1,3 +1,17 @@
+> **26 dicembre 2026 — revisione persone unificata:** passo Persona con
+> foto e mappa grandi affiancate, selezione sincronizzata e stessi ID;
+> tutte le rilevazioni del fotogramma subito, stati proposta / atleta
+> confermata / esclusa / posizione da verificare, non proiettabili in
+> “Rilevate, da posizionare”. Pannello unico persona + identità
+> facoltativa + posizione, **Salva e prossima** nello stesso fotogramma;
+> palla fuori dal ciclo (Persona → Palla → Controlla). Esclusione
+> frame-locale reversibile: conserva rilevazione, provenienza, scelta e
+> identità/posizione precedenti; rigenerazione stesso fotogramma non la
+> fa ricomparire come nuova (`suppressedExcluded`), nessuna propagazione
+> tra fotogrammi senza associazione affidabile. Vecchie fasi
+> identity/map riaperte nello stesso pannello, export/riapertura
+> preservati. Suite JS 195/195. Niente build installer/tag/release.
+>
 > **26 dicembre 2026 — insecure persistente, wizard vero:** napo
 > riproduceva ancora "The operation is insecure · 0 miniature su 61"
 > su part-01/part-02. Cause chiuse: video originale via asset protocol

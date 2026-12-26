@@ -26,7 +26,7 @@ export async function workflowDOM(storage=new Map()){
  const $=id=>elements.get(id),saved=()=>JSON.parse(storage.get('rallylab-tracking-workflow-v1'));
  const event=(x,y)=>({clientX:x,clientY:y,pointerId:1,button:0,preventDefault(){},stopPropagation(){}});
  const mapEvent=world=>{
-  const m=$('wfMap'),state=saved().analysis.review_wizard.workflow,v=state.phase==='map'&&state.mapView?.person===state.selected&&state.mapView?.time===state.time?state.mapView:{zoom:1,cx:.5,cy:.5};
+  const m=$('wfMap'),state=saved().analysis.review_wizard.workflow,v=['person','identity','map'].includes(state.phase)&&state.mapView?.person===state.selected&&state.mapView?.time===state.time?state.mapView:{zoom:1,cx:.5,cy:.5};
   const base=Math.min((m.width-32)/15,(m.height-32)/24),z=v.zoom,size=1/z,scale=base*z;
   const x=(m.width-15*base)/2+((world[0]+3)/15-(v.cx-size/2))*15*scale,y=(m.height-24*base)/2+((21-world[1])/24-(v.cy-size/2))*24*scale;
   const css=Math.min(960/m.width,540/m.height),left=(960-m.width*css)/2,top=(540-m.height*css)/2;return event(left+x*css,top+y*css);

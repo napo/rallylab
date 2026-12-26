@@ -1,3 +1,21 @@
+> **26 dicembre 2026 — fotogramma francobollo in Persona (screenshot
+> napo):** la superficie foto ereditava `height:100px` da una vecchia
+> media query; con `position:absolute;inset:0` restava alta 100 px in
+> un pannello grande e il fotogramma intero si vedeva come francobollo.
+> Le sezioni del pannello si schiacciavano (flex shrink) sovrapponendo
+> i testi quando job feedback "Fatto" ed elenco rilevazioni erano
+> presenti. Ora superficie foto/mappa a tutto pannello con intestazioni
+> statiche (mai sopra l'immagine), layout che conta l'intestazione,
+> sezioni pannello non schiacciabili, job feedback concluso compatto,
+> elenco unico scroller. `--wizard-smoke` ora aspetta le proposte
+> RF-DETR finite, misura superficie/canvas mostrato e sovrapposizioni
+> sezioni, e inizializza ONNX Runtime (prima il branch smoke usciva
+> prima dell'init e le proposte andavano in panic solo nello smoke).
+> Prova reale Tauri Linux Xvfb part-02, 11 proposte: 1440×1000 foto
+> 773×471 immagine mostrata 763×429; 1600×900 foto 883×532 immagine
+> 871×490; zero sovrapposizioni, pannello senza scroll, azioni
+> visibili. Suite JS 198/198. Niente build installer/tag/release.
+>
 > **26 dicembre 2026 — sincronizzazione 6,000 s e layout Persona:**
 > R1 spostato non era un offset arbitrario dei riquadri: il decode
 > RF-DETR desktop usava il filtro FFmpeg `fps=1`, che arrotonda al tick

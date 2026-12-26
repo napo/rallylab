@@ -365,6 +365,10 @@ fn main() {
                 let (Some(video),Some(out))=(args.get(1).cloned(),args.get(2).cloned()) else {
                     eprintln!("Usage: rallylab --wizard-smoke VIDEO OUT.json"); std::process::exit(2);
                 };
+                // The wizard path runs RF-DETR in the person step, so
+                // the bundled ONNX Runtime must be initialised here too:
+                // this branch returns before the normal startup init.
+                if let Err(e)=init_bundled_runtime(app.handle()) { eprintln!("wizard smoke ONNX Runtime: {e}"); std::process::exit(1); }
                 std::env::set_var("RALLYLAB_WIZARD_SMOKE_OUT",&out);
                 let handle=app.handle().clone();
                 std::thread::spawn(move||{
@@ -412,23 +416,44 @@ fn main() {
                           for(let i=0;i<120;i++){{await sleep(500);
                             if(document.getElementById('workflowRoot')?.dataset.step==='person')break;
                           }}
-                          await sleep(1200);
+                          // Wait for the automatic RF-DETR proposals to
+                          // finish: the shown state includes the done
+                          // job feedback and the full detections list.
+                          for(let i=0;i<240;i++){{await sleep(500);
+                            const done=document.getElementById('wfJobFeedback')?.dataset.state==='done';
+                            const buttons=document.getElementById('wfPeople')?.children.length??0;
+                            if(done&&buttons>0)break;
+                          }}
+                          await sleep(600);
                           const rect=id=>{{const r=document.getElementById(id)?.getBoundingClientRect();return r?{{x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}}:null;}};
                           const photo=rect('wfPhotoPanel'),map=rect('wfMapPanel'),task=rect('wfTask'),actions=rect('wfSaveNextPerson'),list=document.getElementById('wfPeople');
+                          const surface=rect('wfPhotoSurface'),canvasRect=rect('wfPhoto'),mapSurface=rect('wfMapSurface');
                           const canvas=document.getElementById('wfPhoto');
+                          const scale=canvasRect&&canvas?Math.min(canvasRect.width/canvas.width,canvasRect.height/canvas.height):0;
+                          const displayed=canvas?{{width:canvas.width*scale,height:canvas.height*scale}}:null;
+                          const taskEl=document.getElementById('wfTask');
+                          const sections=[...taskEl.querySelectorAll(':scope > section:not([hidden])')].map(el=>{{const r=el.getBoundingClientRect();return {{id:el.id,y:r.y,bottom:r.bottom,height:r.height}};}});
+                          let overlaps=0;
+                          for(let i=0;i<sections.length;i++)for(let j=i+1;j<sections.length;j++)
+                            if(sections[i].y<sections[j].bottom-1&&sections[j].y<sections[i].bottom-1)overlaps++;
                           personLayout={{step:document.getElementById('workflowRoot')?.dataset.step,innerWidth,innerHeight,
                             scrollHeight:document.documentElement.scrollHeight,bodyOverflow:getComputedStyle(document.body).overflow,
-                            photo,map,task,actions,peopleButtons:list?.children.length??0,
+                            photo,map,task,actions,surface,canvasRect,mapSurface,displayed,sections,overlaps,
+                            taskClientHeight:taskEl.clientHeight,taskScrollHeight:taskEl.scrollHeight,
+                            peopleButtons:list?.children.length??0,
                             listClientHeight:list?.clientHeight??null,listScrollHeight:list?.scrollHeight??null,
                             listOverflow:list?getComputedStyle(list).overflowY:null,
-                            photoAspect:photo?photo.width/photo.height:null,canvasAspect:canvas?canvas.width/canvas.height:null,
+                            canvasAspect:canvas?canvas.width/canvas.height:null,
                             personInfo:document.getElementById('wfPersonInfo')?.textContent||''}};
-                          personLayout.ok=personLayout.step==='person'&&photo&&map&&task&&actions&&
+                          personLayout.ok=personLayout.step==='person'&&photo&&map&&task&&actions&&surface&&displayed&&
                             photo.right<=map.x+1&&map.right<=task.x+1&&
                             photo.bottom<=innerHeight+1&&map.bottom<=innerHeight+1&&task.bottom<=innerHeight+1&&
                             actions.bottom<=innerHeight+1&&actions.y>=0&&
                             personLayout.scrollHeight<=innerHeight+1&&
-                            Math.abs(personLayout.photoAspect-personLayout.canvasAspect)<0.02;
+                            surface.height>=photo.height-60&&surface.width>=photo.width-2&&
+                            displayed.width>=photo.width*0.92&&displayed.height>=surface.height*0.92&&
+                            overlaps===0&&personLayout.taskScrollHeight<=personLayout.taskClientHeight+1&&
+                            personLayout.peopleButtons>0;
                         }}
                       }}
                       const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true;

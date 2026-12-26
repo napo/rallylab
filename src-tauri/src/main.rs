@@ -381,7 +381,7 @@ fn main() {
                     let js=format!(r#"(async()=>{{
                       if(!location.pathname.endsWith('tracking.html')){{location.href='tracking.html';return;}}
                       if(window.__wizardSmokeStarted)return; window.__wizardSmokeStarted=true;
-                      const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+                      const sleep=ms=>new Promise(r=>setTimeout(r,ms));window.__smokeErrors=[];window.addEventListener('error',e=>window.__smokeErrors.push(String(e.message||e.error?.stack||e)));window.addEventListener('unhandledrejection',e=>window.__smokeErrors.push('rejection:'+String(e.reason?.stack||e.reason)));
                       const source={source_json};
                       try{{localStorage.clear();}}catch(e){{}}
                       try{{
@@ -395,15 +395,21 @@ fn main() {
                         if(/non riuscita|insecure/i.test(frameStatus+jobDetail))break;
                         if(i>0&&i%20===0&&!frameStatus)window.dispatchEvent(new CustomEvent('rallylab:open-desktop-video',{{detail:source}}));
                       }}
-                      let court='',photoReadable=false,photoNonBlack=0,photoError='',nextDisabled=null,personLayout=null;
+                      let court='',photoReadable=false,photoNonBlack=0,photoError='',nextDisabled=null,personLayout=null,orientationUi=null;
                       if(suggestions>0){{
                         document.querySelector('#wfFrameSuggestions .frame-suggestion')?.click();
-                        await sleep(800);
+                        for(let i=0;i<240;i++){{await sleep(500);
+                          if(!document.getElementById('wfNext')?.disabled)break;
+                        }}
                         document.getElementById('wfNext')?.click();
                         for(let i=0;i<240;i++){{await sleep(500);
                           court=document.getElementById('wfCourtProposal')?.textContent||'';
                           if(/Campo rilevato|non avviato|non riuscito/i.test(court))break;
                         }}
+                        orientationUi={{cameraView:document.getElementById('wfCameraView')?.value||'',
+                          teamAHalf:document.getElementById('wfTeamAHalf')?.value||'',
+                          proposal:document.getElementById('wfOrientationProposal')?.textContent||'',message:document.getElementById('wfMessage')?.textContent||'',jobStage:document.getElementById('wfJobStage')?.textContent||'',jobDetail:document.getElementById('wfJobDetail')?.textContent||'',photoTime:document.getElementById('wfPhotoTime')?.textContent||'',errors:window.__smokeErrors||[],
+                          phases:[...document.querySelectorAll('.phases li')].map(li=>li.textContent)}};
                         nextDisabled=document.getElementById('wfNext')?.disabled;
                         try{{const photo=document.getElementById('wfPhoto');const ctx=photo.getContext('2d');
                           const d=ctx.getImageData(0,0,photo.width,photo.height).data;photoReadable=true;
@@ -445,7 +451,12 @@ fn main() {
                             listClientHeight:list?.clientHeight??null,listScrollHeight:list?.scrollHeight??null,
                             listOverflow:list?getComputedStyle(list).overflowY:null,
                             canvasAspect:canvas?canvas.width/canvas.height:null,
-                            personInfo:document.getElementById('wfPersonInfo')?.textContent||''}};
+                            personInfo:document.getElementById('wfPersonInfo')?.textContent||'',
+                            allDetections:document.getElementById('wfAllDetections')?.textContent||'',
+                            panels:['wfPanelParticipation','wfPanelIdentity','wfPanelPosition'].map(id=>!!document.getElementById(id)),
+                            participationButtons:['wfPartAthlete','wfPartNon','wfPartUndetermined'].map(id=>document.getElementById(id)?.textContent||''),
+                            progress:document.getElementById('wfPersonProgress')?.textContent||'',
+                            mapNames:document.getElementById('wfMapNames')?.textContent||''}};
                           personLayout.ok=personLayout.step==='person'&&photo&&map&&task&&actions&&surface&&displayed&&
                             photo.right<=map.x+1&&map.right<=task.x+1&&
                             photo.bottom<=innerHeight+1&&map.bottom<=innerHeight+1&&task.bottom<=innerHeight+1&&
@@ -453,8 +464,7 @@ fn main() {
                             personLayout.scrollHeight<=innerHeight+1&&
                             surface.height>=photo.height-60&&surface.width>=photo.width-2&&
                             displayed.width>=photo.width*0.92&&displayed.height>=surface.height*0.92&&
-                            overlaps===0&&personLayout.taskScrollHeight<=personLayout.taskClientHeight+1&&
-                            personLayout.peopleButtons>0;
+                            overlaps===0&&personLayout.peopleButtons>0&&/Tutte le rilevazioni \(\d+\)/.test(personLayout.allDetections)&&personLayout.panels.every(Boolean)&&personLayout.participationButtons.join(' ').includes('Non partecipa al gioco');
                         }}
                       }}
                       // Unified person wizard interaction in the real
@@ -465,7 +475,14 @@ fn main() {
                       // the very same scheda (no second interface).
                       let personWizard=null;
                       if(personLayout?.ok){{ try{{
-                        const first=document.querySelector('#wfPeople button');first?.click();await sleep(400);
+                        document.getElementById('wfAllDetections')?.click();await sleep(400);
+                        const detPanel=document.getElementById('wfDetectionsPanel');
+                        const detRect=detPanel?.getBoundingClientRect();
+                        const detectionsPanel={{hidden:detPanel?.hidden,width:detRect?.width,height:detRect?.height,
+                          buttons:document.querySelectorAll('#wfPeople button').length,
+                          firstButtonHeight:document.querySelector('#wfPeople button')?.getBoundingClientRect().height}};
+                        const r1=[...document.querySelectorAll('#wfPeople button')].find(b=>b.textContent.startsWith('R1'));
+                        (r1||document.querySelector('#wfPeople button'))?.click();await sleep(400);
                         const selectedBefore=document.getElementById('wfSelectedPerson')?.textContent||'';
                         document.getElementById('wfTeamUnknown')?.click();
                         const jersey=document.getElementById('wfJersey');if(jersey){{jersey.value='';jersey.dispatchEvent(new Event('input',{{bubbles:true}}));}}
@@ -487,16 +504,16 @@ fn main() {
                         const reviewStep=document.getElementById('workflowRoot')?.dataset.step;
                         const reviewScheda=!document.getElementById('wfIdentityTask')?.hidden&&!!document.getElementById('wfPersonCrops');
                         const oldTrackInterface=!!document.getElementById('wfTrackConfirm');
-                        personWizard={{selectedBefore,saveMessage,backTo,noteBack,cropChildren:crops?.children.length??0,cropStatus,linkButtons,
+                        personWizard={{detectionsPanel,selectedBefore,saveMessage,backTo,noteBack,cropChildren:crops?.children.length??0,cropStatus,linkButtons,
                           actionsVisible:!!actionsRect&&actionsRect.bottom<=innerHeight+1&&actionsRect.y>=0,
                           scrollHeight:document.documentElement.scrollHeight,innerHeight,ballStep,reviewStep,reviewScheda,oldTrackInterface,
                           photoTime:document.getElementById('wfPhotoTime')?.textContent||''}};
-                        personWizard.ok=/Scheda salvata/.test(saveMessage)&&noteBack==='smoke: nota rilevazione'&&
+                        personWizard.ok=detectionsPanel.hidden===false&&detectionsPanel.width>=420&&detectionsPanel.firstButtonHeight>=36&&/Scheda salvata/.test(saveMessage)&&noteBack==='smoke: nota rilevazione'&&
                           linkButtons.join(' ').includes('Stessa persona')&&linkButtons.join(' ').includes('Persona diversa')&&
                           personWizard.actionsVisible&&reviewStep==='review'&&reviewScheda&&!oldTrackInterface;
                       }}catch(e){{personWizard={{ok:false,error:String(e&&e.stack||e)}};}} }}
-                      const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true&&personWizard?.ok===true;
-                      await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError,personLayout,personWizard}})}});
+                      const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true&&personWizard?.ok===true&&orientationUi?.phases?.length===6&&!orientationUi.phases.join(' ').includes('Identità')&&!!orientationUi.cameraView&&!!orientationUi.teamAHalf;
+                      await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError,orientationUi,personLayout,personWizard}})}});
                       }}catch(e){{await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok:false,error:String(e&&e.stack||e),step:document.getElementById('workflowRoot')?.dataset.step,message:document.getElementById('wfMessage')?.textContent||''}})}});}}
                     }})()"#);
                     for attempt in 0..900 {

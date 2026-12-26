@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {initializeReview} from '../web/tracking.mjs';
-import {workflow,chooseFrame,confirmCalibration,selectPerson,identify,savePersonReview,personCard,jerseySuggestions,adjacentPerson,associationCandidates,decidePersonLink,exportTracking,markNonPlayer} from '../web/tracking-workflow.mjs';
+import {workflow,chooseFrame,confirmCalibration,selectPerson,identify,savePersonReview,personCard,jerseySuggestions,adjacentPerson,associationCandidates,decidePersonLink,exportTracking,markNonPlayer,restorePerson} from '../web/tracking-workflow.mjs';
 import {proposeWorkflowTracking} from '../web/workflow-tracking.mjs';
 import {applyPersonProposals} from '../web/person-proposals.mjs';
 import {ensureAthletes} from '../web/athletes.mjs';
@@ -88,3 +88,44 @@ test('export, reopen and re-export keep card, links and stable fields; old work 
  for(const f of workflow(old).frames)for(const p of f.people)delete p.review_card;
  assert.ok(exportTracking(old),'legacy work without new fields still exports');
 });
+
+test('participation: Non partecipa al gioco is reversible, saved and advances; undetermined saves without identity',()=>{
+ const a=synthetic();workflow(a).selected='T4';
+ markNonPlayer(a,false,{advance:true});
+ const excluded=person(a,0,'T4');
+ assert.equal(excluded.non_player,true);
+ assert.equal(excluded.exclusion.participation,'non_participant');
+ assert.equal(excluded.exclusion.label,'Non partecipa al gioco');
+ assert.equal(excluded.review_card.participation,'non_participant');
+ assert.equal(workflow(a).selected,'T5','advance to next person');
+ const exported=exportTracking(a);
+ assert.equal(exported.review_wizard.workflow.frames[0].people.find(p=>p.id==='T4').exclusion.participation,'non_participant');
+ workflow(a).selected='T4';
+ restorePerson(a);
+ assert.equal(person(a,0,'T4').non_player,undefined);
+ savePersonReview(a,{team:'unknown',jersey:null,participation:'undetermined',detectionNote:'non so'}) ;
+ assert.equal(person(a,0,'T4').review_card.participation,'undetermined');
+ assert.equal(person(a,0,'T4').identity,null);
+});
+
+test('court orientation: camera and team A half saved; set change updates half, identities preserved',()=>{
+ const a=synthetic();
+ const first=currentFrameOrientation(a);
+ assert.equal(first.camera_view,'end');
+ assert.equal(first.team_a_view_half,'near');
+ assert.equal(first.team_a_physical_half,'y0');
+ workflow(a).selected='T4';identify(a,'near',9);
+ const identityBefore=structuredClone(workflow(a).identities);const identityId=person(a,0,'T4').identity;
+ workflow(a).phase='calibrate';
+ workflow(a).fieldDraft={time:0,points:[[0,1],[1,1],[1,0],[0,0]]};
+ confirmCalibration(a,{cameraView:'end',teamAViewHalf:'far',source:'human'});
+ const second=currentFrameOrientation(a);
+ assert.equal(second.team_a_view_half,'far');
+ assert.equal(second.team_a_physical_half,'y18');
+ assert.equal(second.team_b_physical_half,'y0');
+ assert.deepEqual(workflow(a).identities,identityBefore,'team A/B identity records unchanged');
+ assert.equal(person(a,0,'T4').identity,identityId);
+ const exported=exportTracking(a);
+ assert.equal(exported.review_wizard.workflow.frames[0].calibration.court_orientation.team_a_physical_half,'y18');
+});
+function currentFrameOrientation(a){return workflow(a).frames.find(f=>f.t===workflow(a).time).calibration.court_orientation;}

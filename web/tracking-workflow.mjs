@@ -4,12 +4,14 @@ import {metadata} from './review-wizard.mjs';
 import {homography,project} from './project.mjs';
 import {inverse,initialField} from './court-setup.mjs';
 import {reviewConflicts} from './review-data.mjs';
+import {resolveCourtOrientation,courtOrientationProposal} from './court-orientation.mjs';
 
 export const WORKFLOW_KEY='rallylab-tracking-workflow-v1';
 export const PHASES=['video','frame','calibrate','person','ball','identity','map','review'];
-// Seven visible steps: identity and map are one step for the user.
-export const VISIBLE_STEPS=['Video','Fotogramma','Campo','Persona','Palla','Identità','Controlla'];
-export const visibleStep=phase=>({video:0,frame:1,calibrate:2,person:3,ball:4,identity:5,map:5,review:6}[phase]??0);
+// Six visible steps: person review includes identity and position.
+// Legacy identity/map phases reopen in the same Persone step.
+export const VISIBLE_STEPS=['Video','Fotogramma','Campo','Persone','Palla','Controlla'];
+export const visibleStep=phase=>({video:0,frame:1,calibrate:2,person:3,identity:3,map:3,ball:4,review:5}[phase]??0);
 export const TITLES=['Scegli il video','Scegli il fotogramma','Controlla il campo che ho rilevato','Rivedi le persone','Genera la traiettoria della palla','Rivedi le persone','Rivedi le persone','Controlla tutto'];
 const pointOK=p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&n>=0&&n<=1);
 export function newManualVideo(file,duration,width,height){
@@ -30,11 +32,12 @@ export function workflow(a){
  const times=new Set();for(const f of w.frames){
   if(!Number.isFinite(f.t)||f.t<0||times.has(f.t)||!Array.isArray(f.people)||f.people.length>500)throw Error('Fotogramma di lavoro non valido.');times.add(f.t);
   if(f.source_frame!==null&&(!Number.isInteger(f.source_frame)||!a.frames[f.source_frame]||Math.abs(a.frames[f.source_frame].t-f.t)>=.001))throw Error('Riferimento al fotogramma originale non valido.');
+  if(f.calibration?.court_orientation!==undefined){const o=f.calibration.court_orientation;if(!o||!['end','side'].includes(o.camera_view)||!['near','far','left','right'].includes(o.team_a_view_half)||!['y0','y18'].includes(o.team_a_physical_half)||!['y0','y18'].includes(o.team_b_physical_half)||o.team_a_physical_half===o.team_b_physical_half)throw Error('Orientamento campo non valido.');}
   if(f.calibration){const expected=homography(f.calibration.points);if(!Array.isArray(f.calibration.matrix)||f.calibration.matrix.length!==9||!f.calibration.matrix.every(Number.isFinite)||expected.some((n,i)=>Math.abs(n-f.calibration.matrix[i])>1e-7*Math.max(1,Math.abs(n))))throw Error('Campo di lavoro non valido.');}
   const ids=new Set();for(const p of f.people){if(typeof p.id!=='string'||ids.has(p.id)||!pointOK(p.point)||p.bbox&&(!Array.isArray(p.bbox)||p.bbox.length!==4||!p.bbox.every(n=>Number.isFinite(n)&&n>=0&&n<=1)))throw Error('Persona di lavoro non valida.');ids.add(p.id);
    if(p.non_player!==undefined&&typeof p.non_player!=='boolean'||p.non_player&&(p.identity!==null||p.placement))throw Error('Classificazione della persona non valida.');
    if(p.exclusion!==undefined&&(!p.exclusion||typeof p.exclusion!=='object'||Array.isArray(p.exclusion)))throw Error('Esclusione della persona non valida.');
-   if(p.review_card!==undefined){const c=p.review_card;if(!c||typeof c!=='object'||Array.isArray(c)||!['near','far','unknown'].includes(c.team??'unknown')||c.jersey!==null&&c.jersey!==undefined&&(!Number.isInteger(c.jersey)||c.jersey<1||c.jersey>99)||['name','nickname'].some(k=>c[k]!==undefined&&(typeof c[k]!=='string'||c[k].length>80))||['detection_note'].some(k=>c[k]!==undefined&&(typeof c[k]!=='string'||c[k].length>500))||c.skipped!==undefined&&typeof c.skipped!=='boolean')throw Error('Scheda persona non valida.');}
+   if(p.review_card!==undefined){const c=p.review_card;if(!c||typeof c!=='object'||Array.isArray(c)||!['near','far','unknown'].includes(c.team??'unknown')||c.jersey!==null&&c.jersey!==undefined&&(!Number.isInteger(c.jersey)||c.jersey<1||c.jersey>99)||['name','nickname'].some(k=>c[k]!==undefined&&(typeof c[k]!=='string'||c[k].length>80))||['detection_note'].some(k=>c[k]!==undefined&&(typeof c[k]!=='string'||c[k].length>500))||c.skipped!==undefined&&typeof c.skipped!=='boolean'||c.participation!==undefined&&!['athlete','non_participant','undetermined'].includes(c.participation))throw Error('Scheda persona non valida.');}
    if(p.placement&&(p.placement.image!==null&&!pointOK(p.placement.image)||p.placement.world!==null&&(!Array.isArray(p.placement.world)||p.placement.world.length!==2||!p.placement.world.every(Number.isFinite))))throw Error('Posizione di lavoro non valida.');
    if(p.identity!==null&&!identityIDs.has(p.identity)||!['human','human_legacy','proposal','unknown'].includes(p.identity_source))throw Error('Collegamento identità non valido.');
   }
@@ -100,7 +103,8 @@ function nextPendingPerson(a,afterId=null){
 export function frameProgress(f){
  const excluded=f.people.filter(p=>p.non_player).length;
  const checked=f.people.filter(p=>!p.non_player&&(['human','human_legacy'].includes(p.identity_source)||p.unrecognizable)&&p.placement&&f.calibration&&JSON.stringify(p.placement.matrix)===JSON.stringify(f.calibration.matrix)).length;
- return {checked,excluded,pending:f.people.length-excluded-checked,total:f.people.length};
+ const reviewed=f.people.filter(p=>p.non_player||p.review_card&&!p.review_card.skipped).length;
+ return {checked,excluded,reviewed,pending:f.people.length-excluded-checked,total:f.people.length};
 }
 export function reviewFrame(a,time){
  const w=workflow(a),f=w.frames.find(f=>f.t===time);if(!f)throw Error('Fotogramma non presente nel lavoro.');
@@ -123,10 +127,17 @@ export function calibrationDraft(a){
  const points=f.calibration?.points??previous?.calibration.points??initialField(a);
  w.fieldDraft={time:f.t,points:structuredClone(points)};return w.fieldDraft.points;
 }
-export function confirmCalibration(a){
+export function confirmCalibration(a,orientationChoice=null){
  const f=currentFrame(a),w=workflow(a),points=calibrationDraft(a),matrix=homography(points).map(n=>n===0?0:n),before=f.calibration??null;
- if(JSON.stringify(before?.points)!==JSON.stringify(points)){f.calibration={points:structuredClone(points),matrix,source:'human_confirmed',proposal_source:w.fieldDraft?.source??'previous',proposal_score_px:w.fieldDraft?.score_px??null,frame_t:f.t,net_enabled:w.net_enabled===true,net_height_m:w.net_enabled===true?(w.net_height_m??null):null,net:w.net_enabled===true&&w.fieldDraft?.net?structuredClone(w.fieldDraft.net):null};record(a,'workflow_calibration',before,f.calibration);}
- delete w.fieldDraft;w.phase='person';w.camera={zoom:1,cx:.5,cy:.5};
+ // Camera view and team A initial half are explicit user answers.
+ // Team A/B identity is stable: only the initial half can change
+ // (for example after a set change), never the identity records.
+ const choice=orientationChoice??w.fieldDraft?.court_orientation_choice??null;
+ const proposal=courtOrientationProposal(points);
+ const orientation=resolveCourtOrientation(points,choice?{cameraView:choice.cameraView??choice.camera_view,teamAViewHalf:choice.teamAViewHalf??choice.team_a_view_half,source:choice.source??'human'}:{cameraView:proposal.cameraView,teamAViewHalf:proposal.teamAViewHalfDefault,source:'proposal'});
+ if(JSON.stringify(before?.points)!==JSON.stringify(points)||JSON.stringify(before?.court_orientation)!==JSON.stringify(orientation)){f.calibration={points:structuredClone(points),matrix,source:'human_confirmed',proposal_source:w.fieldDraft?.source??'previous',proposal_score_px:w.fieldDraft?.score_px??null,frame_t:f.t,court_orientation:orientation,net_enabled:w.net_enabled===true,net_height_m:w.net_enabled===true?(w.net_height_m??null):null,net:w.net_enabled===true&&w.fieldDraft?.net?structuredClone(w.fieldDraft.net):null};record(a,'workflow_calibration',before,f.calibration);}
+ w.court_orientation=structuredClone(orientation);
+ delete w.fieldDraft;w.phase='person';w.auto_select_person=true;w.camera={zoom:1,cx:.5,cy:.5};
 }
 export function selectPerson(a,point,{radius=.015,phase='identity'}={}){
  if(!pointOK(point))throw Error('Clicca una persona dentro la foto.');
@@ -152,7 +163,7 @@ export function identify(a,team,jersey,role='unknown',allowCorrection=false,next
  }
  p.identity=identity.id;p.identity_source='human';delete p.unrecognizable;delete p.non_player;delete p.exclusion;record(a,'workflow_identity',before,{identity:identity.id,team,jersey,role});w.phase=nextPhase;return identity;
 }
-export function markNonPlayer(a,allowCorrection=false){
+export function markNonPlayer(a,allowCorrection=false,{advance=false}={}){
  const w=workflow(a),f=currentFrame(a),p=currentPerson(a);if(!p)throw Error('Scegli una persona.');
  if(p.non_player)return p;
  if(['human','human_legacy'].includes(p.identity_source)&&!allowCorrection)throw Error('Esiste già una conferma umana. Attiva “Correggi la conferma precedente” per escludere questa persona.');
@@ -160,10 +171,12 @@ export function markNonPlayer(a,allowCorrection=false){
  // Keep the detection, its provenance and the human choice in this frame.
  // Previous identity/placement are retained for an exact restore; nothing
  // is propagated to another frame without a reliable association.
- p.exclusion={decision:'excluded',frame_t:f.t,source:p.source??null,score:p.score??null,bbox:p.bbox?[...p.bbox]:null,point:[...p.point],previous:{identity:p.identity,identity_source:p.identity_source,placement:p.placement?structuredClone(p.placement):null,unrecognizable:!!p.unrecognizable}};
+ p.exclusion={decision:'excluded',participation:'non_participant',label:'Non partecipa al gioco',frame_t:f.t,source:p.source??null,score:p.score??null,bbox:p.bbox?[...p.bbox]:null,point:[...p.point],previous:{identity:p.identity,identity_source:p.identity_source,placement:p.placement?structuredClone(p.placement):null,unrecognizable:!!p.unrecognizable}};
  p.non_player=true;p.identity=null;p.identity_source='unknown';delete p.unrecognizable;delete p.placement;
- delete w.positionDraft;delete w.identityDraft;w.phase='person';
+ p.review_card={...(p.review_card??{}),team:p.review_card?.team??'unknown',jersey:p.review_card?.jersey??null,participation:'non_participant',skipped:false};
+ delete w.positionDraft;delete w.identityDraft;if(w.phase!=='review')w.phase='person';
  record(a,'workflow_non_player',before,{person:p.id,non_player:true,exclusion:structuredClone(p.exclusion)});
+ if(advance){const next=nextPendingPerson(a,p.id);if(next)w.selected=next.id;}
  return p;
 }
 export function restorePerson(a){
@@ -172,7 +185,7 @@ export function restorePerson(a){
  const before=structuredClone(p),previous=p.exclusion?.previous;
  p.non_player=false;delete p.non_player;
  if(previous){p.identity=previous.identity??null;p.identity_source=previous.identity_source??'unknown';if(previous.placement)p.placement=structuredClone(previous.placement);if(previous.unrecognizable)p.unrecognizable=true;}
- delete p.exclusion;w.phase='person';
+ delete p.exclusion;if(p.review_card)p.review_card={...p.review_card,participation:'undetermined'};if(w.phase!=='review')w.phase='person';
  record(a,'workflow_restore_person',before,{person:p.id,non_player:false});
  return p;
 }
@@ -216,7 +229,7 @@ export function personCard(a,p){
  const identity=identityList(a).find(i=>i.id===p?.identity),c=p?.review_card??{};
  return {team:c.team??identity?.team??'unknown',jersey:c.jersey??identity?.jersey??null,
   name:c.name??identity?.name??'',nickname:c.nickname??identity?.nickname??'',
-  detection_note:c.detection_note??'',stable_note:identity?.stable_note??'',skipped:!!c.skipped};
+  detection_note:c.detection_note??'',stable_note:identity?.stable_note??'',skipped:!!c.skipped,participation:p?.non_player?'non_participant':c.participation??(identity?'athlete':'undetermined')};
 }
 export function jerseySuggestions(a,team){
  const out=new Map();
@@ -225,10 +238,11 @@ export function jerseySuggestions(a,team){
  return [...out.values()].sort((x,y)=>x.jersey-y.jersey);
 }
 const cleanText=(v,max)=>String(v??'').trim().slice(0,max);
-export function savePersonReview(a,{team='unknown',jersey=null,role='unknown',allowCorrection=false,unrecognizable=false,positionUnknown=false,name='',nickname='',detectionNote='',stableNote='',advance=true}={}){
+export function savePersonReview(a,{team='unknown',jersey=null,role='unknown',allowCorrection=false,unrecognizable=false,positionUnknown=false,name='',nickname='',detectionNote='',stableNote='',advance=true,participation='athlete'}={}){
  const w=workflow(a),f=currentFrame(a),p=currentPerson(a),keepPhase=w.phase;if(!p)throw Error('Scegli una persona.');
  if(p.non_player)throw Error('Persona esclusa: ripristinala prima di salvarla.');
  if(!['near','far','unknown'].includes(team))throw Error('Squadra non valida.');
+ if(!['athlete','undetermined'].includes(participation))throw Error('Partecipazione non valida: usa Non partecipa al gioco per arbitro, staff o panchina.');
  const jerseyValue=jersey===null||jersey===undefined||jersey===''?null:Number(jersey);
  if(jerseyValue!==null&&(!Number.isInteger(jerseyValue)||jerseyValue<1||jerseyValue>99))throw Error('Maglia da 1 a 99 oppure vuota.');
  if(jerseyValue!==null&&team==='unknown')throw Error('Per collegare una maglia scegli anche la squadra, oppure lascia la maglia vuota.');
@@ -238,7 +252,7 @@ export function savePersonReview(a,{team='unknown',jersey=null,role='unknown',al
  w.phase=keepPhase==='review'?'review':'person';
  // Card fields live on this detection; stable fields only on the
  // confirmed identity record, so an unlinked note never propagates.
- p.review_card={team,jersey:jerseyValue,name:cleanText(name,80),nickname:cleanText(nickname,80),detection_note:cleanText(detectionNote,500),skipped:false};
+ p.review_card={team,jersey:jerseyValue,name:cleanText(name,80),nickname:cleanText(nickname,80),detection_note:cleanText(detectionNote,500),skipped:false,participation};
  const identity=identityList(a).find(i=>i.id===p.identity);
  if(identity&&['human','human_legacy'].includes(p.identity_source)){
   let local=w.identities.find(i=>i.id===identity.id);

@@ -20,6 +20,9 @@ import {reviewReport} from './review-data.mjs';
 import {runBrowserBall,runBrowserPerson,cancelBrowserModels} from './browser-models.mjs';
 import {exportTracking} from './tracking-workflow.mjs';
 import {personReviewLayout} from './person-review-layout.mjs';
+import {courtOrientationProposal,resolveCourtOrientation,mapViewTransform} from './court-orientation.mjs';
+import {homography,project} from './project.mjs';
+import {inverse} from './court-setup.mjs';
 import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,restorePerson,markUnrecognizable,positionDraft,placeOnMap,placeOnPhoto,confirmPosition,savePersonReview,framePeopleReview,unprojectablePeople,mappedPeople,record,personCard,jerseySuggestions,adjacentPerson,associationCandidates,decidePersonLink} from './tracking-workflow.mjs';
 
 const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],setAttribute(){},append(){},replaceChildren(){}}:document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
@@ -36,7 +39,7 @@ let explicitPersonSelection=false;
 let ballAutoKey=null,ballAutoAttempted=null,ballCancelRequested=false,ballPauseRequested=false,ballRetryTimer=null,browserAbort=null;
 let personAutoKey=null,personRetryTimer=null,personAutoToken=0;
 let lineupCandidate=null,selectedCrop=null,cropToken=0;const cropImageCache=new Map();
-let analysis=null,media=null,file=null,objectURL=null,storage=null,history=[],saveBlocked=false,drag=null,formKey=null,team='near',restorable=null,wheelTimer=null,mapDrag=null,suppressMapClick=false;
+let analysis=null,media=null,file=null,objectURL=null,storage=null,history=[],saveBlocked=false,drag=null,formKey=null,team='near',participation='undetermined',restorable=null,wheelTimer=null,mapDrag=null,suppressMapClick=false;
 try{storage=window.localStorage;}catch{}
 const w=()=>analysis?workflow(analysis):null;
 // Net is optional and OFF by default: only an explicit toggle enables
@@ -509,7 +512,7 @@ $('wfExport').onclick=async()=>{
  const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='rallylab-tracking.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
-const instructions={video:'Apri un video dal computer oppure riprendi un lavoro.',frame:'Scegli una foto proposta oppure scorri con la barra sotto il video. Poi premi “Usa questo fotogramma”.',calibrate:'Non segnare gli angoli da zero: questa è la proposta rilevata. Trascina solo ciò che è fuori posto, con zoom, poi conferma.',person:'Una persona alla volta: foto e mappa grandi, stessi ID, scheda modificabile e ritagli della possibile stessa atleta. La palla è fuori da questo ciclo.',ball:'Genero automaticamente tutte le traiettorie del video: verde osservata, arancione stimata. Puoi annullare o continuare.',identity:'Foto e mappa affiancate, stessi ID: identità facoltativa e posizione nello stesso pannello.',map:'Foto e mappa affiancate, stessi ID: identità facoltativa e posizione nello stesso pannello.',review:'Controlla tutto con la stessa scheda persona: foto, mappa, ritagli e associazioni proposte. Poi esporta il lavoro.'};
+const instructions={video:'Apri un video dal computer oppure riprendi un lavoro.',frame:'Scegli una foto proposta oppure scorri con la barra sotto il video. Poi premi “Usa questo fotogramma”.',calibrate:'Non segnare gli angoli da zero: questa è la proposta rilevata. Trascina solo ciò che è fuori posto, con zoom, poi conferma.',person:'Una persona alla volta: partecipa al gioco, squadra e maglia facoltativa, posizione e confronto. Identità e posizione sono qui; la palla è fuori da questo ciclo.',ball:'Genero automaticamente tutte le traiettorie del video: verde osservata, arancione stimata. Puoi annullare o continuare.',identity:'Una persona alla volta: identità facoltativa e posizione nello stesso percorso Persone.',map:'Una persona alla volta: identità facoltativa e posizione nello stesso percorso Persone.',review:'Controlla tutto con la stessa scheda persona: foto, mappa, ritagli e associazioni proposte. Poi esporta il lavoro.'};
 function updateFooter(){
  const p=phase(),index=visibleStep(p);$('wfBack').hidden=index===0;$('wfUndo').disabled=!history.length;
  $('wfOtherFrame').hidden=!['person','ball','identity','map','review'].includes(p);$('wfOtherFrame').textContent=p==='review'?'Aggiungi fotogramma':'Altro fotogramma';$('wfNext').hidden=false;
@@ -518,12 +521,53 @@ function updateFooter(){
  if(p==='frame')disabled=disabled||mediaTime()<0||Number.isFinite(mediaDuration())&&mediaTime()>=mediaDuration();
  if(['calibrate','person','ball','identity','map','review'].includes(p))disabled=disabled||!ready();
  if(p==='calibrate'){try{fieldOverlay(calibrationDraft(analysis));}catch{disabled=true;}if(courtBackground?.time!==currentFrame(analysis)?.t||sourceLooksBlack(courtBackground.source))disabled=true;}
- $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'?courtProposalFor===currentFrame(analysis)?.t?'Proposta rilevata sullo stesso fotogramma di sfondo: correggila, resta una bozza fino alla tua conferma.':'Bozza geometrica non ancora rilevata: correggila sul fotogramma scelto; Conferma campo è disabilitata se il fotogramma manca o è nero.':p==='map'||p==='identity'?'Persona, identità facoltativa e posizione: Salva e prossima.':p==='person'?'Tutte le rilevazioni subito: proposta, confermata, esclusa o da verificare.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
+ $('wfNext').disabled=disabled;$('wfFooterHint').textContent=p==='calibrate'?courtProposalFor===currentFrame(analysis)?.t?'Proposta rilevata sullo stesso fotogramma di sfondo: correggila, resta una bozza fino alla tua conferma.':'Bozza geometrica non ancora rilevata: correggila sul fotogramma scelto; Conferma campo è disabilitata se il fotogramma manca o è nero.':p==='map'||p==='identity'?'Persona, identità facoltativa e posizione: Salva e prossima.':p==='person'?'Una persona alla volta: pannelli riapribili, azioni sempre visibili.':p==='ball'?'Osservato e stimato restano distinti.':p==='review'?'Puoi correggere, aggiungere fotogrammi o esportare il lavoro.':'';
+}
+
+// Court orientation: camera view + team A initial half are user
+// answers. Physical court coordinates never change; only the map
+// view transform may rotate so the near end is at the bottom.
+function orientationChoiceFromUi(){
+ const cameraView=['end','side'].includes($('wfCameraView')?.value)?$('wfCameraView').value:'end';
+ const teamAViewHalf=$('wfTeamAHalf')?.value||(cameraView==='side'?'left':'near');
+ return {cameraView,teamAViewHalf,source:'human'};
+}
+function syncOrientationControls(){
+ if(!analysis||phase()!=='calibrate')return;
+ let points;try{points=calibrationDraft(analysis);}catch{return;}
+ const proposal=courtOrientationProposal(points);
+ const saved=currentFrame(analysis)?.calibration?.court_orientation??w().court_orientation??null;
+ const draft=w().fieldDraft?.court_orientation_choice??null;
+ const cameraView=draft?.cameraView??saved?.camera_view??proposal.cameraView;
+ const teamAViewHalf=draft?.teamAViewHalf??saved?.team_a_view_half??proposal.teamAViewHalfDefault;
+ const cameraSel=$('wfCameraView'),halfSel=$('wfTeamAHalf');
+ if(cameraSel&&cameraSel.value!==cameraView)cameraSel.value=cameraView;
+ const options=cameraView==='side'?[['left','Sinistra nella foto'],['right','Destra nella foto']]:[['near','Vicina alla telecamera'],['far','Lontana dalla telecamera']];
+ if(halfSel){
+  const current=[...(halfSel.options??halfSel.children??[])].map(o=>o.value).join(',');
+  if(current!==options.map(o=>o[0]).join(',')){halfSel.replaceChildren();for(const [value,label] of options){const o=document.createElement('option');o.value=value;o.textContent=label;halfSel.append(o);}}
+  halfSel.value=options.some(o=>o[0]===teamAViewHalf)?teamAViewHalf:options[0][0];
+ }
+ const resolved=resolveCourtOrientation(points,{cameraView,teamAViewHalf:halfSel?.value||teamAViewHalf,source:draft||saved?'human':'proposal'});
+ const halfText=resolved.team_a_view_half==='near'?'vicina alla telecamera':resolved.team_a_view_half==='far'?'lontana dalla telecamera':resolved.team_a_view_half==='left'?'a sinistra nella foto':'a destra nella foto';
+ $('wfOrientationProposal').textContent=`Proposta dalla geometria: telecamera ${proposal.cameraView==='side'?'di lato':'dietro un fondo'}; Squadra A inizialmente ${halfText}, Squadra B nell’altra metà. Cambia se non corrisponde alla foto.`;
+ return resolved;
+}
+function currentOrientation(){
+ const f=currentFrame(analysis);
+ if(phase()==='calibrate'){try{return syncOrientationControls();}catch{return null;}}
+ return f?.calibration?.court_orientation??w()?.court_orientation??null;
+}
+function halfCentresImage(points,orientation){
+ // Project physical half centres back to the photo for A/B labels.
+ const inv=inverse(homography(points));
+ const aY=orientation?.team_a_physical_half==='y18'?13.5:4.5;
+ return {A:project(inv,[4.5,aY]),B:project(inv,[4.5,18-aY])};
 }
 function render(){
  const p=phase(),index=visibleStep(p);$('workflowRoot').dataset.step=p;placeJobFeedback(p);
- $('wfTitle').textContent=TITLES[PHASES.indexOf(p)];$('wfStepCount').textContent=`Passo ${index+1} di 7`;$('wfInstruction').textContent=instructions[p];
- for(let i=0;i<7;i++)$('wfPhase'+i).setAttribute('aria-current',i===index?'step':'false');
+ $('wfTitle').textContent=TITLES[PHASES.indexOf(p)];$('wfStepCount').textContent=`Passo ${index+1} di 6`;$('wfInstruction').textContent=instructions[p];
+ for(let i=0;i<6;i++)$('wfPhase'+i).setAttribute('aria-current',i===index?'step':'false');
  $('wfSource').hidden=p!=='video';$('wfWorkspace').hidden=p==='video';$('wfExport').disabled=!analysis;
  $('wfNewVideo').hidden=!analysis||!file||matched();
  try{$('wfRestorePrevious').hidden=!storage?.getItem(WORKFLOW_KEY+'.previous');}catch{$('wfRestorePrevious').hidden=true;}
@@ -533,9 +577,14 @@ function render(){
  $('wfPhotoHint').textContent=personReview?'Stesso ID in foto e mappa: clicca una rilevazione per selezionarla, clicca fuori per correggere i piedi.':'Usa +/− o la rotellina per ingrandire; trascina lo sfondo per spostare la foto.';$('wfMapPanel').hidden=!['person','identity','map','review'].includes(p)||p==='review'&&!currentFrame(analysis)?.calibration;
  for(let i=0;i<4;i++)$('wfCorner'+i).hidden=p!=='calibrate'||!ready();
  if(p!=='calibrate')for(let i=0;i<2;i++){$('wfPost'+i).hidden=true;const nh=$('wfNet'+i);if(nh)nh.hidden=true;}
- if(p==='calibrate')maybeProposeCourt();
+ if(p==='calibrate'){try{syncOrientationControls();}catch(e){console.error('[rallylab orientation]',e?.stack||e);$('wfOrientationProposal').textContent='Orientamento da controllare: '+e.message;}maybeProposeCourt();}
  if(analysis){
-  const state=w(),f=currentFrame(analysis),person=currentPerson(analysis),identity=currentIdentity(analysis);
+  const state=w(),f=currentFrame(analysis);
+  if(['person','identity','map'].includes(p)&&state.auto_select_person&&f?.people.length&&!f.people.some(q=>q.id===state.selected)){delete state.auto_select_person;
+   const reviews0=framePeopleReview(analysis);
+   state.selected=(reviews0.find(r=>r.state==='proposal'||r.state==='to_verify')??reviews0[0]).person.id;
+  }
+  const person=currentPerson(analysis),identity=currentIdentity(analysis);
   renderSavedContext();
   $('wfPhotoTime').textContent=p==='frame'?`${mediaTime().toFixed(3)} s nella clip`:f?`${(f.t-media.offset).toFixed(3)} s nella clip`:'Scegli il tempo nel video';
   $('wfPhotoTitle').textContent=p==='calibrate'?'Allinea il campo alla foto':person&&['person','identity','map','review'].includes(p)?`Persona ${person.id} · foto e mappa sincronizzate`:'Fotogramma di riferimento';
@@ -547,20 +596,29 @@ function render(){
   }
   if(['person','identity','map','review'].includes(p)){
    const reviews=framePeopleReview(analysis),list=$('wfPeople');list.replaceChildren();
-   for(const review of reviews){const candidate=review.person,info=identityList(analysis).find(i=>i.id===candidate.identity),b=document.createElement('button');b.type='button';b.dataset.state=review.state;b.textContent=`${candidate.id} · ${review.label}${info?' · #'+info.jersey:''}${candidate.source==='rfdetr_proposal'&&candidate.score!==undefined?' · '+Math.round(candidate.score*100)+'%':''}`;b.setAttribute('aria-label',`${candidate.id} · ${review.label}${info?' · '+state.team_names[info.team]+' #'+info.jersey:''}`);b.setAttribute('aria-pressed',String(state.selected===candidate.id));b.onclick=()=>{if(!ready())return;state.selected=candidate.id;explicitPersonSelection=true;formKey=null;render();};list.append(b);}
-   const counts=Object.fromEntries(['proposal','confirmed','excluded','to_verify'].map(k=>[k,reviews.filter(r=>r.state===k).length]));
+   for(const review of reviews){const candidate=review.person,info=identityList(analysis).find(i=>i.id===candidate.identity),b=document.createElement('button');b.type='button';b.dataset.state=review.state;b.textContent=`${candidate.id} · ${review.label}${info?' · #'+info.jersey:''}${candidate.source==='rfdetr_proposal'&&candidate.score!==undefined?' · '+Math.round(candidate.score*100)+'%':''}`;b.setAttribute('aria-label',`${candidate.id} · ${review.label}${info?' · '+state.team_names[info.team]+' #'+info.jersey:''}`);b.setAttribute('aria-pressed',String(state.selected===candidate.id));b.onclick=()=>{if(!ready())return;state.selected=candidate.id;explicitPersonSelection=true;formKey=null;$('wfDetectionsPanel').hidden=true;$('wfAllDetections').setAttribute('aria-expanded','false');render();};list.append(b);}
+   const counts=Object.fromEntries(['proposal','confirmed','excluded','to_verify'].map(k=>[k,reviews.filter(r=>r.state===k).length]));$('wfAllDetections').textContent=`Tutte le rilevazioni (${reviews.length})`;
    $('wfPeopleCount').textContent=`${reviews.length} rilevazioni · ${counts.proposal} proposte · ${counts.confirmed} atlete confermate · ${counts.excluded} escluse · ${counts.to_verify} posizioni da verificare`;
    const unprojectable=unprojectablePeople(analysis),wrap=$('wfUnprojectableWrap'),ulist=$('wfUnprojectable');wrap.hidden=!unprojectable.length;ulist.replaceChildren();
-   for(const review of unprojectable){const b=document.createElement('button');b.type='button';b.dataset.state=review.state;b.textContent=`${review.person.id} · ${review.label}`;b.setAttribute('aria-pressed',String(state.selected===review.person.id));b.onclick=()=>{state.selected=review.person.id;explicitPersonSelection=true;formKey=null;render();};ulist.append(b);}
+   for(const review of unprojectable){const b=document.createElement('button');b.type='button';b.dataset.state=review.state;b.textContent=`${review.person.id} · ${review.label}`;b.setAttribute('aria-pressed',String(state.selected===review.person.id));b.onclick=()=>{state.selected=review.person.id;explicitPersonSelection=true;formKey=null;$('wfDetectionsPanel').hidden=true;$('wfAllDetections').setAttribute('aria-expanded','false');render();};ulist.append(b);}
    const key=`${f.t}:${person?.id}`;
-   if(key!==formKey){formKey=key;selectedCrop=null;const draft=state.identityDraft?.key===key?state.identityDraft:null,card=person?personCard(analysis,person):{team:'unknown',jersey:null,name:'',nickname:'',detection_note:'',stable_note:''};team=draft?.team??(person?.review_card||identity?card.team:'near');$('wfJersey').value=draft?.jersey??card.jersey??'';$('wfRole').value=draft?.role??(identity?.is_libero?'libero':identity?.role??'unknown');$('wfPersonName').value=draft?.name??card.name;$('wfPersonNickname').value=draft?.nickname??card.nickname;$('wfDetectionNote').value=draft?.detectionNote??card.detection_note;$('wfStableNote').value=draft?.stableNote??card.stable_note;$('wfAllowCorrection').checked=false;}
+   if(key!==formKey){formKey=key;selectedCrop=null;const draft=state.identityDraft?.key===key?state.identityDraft:null,card=person?personCard(analysis,person):{team:'unknown',jersey:null,name:'',nickname:'',detection_note:'',stable_note:''};team=draft?.team??(person?.review_card||identity?card.team:'near');participation=draft?.participation??card.participation??'undetermined';$('wfJersey').value=draft?.jersey??card.jersey??'';$('wfRole').value=draft?.role??(identity?.is_libero?'libero':identity?.role??'unknown');$('wfPersonName').value=draft?.name??card.name;$('wfPersonNickname').value=draft?.nickname??card.nickname;$('wfDetectionNote').value=draft?.detectionNote??card.detection_note;$('wfStableNote').value=draft?.stableNote??card.stable_note;$('wfAllowCorrection').checked=false;}
    const review=reviews.find(r=>r.person.id===person?.id);
    $('wfSelectedPerson').textContent=person?`Persona ${person.id}`:'Seleziona una rilevazione';
    $('wfSelectedState').textContent=person?`${review?.label??''}${person.source?' · provenienza '+person.source:''}${person.score!==undefined?' · punteggio '+Math.round(person.score*100)+'%':''}${person.proposal_t!==undefined?` · proposta a ${Number(person.proposal_t).toFixed(3)} s`:''}${person.non_player?' · esclusione reversibile, conservata in questo fotogramma':''}`:'Tutte le rilevazioni sono in foto e, se proiettabili, sulla mappa con lo stesso ID.';
+   const progress=frameProgress(f),personIndex=person?f.people.findIndex(q=>q.id===person.id)+1:0;
+   $('wfPersonProgress').textContent=person?`Persona ${personIndex} di ${f.people.length} · riviste ${progress.reviewed} di ${progress.total}`:'Nessuna rilevazione selezionata';
+   $('wfPersonProgressBar').max=Math.max(1,progress.total);$('wfPersonProgressBar').value=progress.reviewed;
+   for(const [id,value] of [['wfPartAthlete','athlete'],['wfPartNon','non_participant'],['wfPartUndetermined','undetermined']])$(id).setAttribute('aria-pressed',String(participation===value));
+   $('wfParticipationAnswer').textContent=participation==='athlete'?'· Atleta':participation==='non_participant'?'· Non partecipa al gioco':'· Non determinabile';
+   $('wfIdentityAnswer').textContent=participation==='non_participant'?'· non necessaria':`· ${team==='near'?state.team_names.near:team==='far'?state.team_names.far:'Squadra sconosciuta'}${$('wfJersey').value?' #'+$('wfJersey').value:' · maglia facoltativa'}`;
+   $('wfPositionAnswer').textContent=review?.projectable?'· sulla mappa, stesso ID':'· da posizionare';
+   $('wfPanelIdentity').hidden=participation==='non_participant';$('wfPanelPosition').hidden=participation==='non_participant';
+   $('wfSaveNextPerson').textContent=participation==='non_participant'&&!person?.non_player?'Conferma: non partecipa · prossima':'Salva e prossima persona';
    $('wfTeamA').textContent=state.team_names.near;$('wfTeamB').textContent=state.team_names.far;
    $('wfTeamA').setAttribute('aria-pressed',String(team==='near'));$('wfTeamB').setAttribute('aria-pressed',String(team==='far'));$('wfTeamUnknown').setAttribute('aria-pressed',String(team==='unknown'));
    $('wfTeamName').value=team==='unknown'?'':state.team_names[team];$('wfRename').disabled=team==='unknown';$('wfCorrectionLabel').hidden=!['human','human_legacy'].includes(person?.identity_source);
-   $('wfNonPlayer').hidden=!person||person.non_player;$('wfRestorePerson').hidden=!person?.non_player;$('wfSaveNextPerson').disabled=!person||person.non_player;$('wfUnrecognizable').disabled=!person||person.non_player;
+   $('wfNonPlayer').hidden=true;$('wfRestorePerson').hidden=!person?.non_player;$('wfSaveNextPerson').disabled=!person||person.non_player;$('wfUnrecognizable').disabled=!person||person.non_player;
    const known=$('wfKnownIdentities');known.replaceChildren();const suggestions=team==='unknown'?[]:jerseySuggestions(analysis,team);
    const datalist=$('wfJerseySuggestions');datalist.replaceChildren();for(const candidate of suggestions){const o=document.createElement('option');o.value=candidate.jersey;o.label=(candidate.nickname||candidate.name||'')+(candidate.source==='lineup'?' · formazione':'');datalist.append(o);}
    for(const candidate of suggestions){const b=document.createElement('button');b.type='button';b.textContent='#'+candidate.jersey+(candidate.nickname?' '+candidate.nickname:'');b.setAttribute('aria-label','Usa maglia suggerita '+candidate.jersey);b.onclick=()=>{$('wfJersey').value=candidate.jersey;$('wfRole').value=candidate.role??'unknown';if(candidate.name)$('wfPersonName').value=candidate.name;if(candidate.nickname)$('wfPersonNickname').value=candidate.nickname;identityDraft();};known.append(b);}
@@ -573,7 +631,8 @@ function render(){
   if(p==='ball')maybeRunBallAll();
   if(p==='review')renderReview();
   renderTracking();
-  $('wfMapNames').textContent=`${state.team_names.near} / ${state.team_names.far}`;
+  const orientation=currentOrientation();
+  $('wfMapNames').textContent=orientation?`A ${state.team_names.near} · metà ${orientation.team_a_view_half==='near'?'vicina':orientation.team_a_view_half==='far'?'lontana':orientation.team_a_view_half==='left'?'sinistra':'destra'} / B ${state.team_names.far}`:`${state.team_names.near} / ${state.team_names.far}`;
   applyPersonReviewLayout();
   drawFrameOverlay();drawPhoto();drawMap();save();
  }
@@ -583,7 +642,7 @@ $('wfNext').onclick=()=>{
  if($('wfNext').disabled)return;
  const p=phase();if(p==='video'){go('frame');return;}
  if(p==='frame'){pauseMedia();action(()=>{chooseFrame(analysis,mediaTime()+media.offset);calibrationDraft(analysis);});return;}
- if(p==='calibrate'){action(()=>confirmCalibration(analysis));return;}
+ if(p==='calibrate'){action(()=>confirmCalibration(analysis,orientationChoiceFromUi()));return;}
  if(p==='person'){go('ball');return;}
  if(p==='ball'){go('review');return;}
  if(p==='review'){if(currentFrame(analysis)?.calibration)$('wfSaveNextPerson').click();else go('calibrate');return;}
@@ -795,14 +854,41 @@ function decideCrop(decision){
   message(`${labels[decision]} a ${(ref.t-media.offset).toFixed(3)} s: decisione salvata, correzioni precedenti conservate.`);
 }
 
-function identityDraft(){if(!analysis)return;w().identityDraft={key:formKey,team,jersey:$('wfJersey').value,role:$('wfRole').value,name:$('wfPersonName').value,nickname:$('wfPersonNickname').value,detectionNote:$('wfDetectionNote').value,stableNote:$('wfStableNote').value};save();}
+function identityDraft(){if(!analysis)return;w().identityDraft={key:formKey,team,participation,jersey:$('wfJersey').value,role:$('wfRole').value,name:$('wfPersonName').value,nickname:$('wfPersonNickname').value,detectionNote:$('wfDetectionNote').value,stableNote:$('wfStableNote').value};save();}
 $('wfJersey').oninput=identityDraft;$('wfRole').onchange=identityDraft;for(const id of ['wfPersonName','wfPersonNickname','wfDetectionNote','wfStableNote'])$(id).oninput=identityDraft;
+
+$('wfAllDetections').onclick=()=>{const panel=$('wfDetectionsPanel');panel.hidden=!panel.hidden;$('wfAllDetections').setAttribute('aria-expanded',String(!panel.hidden));};
+$('wfCloseDetections').onclick=()=>{$('wfDetectionsPanel').hidden=true;$('wfAllDetections').setAttribute('aria-expanded','false');};
+for(const [id,value] of [['wfPartAthlete','athlete'],['wfPartNon','non_participant'],['wfPartUndetermined','undetermined']])$(id).onclick=()=>{
+ participation=value;identityDraft();
+ $('wfPanelParticipation').open=value==='non_participant';
+ $('wfPanelIdentity').open=value!=='non_participant';
+ $('wfPanelPosition').open=false;
+ render();
+ if(value!=='non_participant')$('wfPanelIdentity').open=true;
+};
+for(const id of ['wfCameraView','wfTeamAHalf'])$(id).onchange=()=>{
+ if(!analysis)return;
+ const cameraView=$('wfCameraView').value;
+ let half=$('wfTeamAHalf').value;
+ if(cameraView==='side'&&!['left','right'].includes(half))half='left';
+ if(cameraView==='end'&&!['near','far'].includes(half))half='near';
+ calibrationDraft(analysis);
+ w().fieldDraft.court_orientation_choice={cameraView,teamAViewHalf:half,source:'human'};
+ save();render();
+};
 for(const [id,value] of [['wfTeamA','near'],['wfTeamB','far'],['wfTeamUnknown','unknown']])$(id).onclick=()=>{team=value;identityDraft();render();};
 $('wfRename').onclick=()=>action(()=>{if(team==='unknown')throw Error('Scegli prima Squadra A o B per rinominarla.');const name=$('wfTeamName').value.trim();if(!name||name.length>60)throw Error('Scrivi un nome da 1 a 60 caratteri.');const before=w().team_names[team];w().team_names[team]=name;record(analysis,'workflow_team_name',{team,name:before},{team,name});});
-$('wfNonPlayer').onclick=()=>{if(action(()=>markNonPlayer(analysis,$('wfAllowCorrection').checked))){formKey=null;message('Esclusa in questo fotogramma: rilevazione, provenienza e scelta conservate. Ripristinabile dall’elenco; rigenerando qui non ricompare come nuova.');}};
+$('wfNonPlayer').onclick=()=>{if(action(()=>markNonPlayer(analysis,$('wfAllowCorrection').checked))){formKey=null;message('Non partecipa al gioco in questo fotogramma: rilevazione, provenienza e scelta conservate. Ripristinabile dall’elenco; rigenerando qui non ricompare come nuova.');}};
 $('wfRestorePerson').onclick=()=>{if(action(()=>restorePerson(analysis))){formKey=null;message('Rilevazione ripristinata con identità e posizione precedenti, se c’erano.');}};
 const cardValues=()=>({team,jersey:$('wfJersey').value==='' ? null : Number($('wfJersey').value),role:$('wfRole').value,allowCorrection:$('wfAllowCorrection').checked,name:$('wfPersonName').value,nickname:$('wfPersonNickname').value,detectionNote:$('wfDetectionNote').value,stableNote:$('wfStableNote').value});
-$('wfSaveNextPerson').onclick=()=>{if(action(()=>savePersonReview(analysis,cardValues()))){formKey=null;message('Scheda salvata. Prossima persona nello stesso fotogramma, se c’è.');}};
+$('wfSaveNextPerson').onclick=()=>{
+ if(participation==='non_participant'){
+  if(action(()=>markNonPlayer(analysis,$('wfAllowCorrection').checked,{advance:true}))){formKey=null;message('Non partecipa al gioco: esclusione reversibile e conservata in questo fotogramma; rigenerando qui non ricompare come nuova.');}
+  return;
+ }
+ if(action(()=>savePersonReview(analysis,{...cardValues(),participation}))){formKey=null;message('Scheda salvata. Prossima persona nello stesso fotogramma, se c’è.');}
+};
 $('wfUnrecognizable').onclick=()=>action(()=>markUnrecognizable(analysis));
 $('wfPositionUnknown').onclick=()=>{if(action(()=>savePersonReview(analysis,{...cardValues(),positionUnknown:true}))){formKey=null;message('Posizione sconosciuta salvata: resta da verificare, prossima rilevazione.');}};
 $('wfPrevPerson').onclick=()=>{if(action(()=>adjacentPerson(analysis,-1))){formKey=null;message('Persona precedente nello stesso fotogramma.');}};
@@ -842,7 +928,7 @@ function cross(ctx,point,color='#ffe09b'){
  const [x,y]=imagePixel(point),scale=contentRect(photo).scale||1,size=10/scale;ctx.strokeStyle=color;ctx.lineWidth=2/scale;ctx.beginPath();ctx.moveTo(x-size,y);ctx.lineTo(x+size,y);ctx.moveTo(x,y-size);ctx.lineTo(x,y+size);ctx.stroke();
 }
 function personLabel(p){
- if(p.non_player)return `${p.id} · Non giocatore`;
+ if(p.non_player)return `${p.id} · Non partecipa al gioco`;
  const identity=identityList(analysis).find(i=>i.id===p.identity);
  if(identity)return `${w().team_names[identity.team]} #${identity.jersey}${p.identity_source==='proposal'?' ?':''}`;
  return p.unrecognizable?`${p.id} · Non riconoscibile`:p.id;
@@ -872,6 +958,22 @@ function drawFrameOverlay(){
  const f=framePreview(analysis,mediaTime()+media.offset);
  if(f?.people.length){drawPeople(ctx,frameOverlay,f.people);$('wfFrameStatus').textContent=`${f.people.length} persone in overlay. Dopo “Usa questo fotogramma” conferma il campo e clicca la persona.`;}
  else $('wfFrameStatus').textContent='Nessuna persona rilevata in questo fotogramma. Dopo la calibrazione puoi indicare i piedi a mano; i riquadri automatici richiedono risultati di analisi.';
+}
+
+function drawHalfLabels(ctx,points,orientation){
+ if(!points||!orientation)return;
+ try{
+  const centres=halfCentresImage(points,orientation),scale=contentRect(photo).scale||1;
+  ctx.save();ctx.font=`bold ${14/scale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const [letter,point] of Object.entries(centres)){
+   const [x,y0]=imagePixel(point),y=y0+(letter==='A'?-30:30)/scale,label=letter==='A'?`A · ${w().team_names.near}`:`B · ${w().team_names.far}`;
+   const width=ctx.measureText(label).width+16/scale;
+   ctx.fillStyle=letter==='A'?'rgba(20,90,70,.88)':'rgba(35,70,110,.88)';
+   ctx.fillRect(x-width/2,y-14/scale,width,28/scale);
+   ctx.fillStyle='#fff';ctx.fillText(label,x,y);
+  }
+  ctx.restore();
+ }catch{}
 }
 function drawPhoto(){
  if(!analysis)return;const ctx=photo.getContext('2d');
@@ -914,32 +1016,52 @@ function drawPhoto(){
    posts.forEach((point,i)=>{const h=$('wfPost'+i),r2=contentRect(photo),outer2=$('wfPhotoSurface').getBoundingClientRect(),left=(r2.left-outer2.left+(point[0]-c.x)/c.width*r2.width)/outer2.width*100,top=(r2.top-outer2.top+(point[1]-c.y)/c.height*r2.height)/outer2.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
    }else{for(const id of ['wfNet0','wfNet1','wfPost0','wfPost1']){const h=$(id);if(h)h.hidden=true;}}
   }catch{for(let i=0;i<2;i++){$('wfPost'+i).hidden=true;const nh=$('wfNet'+i);if(nh)nh.hidden=true;}ctx.beginPath();points.forEach((point,i)=>{const [x,y]=imagePixel(point);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.closePath();ctx.strokeStyle='#ff9f91';ctx.stroke();}
-  ctx.restore();const r=contentRect(photo),outer=$('wfPhotoSurface').getBoundingClientRect();
+  ctx.restore();drawHalfLabels(ctx,points,currentOrientation());const r=contentRect(photo),outer=$('wfPhotoSurface').getBoundingClientRect();
   points.forEach((point,i)=>{const h=$('wfCorner'+i),left=(r.left-outer.left+(point[0]-c.x)/c.width*r.width)/outer.width*100,top=(r.top-outer.top+(point[1]-c.y)/c.height*r.height)/outer.height*100;h.style.left=left+'%';h.style.top=top+'%';h.hidden=left<0||left>100||top<0||top>100;});
   return;
  }
- const f=currentFrame(analysis),person=currentPerson(analysis);drawBall(ctx);drawPeople(ctx,photo,f.people,c);
+ const f=currentFrame(analysis),person=currentPerson(analysis);if(f?.calibration)drawHalfLabels(ctx,f.calibration.points,currentOrientation());drawBall(ctx);drawPeople(ctx,photo,f.people,c);
  if(person&&!person.non_player){const point=['person','identity','map'].includes(phase())?positionDraft(analysis)?.image:person.placement?.image;if(point)cross(ctx,point);}
 }
 function mapView(){const v=w()?.mapView;return previewWindow(['person','identity','map'].includes(phase())&&v?.time===w().time&&v?.person===w().selected?v:{});}
-function mapGeometry(){const base=Math.min((map.width-32)/15,(map.height-32)/24),view=mapView(),scale=base*view.zoom;return {scale,x:(map.width-15*base)/2-view.x*15*scale,y:(map.height-24*base)/2-view.y*24*scale};}
+function mapTransform(){const o=currentOrientation();return mapViewTransform(o??{near_physical_end:'y0',team_a_physical_half:'y0',team_b_physical_half:'y18'});}
+function mapGeometry(){const t=mapTransform(),base=Math.min((map.width-32)/t.widthM,(map.height-32)/t.heightM),view=mapView(),scale=base*view.zoom;return {scale,transform:t,x:(map.width-t.widthM*base)/2-view.x*t.widthM*scale,y:(map.height-t.heightM*base)/2-view.y*t.heightM*scale};}
 function mapCamera(next,persist=true){
  if(!['person','identity','map'].includes(phase())||!ready())return;const c=previewWindow(next);w().mapView={time:w().time,person:w().selected,zoom:c.zoom,cx:c.cx,cy:c.cy};drawMap();if(persist)save();
 }
 $('wfMapZoomIn').onclick=()=>mapCamera(zoomPreview(mapView(),mapView().zoom+.5));
 $('wfMapZoomOut').onclick=()=>mapCamera(zoomPreview(mapView(),mapView().zoom-.5));
 $('wfMapFit').onclick=()=>mapCamera({zoom:1,cx:.5,cy:.5});
-$('wfMapFocus').onclick=()=>{if(!ready()||!['person','identity','map'].includes(phase()))return;const point=positionDraft(analysis).world;mapCamera({zoom:Math.max(2,mapView().zoom),cx:(point[0]+3)/15,cy:(21-point[1])/24});};
-function mapPixel(world){const g=mapGeometry();return [g.x+(world[0]+3)*g.scale,g.y+(21-world[1])*g.scale];}
-function worldPoint(e){const r=contentRect(map),g=mapGeometry(),x=(e.clientX-r.left)/r.scale,y=(e.clientY-r.top)/r.scale;return [(x-g.x)/g.scale-3,21-(y-g.y)/g.scale];}
+$('wfMapFocus').onclick=()=>{if(!ready()||!['person','identity','map'].includes(phase()))return;const point=positionDraft(analysis).world,t=mapTransform(),v=t.toView(point);mapCamera({zoom:Math.max(2,mapView().zoom),cx:v[0]/t.widthM,cy:v[1]/t.heightM});};
+function mapPixel(world){const g=mapGeometry(),v=g.transform.toView(world);return [g.x+v[0]*g.scale,g.y+v[1]*g.scale];}
+function worldPoint(e){const r=contentRect(map),g=mapGeometry(),x=(e.clientX-r.left)/r.scale,y=(e.clientY-r.top)/r.scale;return g.transform.fromView([(x-g.x)/g.scale,(y-g.y)/g.scale]);}
 function drawMap(){
  const box=$('wfMapSurface').getBoundingClientRect();if(box.width>0&&box.height>0){const width=Math.max(64,Math.round(box.width)),height=Math.max(64,Math.round(box.height));if(map.width!==width||map.height!==height){map.width=width;map.height=height;}}
  const ctx=map.getContext('2d');ctx.clearRect(0,0,map.width,map.height);if(!analysis)return;
  const view=mapView(),available=ready();$('wfMapZoom').textContent=view.zoom.toFixed(view.zoom%1?1:0)+'×';$('wfMapZoomOut').disabled=!available||view.zoom<=1;$('wfMapZoomIn').disabled=!available||view.zoom>=6;
  $('wfMapFit').disabled=!available;$('wfMapFocus').disabled=!available;map.style.cursor=['person','identity','map'].includes(phase())&&view.zoom>1?'grab':'crosshair';
  if(!currentFrame(analysis)?.calibration||!available)return;
- const [left,top]=mapPixel([0,18]),[right,bottom]=mapPixel([9,0]);ctx.fillStyle='#224e56';ctx.fillRect(left,top,right-left,bottom-top);ctx.strokeStyle='#c1d8df';ctx.lineWidth=2;ctx.strokeRect(left,top,right-left,bottom-top);
+ const corners=[[0,0],[9,0],[9,18],[0,18]],px=corners.map(mapPixel);
+ const left=Math.min(...px.map(q=>q[0])),right=Math.max(...px.map(q=>q[0])),top=Math.min(...px.map(q=>q[1])),bottom=Math.max(...px.map(q=>q[1]));
+ const orientation=currentOrientation(),aY=orientation?.team_a_physical_half==='y18'?13.5:4.5;
+ // Halves coloured by stable team identity; view rotation only.
+ for(const [letter,cy,color] of [['A',aY,'#1d5c4d'],['B',18-aY,'#274b6b']]){
+  const a=mapPixel([0,cy-4.5]),b=mapPixel([9,cy+4.5]);
+  ctx.fillStyle=color;ctx.fillRect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));
+ }
+ ctx.strokeStyle='#c1d8df';ctx.lineWidth=2;ctx.strokeRect(left,top,right-left,bottom-top);
  for(const y of [6,9,12]){ctx.setLineDash(y===9?[6,4]:[]);ctx.lineWidth=y===9?3:1;ctx.beginPath();ctx.moveTo(...mapPixel([0,y]));ctx.lineTo(...mapPixel([9,y]));ctx.stroke();}ctx.setLineDash([]);
+ const labelScale=contentRect(map).scale||1;
+ ctx.font=`bold ${15/labelScale}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const [letter,cy] of [['A',aY],['B',18-aY]]){
+  const [x,y]=mapPixel([4.5,cy]),label=letter==='A'?`A · ${w().team_names.near}`:`B · ${w().team_names.far}`;
+  const width=ctx.measureText(label).width+14/labelScale;
+  ctx.fillStyle='rgba(11,20,31,.82)';ctx.fillRect(x-width/2,y-13/labelScale,width,26/labelScale);
+  ctx.fillStyle='#fff';ctx.fillText(label,x,y);
+ }
+ // Same corner numbers as the photo handles: 1=[0,0] 2=[9,0] 3=[9,18] 4=[0,18].
+ ctx.font=`bold ${12/labelScale}px system-ui`;
+ corners.forEach((corner,i)=>{const [x,y]=mapPixel(corner);ctx.beginPath();ctx.arc(x,y,10/labelScale,0,Math.PI*2);ctx.fillStyle='#1a745e';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5/labelScale;ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(String(i+1),x,y);});
  const displayScale=contentRect(map).scale||1,mapLabels=[];
  for(const p of mappedPeople(analysis).sort((a,b)=>Number(a.id===w().selected)-Number(b.id===w().selected))){
   if(p.world[0]<-3||p.world[0]>12||p.world[1]<-3||p.world[1]>21)continue;
@@ -1210,7 +1332,7 @@ $('wfNetHeight').onchange=e=>{if(!analysis||!netEnabled())return;const netH=Numb
  else message(`Altezza rete ${netH.toFixed(2).replace('.',',')} m confermata: il rettangolo osservato resta, correggilo con le maniglie R se serve.`);
  save();drawPhoto();};
 $('wfBallFile').onchange=async e=>{try{const f=e.target.files[0];if(!f||!analysis)return;const owner=analysis,parsed=parseBall(JSON.parse(await f.text()));if(analysis!==owner)return;analysis.ball=parsed;$('wfBallInfo').textContent=`Palla: ${analysis.ball.observed} osservati, ${analysis.ball.estimated} stimati, ${analysis.ball.net_touch} possibile tocco nastro.`;save();drawPhoto();}catch(err){$('wfBallInfo').textContent='Palla non caricata: '+err.message;}};
-$('wfPersonFile').onchange=async e=>{try{const file=e.target.files[0];if(!file||!analysis)return;const owner=analysis,proposals=parsePersonProposals(JSON.parse(await file.text()));if(analysis!==owner)return;const frame=currentFrame(analysis);const pf=frame&&proposalsAt(proposals,frame.t);if(!pf)throw Error('Nessuna proposta vicino a questo fotogramma: genera le proposte per questo tempo o intervallo.');let result;if(!action(()=>{result=applyPersonProposals(frame,pf);record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;$('wfPersonInfo').textContent=`Proposte RF-DETR a ${pf.t.toFixed(3)} s: ${result.added} aggiunte, ${result.skipped} già presenti. Rivedi foto e mappa: escludi arbitri e panchina, Salva e prossima.`;}catch(err){$('wfPersonInfo').textContent='Proposte non caricate: '+err.message;}};
+$('wfPersonFile').onchange=async e=>{try{const file=e.target.files[0];if(!file||!analysis)return;const owner=analysis,proposals=parsePersonProposals(JSON.parse(await file.text()));if(analysis!==owner)return;const frame=currentFrame(analysis);const pf=frame&&proposalsAt(proposals,frame.t);if(!pf)throw Error('Nessuna proposta vicino a questo fotogramma: genera le proposte per questo tempo o intervallo.');let result;if(!action(()=>{result=applyPersonProposals(frame,pf);record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;$('wfPersonInfo').textContent=`Proposte RF-DETR a ${pf.t.toFixed(3)} s: ${result.added} aggiunte, ${result.skipped} già presenti. Rivedi foto e mappa una persona alla volta: arbitro, staff e panchina sono “Non partecipa al gioco”.`;}catch(err){$('wfPersonInfo').textContent='Proposte non caricate: '+err.message;}};
 // First-start model manager + in-app RF-DETR/VballNet. Desktop uses the
 // native engine; web runs the same models locally with ONNX Runtime Web
 // WASM CPU (download once, SHA-256 verified, Cache Storage, no server).
@@ -1320,7 +1442,7 @@ function runPersonProposals({manual=false}={}){
   if(!pf)throw Error('Nessuna proposta per questo fotogramma.');
   let result;if(!action(()=>{result=applyPersonProposals(frame,pf);
    record(analysis,'workflow_person_proposals',null,{t:frame.t,added:result.added,skipped:result.skipped,model:proposals.model_id});}))return;
-  $('wfPersonInfo').textContent=`Proposte RF-DETR generate nell’app: ${result.added} aggiunte, ${result.skipped} già presenti. Rivedi foto e mappa: escludi arbitri e panchina, Salva e prossima.`;
+  $('wfPersonInfo').textContent=`Proposte RF-DETR generate nell’app: ${result.added} aggiunte, ${result.skipped} già presenti. Rivedi foto e mappa una persona alla volta: arbitro, staff e panchina sono “Non partecipa al gioco”.`;
  },'wfPersonInfo','person',({onProgress,signal})=>runBrowserPerson({sourceVideo:video,projectTime:frame.t,offset:media.offset,onProgress:progress=>onProgress({job:'person',...progress}),signal}));
 }
 function maybeRunPerson(){
@@ -1328,7 +1450,7 @@ function maybeRunPerson(){
  const frame=currentFrame(analysis);if(!frame)return;
  if(frame.people?.length){
   $('wfPersonInfo').textContent=frame.people.some(person=>person.source==='rfdetr_proposal')
-   ?'Proposte RF-DETR già pronte per questo fotogramma: confermale o escludi arbitri e panchina.'
+   ?'Proposte RF-DETR già pronte per questo fotogramma: rivedile una alla volta; arbitro, staff e panchina sono “Non partecipa al gioco”.'
    :'Persone già presenti in questo fotogramma: selezionale, oppure rigenera le proposte RF-DETR.';return;
  }
  const key=`${analysis.video_name}:${analysis.video_size}:${frame.t}:${media.offset}`;

@@ -1,3 +1,29 @@
+> **26 dicembre 2026 — pannelli persone e orientamento campo:**
+> revisione una persona alla volta con pannelli espandibili
+> riapribili (1 Partecipa al gioco? Atleta / Non partecipa al gioco /
+> Non determinabile; 2 Squadra, maglia facoltativa, nome e note;
+> 3 Posizione e confronto con altri fotogrammi; Salva e prossima
+> sempre visibile), progresso Persona X di N e riviste. Dicitura
+> esplicita “Non partecipa al gioco” (arbitro/staff/panchina),
+> esclusione reversibile conservata e non riproposta come nuova
+> rigenerando lo stesso fotogramma. Elenco 44 px sostituito da
+> pulsante “Tutte le rilevazioni (N)” con pannello ampio 560 px e
+> pulsanti leggibili; testo/ritagli non compressi, foto/mappa/azioni
+> visibili, scroll solo pannello compito/elenchi. Percorso visibile
+> unificato in 6 passi (Video, Fotogramma, Campo, Persone, Palla,
+> Controlla): identità e posizione dentro Persone, duplicazione
+> Persona/Identità rimossa, vecchie fasi identity/map riaperte lì.
+> In Campo: posizione telecamera (dietro fondo / di lato) e metà
+> iniziale Squadra A (vicina/lontana oppure sinistra/destra) con
+> proposta geometrica da correggere; A/B etichettate su foto e mappa,
+> angoli 1–4 su entrambe per corrispondenza foto↔mappa incluso R1.
+> `web/court-orientation.mjs` separa trasformazione di vista
+> (rotazione mappa 0/180, fondo vicino in basso) e coordinate
+> fisiche mai ribaltate; dopo cambio campo si aggiorna solo la metà
+> iniziale di A, identità A/B e annotazioni conservate. Vecchi
+> lavori compatibili. Suite JS 212/212; prova Tauri reale sotto.
+> Niente build installer/tag/release.
+>
 > **26 dicembre 2026 — revisione persone: unico wizard, anche
 > Controlla tutto:** una persona alla volta, foto e mappa grandi
 > affiancate con stessi ID sincronizzati in Persona e in Controlla

@@ -80,7 +80,7 @@ test('sequence review counts unresolved people without promoting proposals or in
  const {frameProgress,reviewFrame}=await import('../web/tracking-workflow.mjs');
  const a=manual();calibrate(a);selectPerson(a,[.2,.7]);identify(a,'near',7);confirmPosition(a,true);
  selectPerson(a,[.5,.7]);markUnrecognizable(a);confirmPosition(a);selectPerson(a,[.7,.7]);
- assert.deepEqual(frameProgress(currentFrame(a)),{checked:2,excluded:0,pending:1,total:3});
+ assert.deepEqual(frameProgress(currentFrame(a)),{checked:2,excluded:0,reviewed:0,pending:1,total:3});
  const original=structuredClone(a);reviewFrame(a,0);assert.equal(workflow(a).phase,'review');assert.equal(workflow(a).selected,null);assert.deepEqual(a.corrections,original.corrections);
  assert.throws(()=>reviewFrame(a,2),/non presente/);const copy=JSON.parse(JSON.stringify(a));assert.equal(workflow(copy).phase,'review');
  workflow(a).phase='calibrate';workflow(a).fieldDraft={time:0,points:[[.1,1],[1,1],[1,0],[.1,0]]};confirmCalibration(a);

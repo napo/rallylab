@@ -1,0 +1,138 @@
+// Court orientation: which physical end is near / far / left / right in the
+// camera image, and which physical half belongs to team A.
+//
+// Calibration points are normalized image coordinates in COURT order
+// [[0,0],[9,0],[9,18],[0,18]]: points[0..1] are the y=0 end line and
+// points[2..3] are the y=18 end line. Physical world coordinates are never
+// flipped here: orientation only labels the two physical halves ('y0' for
+// world y in [0,9), 'y18' for world y in (9,18]) and rotates the map view.
+
+const ENDS=['y0','y18'];
+const otherEnd=end=>end==='y0'?'y18':'y0';
+
+function checkPoints(points){
+ if(!Array.isArray(points)||points.length!==4||
+    points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)))
+  throw Error('Calibration points must be four finite [x,y] image points in COURT order.');
+ return points;
+}
+
+function checkPoint(point,name){
+ if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))
+  throw Error(`${name} must be a finite [x,y] point.`);
+ return point;
+}
+
+// Accept the serializable snake_case orientation returned by
+// resolveCourtOrientation, and tolerate the camelCase proposal spelling.
+function orientationField(orientation,snake,camel){
+ if(!orientation||typeof orientation!=='object')
+  throw Error('Orientation must be an object from resolveCourtOrientation.');
+ return orientation[snake]??orientation[camel];
+}
+
+function checkEnd(value,name){
+ if(!ENDS.includes(value))throw Error(`${name} must be 'y0' or 'y18'.`);
+ return value;
+}
+
+// Proposal from image geometry alone, to confirm or correct in the wizard:
+// the court length axis (end-line centre to end-line centre) running mostly
+// vertically in the image means an end view, mostly horizontally a side
+// view. The near end is the end line lower in the image (larger image y),
+// the left end is the one further left (smaller image x). Exact ties are
+// resolved deterministically: a 45-degree axis counts as 'end', and equal
+// centre coordinates put 'y0' near / left.
+export function courtOrientationProposal(points){
+ checkPoints(points);
+ const centreY0=[(points[0][0]+points[1][0])/2,(points[0][1]+points[1][1])/2];
+ const centreY18=[(points[2][0]+points[3][0])/2,(points[2][1]+points[3][1])/2];
+ const dx=centreY18[0]-centreY0[0],dy=centreY18[1]-centreY0[1];
+ if(dx===0&&dy===0)
+  throw Error('Calibration points are degenerate: the two end lines share a centre.');
+ const cameraView=Math.abs(dy)>=Math.abs(dx)?'end':'side';
+ const nearPhysicalEnd=centreY0[1]>=centreY18[1]?'y0':'y18';
+ const leftPhysicalEnd=centreY0[0]<=centreY18[0]?'y0':'y18';
+ return {
+  cameraView,
+  nearPhysicalEnd,
+  farPhysicalEnd:otherEnd(nearPhysicalEnd),
+  leftPhysicalEnd,
+  rightPhysicalEnd:otherEnd(leftPhysicalEnd),
+  teamAViewHalfDefault:cameraView==='end'?'near':'left',
+ };
+}
+
+// Resolve the (possibly user-corrected) camera view and team A view half
+// into a plain serializable orientation. Defaults come from the proposal:
+// cameraView from the image geometry, teamAViewHalf 'near' for an end view
+// and 'left' for a side view, source 'proposal'. Valid combinations are
+// end + near/far and side + left/right; anything else is an error, never a
+// silent reinterpretation.
+export function resolveCourtOrientation(points,{cameraView,teamAViewHalf,source='proposal'}={}){
+ const proposal=courtOrientationProposal(points);
+ const view=cameraView??proposal.cameraView;
+ if(view!=='end'&&view!=='side')
+  throw Error("cameraView must be 'end' or 'side'.");
+ const half=teamAViewHalf??(view==='end'?'near':'left');
+ const validHalves=view==='end'?['near','far']:['left','right'];
+ if(!validHalves.includes(half))
+  throw Error(`teamAViewHalf must be ${validHalves.map(h=>`'${h}'`).join(' or ')} for a '${view}' camera view.`);
+ if(typeof source!=='string'||!source.trim())
+  throw Error('source must be a non-empty string.');
+ const teamAPhysicalHalf={
+  near:proposal.nearPhysicalEnd,
+  far:proposal.farPhysicalEnd,
+  left:proposal.leftPhysicalEnd,
+  right:proposal.rightPhysicalEnd,
+ }[half];
+ return {
+  camera_view:view,
+  team_a_view_half:half,
+  team_a_physical_half:teamAPhysicalHalf,
+  team_b_physical_half:otherEnd(teamAPhysicalHalf),
+  near_physical_end:proposal.nearPhysicalEnd,
+  far_physical_end:proposal.farPhysicalEnd,
+  left_physical_end:proposal.leftPhysicalEnd,
+  right_physical_end:proposal.rightPhysicalEnd,
+  source,
+ };
+}
+
+// Map view transform. This rotates only the drawing, never the stored
+// physical coordinates: the near end is always at the bottom of the map, so
+// the view is rotated 180 degrees when the near physical end is y18 and 0
+// degrees when it is y0 (a rotation, not a mirror: x flips together with y).
+// View coordinates are metres with the origin at the map's top-left corner,
+// x to the right and y downwards, so a pixel is origin + view * scale.
+// The map covers the court plus 3 m margins: world x in [-3,12] and world
+// y in [-3,21] map onto view x in [0,15] and view y in [0,24].
+// toView/fromView are exact inverses over the whole extent, margins
+// included, and neither mutates its input.
+export function mapViewTransform(orientation){
+ const near=checkEnd(orientationField(orientation,'near_physical_end','nearPhysicalEnd'),
+  'near_physical_end');
+ const rotationDeg=near==='y18'?180:0;
+ const toView=world=>{
+  const [x,y]=checkPoint(world,'world');
+  return rotationDeg===180?[12-x,3+y]:[x+3,21-y];
+ };
+ const fromView=view=>{
+  const [x,y]=checkPoint(view,'view');
+  return rotationDeg===180?[12-x,y-3]:[x-3,21-y];
+ };
+ return {widthM:15,heightM:24,rotationDeg,toView,fromView};
+}
+
+// Which team's half a world point is in, from team A's physical half.
+// Returns null on the net line (world y exactly 9) and outside the map
+// extent (world x in [-3,12], y in [-3,21]); free-zone points behind an end
+// line or beside a sideline still belong to that side's half.
+export function halfForWorld(world,orientation){
+ const [x,y]=checkPoint(world,'world');
+ const teamA=checkEnd(orientationField(orientation,'team_a_physical_half','teamAPhysicalHalf'),
+  'team_a_physical_half');
+ if(x<-3||x>12||y<-3||y>21||y===9)return null;
+ const physicalHalf=y<9?'y0':'y18';
+ return physicalHalf===teamA?'A':'B';
+}

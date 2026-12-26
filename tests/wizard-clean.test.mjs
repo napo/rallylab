@@ -9,14 +9,14 @@ test('entry is the clean wizard, demo 3D on top, never four corners from zero',a
  assert.match(index,/Demo 3D/);
  assert.match(index,/Inizia il wizard/);
  assert.doesNotMatch(index,/Indica i quattro angoli|Indica gli angoli sul video/);
- for(const step of ['Video','Fotogramma','Campo','Persona','Palla','Identità','Controlla'])
+ for(const step of ['Video','Fotogramma','Campo','Persone','Palla','Controlla'])
   assert.ok(index.includes(step),step);
  assert.match(index,/<details class="advanced">/);
 });
 
-test('tracking page: seven visible steps, court proposal and ball are own steps, advanced closed',async()=>{
+test('tracking page: six visible steps, people includes identity and position, court proposal and ball are own steps, advanced closed',async()=>{
  const html=await read('tracking.html');
- for(const step of ['1 Video','2 Fotogramma','3 Campo','4 Persona','5 Palla','6 Identità','7 Controlla'])
+ for(const step of ['1 Video','2 Fotogramma','3 Campo','4 Persone','5 Palla','6 Controlla'])
   assert.ok(html.includes(step),step);
  assert.match(html,/class="demo3d" href="replay\.html"/);
  assert.match(html,/id="wfCourtTask"/);
@@ -133,4 +133,20 @@ test('desktop frame suggestions use FFmpeg stills with detailed failure',async()
  assert.match(ui,/sorgente canvas=/);
  const serve=await read('../scripts/serve.mjs');
  assert.match(serve,/Cache-Control','no-store'/);
+});
+
+test('person panels: expandable answers, Non partecipa al gioco, wide detections, camera and team A half',async()=>{
+ const html=await read('tracking.html');
+ const css=await read('tracking-workflow.css');
+ for(const id of ['wfPanelParticipation','wfPanelIdentity','wfPanelPosition','wfAllDetections','wfDetectionsPanel','wfCameraView','wfTeamAHalf','wfPersonProgress'])
+  assert.ok(html.includes(`id="${id}"`),id);
+ assert.match(html,/Partecipa al gioco\?/);
+ assert.match(html,/Non partecipa al gioco/);
+ assert.match(html,/arbitro, staff, panchina/);
+ assert.match(html,/Tutte le rilevazioni \(0\)/);
+ assert.match(html,/Metà campo iniziale della Squadra A/);
+ assert.doesNotMatch(html,/6 Identità/);
+ assert.match(css,/\.detections-panel\{[^}]*width:min\(560px/);
+ assert.match(css,/\.people-list-wide button\{font-size:14px/);
+ assert.doesNotMatch(css.slice(css.indexOf('Person panels without further compression')),/max-height:44px/);
 });

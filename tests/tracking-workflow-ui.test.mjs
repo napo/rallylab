@@ -96,15 +96,15 @@ test('exclude preserves detection, survives reopening, restores and supports cor
  const storage=new Map();let ui=await workflowDOM(storage);try{
   let {$}=ui;await demo(ui);$('wfNext').click();await settle();$('wfNext').click();ui.photoClick([.5,.75]);toIdentity($);
   const id=person(ui).id,raw=structuredClone(ui.saved().analysis.raw_frames);
-  $('wfNonPlayer').click();assert.equal(ui.phase(),'person');assert.equal(person(ui).non_player,true);assert.equal(person(ui).placement,undefined);assert.equal(state(ui).identities.length,0);
+  $('wfPartNon').click();assert.equal($('wfSaveNextPerson').textContent,'Conferma: non partecipa · prossima');$('wfSaveNextPerson').click();assert.equal(ui.phase(),'person');$('wfPeople').children.find(b=>b.textContent.includes('Esclusa')).click();assert.equal(person(ui).non_player,true);assert.equal(person(ui).placement,undefined);assert.equal(state(ui).identities.length,0);
   assert.ok($('wfPeople').children.some(b=>b.textContent.includes('Esclusa')));assert.match($('wfPeopleCount').textContent,/1 escluse/);assert.equal($('wfRestorePerson').hidden,false);
   $('wfUndo').click();assert.equal(ui.phase(),'person');assert.equal(person(ui).non_player,undefined);
-  $('wfNonPlayer').click();const out=await ui.exported();assert.deepEqual(out.raw_frames,raw);assert.equal(out.review_wizard.workflow.frames[0].people.find(p=>p.id===id).non_player,true);
+  $('wfPartNon').click();$('wfSaveNextPerson').click();$('wfPeople').children.find(b=>b.textContent.includes('Esclusa')).click();const out=await ui.exported();assert.deepEqual(out.raw_frames,raw);assert.equal(out.review_wizard.workflow.frames[0].people.find(p=>p.id===id).non_player,true);
   await new Promise(resolve=>setTimeout(resolve,700));ui.close();ui=await workflowDOM(storage);$=ui.$;await $('wfRestore').click();$('wfVideo').onseeked();assert.equal(ui.phase(),'person');assert.equal(person(ui).non_player,true);
   $('wfPeople').children.find(b=>b.textContent.includes('Esclusa')).click();assert.equal(ui.phase(),'person');$('wfRestorePerson').click();assert.equal(person(ui).non_player,undefined);
-  $('wfJersey').value='8';$('wfRole').value='unknown';$('wfSaveNextPerson').click();assert.ok(frame(ui).people.some(p=>p.id===id&&p.placement));
-  $('wfPeople').children.find(b=>b.textContent.includes('#8')).click();toIdentity($);$('wfNonPlayer').click();assert.equal(ui.phase(),'person');assert.match($('wfMessage').textContent,/conferma umana/);
-  $('wfAllowCorrection').checked=true;$('wfNonPlayer').click();assert.equal(ui.phase(),'person');assert.equal(person(ui).identity,null);assert.equal(person(ui).placement,undefined);
+  $('wfPartAthlete').click();$('wfTeamA').click();$('wfJersey').value='8';$('wfRole').value='unknown';$('wfSaveNextPerson').click();assert.ok(frame(ui).people.some(p=>p.id===id&&p.placement));
+  $('wfPeople').children.find(b=>b.textContent.includes('#8')).click();toIdentity($);$('wfPartNon').click();$('wfSaveNextPerson').click();assert.equal(ui.phase(),'person');assert.match($('wfMessage').textContent,/conferma umana/);
+  $('wfAllowCorrection').checked=true;$('wfPartNon').click();$('wfSaveNextPerson').click();$('wfPeople').children.find(b=>b.textContent.includes('Esclusa')).click();assert.equal(ui.phase(),'person');assert.equal(person(ui).identity,null);assert.equal(person(ui).placement,undefined);
  await new Promise(resolve=>setTimeout(resolve,700));}finally{ui.close();}
 });
 

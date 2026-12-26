@@ -188,3 +188,92 @@ body:has(#workflowRoot[data-step=person])>.app-header,body:has(#workflowRoot[dat
  #workflowRoot[data-step=person] .person-legend,#workflowRoot[data-step=identity] .person-legend,#workflowRoot[data-step=map] .person-legend{display:none}
  #workflowRoot[data-step=person] #wfPeople,#workflowRoot[data-step=identity] #wfPeople,#workflowRoot[data-step=map] #wfPeople{max-height:48px}
 }
+
+/* Unified person wizard (Persona and Controlla tutto share one scheda):
+   photo | map | card, crops strip, link decisions, prev/skip/save-next
+   always visible, scroll only in lists and the crop strip. */
+.team-tabs-3{grid-template-columns:1fr 1fr 1fr}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.crop-block{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.crop-hint{font-size:11px;margin:2px 0}
+.person-crops{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:4px 2px;scrollbar-width:thin;min-height:44px}
+.person-crop{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;font-size:10px;background:#0b1824}
+.person-crop .crop-canvas{width:54px;height:72px;border-radius:6px;background:#050b12;object-fit:cover}
+.person-crop[aria-pressed=true]{outline:2px solid var(--yellow)}
+.person-crop[data-status=same]{border-color:var(--accent)}
+.person-crop[data-status=different]{opacity:.55}
+.person-crop[data-status=undetermined]{border-color:#ffae52}
+.link-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.link-actions button{font-size:12px;padding:7px 6px}
+.link-actions .quiet{width:auto;margin:0}
+.person-nav{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.person-nav button{font-size:12px}
+#workflowRoot[data-step=review]{width:100%;margin:0;box-sizing:border-box}
+body:has(#workflowRoot[data-step=review]){height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body:has(#workflowRoot[data-step=review])>.app-header{flex-shrink:0;padding:8px 20px}
+#workflowRoot[data-step=review]{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 16px 6px;max-width:none}
+#workflowRoot[data-step=review] .phases{margin-bottom:6px;flex-shrink:0}
+#workflowRoot[data-step=review] .step-heading{margin-bottom:6px;flex-shrink:0}
+#workflowRoot[data-step=review] h1{font-size:21px}
+#workflowRoot[data-step=review] #wfInstruction{font-size:12px;margin:2px 0 0}
+#workflowRoot[data-step=review] #wfAdvanced,#workflowRoot[data-step=review] .technical{display:none}
+#workflowRoot[data-step=review] .workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(170px,.62fr) minmax(248px,350px);gap:12px;align-items:center;justify-content:center;overflow:hidden;width:100%}
+#workflowRoot[data-step=review] .photo-panel{display:flex;flex-direction:column;position:relative;min-height:0;height:100%;max-height:100%}
+#workflowRoot[data-step=review] .photo-heading{position:static;flex:0 0 auto;padding:6px 10px}
+#workflowRoot[data-step=review] .photo-surface{position:relative;inset:auto;flex:1 1 auto;width:auto;height:auto;min-height:0}
+#workflowRoot[data-step=review] .photo-hint{display:none}
+#workflowRoot[data-step=review] .map-panel{position:relative;margin:0;min-height:0;height:100%;max-height:100%;background:#0b1824;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;padding:0}
+#workflowRoot[data-step=review] .map-heading{position:static;flex:0 0 auto;padding:6px 10px 0}
+#workflowRoot[data-step=review] .map-surface{position:relative;inset:auto;flex:1 1 auto;width:auto;height:auto;min-height:0;margin:0;border-radius:0}
+#workflowRoot[data-step=review] .map-actions{position:static;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:4px;padding:5px 8px}
+#workflowRoot[data-step=review] .task-panel{height:100%;max-height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+#workflowRoot[data-step=review] .task-panel>section{flex:0 0 auto}
+#workflowRoot[data-step=review] #wfPersonTask{flex:0 1 auto;min-height:0;overflow:hidden}
+#workflowRoot[data-step=review] #wfPeople{flex:0 1 auto;min-height:34px;max-height:72px}
+#workflowRoot[data-step=review] .workflow-footer{flex-shrink:0;padding:6px 0 2px}
+#workflowRoot[data-step=review] .contact-table-wrap{max-height:300px}
+@media(max-width:849px){
+ #workflowRoot[data-step=review] .workspace{grid-template-columns:minmax(0,1.55fr) minmax(120px,.62fr) minmax(210px,300px);gap:7px}
+ #workflowRoot[data-step=review] .phases{display:none}
+}
+
+/* Compact scheda fit: whole card in the shown window, panel itself
+   never scrolls; only detections list and crop strip scroll. */
+#workflowRoot[data-step=person] .person-note,#workflowRoot[data-step=identity] .person-note,#workflowRoot[data-step=map] .person-note,#workflowRoot[data-step=review] .person-note{display:none}
+#workflowRoot[data-step=person] #wfPersonTask,#workflowRoot[data-step=identity] #wfPersonTask,#workflowRoot[data-step=map] #wfPersonTask,#workflowRoot[data-step=review] #wfPersonTask{flex:0 0 auto}
+#workflowRoot[data-step=person] #wfPeople,#workflowRoot[data-step=identity] #wfPeople,#workflowRoot[data-step=map] #wfPeople,#workflowRoot[data-step=review] #wfPeople{max-height:52px}
+.person-crop .crop-canvas{width:42px;height:56px}
+.crop-block{margin-top:5px;padding-top:4px}
+.link-actions button{padding:5px 4px;font-size:11px}
+#wfIdentityTask .card-grid label{margin:4px 0 2px}
+#wfIdentityTask .identity-options{margin:6px 0;padding:6px 8px}
+.person-nav{margin-top:6px}
+.person-actions{margin-top:6px;padding:6px 0 0}
+
+/* Fit allocation: detections header/list compact, scheda compact,
+   job feedback done one line; actions sticky visible regardless. */
+#workflowRoot[data-step=person] .person-legend,#workflowRoot[data-step=identity] .person-legend,#workflowRoot[data-step=map] .person-legend,#workflowRoot[data-step=review] .person-legend{display:none}
+#workflowRoot[data-step=person] #wfPeopleCount,#workflowRoot[data-step=identity] #wfPeopleCount,#workflowRoot[data-step=map] #wfPeopleCount,#workflowRoot[data-step=review] #wfPeopleCount{display:none}
+#workflowRoot[data-step=person] #wfPersonTask h2,#workflowRoot[data-step=identity] #wfPersonTask h2,#workflowRoot[data-step=map] #wfPersonTask h2,#workflowRoot[data-step=review] #wfPersonTask h2{font-size:13px}
+#workflowRoot[data-step=person] #wfPeople,#workflowRoot[data-step=identity] #wfPeople,#workflowRoot[data-step=map] #wfPeople,#workflowRoot[data-step=review] #wfPeople{max-height:44px;min-height:30px}
+#workflowRoot[data-step=person] #wfUnprojectable,#workflowRoot[data-step=identity] #wfUnprojectable,#workflowRoot[data-step=map] #wfUnprojectable,#workflowRoot[data-step=review] #wfUnprojectable{max-height:30px}
+.crop-hint{display:none}
+.person-crops{min-height:30px;padding:2px}
+.link-actions{grid-template-columns:1fr 1fr 1fr 1fr;gap:4px}
+.link-actions button{font-size:10px;padding:5px 2px}
+#wfKnownIdentities{max-height:30px!important}
+#wfIdentityTask h2{font-size:14px}
+.selected-state{font-size:11px}
+
+#workflowRoot[data-step=person] #wfInstruction,#workflowRoot[data-step=identity] #wfInstruction,#workflowRoot[data-step=map] #wfInstruction,#workflowRoot[data-step=review] #wfInstruction{display:none}
+.person-crops:empty{display:none}
+.suggestions-label{margin:6px 0 2px;font-size:11px}
+.jersey-row{align-items:start}
+#workflowRoot[data-step=person] .task-panel,#workflowRoot[data-step=identity] .task-panel,#workflowRoot[data-step=map] .task-panel,#workflowRoot[data-step=review] .task-panel{gap:5px;padding:8px 10px}
+#wfIdentityTask{padding-top:5px}
+.team-tabs button{padding:6px 4px}
+.crop-block h3{margin:2px 0 0}
+#wfCropStatus{margin:1px 0}
+.person-nav button{padding:5px 8px}
+#workflowRoot[data-step=person] #wfPersonInfo,#workflowRoot[data-step=identity] #wfPersonInfo,#workflowRoot[data-step=map] #wfPersonInfo,#workflowRoot[data-step=review] #wfPersonInfo{font-size:10px;line-height:1.25;min-height:0}
+#workflowRoot[data-step=person] .job-feedback,#workflowRoot[data-step=identity] .job-feedback,#workflowRoot[data-step=map] .job-feedback,#workflowRoot[data-step=review] .job-feedback{padding:5px 8px!important;margin-bottom:3px!important}

@@ -384,6 +384,7 @@ fn main() {
                       const sleep=ms=>new Promise(r=>setTimeout(r,ms));
                       const source={source_json};
                       try{{localStorage.clear();}}catch(e){{}}
+                      try{{
                       window.dispatchEvent(new CustomEvent('rallylab:open-desktop-video',{{detail:source}}));
                       let suggestions=0,frameStatus='',jobDetail='';
                       for(let i=0;i<240;i++){{await sleep(500);
@@ -456,10 +457,49 @@ fn main() {
                             personLayout.peopleButtons>0;
                         }}
                       }}
-                      const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true;
-                      await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError,personLayout}})}});
+                      // Unified person wizard interaction in the real
+                      // WebView: select a detection, save only unknown
+                      // team + detection note (no jersey/identity),
+                      // navigate previous/skip, check crop strip and
+                      // link decisions, then Controlla tutto must show
+                      // the very same scheda (no second interface).
+                      let personWizard=null;
+                      if(personLayout?.ok){{ try{{
+                        const first=document.querySelector('#wfPeople button');first?.click();await sleep(400);
+                        const selectedBefore=document.getElementById('wfSelectedPerson')?.textContent||'';
+                        document.getElementById('wfTeamUnknown')?.click();
+                        const jersey=document.getElementById('wfJersey');if(jersey){{jersey.value='';jersey.dispatchEvent(new Event('input',{{bubbles:true}}));}}
+                        const note=document.getElementById('wfDetectionNote');if(note){{note.value='smoke: nota rilevazione';note.dispatchEvent(new Event('input',{{bubbles:true}}));}}
+                        document.getElementById('wfSaveNextPerson')?.click();await sleep(500);
+                        const saveMessage=document.getElementById('wfMessage')?.textContent||'';
+                        document.getElementById('wfPrevPerson')?.click();await sleep(400);
+                        const backTo=document.getElementById('wfSelectedPerson')?.textContent||'';
+                        const noteBack=document.getElementById('wfDetectionNote')?.value||'';
+                        document.getElementById('wfSkipPerson')?.click();await sleep(400);
+                        const crops=document.getElementById('wfPersonCrops');
+                        const cropStatus=document.getElementById('wfCropStatus')?.textContent||'';
+                        const linkButtons=['wfLinkSame','wfLinkDifferent','wfLinkUndetermined'].map(id=>document.getElementById(id)?.textContent||'');
+                        const actionsRect=document.getElementById('wfSaveNextPerson')?.getBoundingClientRect();
+                        // Palla -> Controlla tutto: same scheda there.
+                        document.getElementById('wfNext')?.click();await sleep(600);
+                        const ballStep=document.getElementById('workflowRoot')?.dataset.step;
+                        document.getElementById('wfNext')?.click();await sleep(800);
+                        const reviewStep=document.getElementById('workflowRoot')?.dataset.step;
+                        const reviewScheda=!document.getElementById('wfIdentityTask')?.hidden&&!!document.getElementById('wfPersonCrops');
+                        const oldTrackInterface=!!document.getElementById('wfTrackConfirm');
+                        personWizard={{selectedBefore,saveMessage,backTo,noteBack,cropChildren:crops?.children.length??0,cropStatus,linkButtons,
+                          actionsVisible:!!actionsRect&&actionsRect.bottom<=innerHeight+1&&actionsRect.y>=0,
+                          scrollHeight:document.documentElement.scrollHeight,innerHeight,ballStep,reviewStep,reviewScheda,oldTrackInterface,
+                          photoTime:document.getElementById('wfPhotoTime')?.textContent||''}};
+                        personWizard.ok=/Scheda salvata/.test(saveMessage)&&noteBack==='smoke: nota rilevazione'&&
+                          linkButtons.join(' ').includes('Stessa persona')&&linkButtons.join(' ').includes('Persona diversa')&&
+                          personWizard.actionsVisible&&reviewStep==='review'&&reviewScheda&&!oldTrackInterface;
+                      }}catch(e){{personWizard={{ok:false,error:String(e&&e.stack||e)}};}} }}
+                      const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true&&personWizard?.ok===true;
+                      await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError,personLayout,personWizard}})}});
+                      }}catch(e){{await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok:false,error:String(e&&e.stack||e),step:document.getElementById('workflowRoot')?.dataset.step,message:document.getElementById('wfMessage')?.textContent||''}})}});}}
                     }})()"#);
-                    for attempt in 0..360 {
+                    for attempt in 0..900 {
                         if attempt%10==0 { let _=window.eval(&js); }
                         std::thread::sleep(std::time::Duration::from_millis(500));
                         if std::path::Path::new(&out).exists() { return; }

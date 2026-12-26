@@ -1,6 +1,6 @@
 // Adapter to the existing conservative IoU tracker; inference and legacy records are untouched.
 import {createAthletes,proposeTracking} from './athletes.mjs';
-import {workflow,identityList,framePreview,record} from './tracking-workflow.mjs';
+import {workflow,identityList,framePreview,record,personLinkBetween,personRef} from './tracking-workflow.mjs';
 import {reviewConflicts} from './review-data.mjs';
 const human=p=>['human','human_legacy'].includes(p.identity_source);
 export function proposeWorkflowTracking(a){
@@ -33,6 +33,9 @@ export function proposeWorkflowTracking(a){
  for(const o of roster.observations.filter(o=>o.source==='iou_proposal')){
   const f=analyzedFrames[o.frame],p=f.people.find(p=>p.track===o.track_id);
   if(!p||human(p)||p.non_player||p.unrecognizable||p.tracking_rejected)continue;
+  // A user-separated association is never re-proposed by the tracker.
+  const separated=(w.person_links??[]).some(l=>l.status==='different'&&[l.a,l.b].some(r=>r.t===f.t&&r.person===p.id)&&[l.a,l.b].some(r=>{const fr=w.frames.find(x=>x.t===r.t);return fr?.people.some(q=>q.id===r.person&&q.identity===o.athlete_id);}));
+  if(separated)continue;
   p.identity=o.athlete_id;p.identity_source='proposal';p.tracking={method:'existing_iou_tracker',source_frame:o.frame,needs_confirmation:true};
  }
  // All identities with prior anchors but no continuation remain unresolved, even after long gaps.

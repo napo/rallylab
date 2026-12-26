@@ -22,10 +22,11 @@ export function workflow(a){
  const w=m.workflow;
  if(w.version!==1||!PHASES.includes(w.phase)||!Array.isArray(w.frames)||!Array.isArray(w.identities)||w.frames.length>4000||!w.team_names||['near','far'].some(t=>typeof w.team_names[t]!=='string'||!w.team_names[t].trim()||w.team_names[t].length>60))throw Error('Percorso di revisione non supportato.');
  const identityIDs=new Set(a.athletes.players.map(p=>p.id)),localIDs=new Set();
- for(const p of w.identities){if(typeof p.id!=='string'||!p.id||localIDs.has(p.id)||!['near','far'].includes(p.team)||!Number.isInteger(p.jersey)||p.jersey<1||p.jersey>99||!['unknown','libero','player'].includes(p.role))throw Error('Identità di lavoro non valida.');localIDs.add(p.id);identityIDs.add(p.id);}
+ for(const p of w.identities){if(typeof p.id!=='string'||!p.id||localIDs.has(p.id)||!['near','far'].includes(p.team)||!Number.isInteger(p.jersey)||p.jersey<1||p.jersey>99||!['unknown','libero','player'].includes(p.role)||['name','nickname'].some(k=>p[k]!==undefined&&(typeof p[k]!=='string'||p[k].length>80))||p.stable_note!==undefined&&(typeof p.stable_note!=='string'||p.stable_note.length>500))throw Error('Identità di lavoro non valida.');localIDs.add(p.id);identityIDs.add(p.id);}
  if(w.show_labels!==undefined&&typeof w.show_labels!=='boolean')throw Error('Visibilità etichette non valida.');
  if(w.tracking&&(w.tracking.version!==1||!Array.isArray(w.tracking.analyzed_times)||!w.tracking.analyzed_times.every(t=>a.frames.some(f=>f.t===t))||!Array.isArray(w.tracking.issues)||w.tracking.issues.some(i=>!['lost','ambiguous'].includes(i.kind)||!Number.isFinite(i.t)||!identityIDs.has(i.identity)||!Array.isArray(i.candidates))))throw Error('Proposte di continuità non valide.');
  if(w.tracking_decisions&&(!Array.isArray(w.tracking_decisions)||w.tracking_decisions.some(d=>!Number.isFinite(d.t)||!identityIDs.has(d.identity)||d.source!=='human'||d.reason!=='not_located')))throw Error('Decisioni di continuità non valide.');
+ if(w.person_links!==undefined&&(!Array.isArray(w.person_links)||w.person_links.length>10000||w.person_links.some(l=>!l||typeof l.id!=='string'||!l.id||!['proposed','same','different','undetermined'].includes(l.status)||!['tracker','identity_proposal','human'].includes(l.source??'human')||[l.a,l.b].some(r=>!r||!Number.isFinite(r.t)||r.t<0||r.person!==null&&r.person!==undefined&&typeof r.person!=='string'||r.track!==null&&r.track!==undefined&&!Number.isInteger(r.track)))))throw Error('Collegamenti persone non validi.');
  const times=new Set();for(const f of w.frames){
   if(!Number.isFinite(f.t)||f.t<0||times.has(f.t)||!Array.isArray(f.people)||f.people.length>500)throw Error('Fotogramma di lavoro non valido.');times.add(f.t);
   if(f.source_frame!==null&&(!Number.isInteger(f.source_frame)||!a.frames[f.source_frame]||Math.abs(a.frames[f.source_frame].t-f.t)>=.001))throw Error('Riferimento al fotogramma originale non valido.');
@@ -33,6 +34,7 @@ export function workflow(a){
   const ids=new Set();for(const p of f.people){if(typeof p.id!=='string'||ids.has(p.id)||!pointOK(p.point)||p.bbox&&(!Array.isArray(p.bbox)||p.bbox.length!==4||!p.bbox.every(n=>Number.isFinite(n)&&n>=0&&n<=1)))throw Error('Persona di lavoro non valida.');ids.add(p.id);
    if(p.non_player!==undefined&&typeof p.non_player!=='boolean'||p.non_player&&(p.identity!==null||p.placement))throw Error('Classificazione della persona non valida.');
    if(p.exclusion!==undefined&&(!p.exclusion||typeof p.exclusion!=='object'||Array.isArray(p.exclusion)))throw Error('Esclusione della persona non valida.');
+   if(p.review_card!==undefined){const c=p.review_card;if(!c||typeof c!=='object'||Array.isArray(c)||!['near','far','unknown'].includes(c.team??'unknown')||c.jersey!==null&&c.jersey!==undefined&&(!Number.isInteger(c.jersey)||c.jersey<1||c.jersey>99)||['name','nickname'].some(k=>c[k]!==undefined&&(typeof c[k]!=='string'||c[k].length>80))||['detection_note'].some(k=>c[k]!==undefined&&(typeof c[k]!=='string'||c[k].length>500))||c.skipped!==undefined&&typeof c.skipped!=='boolean')throw Error('Scheda persona non valida.');}
    if(p.placement&&(p.placement.image!==null&&!pointOK(p.placement.image)||p.placement.world!==null&&(!Array.isArray(p.placement.world)||p.placement.world.length!==2||!p.placement.world.every(Number.isFinite))))throw Error('Posizione di lavoro non valida.');
    if(p.identity!==null&&!identityIDs.has(p.identity)||!['human','human_legacy','proposal','unknown'].includes(p.identity_source))throw Error('Collegamento identità non valido.');
   }
@@ -109,7 +111,7 @@ export function chooseFrame(a,time){
  const w=workflow(a);let f=w.frames.find(f=>Math.abs(f.t-time)<.00001);
  if(!f){
   const preview=framePreview(a,time);f=preview?structuredClone({...preview,t:time}):{t:time,source_frame:null,people:[]};
-  w.frames.push(f);
+  applyPersonLinks(a,f);w.frames.push(f);
  }
  w.time=f.t;w.selected=null;w.phase='calibrate';w.camera={zoom:1,cx:.5,cy:.5};
  return f;
@@ -206,21 +208,137 @@ export function confirmPosition(a,unknown=false,advance=false){
  if(advance){const next=nextPendingPerson(a,p.id);if(next)workflow(a).selected=next.id;}
  return p;
 }
-// Single person-review save: optional identity plus position, then next
-// pending detection in the same frame. Ball is deliberately outside.
-export function savePersonReview(a,{team='near',jersey=null,role='unknown',allowCorrection=false,unrecognizable=false,positionUnknown=false}={}){
- const p=currentPerson(a);if(!p)throw Error('Scegli una persona.');
+// Single person-review save: editable card (team may stay unknown,
+// jersey/name/nickname optional, detection note separate from the
+// stable identity note) plus position. Nothing propagates to other
+// detections without a user-confirmed identity link. Ball is outside.
+export function personCard(a,p){
+ const identity=identityList(a).find(i=>i.id===p?.identity),c=p?.review_card??{};
+ return {team:c.team??identity?.team??'unknown',jersey:c.jersey??identity?.jersey??null,
+  name:c.name??identity?.name??'',nickname:c.nickname??identity?.nickname??'',
+  detection_note:c.detection_note??'',stable_note:identity?.stable_note??'',skipped:!!c.skipped};
+}
+export function jerseySuggestions(a,team){
+ const out=new Map();
+ for(const i of identityList(a))if(i.team===team&&i.jersey)out.set(i.jersey,{jersey:i.jersey,role:i.is_libero?'libero':i.role??'unknown',name:i.name??'',nickname:i.nickname??'',source:'identity'});
+ for(const i of a.athletes?.players??[])if(i.team===team)for(const j of [i.jersey,i.starter_jersey])if(j&&!out.has(j))out.set(j,{jersey:j,role:i.is_libero?'libero':'unknown',name:'',nickname:'',source:'lineup'});
+ return [...out.values()].sort((x,y)=>x.jersey-y.jersey);
+}
+const cleanText=(v,max)=>String(v??'').trim().slice(0,max);
+export function savePersonReview(a,{team='unknown',jersey=null,role='unknown',allowCorrection=false,unrecognizable=false,positionUnknown=false,name='',nickname='',detectionNote='',stableNote='',advance=true}={}){
+ const w=workflow(a),f=currentFrame(a),p=currentPerson(a),keepPhase=w.phase;if(!p)throw Error('Scegli una persona.');
  if(p.non_player)throw Error('Persona esclusa: ripristinala prima di salvarla.');
- if(jersey!==null&&jersey!==undefined&&jersey!=='')identify(a,team,Number(jersey),role,allowCorrection,'person');
+ if(!['near','far','unknown'].includes(team))throw Error('Squadra non valida.');
+ const jerseyValue=jersey===null||jersey===undefined||jersey===''?null:Number(jersey);
+ if(jerseyValue!==null&&(!Number.isInteger(jerseyValue)||jerseyValue<1||jerseyValue>99))throw Error('Maglia da 1 a 99 oppure vuota.');
+ if(jerseyValue!==null&&team==='unknown')throw Error('Per collegare una maglia scegli anche la squadra, oppure lascia la maglia vuota.');
+ const before=structuredClone(p);
+ if(jerseyValue!==null)identify(a,team,jerseyValue,role,allowCorrection,keepPhase==='review'?'review':'person');
  else if(unrecognizable&&!['human','human_legacy'].includes(p.identity_source))markUnrecognizable(a);
- workflow(a).phase='person';
- return confirmPosition(a,positionUnknown,true);
+ w.phase=keepPhase==='review'?'review':'person';
+ // Card fields live on this detection; stable fields only on the
+ // confirmed identity record, so an unlinked note never propagates.
+ p.review_card={team,jersey:jerseyValue,name:cleanText(name,80),nickname:cleanText(nickname,80),detection_note:cleanText(detectionNote,500),skipped:false};
+ const identity=identityList(a).find(i=>i.id===p.identity);
+ if(identity&&['human','human_legacy'].includes(p.identity_source)){
+  let local=w.identities.find(i=>i.id===identity.id);
+  if(!local){local={id:identity.id,team:identity.team,jersey:identity.jersey,role:identity.role??'unknown'};w.identities.push(local);}
+  local.name=p.review_card.name;local.nickname=p.review_card.nickname;local.stable_note=cleanText(stableNote,500);
+ }
+ record(a,'workflow_person_card',before,{person:p.id,review_card:structuredClone(p.review_card),identity:p.identity});
+ // Without a confirmed court (Controlla tutto on analyzed frames) the
+ // card still saves; position stays explicitly unconfirmed.
+ if(!f?.calibration){if(advance){const next=nextPendingPerson(a,p.id);if(next)w.selected=next.id;}w.phase=keepPhase==='review'?'review':'person';return p;}
+ const saved=confirmPosition(a,positionUnknown,advance);if(keepPhase==='review')w.phase='review';return saved;
+}
+export function adjacentPerson(a,delta=1,{skip=false}={}){
+ const w=workflow(a),f=currentFrame(a);if(!f?.people.length)return null;
+ const index=Math.max(0,f.people.findIndex(p=>p.id===w.selected));
+ if(skip){const p=f.people[index];p.review_card={...personCard(a,p),detection_note:p.review_card?.detection_note??'',skipped:true};record(a,'workflow_person_skip',null,{person:p.id});}
+ const next=f.people[(index+delta+f.people.length)%f.people.length];
+ w.selected=next.id;delete w.positionDraft;delete w.identityDraft;if(w.phase!=='review')w.phase='person';return next;
+}
+// --- Cross-frame association proposals ---------------------------------
+// A tracker ID or an identity proposal only *proposes* that two
+// detections are the same athlete. The user decides: same, different
+// or undetermined. Separating a wrong link keeps every other
+// correction (card, notes, placement, exclusion) intact.
+export const personRef=(t,p)=>({t,person:p?.id??null,track:p?.track??null});
+const refKey=r=>`${r.t}|${r.person??''}|${r.track??''}`;
+export function personLinkBetween(a,x,y){
+ const w=workflow(a);return (w.person_links??[]).find(l=>(refKey(l.a)===refKey(x)&&refKey(l.b)===refKey(y))||(refKey(l.a)===refKey(y)&&refKey(l.b)===refKey(x)))??null;
+}
+export function associationCandidates(a){
+ const w=workflow(a),f=currentFrame(a),p=currentPerson(a);if(!f||!p)return [];
+ const mine=personRef(f.t,p),seen=new Map();
+ const add=(ref,bbox,source,extra={})=>{if(refKey(ref)===refKey(mine)||!bbox)return;
+  const link=personLinkBetween(a,mine,ref),key=refKey(ref);
+  if(!seen.has(key))seen.set(key,{ref,t:ref.t,person_id:ref.person,track:ref.track,bbox:[...bbox],source,
+   link_status:link?.status??'proposed',link_id:link?.id??null,...extra});};
+ for(const frame of w.frames)for(const q of frame.people){
+  if(q.non_player)continue;
+  if(p.track!==null&&q.track===p.track)add(personRef(frame.t,q),q.bbox,'tracker',{identity:q.identity,identity_source:q.identity_source,state:frame.t===w.time?personReview(a,q).state:null});
+  else if(p.identity&&q.identity===p.identity)add(personRef(frame.t,q),q.bbox,['human','human_legacy'].includes(q.identity_source)?'confirmed_identity':'identity_proposal',{identity:q.identity,identity_source:q.identity_source});
+ }
+ if(p.track!==null){
+  for(const frame of a.frames??[])for(const d of frame.detections??[])if(d.class_id===0&&d.track_id===p.track&&!a.identities?.[d.track_id]?.excluded)
+   add({t:frame.t,person:`T${d.track_id}`,track:d.track_id},d.bbox,'tracker',{});
+  for(const frame of a.person_proposals?.frames??[])for(const q of frame.people??[])if(q.track_id===p.track)
+   add({t:frame.t,person:q.id??`T${q.track_id}`,track:q.track_id},q.bbox,'tracker',{});
+ }
+ // Confirmed human links stay visible even without tracker support.
+ for(const link of w.person_links??[]){
+  const other=refKey(link.a)===refKey(mine)?link.b:refKey(link.b)===refKey(mine)?link.a:null;if(!other)continue;
+  const frame=w.frames.find(fr=>fr.t===other.t),q=frame?.people.find(x=>x.id===other.person);
+  if(q)add(other,q.bbox,'human_link',{identity:q.identity,identity_source:q.identity_source});
+ }
+ return [...seen.values()].sort((x,y)=>x.t-y.t);
+}
+function findRefPerson(a,ref){const w=workflow(a),f=w.frames.find(fr=>fr.t===ref.t);return f?.people.find(q=>q.id===ref.person)??null;}
+export function decidePersonLink(a,otherRef,decision){
+ if(!['same','different','undetermined'].includes(decision))throw Error('Scelta di associazione non valida.');
+ const w=workflow(a),f=currentFrame(a),p=currentPerson(a);if(!f||!p)throw Error('Scegli una persona.');
+ const mine=personRef(f.t,p),other=findRefPerson(a,otherRef);
+ if(decision==='same'&&other&&p.identity&&other.identity&&p.identity!==other.identity&&['human','human_legacy'].includes(p.identity_source)&&['human','human_legacy'].includes(other.identity_source))
+  throw Error('Entrambe hanno identità confermate diverse: correggi prima una delle due, poi collega.');
+ w.person_links??=[];
+ let link=personLinkBetween(a,mine,otherRef);
+ const before=link?structuredClone(link):null;
+ if(!link){link={id:`link-${w.person_links.length+1}-${Math.round(f.t*1000)}-${p.id}`,a:mine,b:{t:otherRef.t,person:otherRef.person??null,track:otherRef.track??null},source:'tracker',status:'proposed'};w.person_links.push(link);}
+ link.status=decision;link.decided_by='human';link.decided_at=new Date().toISOString();
+ if(decision==='same'){
+  // A user-confirmed link is the only route for identity to travel.
+  const donor=other&&['human','human_legacy'].includes(other.identity_source)&&other.identity?other:p;
+  const target=donor===other?p:other;
+  if(target&&donor.identity&&!target.non_player&&(target.identity!==donor.identity||target.identity_source==='proposal')){
+   target.identity=donor.identity;target.identity_source='human';target.identity_via_link=link.id;delete target.unrecognizable;delete target.tracking_rejected;
+  }
+ }else{
+  // Separate: undo only what this link itself propagated.
+  for(const q of [p,other])if(q&&q.identity_via_link===link.id){q.identity=null;q.identity_source='unknown';delete q.identity_via_link;}
+  if(decision==='different'&&p.identity_source==='proposal'&&other?.identity===p.identity){p.tracking_rejected=p.identity;p.identity=null;p.identity_source='unknown';}
+ }
+ record(a,'workflow_person_link',before,structuredClone(link));
+ workflow(a);return link;
+}
+export function applyPersonLinks(a,frame){
+ const w=workflow(a);
+ for(const q of frame.people){
+  if(q.non_player||['human','human_legacy'].includes(q.identity_source))continue;
+  for(const link of w.person_links??[]){
+   if(link.status!=='same')continue;
+   const mine=personRef(frame.t,q),otherRef=refKey(link.a)===refKey(mine)?link.b:refKey(link.b)===refKey(mine)?link.a:null;if(!otherRef)continue;
+   const donor=findRefPerson(a,otherRef);
+   if(donor?.identity&&['human','human_legacy'].includes(donor.identity_source)){q.identity=donor.identity;q.identity_source='human';q.identity_via_link=link.id;break;}
+  }
+ }
+ return frame;
 }
 export function mappedPeople(a){
  const f=currentFrame(a),w=workflow(a);if(!f?.calibration)return [];
  return f.people.flatMap(p=>{
   if(p.non_player)return [];
-  const draft=['person','identity','map'].includes(w.phase)&&w.selected===p.id&&w.positionDraft?.time===f.t&&w.positionDraft.person===p.id?w.positionDraft:null;
+  const draft=['person','identity','map','review'].includes(w.phase)&&w.selected===p.id&&w.positionDraft?.time===f.t&&w.positionDraft.person===p.id?w.positionDraft:null;
   if(p.placement?.source==='human_unknown'&&!draft)return [];
   const image=draft?.image??p.placement?.image??p.point;
   try{const world=project(f.calibration.matrix,image);return worldInMap(world)?[{...p,image,world,confirmed:!!p.placement&&!draft&&JSON.stringify(p.placement.matrix)===JSON.stringify(f.calibration.matrix),review_state:personReview(a,p).state}]:[];}catch{return [];}

@@ -1,3 +1,34 @@
+> **26 dicembre 2026 — revisione persone: unico wizard, anche
+> Controlla tutto:** una persona alla volta, foto e mappa grandi
+> affiancate con stessi ID sincronizzati in Persona e in Controlla
+> tutto (rimossa la seconda interfaccia di conferma continuità: la
+> coda seleziona, la scheda decide). Scheda modificabile: squadra
+> A/B/sconosciuta sempre visibile, maglia diretta facoltativa con
+> suggerimenti dalle formazioni registrate, nome/soprannome, nota
+> sulla singola rilevazione separata dalla nota identità stabile;
+> si può salvare solo squadra o nota con maglia/identità sconosciute,
+> e nulla si propaga ad altre rilevazioni senza collegamento
+> d'identità confermato dall'utente (`review_card` sulla rilevazione,
+> `name`/`nickname`/`stable_note` sull'identità stabile). Ritagli
+> della possibile stessa atleta in più fotogrammi con timestamp e
+> accesso al fotogramma intero; associazioni tracker/identità sono
+> proposte (l'ID del tracker non garantisce la stessa persona) con
+> scelte Stessa persona / Persona diversa / Non determinabile
+> (`person_links`); separare un'associazione errata annulla solo ciò
+> che quel collegamento aveva propagato, conservando scheda, note,
+> posizione ed esclusioni, e il tracker non la ripropone. Tutte le
+> rilevazioni con stati, non proiettabili in "Rilevate, da
+> posizionare", esclusione reversibile conservata e non ripresentata
+> rigenerando lo stesso fotogramma, mai estesa ad altri fotogrammi
+> tramite tracce dubbie. Navigazione Salva e prossima persona /
+> Persona precedente / Salta per ora; palla fuori dal ciclo; azioni
+> sempre visibili, niente scroll pagina nella revisione ordinaria,
+> scroll solo elenchi/ritagli; modelli/importazioni/diagnostica in
+> Avanzate. Vecchi lavori compatibili; export → riapertura → nuovo
+> export senza perdita dei nuovi campi (test dedicati). Suite JS
+> 204/204. Prova reale Tauri Linux: vedi report smoke allegato alla
+> consegna. Niente build installer/tag/release.
+>
 > **26 dicembre 2026 — fotogramma francobollo in Persona (screenshot
 > napo):** la superficie foto ereditava `height:100px` da una vecchia
 > media query; con `position:absolute;inset:0` restava alta 100 px in

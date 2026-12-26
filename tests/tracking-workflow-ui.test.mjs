@@ -131,8 +131,8 @@ test('after identifying players sequence review shows ordered annotated frames, 
   const out=await ui.exported();assert.equal(out.review_wizard.workflow.phase,'review');
   await new Promise(resolve=>setTimeout(resolve,700));ui.close();ui=await workflowDOM(storage);$=ui.$;await $('wfRestore').click();$('wfVideo').onseeked();assert.equal(ui.phase(),'review');assert.equal(state(ui).time,132);
   $('wfReviewNext').click();$('wfVideo').onseeked();assert.equal(state(ui).time,132.2);assert.equal($('wfReviewNext').disabled,true);
-  ui.mapClick(state(ui).frames[1].people[0].placement.world);assert.equal(ui.phase(),'person');assert.equal(Number($('wfJersey').value),8);
-  $('wfNext').click();assert.equal(ui.phase(),'ball');$('wfNext').click();assert.equal(ui.phase(),'review');$('wfNext').click();assert.equal(ui.phase(),'person');
+  ui.mapClick(state(ui).frames[1].people[0].placement.world);assert.equal(ui.phase(),'review','Controlla tutto: stessa scheda, nessuna interfaccia diversa');assert.equal(Number($('wfJersey').value),8);
+  $('wfNext').click();assert.equal(ui.phase(),'review','Salva e prossima persona resta in Controlla tutto');
  await new Promise(resolve=>setTimeout(resolve,700));}finally{ui.close();}
 });
 

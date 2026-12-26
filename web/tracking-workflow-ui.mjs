@@ -8,8 +8,9 @@ import {fieldOverlay,moveFieldCorner} from './court-setup.mjs';
 import {proposeCourt,netPosts,courtLines,netGeometry,detectNet,clipSegment,netDrawSegments} from './court-proposal.mjs';
 import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments,ballProgress,ballResumePlan} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
-import {proposeContacts,mergeContactProposals,manualContact,reviewContact,contactsToCSV,CONTACT_ACTIONS,REVIEW_STATES} from './contact-proposals.mjs';
-import {ACTIONS} from './evidence.mjs';
+import {proposeContacts,mergeContactProposals,manualContact,reviewContact,contactsToCSV,contactsToDVW,CONTACT_ACTIONS,REVIEW_STATES} from './contact-proposals.mjs';
+import {enrichContacts} from './touch-direction.mjs';
+import {ACTIONS,RATINGS} from './evidence.mjs';
 import {makeTimeReference} from './time-reference.mjs';
 import {describeVideoError,verifiedDecodeFailure,createProxyAttemptTracker,isBlankImageData} from './video-open.mjs';
 import {createJobIsolation,createJobUiState} from './job-isolation.mjs';
@@ -574,12 +575,13 @@ function contactPeople(){
  }
  return people;
 }
+function calibrationMatrix(){return currentFrame(analysis)?.calibration?.matrix??w().frames.find(f=>f.calibration)?.calibration.matrix??null;}
 function generateContacts(){
  const rally=rallyReview();
  if(!analysis.ball?.points?.length){$('wfContactStatus').textContent='Genera prima la traiettoria della palla nel passo Palla.';return;}
  try{
   const proposals=proposeContacts(analysis.ball,contactPeople(),rally);
-  rally.contacts=mergeContactProposals(rally.contacts,proposals,rally);
+  rally.contacts=enrichContacts(mergeContactProposals(rally.contacts,proposals,rally),analysis.ball,calibrationMatrix(),{outcome:rally.outcome??null});
   record(analysis,'contact_proposals',null,{start:rally.start,end:rally.end,count:proposals.length});
   save();renderContacts();
   $('wfContactStatus').textContent=`${proposals.length} momenti da controllare nello scambio. Sono indizi da palla osservata e persone: tocco, atleta e azione non sono confermati.`;
@@ -613,6 +615,7 @@ function renderContacts(){
  if(!analysis||phase()!=='review')return;const rally=rallyReview();
  if(document.activeElement!==$('wfRallyStart'))$('wfRallyStart').value=rally.start;
  if(document.activeElement!==$('wfRallyEnd'))$('wfRallyEnd').value=rally.end;
+ $('wfRallyOutcome').value=rally.outcome?.status==='confirmed'?rally.outcome.winner:'';
  const body=$('wfContactRows');body.replaceChildren();
  for(const row of rally.contacts){
   const tr=document.createElement('tr');
@@ -627,14 +630,28 @@ function renderContacts(){
   const act=document.createElement('td'),actSel=document.createElement('select');
   for(const a of CONTACT_ACTIONS){const o=document.createElement('option');o.value=a;o.textContent=a==='contact'?'Sconosciuta':ACTIONS[a];actSel.append(o);}
   actSel.value=row.action;act.append(actSel);tr.append(act);
+  const dir=document.createElement('td');
+  const zoneSel=(value,label)=>{const sel=document.createElement('select');sel.setAttribute('aria-label',label);
+   for(const z of ['',1,2,3,4,5,6,7,8,9]){const o=document.createElement('option');o.value=z;o.textContent=z||'?';sel.append(o);}
+   sel.value=value??'';return sel;};
+  const startZone=zoneSel(row.direction?.start_zone,'Zona partenza'),endZone=zoneSel(row.direction?.end_zone,'Zona arrivo');
+  dir.append(document.createTextNode(row.direction?`Zona `:'Direzione: conferma attacco/battuta '),startZone,document.createTextNode(' → '),endZone,
+   document.createTextNode(row.direction?` · ${row.direction.observed_points} punti osservati, ${row.direction.floor_distance_m??'—'} m proiezione pavimento (${row.direction.status==='confirmed'?'confermata':'da confermare'})`:''));tr.append(dir);
+  const val=document.createElement('td'),ratingSel=document.createElement('select');ratingSel.setAttribute('aria-label','Valutazione tocco');
+  for(const [v,label] of [['','Ignota'],...RATINGS.map(r=>[r,r])]){const o=document.createElement('option');o.value=v;o.textContent=label;ratingSel.append(o);}
+  ratingSel.value=row.evaluation_status==='confirmed'?row.evaluation||'':row.evaluation_proposal?.value||'';
+  val.append(ratingSel,document.createTextNode(row.evaluation_status==='confirmed'?' confermata':row.evaluation_proposal?.value?` proposta: ${row.evaluation_proposal.evidence}`:row.evaluation_proposal?` ${row.evaluation_proposal.evidence}`:' nessuna proposta'));tr.append(val);
   const ev=document.createElement('td');ev.textContent=row.evidence?.text||'';tr.append(ev);
   const rev=document.createElement('td');rev.append(document.createTextNode(REVIEW_STATES[row.review_state]+' '));
   for(const [state,label] of [['confirmed','Conferma'],['proposed','Riapri'],['excluded','Escludi']]){
    const b=document.createElement('button');b.type='button';b.textContent=label;
    b.onclick=()=>{try{
      const next=reviewContact(row,{state,action:actSel.value,team:teamSel.value,jersey:jersey.value===''?null:Number(jersey.value),
+      evaluation:state==='confirmed'?ratingSel.value:'',start_zone:startZone.value,end_zone:endZone.value,
       athlete_id:teamSel.value===row.team&&Number(jersey.value||0)===row.jersey?row.athlete_id:null});
-     rally.contacts=rally.contacts.map(r=>r.id===row.id?next:r);
+     rally.contacts=enrichContacts(rally.contacts.map(r=>r.id===row.id?next:r),analysis.ball,calibrationMatrix(),{outcome:rally.outcome??null});
+     // enrich recomputes proposals; restore human-confirmed direction/evaluation
+     rally.contacts=rally.contacts.map(r=>r.id===row.id?{...r,direction:next.direction,evaluation:next.evaluation,evaluation_status:next.evaluation_status}:r);
      record(analysis,'contact_review',row,next);save();renderContacts();
      $('wfContactStatus').textContent=`Contatto a ${row.t.toFixed(2)} s: ${REVIEW_STATES[state]}. Salvato nel progetto.`;
     }catch(e){$('wfContactStatus').textContent=e.message;}};
@@ -644,10 +661,21 @@ function renderContacts(){
  }
  if(!rally.contacts.length)$('wfContactStatus').textContent='Scegli lo scambio e genera le proposte: persone e palla sono automatici, conferma e classificazione sono tue.';
 }
+$('wfRallyOutcome').onchange=()=>{const rally=rallyReview(),winner=$('wfRallyOutcome').value;
+ rally.outcome=winner?{status:'confirmed',winner}:{status:'unknown',winner:''};
+ rally.contacts=enrichContacts(rally.contacts,analysis.ball,calibrationMatrix(),{outcome:rally.outcome});
+ record(analysis,'rally_outcome',null,rally.outcome);save();renderContacts();
+ $('wfContactStatus').textContent=winner?'Esito scambio confermato: i voti proposti ora devono essere sostenuti da punto/errore o da catena confermata, altrimenti restano ignoti.':'Esito scambio sconosciuto: nessun voto terminale proposto.';};
 $('wfGenerateContacts').onclick=runRallyPeopleThenContacts;
 $('wfAddContact').onclick=()=>{const rally=rallyReview(),t=currentFrame(analysis)?.t;
  try{const row=manualContact(t,rally);rally.contacts=mergeContactProposals(rally.contacts,[],rally).concat(row).sort((a,b)=>a.t-b.t);
  record(analysis,'contact_manual',null,row);save();renderContacts();}catch(e){$('wfContactStatus').textContent=e.message;}};
+$('wfContactsDVW').onclick=()=>{const rally=rallyReview();try{
+ const out=contactsToDVW(rally.contacts,{source:analysis.video_name||'video',sourceStart:0,sourceEnd:rally.end,duration:Math.max(rally.end,analysis.end||rally.end),hasAudio:false},
+  {homeHalf:$('wfDvwHome').value,setNumber:Number($('wfDvwSet').value)});
+ const url=URL.createObjectURL(new Blob([out.text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='rallylab-scambio.dvw';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('wfContactStatus').textContent='DVW esportato: valutazioni e zone solo se confermate, altrimenti ignote.';
+ }catch(e){$('wfContactStatus').textContent='DVW non esportato: '+e.message;}};
 $('wfContactsCSV').onclick=()=>{const rally=rallyReview(),url=URL.createObjectURL(new Blob([contactsToCSV(rally.contacts)],{type:'text/csv;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download='rallylab-contatti-scambio.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 
@@ -1043,7 +1071,14 @@ $('wfTrackExclude').onclick=()=>action(()=>{
  record(analysis,'workflow_non_player',before,p);if(w().tracking)proposeWorkflowTracking(analysis);
 });
 
-function drawBall(ctx){const b=analysis?.ball;if(!b||!f_time())return;const t=f_time();for(const p of ballTrail(b,t)){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.fill();}const p=ballAt(b,t);if(p){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.strokeStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.lineWidth=3;ctx.setLineDash(p.net_touch?[5,4]:[]);ctx.stroke();ctx.setLineDash([]);$('wfBallInfo').textContent=ballLabel(p);}else if(b)$('wfBallInfo').textContent='Palla non rilevata in questo istante.';}
+function drawBall(ctx){const b=analysis?.ball;if(!b||!f_time())return;const t=f_time();
+ // Confirmed/proposed serve-attack direction arrow (observed ball only).
+ for(const row of analysis.rally_review?.contacts??[]){const d=row.direction;if(!d||Math.abs(row.t-t)>1.5)continue;
+  const [x1,y1]=imagePixel(d.image_start),[x2,y2]=imagePixel(d.image_end),ang=Math.atan2(y2-y1,x2-x1);
+  ctx.strokeStyle=d.status==='confirmed'?'#5ff1cd':'#ffcf5c';ctx.lineWidth=4;ctx.setLineDash(d.status==='confirmed'?[]:[8,6]);
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-16*Math.cos(ang-.45),y2-16*Math.sin(ang-.45));ctx.lineTo(x2-16*Math.cos(ang+.45),y2-16*Math.sin(ang+.45));ctx.closePath();ctx.fillStyle=ctx.strokeStyle;ctx.fill();
+  ctx.font='bold 14px system-ui';ctx.fillText(`zona ${d.start_zone??'?'}→${d.end_zone??'?'}`,x2+8,y2-8);}for(const p of ballTrail(b,t)){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.fill();}const p=ballAt(b,t);if(p){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.strokeStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.lineWidth=3;ctx.setLineDash(p.net_touch?[5,4]:[]);ctx.stroke();ctx.setLineDash([]);$('wfBallInfo').textContent=ballLabel(p);}else if(b)$('wfBallInfo').textContent='Palla non rilevata in questo istante.';}
 function f_time(){return currentFrame(analysis)?.t??null;}
 $('wfLineOpacity').oninput=e=>{$('wfLineOpacityOut').textContent=e.target.value+'%';drawPhoto();};
 $('wfNetEnabled').onchange=e=>{if(!analysis)return;const on=e.target.checked;w().net_enabled=on;syncNetToggle();

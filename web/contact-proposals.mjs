@@ -4,7 +4,8 @@
 // requires observed ball points for both trajectory change and proximity;
 // estimated ball points may describe continuity context, but they are not
 // evidence of a contact and cannot create a proposal by themselves.
-import {ACTIONS,SKILLS,toCSV} from './evidence.mjs';
+import {ACTIONS,SKILLS,RATINGS,toCSV} from './evidence.mjs';
+import {exportEvidenceToDVW} from './dvw-export.mjs';
 
 export const CONTACT_ACTIONS=['contact','serve','pass','set','spike','block','dig','cover','freeball'];
 export const REVIEW_STATES={proposed:'Da rivedere',confirmed:'Confermato',excluded:'Escluso'};
@@ -92,14 +93,21 @@ export function manualContact(t,rally){
   evidence:{ball:'manual',text:'Aggiunto manualmente: tocco, atleta e classificazione da confermare.'}};
 }
 
-export function reviewContact(row,{state,action,team,jersey,athlete_id}={}){
+export function reviewContact(row,{state,action,team,jersey,athlete_id,evaluation,start_zone,end_zone}={}){
  if(!Object.hasOwn(REVIEW_STATES,state))throw Error('Stato di revisione non valido.');
  if(action!==undefined&&!CONTACT_ACTIONS.includes(action))throw Error('Azione non valida.');
  if(team!==undefined&&!['near','far',''].includes(team))throw Error('Squadra non valida.');
  if(jersey!==undefined&&jersey!==null&&(!Number.isInteger(jersey)||jersey<1||jersey>99))throw Error('Maglia da 1 a 99 oppure sconosciuta.');
+ if(evaluation!==undefined&&evaluation!==''&&!RATINGS.includes(evaluation))throw Error('Valutazione non valida.');
+ for(const z of [start_zone,end_zone])if(z!==undefined&&z!==null&&z!==''&&!/^[1-9]$/.test(String(z)))throw Error('Zona da 1 a 9 oppure sconosciuta.');
  const next={...row,review_state:state,
   action:action??row.action,team:team??row.team,jersey:jersey===undefined?row.jersey:jersey,
-  athlete_id:athlete_id===undefined?row.athlete_id:athlete_id};
+  athlete_id:athlete_id===undefined?row.athlete_id:athlete_id,
+  evaluation:evaluation===undefined?(row.evaluation||''):evaluation,
+  evaluation_status:evaluation===undefined?(row.evaluation_status||'unknown'):(evaluation?'confirmed':'unknown'),
+  direction:row.direction?{...row.direction,status:state==='confirmed'?'confirmed':'proposed',
+   start_zone:start_zone===undefined?row.direction.start_zone:(start_zone?Number(start_zone):null),
+   end_zone:end_zone===undefined?row.direction.end_zone:(end_zone?Number(end_zone):null)}:row.direction??null};
  if(state==='confirmed'){
   if(!SKILLS[next.action])throw Error('Per confermare scegli prima un’azione: la proposta automatica resta sconosciuta.');
   next.contact_status='confirmed';next.action_status='confirmed';
@@ -114,7 +122,27 @@ export function contactsToCSV(rows,{sourceStart=0}={}){
  const evidence=rows.map(r=>({id:r.id,t:r.t,start:r.start,end:r.end,team:r.team||'',jersey:r.jersey??null,
   action:ACTIONS[r.action]?r.action:'contact',outcome:'',contact_status:r.contact_status,action_status:r.action_status,
   visual_evidence:r.evidence?.text||'',audio_clue:'Traccia audio assente',
-  review_reason:`Stato revisione: ${REVIEW_STATES[r.review_state]||r.review_state}; fonte: ${r.source}; punteggio indizi: ${r.score??'manuale'}.`,
-  evaluation:'',model_ref:r.athlete_id||null}));
+  review_reason:`Stato revisione: ${REVIEW_STATES[r.review_state]||r.review_state}; fonte: ${r.source}; punteggio indizi: ${r.score??'manuale'}.${r.direction?' '+r.direction.evidence:''}${r.evaluation_proposal?' '+r.evaluation_proposal.evidence:''}`,
+  evaluation:r.evaluation_status==='confirmed'?r.evaluation||'':'',
+  start_zone:r.direction?.status==='confirmed'&&r.direction.start_zone?String(r.direction.start_zone):'',
+  end_zone:r.direction?.status==='confirmed'&&r.direction.end_zone?String(r.direction.end_zone):'',
+  model_ref:r.athlete_id||null}));
  return toCSV(evidence,{sourceStart});
+}
+
+export function contactsToEvidence(rows){
+ return rows.map(r=>({id:r.id,t:r.t,start:r.start,end:r.end,team:r.team||'',jersey:r.jersey??null,
+  action:ACTIONS[r.action]?r.action:'contact',outcome:'',contact_status:r.contact_status,action_status:r.action_status,
+  visual_evidence:[r.evidence?.text||'',r.direction?.evidence||'',r.evaluation_proposal?.evidence||''].filter(Boolean).join(' '),
+  audio_clue:'Traccia audio assente',
+  review_reason:`Stato revisione: ${REVIEW_STATES[r.review_state]||r.review_state}; valutazione ${r.evaluation_status==='confirmed'?'confermata':'non confermata, ignota nel DVW'}.`,
+  evaluation:r.evaluation_status==='confirmed'?r.evaluation||'':'',
+  start_zone:r.direction?.status==='confirmed'&&r.direction.start_zone?String(r.direction.start_zone):'',
+  end_zone:r.direction?.status==='confirmed'&&r.direction.end_zone?String(r.direction.end_zone):'',
+  model_ref:r.athlete_id||null}));
+}
+// DVW rating/zones come only from human-confirmed values; proposals stay
+// unknown (~ / empty) in the exported file.
+export function contactsToDVW(rows,meta,settings){
+ return exportEvidenceToDVW(contactsToEvidence(rows),meta,settings);
 }

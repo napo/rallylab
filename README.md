@@ -79,6 +79,19 @@ Il percorso segue sette passi, uno alla volta:
    evidenza e stato di revisione; identità incerte non assegnate). Puoi
    confermare, correggere, escludere e aggiungere manualmente; tutto si salva
    nel progetto (`rally_review`) e si esporta con il CSV evidenze esistente.
+   Per attacchi e battute confermati l'app traccia la direzione dalla
+   traiettoria palla **osservata** dopo il tocco (freccia 2D e, nel replay
+   esistente, freccia 3D): zone partenza/arrivo da proiezione sul pavimento
+   del campo calibrato, dichiarate ignote quando la proiezione di palla in
+   aria non è affidabile. Una valutazione viene proposta solo se l'esito
+   dello scambio confermato (punto/errore, lato vincente) o una catena di
+   tocchi confermata la sostiene — ricezione/alzata/attacco per la qualità
+   della ricezione, specchio della ricezione confermata per la battuta —
+   con la semantica delle etichette OpenVolleyScout/DataVolley; altrimenti
+   resta ignota con il motivo dichiarato. Voto e zone entrano in CSV/DVW
+   solo dopo conferma o correzione umana, altrimenti restano ignoti (`~`
+   nel DVW). Audit del riuso OpenVolleyScout:
+   `docs/OPEN-VOLLEYSCOUT-REUSE.md`.
 
 Identità e posizione hanno conferme distinte. Una proposta non diventa una
 conferma automaticamente; una maglia duplicata nella stessa squadra e nello

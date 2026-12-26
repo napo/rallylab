@@ -194,7 +194,26 @@
         2.7,
         -1.31
       ],
-      "position_basis": "nearest RF-DETR person feet + action height estimate; identity unknown"
+      "position_basis": "nearest RF-DETR person feet + action height estimate; identity unknown",
+      "direction_arrow": {
+        "status": "confirmed",
+        "basis": "observed_ball_only",
+        "from": [
+          -2.39,
+          2.7,
+          -1.31
+        ],
+        "to": [
+          2.19,
+          1.0,
+          2.12
+        ],
+        "start_zone": null,
+        "end_zone": null,
+        "note": "Direction from observed ball after contact; 3D endpoint is the next reviewed contact position estimate."
+      },
+      "evaluation": "!",
+      "evaluation_status": "confirmed"
     },
     {
       "id": "contact-74000",

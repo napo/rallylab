@@ -1,3 +1,31 @@
+> **26 dicembre 2026 — voto solo se esito/catena confermata lo sostiene:**
+> audit riuso OpenVolleyScout in `docs/OPEN-VOLLEYSCOUT-REUSE.md`:
+> vendorizzati parser/serializer/rotation-repair, nessuna inferenza voti
+> in OVS; riusate semantica etichette valutazione per skill (attacco `!`
+> = muro-rigioco, non difesa), zone e round-trip DVW. Regola napo:
+> valutazione proposta solo con esito punto/errore confermato (selettore
+> nel passo Controlla, `rally.outcome`) o catena confermata
+> (ricezione→alzata→attacco, alzata→attacco, battuta specchio ricezione
+> confermata, attacco specchio difesa confermata); gap >1,6 s = probabile
+> tocco mancante, voto ignoto con motivo. Caso debole part-02 alzata
+> 70,90 s: ora ignota, non più `-`. Direzione attacchi/battute invariata
+> (palla osservata, zone ignote se proiezione inaffidabile). Test
+> touch-direction 5/5. Niente build/tag/release.
+>
+> **26 dicembre 2026 — direzione attacchi/battute + valutazioni:**
+> `web/touch-direction.mjs`: per serve/spike confermati, freccia da punti
+> palla osservati dopo il tocco (stimati solo contesto, mai prova), zone
+> partenza/arrivo da proiezione pavimento campo calibrato con guardia
+> anti-proiezione assurda (palla in aria: zone ignote, correggibili in
+> tabella). Valutazione proposta con evidenza per ogni tocco; conferma/
+> correzione in tabella, CSV/DVW (`contactsToDVW`) con voto e zone solo
+> se confermati, altrimenti ignoti. Freccia 2D nel wizard e freccia 3D
+> aggiunta alla scena esistente senza sostituirla. Prova reale part-02:
+> spike 72,67 s, 39 punti osservati, valutazione proposta `!` (difeso a
+> 74,00 s), zone ignote per proiezione inaffidabile; battuta controllo
+> 65,2 s, 28 osservati. Test touch-direction 4/4, suite JS 190/190.
+> Niente build/tag/release.
+>
 > **26 dicembre 2026 — test completo part-02, 3D esteso + DVW:** scambio
 > 60–75 s, RF-DETR 363 proposte persone su 31 fotogrammi, palla 206
 > osservati + 31 stimati, 4 proposte contatto. Revisione visiva esplicita

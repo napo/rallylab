@@ -218,6 +218,14 @@ fn still_canvas_smoke_result(result:String)->Result<bool,String>{
  std::process::exit(if ok{0}else{1});
 }
 #[tauri::command]
+fn wizard_smoke_result(result:String)->Result<bool,String>{
+ let Ok(out)=std::env::var("RALLYLAB_WIZARD_SMOKE_OUT") else {return Ok(false)};
+ std::fs::write(&out,&result).map_err(|e|e.to_string())?;
+ println!("{result}");
+ let ok=serde_json::from_str::<serde_json::Value>(&result).map(|v|v["ok"]==true).unwrap_or(false);
+ std::process::exit(if ok{0}else{1});
+}
+#[tauri::command]
 fn video_frame_cache_status(app:tauri::AppHandle)->Result<FrameCacheStatus,String>{cache_status(&app)}
 #[tauri::command]
 fn clear_video_frame_cache(app:tauri::AppHandle)->Result<FrameCacheStatus,String>{
@@ -349,6 +357,66 @@ fn main() {
                     Err(e)=>{ eprintln!("smoke test failed: {e}"); std::process::exit(1); }
                 }
             }
+            if args.first().map(|a|a.as_str())==Some("--wizard-smoke") {
+                // Real wizard proof (Linux WebKitGTK): remember VIDEO,
+                // dispatch the same VideoSource the native dialog returns,
+                // then drive Fotogramma -> Campo in the actual wizard DOM
+                // and report suggestions, court proposal and photo pixels.
+                let (Some(video),Some(out))=(args.get(1).cloned(),args.get(2).cloned()) else {
+                    eprintln!("Usage: rallylab --wizard-smoke VIDEO OUT.json"); std::process::exit(2);
+                };
+                std::env::set_var("RALLYLAB_WIZARD_SMOKE_OUT",&out);
+                let handle=app.handle().clone();
+                std::thread::spawn(move||{
+                    let video=std::path::PathBuf::from(video);
+                    let source=match video_source(&handle,&video){Ok(s)=>s,Err(e)=>{eprintln!("wizard smoke probe failed: {e}");std::process::exit(1);}};
+                    if let Ok(mut slot)=handle.state::<JobState>().video.lock(){*slot=Some(video);}
+                    let source_json=serde_json::to_string(&source).unwrap();
+                    std::thread::sleep(std::time::Duration::from_millis(1500));
+                    let Some(window)=handle.get_webview_window("main") else { eprintln!("wizard smoke: no main window"); std::process::exit(1); };
+                    let js=format!(r#"(async()=>{{
+                      if(!location.pathname.endsWith('tracking.html')){{location.href='tracking.html';return;}}
+                      if(window.__wizardSmokeStarted)return; window.__wizardSmokeStarted=true;
+                      const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+                      const source={source_json};
+                      try{{localStorage.clear();}}catch(e){{}}
+                      window.dispatchEvent(new CustomEvent('rallylab:open-desktop-video',{{detail:source}}));
+                      let suggestions=0,frameStatus='',jobDetail='';
+                      for(let i=0;i<240;i++){{await sleep(500);
+                        suggestions=document.querySelectorAll('#wfFrameSuggestions .frame-suggestion').length;
+                        frameStatus=document.getElementById('wfFrameStatus')?.textContent||'';
+                        jobDetail=document.getElementById('wfJobDetail')?.textContent||'';
+                        if(suggestions>0)break;
+                        if(/non riuscita|insecure/i.test(frameStatus+jobDetail))break;
+                        if(i>0&&i%20===0&&!frameStatus)window.dispatchEvent(new CustomEvent('rallylab:open-desktop-video',{{detail:source}}));
+                      }}
+                      let court='',photoReadable=false,photoNonBlack=0,photoError='',nextDisabled=null;
+                      if(suggestions>0){{
+                        document.querySelector('#wfFrameSuggestions .frame-suggestion')?.click();
+                        await sleep(800);
+                        document.getElementById('wfNext')?.click();
+                        for(let i=0;i<240;i++){{await sleep(500);
+                          court=document.getElementById('wfCourtProposal')?.textContent||'';
+                          if(/Campo rilevato|non avviato|non riuscito/i.test(court))break;
+                        }}
+                        nextDisabled=document.getElementById('wfNext')?.disabled;
+                        try{{const photo=document.getElementById('wfPhoto');const ctx=photo.getContext('2d');
+                          const d=ctx.getImageData(0,0,photo.width,photo.height).data;photoReadable=true;
+                          for(let i=0;i<d.length;i+=16)if(d[i]+d[i+1]+d[i+2]>60)photoNonBlack++;
+                        }}catch(e){{photoError=String(e&&e.message||e);}}
+                      }}
+                      const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100;
+                      await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError}})}});
+                    }})()"#);
+                    for attempt in 0..360 {
+                        if attempt%10==0 { let _=window.eval(&js); }
+                        std::thread::sleep(std::time::Duration::from_millis(500));
+                        if std::path::Path::new(&out).exists() { return; }
+                    }
+                    eprintln!("wizard smoke timed out");std::process::exit(1);
+                });
+                return Ok(());
+            }
             if args.first().map(|a|a.as_str())==Some("--still-canvas-smoke") {
                 // Real WebView proof (Linux WebKitGTK): native stills as
                 // data URLs must stay readable on canvas. Extracts the
@@ -392,7 +460,7 @@ fn main() {
             Ok(())
         })
         .manage(JobState::default())
-        .invoke_handler(tauri::generate_handler![engine_status, save_project, analyze_clip, cancel_analysis, models_status, ensure_models, install_model_file, run_person_proposals, run_ball_trajectory, pick_video_source, extract_video_frames, still_canvas_smoke_result, video_frame_cache_status, clear_video_frame_cache])
+        .invoke_handler(tauri::generate_handler![engine_status, save_project, analyze_clip, cancel_analysis, models_status, ensure_models, install_model_file, run_person_proposals, run_ball_trajectory, pick_video_source, extract_video_frames, still_canvas_smoke_result, wizard_smoke_result, video_frame_cache_status, clear_video_frame_cache])
         .run(tauri::generate_context!())
         .expect("Cannot start RallyLab");
 }

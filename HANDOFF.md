@@ -1,3 +1,18 @@
+> **26 dicembre 2026 — insecure persistente, wizard vero:** napo
+> riproduceva ancora "The operation is insecure · 0 miniature su 61"
+> su part-01/part-02. Cause chiuse: video originale via asset protocol
+> contamina il canvas e la sonda nero ingoiava l'eccezione come "non
+> nero"; scansione/fondo mediano su desktop ora usano sempre still
+> FFmpeg data-URL, video asset mai disegnato su canvas leggibile;
+> errori canvas riportano fase e tipo sorgente (data/asset/blob/video,
+> mai base64) con stack in console; dev server `Cache-Control:
+> no-store` contro frontend stale in WebKitGTK. Prova reale Tauri
+> Linux Xvfb col vero wizard (`--wizard-smoke VIDEO OUT.json`, stessa
+> VideoSource del dialogo nativo, DOM Fotogramma→Campo): part-01 e
+> part-02, 5 proposte ciascuno, campo rilevato, foto calibrazione
+> leggibile e non nera. Riavviare `desktop:dev` dopo pull: processo
+> vecchio = frontend/backend vecchi. Niente build installer.
+>
 > **26 dicembre 2026 — still desktop leggibili su canvas:** gli still
 > FFmpeg non passano più da `convertFileSrc` (asset protocol, origine
 > diversa: canvas contaminato su Linux WebKitGTK, "The operation is

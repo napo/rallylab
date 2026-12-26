@@ -113,7 +113,7 @@ test('court proposal loads chosen still first and never finishes on black',async
 test('desktop frame suggestions use FFmpeg stills with detailed failure',async()=>{
  const ui=await read('tracking-workflow-ui.mjs');
  assert.match(ui,/loadNativeScanImages/);
- assert.match(ui,/window\.__TAURI__&&\(nativeFrame\|\|pendingNative\)/);
+ assert.match(ui,/if\(window\.__TAURI__\)\{/); // desktop scan always native stills, never asset video on canvas
  assert.match(ui,/one bad timestamp must/);
  assert.match(ui,/still FFmpeg insufficienti/);
  assert.match(ui,/Ricerca fotogrammi ottimali non riuscita/);
@@ -125,4 +125,12 @@ test('desktop frame suggestions use FFmpeg stills with detailed failure',async()
  assert.match(ui,/loadNativeStill\(frame\)/);
  assert.match(ui,/frames\.map\(f=>loadNativeStill\(f\)\)/);
  assert.doesNotMatch(ui,/loadImage\(window\.__TAURI__\.core\.convertFileSrc\(f/);
+ // Tainted asset video must switch to FFmpeg stills, not be read as
+ // "not black"; canvas failures report phase + source kind, no base64.
+ assert.match(ui,/videoCanvasState\(\)==='tainted'/);
+ assert.match(ui,/readCanvasPixels\(ctx,w,h,'scansione-fotogramma',scanSource\)/);
+ assert.match(ui,/readCanvasPixels\(ctx,w,h,'fondo-mediano-campo',medianSource\)/);
+ assert.match(ui,/sorgente canvas=/);
+ const serve=await read('../scripts/serve.mjs');
+ assert.match(serve,/Cache-Control','no-store'/);
 });

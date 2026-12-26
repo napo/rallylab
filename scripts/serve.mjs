@@ -22,6 +22,9 @@ export function createStaticServer({root=path.resolve('web'),basePath='/'}={}){
    const size=info.size;
    res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');
    res.setHeader('Accept-Ranges','bytes');
+   // Dev server: never let WebKitGTK cache a stale wizard frontend
+   // across desktop:dev restarts (old JS + new Rust = insecure canvas).
+   res.setHeader('Cache-Control','no-store');
    let start=0,end=size-1;
    if(req.headers.range){
     const m=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range);

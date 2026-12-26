@@ -55,6 +55,24 @@ const mediaTime=()=>nativeFrame?nativeFrame.time:video.currentTime;
 const mediaPaused=()=>nativeFrame?nativeFrame.paused:video.paused;
 const mediaSeeking=()=>nativeFrame?nativeFrame.loading:video.seeking;
 const mediaSource=()=>nativeFrame?.image||video;
+// Canvas diagnostics: report phase + source kind only, never base64.
+// Asset-protocol video/images taint the canvas on Linux WebKitGTK;
+// data-URL stills and blob video are same-origin and readable.
+function canvasSourceKind(source){
+ const src=source?.currentSrc||source?.src||'';
+ const tag=source?.tagName?.toLowerCase()||'unknown';
+ const kind=src.startsWith('data:')?'data-url':src.startsWith('blob:')?'blob':/^(asset:|https?:\/\/asset\.localhost)/.test(src)?'asset-url':src?'other-url':'no-src';
+ return `${tag}:${kind}`;
+}
+function readCanvasPixels(ctx,width,height,phase,source){
+ try{return ctx.getImageData(0,0,width,height);}
+ catch(e){
+  const kind=canvasSourceKind(source);
+  console.error('[rallylab canvas]',phase,kind,e?.stack||e);
+  const err=new Error(`${e.message||e} [fase=${phase}, sorgente canvas=${kind}]`);
+  err.cause=e;err.canvasPhase=phase;err.canvasSourceKind=kind;throw err;
+ }
+}
 const decoded=()=>nativeFrame?!!nativeFrame.image&&!nativeFrame.loading:!videoBroken&&!video.error&&video.readyState>=2&&mediaWidth()>0&&!mediaSeeking();
 const ready=()=>matched()&&decoded()&&currentFrame(analysis)&&Math.abs(mediaTime()+media.offset-w().time)<.075;
 const formatBytes=n=>!Number.isFinite(n)?'—':n<1024?`${n} B`:n<1024**2?`${(n/1024).toFixed(0)} KiB`:`${(n/1024**2).toFixed(1).replace('.',',')} MiB`;
@@ -167,21 +185,22 @@ $('wfVideoFile').onchange=()=>{
  $('wfVideoName').textContent=file.name;$('wfFfmpegOpen').hidden=true;message('Carico il video…');render();
 };
 $('wfNewVideo').onclick=localVideo;
-function videoLooksBlack(){
+function videoCanvasState(){
  try{
-  if(!video.videoWidth||!video.videoHeight)return false;
+  if(!video.videoWidth||!video.videoHeight)return 'unknown';
   const c=document.createElement('canvas');c.width=160;c.height=Math.max(54,Math.round(160*video.videoHeight/video.videoWidth));
   const ctx=c.getContext('2d');ctx.drawImage(video,0,0,c.width,c.height);
-  return isBlankSample({t:0,...grayscaleFromImage(ctx.getImageData(0,0,c.width,c.height))});
- }catch{return false;}
+  return isBlankSample({t:0,...grayscaleFromImage(readCanvasPixels(ctx,c.width,c.height,'sonda-video',video))})?'black':'readable';
+ }catch(e){console.error('[rallylab canvas] sonda-video',canvasSourceKind(video),e?.stack||e);return 'tainted';}
 }
+const videoLooksBlack=()=>videoCanvasState()==='black';
 function sourceLooksBlack(source=mediaSource()){
  try{
   const width=source?.naturalWidth||source?.videoWidth||mediaWidth(),height=source?.naturalHeight||source?.videoHeight||mediaHeight();
   if(!source||!width||!height)return true;
   const c=document.createElement('canvas');c.width=160;c.height=Math.max(54,Math.round(160*height/width));
   const ctx=c.getContext('2d');ctx.drawImage(source,0,0,c.width,c.height);
-  return isBlankImageData(ctx.getImageData(0,0,c.width,c.height));
+  return isBlankImageData(readCanvasPixels(ctx,c.width,c.height,'sonda-sorgente',source));
  }catch{return true;}
 }
 async function ensureChosenStill(frame){
@@ -297,16 +316,7 @@ function probeBlackFrames(){
  };
  blackProbe.step=step;if(Math.abs(video.currentTime-(times[0]??0))<.01)step();else video.currentTime=times[0]??0;
 }
-async function pickDesktopVideo(){
- if(!window.__TAURI__)return;
- message('Scegli il video nella finestra di sistema. Se annulli, non cambia nulla.');
- feedbackBar.start({title:'Video senza copia intera',stage:'Scegli il video nella finestra di sistema.',fraction:null,detail:'Provo prima l’originale diretto; se la WebView lo dà nero uso solo fotogrammi FFmpeg. Se annulli, video e fotogrammi attuali restano come sono.'},null);
- try{
-  const out=await window.__TAURI__.core.invoke('pick_video_source');
-  if(!out){
-   feedbackBar.finish({title:'Video senza copia intera',stage:'Scelta annullata: non è cambiato nulla.',fraction:null,detail:'Video, fotogrammi e proposte attuali sono rimasti come erano.',state:'cancelled'});
-   message('Scelta annullata: non è cambiato nulla.');return;
-  }
+function openDesktopVideoSource(out){
   invalidateJobs();videoJobToken++;blackProbe=null;pendingNative=out;nativeFrame=null;videoBroken=false;frameScanFor=null;
   frameCacheStatus={bytes:out.frame_cache_bytes,files:out.frame_cache_files,limit_bytes:out.frame_cache_limit_bytes,legacy_proxy_bytes:frameCacheStatus?.legacy_proxy_bytes??0};renderFrameCache();
   const same=analysis&&analysis.video_name===out.name&&analysis.video_size===out.size;
@@ -318,13 +328,30 @@ async function pickDesktopVideo(){
   feedbackBar.update({title:'Video senza copia intera',stage:'Provo l’originale diretto nella WebView…',fraction:.5,detail:'Se si vede, non creo nulla. Se è nero, passo ai fotogrammi FFmpeg su richiesta.'});
   video.src=window.__TAURI__.core.convertFileSrc(out.original_path);
   render();
+}
+async function pickDesktopVideo(){
+ if(!window.__TAURI__)return;
+ message('Scegli il video nella finestra di sistema. Se annulli, non cambia nulla.');
+ feedbackBar.start({title:'Video senza copia intera',stage:'Scegli il video nella finestra di sistema.',fraction:null,detail:'Provo prima l’originale diretto; se la WebView lo dà nero uso solo fotogrammi FFmpeg. Se annulli, video e fotogrammi attuali restano come sono.'},null);
+ try{
+  const out=await window.__TAURI__.core.invoke('pick_video_source');
+  if(!out){
+   feedbackBar.finish({title:'Video senza copia intera',stage:'Scelta annullata: non è cambiato nulla.',fraction:null,detail:'Video, fotogrammi e proposte attuali sono rimasti come erano.',state:'cancelled'});
+   message('Scelta annullata: non è cambiato nulla.');return;
+  }
+  openDesktopVideoSource(out);
  }catch(e){
   feedbackBar.finish({title:'Video senza copia intera',stage:'Non riesco ad aprire il video scelto.',fraction:null,detail:String(e),state:'error'});
   message('Video non aperto: '+String(e)+' Fotogrammi e proposte già presenti non vengono cancellati.');
  }
 }
+// Real-wizard smoke (--wizard-smoke): the backend remembers a real
+// video and dispatches the same source the native dialog would return,
+// so the whole wizard path runs without a file dialog.
+window.addEventListener?.('rallylab:open-desktop-video',event=>{if(window.__TAURI__&&event.detail?.original_path)openDesktopVideoSource(event.detail);});
 video.onloadedmetadata=()=>{
  if(nativeFrame)return;
+ if(pendingNative&&videoCanvasState()==='tainted'){enableNativeFrames('Video originale via asset protocol non leggibile su canvas (origine diversa): uso fotogrammi FFmpeg su richiesta, nessuna copia intera.');return;}
  if(pendingNative&&videoLooksBlack()){probeBlackFrames();return;}
  if(!analysis){localVideo();return;}
  if(matched()&&w().phase==='video')w().phase='frame';
@@ -333,6 +360,7 @@ video.onloadedmetadata=()=>{
 };
 video.onloadeddata=()=>{
  if(nativeFrame)return;
+ if(pendingNative&&videoCanvasState()==='tainted'){enableNativeFrames('Video originale via asset protocol non leggibile su canvas (origine diversa): uso fotogrammi FFmpeg su richiesta, nessuna copia intera.');return;}
  if(pendingNative&&videoLooksBlack()){probeBlackFrames();return;}
  if(!video.error)videoBroken=false;
  if(pendingNative){feedbackBar.finish({title:'Video senza copia intera',stage:'Originale diretto riproducibile: nessuna copia creata.',fraction:1,detail:'Persone e palla leggono il file originale.',state:'done'});message('Originale diretto riproducibile: nessuna copia creata.');}
@@ -416,7 +444,7 @@ async function runFrameScan({force=false}={}){
   // Native stills: batch-extract only the sampled thumbnails from the
   // original; the current preview frame does not move.
   let nativeImages=null,nativeErrors=[];
-  if(window.__TAURI__&&(nativeFrame||pendingNative)){
+  if(window.__TAURI__){
    // Desktop proposals always come from FFmpeg stills of the original,
    // even when the direct WebView preview happens to be visible.
    const loaded=await loadNativeScanImages(times,(done,total)=>feedbackBar.update(frameScanFeedback('sampling',done,total,scanSeconds)));
@@ -429,8 +457,9 @@ async function runFrameScan({force=false}={}){
    if(nativeImages&&!nativeImages[i])continue;
    if(!nativeImages)await seekOnce(times[i]);
    if(frameScanCancel||token!==frameScanToken)throw Error('Cancelled');
-   ctx.drawImage(nativeImages?nativeImages[i]:mediaSource(),0,0,w,h);
-   const image=ctx.getImageData(0,0,w,h);
+   const scanSource=nativeImages?nativeImages[i]:mediaSource();
+   ctx.drawImage(scanSource,0,0,w,h);
+   const image=readCanvasPixels(ctx,w,h,'scansione-fotogramma',scanSource);
    if(!image?.data?.length)continue;
    thumbCtx.drawImage(nativeImages?nativeImages[i]:mediaSource(),0,0,thumb.width,thumb.height);
    let thumbnail='';try{thumbnail=thumb.toDataURL?.('image/jpeg',.72)||'';}catch{}
@@ -936,7 +965,7 @@ function captureFrameImage(){
  try{
   const canvas=document.createElement('canvas');canvas.width=mediaWidth();canvas.height=mediaHeight();
   const ctx=canvas.getContext('2d');ctx.drawImage(mediaSource(),0,0,canvas.width,canvas.height);
-  const image=ctx.getImageData(0,0,canvas.width,canvas.height);
+  const image=readCanvasPixels(ctx,canvas.width,canvas.height,'fotogramma-campo',mediaSource());
   return image?.data?.length>=canvas.width*canvas.height*4?image:null;
  }catch{return null;}
 }
@@ -961,7 +990,7 @@ async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false,chose
  const restore=mediaTime();
  try{
   let nativeImages=null;
-  if(nativeFrame){
+  if(window.__TAURI__){
    const frames=await extractNativeFrames(Array.from({length:9},(_,i)=>mediaDuration()*(i+.5)/9),320);
    nativeImages=await Promise.all(frames.map(f=>loadNativeStill(f)));
   }
@@ -969,14 +998,15 @@ async function captureMedianImage(onProgress=()=>{},shouldCancel=()=>false,chose
    if(shouldCancel())throw Error('Cancelled');
    onProgress(i,9);
    if(!nativeImages)await seekOnce(mediaDuration()*(i+.5)/9);
-   ctx.drawImage(nativeImages?nativeImages[i]:mediaSource(),0,0,w,h);
-   const image=ctx.getImageData(0,0,w,h);
+   const medianSource=nativeImages?nativeImages[i]:mediaSource();
+   ctx.drawImage(medianSource,0,0,w,h);
+   const image=readCanvasPixels(ctx,w,h,'fondo-mediano-campo',medianSource);
    if(image?.data?.length>=w*h*4&&!isBlankImageData(image))frames.push(image.data);
    onProgress(i+1,9);
   }
- }catch(e){if(e.message==='Cancelled')throw e;/* handled by blank-frame check below */}
+ }catch(e){if(e.message==='Cancelled')throw e;console.error('[rallylab canvas] fondo-mediano',e?.canvasPhase||'',e?.canvasSourceKind||'',e?.stack||e);/* blank-frame check below reports insufficient real frames */}
  if(!nativeFrame)await seekOnce(restore);
- if(chosenStill){const cc=document.createElement('canvas');cc.width=w;cc.height=h;const cctx=cc.getContext('2d');cctx.drawImage(chosenStill.source,0,0,w,h);const ci=cctx.getImageData(0,0,w,h);if(isBlankImageData(ci))throw Error('fotogramma scelto nero: rilievo interrotto');frames.push(ci.data);}
+ if(chosenStill){const cc=document.createElement('canvas');cc.width=w;cc.height=h;const cctx=cc.getContext('2d');cctx.drawImage(chosenStill.source,0,0,w,h);const ci=readCanvasPixels(cctx,w,h,'fotogramma-scelto-campo',chosenStill.source);if(isBlankImageData(ci))throw Error('fotogramma scelto nero: rilievo interrotto');frames.push(ci.data);}
  if(frames.length<5)throw Error('fotogrammi reali insufficienti per il fondo mediano: anteprima nera o non caricata');
  onProgress(9,9);
  await new Promise(resolve=>setTimeout(resolve,0));

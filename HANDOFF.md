@@ -1,3 +1,17 @@
+> **26 dicembre 2026 — direzioni reali vs zone schematizzate DVW:**
+> `direction` schema `rallylab-direction/2`: `real` conserva la polilinea
+> dei punti palla osservati (immagine, proiezione pavimento se affidabile,
+> punteggio) nel progetto (`rally_review`, export JSON intero) e nel CSV
+> (`direction_real_observed_json` + stato/fonte schematica); `schematic`
+> contiene solo zone DataVolley partenza/arrivo proposte o corrette a
+> mano, nel DVW solo se confermate (zone ignote mai "confermate" dal solo
+> contatto). Conferma/correzione zone e re-enrich non sovrascrivono la
+> direzione reale; direzioni legacy piatte migrate da
+> `normalizeDirection`. Tabella/freccia 2D etichettano reale vs DVW
+> schematizzate. Prova part-02 spike 72,67 s: 39 punti reali conservati,
+> zone schematiche ignote (proiezione inaffidabile), DVW senza zone.
+> Test touch-direction 6/6, suite JS 192/192. Niente build/tag/release.
+>
 > **26 dicembre 2026 — voto solo se esito/catena confermata lo sostiene:**
 > audit riuso OpenVolleyScout in `docs/OPEN-VOLLEYSCOUT-REUSE.md`:
 > vendorizzati parser/serializer/rotation-repair, nessuna inferenza voti

@@ -27,8 +27,13 @@ export function evidenceAt(rows,t){return rows.filter(r=>t>=r.start&&t<=r.end).s
 export function clock(seconds){return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${(seconds%60).toFixed(2).padStart(5,'0')}`;}
 export function toCSV(rows,meta){
  const cols=['id','timestamp_start','timestamp_end','timestamp','timecode','team','jersey_number','action','outcome','contact_status','action_status','visual_evidence','audio_clue','review_reason','evaluation','start_zone','end_zone','model_reference_estimated'];
+ // Real observed direction (project truth) vs schematic DataVolley zones
+ // (start_zone/end_zone above): extra columns only when present.
+ const extra=rows.some(r=>r.direction_real_observed_json!==undefined)
+  ?['direction_real_observed_json','direction_schematic_status','direction_schematic_source']:[];
+ cols.push(...extra);
  const quote=(v,safe=false)=>{let s=v==null?'':String(v);if(safe&&/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- return '\uFEFF'+[cols.join(','),...rows.map(r=>[r.id,meta.sourceStart+r.start,meta.sourceStart+r.end,meta.sourceStart+r.t,clock(meta.sourceStart+r.t),r.team,r.jersey,r.action,r.outcome,r.contact_status,r.action_status,r.visual_evidence,r.audio_clue,r.review_reason,r.evaluation,r.start_zone||'',r.end_zone||'',r.model_ref].map((v,i)=>quote(v,[0,8,11,12,13,16].includes(i))).join(','))].join('\r\n')+'\r\n';
+ return '\uFEFF'+[cols.join(','),...rows.map(r=>[r.id,meta.sourceStart+r.start,meta.sourceStart+r.end,meta.sourceStart+r.t,clock(meta.sourceStart+r.t),r.team,r.jersey,r.action,r.outcome,r.contact_status,r.action_status,r.visual_evidence,r.audio_clue,r.review_reason,r.evaluation,r.start_zone||'',r.end_zone||'',r.model_ref,...extra.map(k=>r[k]??'')].map((v,i)=>quote(v,[0,8,11,12,13,16].includes(i))).join(','))].join('\r\n')+'\r\n';
 }
 export function reviewMoments(rows){const priorities={block:0,cover:1,ground:2,dig:3,spike:4,set:5,pass:6,serve:7};const selected=rows.filter(r=>r.action in priorities).sort((a,b)=>priorities[a.action]-priorities[b.action]||a.t-b.t).slice(0,3);
  const checks={block:['Segui la palla rispetto alle mani, prima e dopo il salto.','Un cambio di direzione sulle mani confermerebbe il tocco; il solo salto non basta.'],cover:['Guarda se la palla rimbalza su braccia o mani oppure è già diretta verso il pavimento.','Un contatto visibile aggiungerebbe una copertura; se è nascosto la chiamata resta dubbia.'],ground:['Confronta il primo rimbalzo sul pavimento con l’arrivo della difendente.','Un tocco prima del suolo cambierebbe la sequenza; l’assegnazione ufficiale del punto richiede conferma.']};

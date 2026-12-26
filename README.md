@@ -81,16 +81,22 @@ Il percorso segue sette passi, uno alla volta:
    nel progetto (`rally_review`) e si esporta con il CSV evidenze esistente.
    Per attacchi e battute confermati l'app traccia la direzione dalla
    traiettoria palla **osservata** dopo il tocco (freccia 2D e, nel replay
-   esistente, freccia 3D): zone partenza/arrivo da proiezione sul pavimento
-   del campo calibrato, dichiarate ignote quando la proiezione di palla in
-   aria non è affidabile. Una valutazione viene proposta solo se l'esito
+   esistente, freccia 3D). La direzione **reale** osservata (polilinea dei
+   punti palla, coordinate immagine e proiezione pavimento quando
+   affidabile) si conserva nel progetto (`direction.real`) e nel CSV
+   (`direction_real_observed_json`); nel DVW entrano solo le zone
+   partenza/arrivo **schematizzate** DataVolley (`direction.schematic`),
+   proposte dalla proiezione sul pavimento o corrette a mano e confermate,
+   dichiarate ignote quando la proiezione di palla in aria non è
+   affidabile. Confermare le zone non sovrascrive mai la direzione reale. Una valutazione viene proposta solo se l'esito
    dello scambio confermato (punto/errore, lato vincente) o una catena di
    tocchi confermata la sostiene — ricezione/alzata/attacco per la qualità
    della ricezione, specchio della ricezione confermata per la battuta —
    con la semantica delle etichette OpenVolleyScout/DataVolley; altrimenti
-   resta ignota con il motivo dichiarato. Voto e zone entrano in CSV/DVW
-   solo dopo conferma o correzione umana, altrimenti restano ignoti (`~`
-   nel DVW). Audit del riuso OpenVolleyScout:
+   resta ignota con il motivo dichiarato. Voto e zone schematizzate
+   entrano in CSV/DVW solo dopo conferma o correzione umana, altrimenti
+   restano ignoti (`~` nel DVW); la direzione reale resta sempre nel
+   progetto e nel CSV. Audit del riuso OpenVolleyScout:
    `docs/OPEN-VOLLEYSCOUT-REUSE.md`.
 
 Identità e posizione hanno conferme distinte. Una proposta non diventa una

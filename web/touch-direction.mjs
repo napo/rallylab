@@ -4,6 +4,13 @@
 // counted as context and never used for the arrow, zones or rating clue.
 // Court coordinates are a floor projection of an airborne ball, therefore
 // zones are estimates to confirm or correct, not measured landings.
+//
+// Real vs schematic (napo, 2026-12-26): direction.real keeps the observed
+// ball polyline (image points, court floor-projection when reliable) in
+// the project and in exports. direction.schematic holds only the
+// DataVolley start/end zones derived from it (or corrected by hand):
+// that schematic pair, once human-confirmed, is what enters the DVW.
+// Confirming/correcting zones never overwrites the real direction.
 import {project} from './project.mjs';
 import {RATINGS,SKILLS} from './evidence.mjs';
 
@@ -22,6 +29,32 @@ function observedAfter(ball,t,end){
  return [...(ball?.points??[])].filter(p=>p.t>=t-.05&&p.t<=end&&!p.estimated&&!p.net_touch)
   .sort((a,b)=>a.t-b.t);
 }
+
+// Migrate a legacy flat direction (pre real/schematic split) without
+// losing anything: observed endpoints become the real direction (the
+// full polyline was not stored then), zones become the schematic pair.
+export function normalizeDirection(d){
+ if(!d)return null;
+ if(d.real&&d.schematic)return d;
+ const real={basis:d.basis??'observed_ball_only',status:'observed',
+  start_t:d.start_t??null,end_t:d.end_t??null,
+  observed_count:d.observed_points??null,observed_points:[],
+  estimated_points_context:d.estimated_points_context??0,
+  image_start:d.image_start??null,image_end:d.image_end??null,
+  court_start:d.court_start??null,court_end:d.court_end??null,
+  projection_reliable:d.projection_reliable??null,
+  arrival_inside_court:d.arrival_inside_court??null,
+  angle_deg:d.angle_deg??null,floor_distance_m:d.floor_distance_m??null,
+  duration_s:d.duration_s??null,floor_speed_mps:d.floor_speed_mps??null,
+  evidence:d.evidence??''};
+ const schematic={start_zone:d.start_zone??null,end_zone:d.end_zone??null,
+  status:d.status==='confirmed'?'confirmed':'proposed',
+  source:'legacy_direction',
+  evidence:'Zone schematizzate DataVolley da confermare; direzione reale osservata conservata nel progetto.'};
+ return {schema:'rallylab-direction/2',real,schematic,evidence:d.evidence??''};
+}
+export const realDirection=d=>normalizeDirection(d)?.real??null;
+export const schematicZones=d=>normalizeDirection(d)?.schematic??null;
 
 // row must already be a human-confirmed serve/spike. nextT bounds the
 // outgoing flight so the arrow does not run through the next touch.
@@ -44,19 +77,33 @@ export function touchDirection(row,ball,calibrationMatrix,{nextT=null,maxSeconds
  const dx=courtEnd[0]-courtStart[0],dy=courtEnd[1]-courtStart[1];
  const distance=Math.hypot(dx,dy),duration=arrival.t-start.t;
  const estimatedNearby=(ball.points||[]).filter(p=>p.estimated&&Math.abs(p.t-row.t)<=.5).length;
+ const realEvidence=`Direzione reale da ${pts.length} punti palla osservati dopo il tocco (${duration.toFixed(2)} s), conservata nel progetto; ${projectionReliable?'coordinate campo da proiezione sul pavimento di palla in aria.':'proiezione sul pavimento non affidabile per palla in aria: restano i punti immagine osservati.'}${estimatedNearby?` ${estimatedNearby} punti stimati vicini sono solo contesto, non prova.`:''}`;
+ const schematicEvidence=projectionReliable
+  ?'Zone schematizzate DataVolley proposte dalla proiezione sul pavimento: confermale o correggile; nel DVW entrano solo se confermate, la direzione reale resta nel progetto.'
+  :'Zone schematizzate DataVolley ignote (proiezione non affidabile): correggile a mano; nel DVW entrano solo se confermate, la direzione reale resta nel progetto.';
  return {
-  status:'proposed',basis:'observed_ball_only',
-  start_t:round(start.t),end_t:round(arrival.t),observed_points:pts.length,
-  estimated_points_context:estimatedNearby,
-  image_start:[round(start.x),round(start.y)],image_end:[round(arrival.x),round(arrival.y)],
-  court_start:projectionReliable?courtStart.map(n=>round(n,2)):null,court_end:projectionReliable?courtEnd.map(n=>round(n,2)):null,
-  projection_reliable:projectionReliable,
-  start_zone:projectionReliable?courtZone(courtStart):null,end_zone:projectionReliable?courtZone(courtEnd):null,
-  arrival_inside_court:projectionReliable?inside(courtEnd):null,
-  angle_deg:round(Math.atan2(dy,dx)*180/Math.PI,1),
-  floor_distance_m:projectionReliable?round(distance,2):null,duration_s:round(duration),
-  floor_speed_mps:projectionReliable&&duration>0?round(distance/duration,1):null,
-  evidence:`Freccia da ${pts.length} punti palla osservati dopo il tocco (${duration.toFixed(2)} s); ${projectionReliable?'zone da proiezione sul pavimento di palla in aria, da confermare.':'proiezione sul pavimento non affidabile per palla in aria: zone ignote, correggile a mano.'}${estimatedNearby?` ${estimatedNearby} punti stimati vicini sono solo contesto, non prova.`:''}`
+  schema:'rallylab-direction/2',
+  real:{basis:'observed_ball_only',status:'observed',
+   start_t:round(start.t),end_t:round(arrival.t),
+   observed_count:pts.length,
+   observed_points:pts.map(q=>({t:round(q.t),image:[round(q.x),round(q.y)],
+    court:projectionReliable?(()=>{try{return project(calibrationMatrix,[q.x,q.y]).map(n=>round(n,2));}catch{return null;}})():null,
+    score:q.score==null?null:round(q.score)})),
+   estimated_points_context:estimatedNearby,
+   image_start:[round(start.x),round(start.y)],image_end:[round(arrival.x),round(arrival.y)],
+   court_start:projectionReliable?courtStart.map(n=>round(n,2)):null,court_end:projectionReliable?courtEnd.map(n=>round(n,2)):null,
+   projection_reliable:projectionReliable,
+   arrival_inside_court:projectionReliable?inside(courtEnd):null,
+   angle_deg:round(Math.atan2(dy,dx)*180/Math.PI,1),
+   floor_distance_m:projectionReliable?round(distance,2):null,duration_s:round(duration),
+   floor_speed_mps:projectionReliable&&duration>0?round(distance/duration,1):null,
+   evidence:realEvidence},
+  schematic:{start_zone:projectionReliable?courtZone(courtStart):null,
+   end_zone:projectionReliable?courtZone(courtEnd):null,
+   status:'proposed',
+   source:projectionReliable?'floor_projection':'unknown_projection_unreliable',
+   evidence:schematicEvidence},
+  evidence:`${realEvidence} ${schematicEvidence}`
  };
 }
 
@@ -106,12 +153,12 @@ export function proposeEvaluation(row,{direction=null,next=null,chain=null,outco
  if(terminal){
   if(!outcomeConfirmed)return unknown('ultimo tocco registrato senza esito punto/errore confermato');
   if(['serve','spike','block'].includes(row.action)&&won){
-   if(direction&&direction.arrival_inside_court===false)
+   if(direction&&(direction.real??direction).arrival_inside_court===false)
     return unknown('esito a favore ma traiettoria osservata verso fuori: possibile tocco avversario non registrato');
    return propose('#',`ultimo tocco e punto confermato alla sua squadra${direction?' con direzione da palla osservata':''}`);
   }
   if(lost){
-   if(['serve','spike'].includes(row.action)&&direction?.arrival_inside_court===false)
+   if(['serve','spike'].includes(row.action)&&(direction?.real??direction)?.arrival_inside_court===false)
     return propose('=','ultimo tocco, punto avversario confermato e traiettoria osservata verso fuori campo');
    if(['pass','set','dig','cover','freeball'].includes(row.action))
     return propose('=','ultimo tocco e punto avversario confermato');
@@ -160,8 +207,14 @@ export function proposeEvaluation(row,{direction=null,next=null,chain=null,outco
 
 export function enrichTouch(row,ball,calibrationMatrix,{next=null,chain=null,outcome=null}={}){
  const after=chain??(next?[next]:[]);
- const direction=touchDirection(row,ball,calibrationMatrix,{nextT:after[0]?.t??null});
- return {...row,direction:direction??row.direction??null,
+ const fresh=touchDirection(row,ball,calibrationMatrix,{nextT:after[0]?.t??null});
+ const previous=normalizeDirection(row.direction);
+ // Recomputing the real direction must not erase human-confirmed
+ // schematic zones; without fresh evidence keep the stored direction.
+ const direction=fresh
+  ?(previous?.schematic.status==='confirmed'?{...fresh,schematic:previous.schematic}:fresh)
+  :previous;
+ return {...row,direction,
   evaluation_proposal:proposeEvaluation(row,{direction,next:after[0]??null,chain:after,outcome})};
 }
 

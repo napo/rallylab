@@ -6,6 +6,7 @@
 // evidence of a contact and cannot create a proposal by themselves.
 import {ACTIONS,SKILLS,RATINGS,toCSV} from './evidence.mjs';
 import {exportEvidenceToDVW} from './dvw-export.mjs';
+import {normalizeDirection} from './touch-direction.mjs';
 
 export const CONTACT_ACTIONS=['contact','serve','pass','set','spike','block','dig','cover','freeball'];
 export const REVIEW_STATES={proposed:'Da rivedere',confirmed:'Confermato',excluded:'Escluso'};
@@ -105,9 +106,19 @@ export function reviewContact(row,{state,action,team,jersey,athlete_id,evaluatio
   athlete_id:athlete_id===undefined?row.athlete_id:athlete_id,
   evaluation:evaluation===undefined?(row.evaluation||''):evaluation,
   evaluation_status:evaluation===undefined?(row.evaluation_status||'unknown'):(evaluation?'confirmed':'unknown'),
-  direction:row.direction?{...row.direction,status:state==='confirmed'?'confirmed':'proposed',
-   start_zone:start_zone===undefined?row.direction.start_zone:(start_zone?Number(start_zone):null),
-   end_zone:end_zone===undefined?row.direction.end_zone:(end_zone?Number(end_zone):null)}:row.direction??null};
+  // Real observed direction is preserved untouched; only the schematic
+  // DataVolley zones are confirmed/corrected here.
+  direction:(()=>{const d=normalizeDirection(row.direction);if(!d)return null;
+   const sz=start_zone===undefined?d.schematic.start_zone:(start_zone?Number(start_zone):null);
+   const ez=end_zone===undefined?d.schematic.end_zone:(end_zone?Number(end_zone):null);
+   const corrected=sz!==d.schematic.start_zone||ez!==d.schematic.end_zone;
+   const zonesConfirmed=state==='confirmed'&&(sz!==null||ez!==null);
+   return {...d,schematic:{...d.schematic,start_zone:sz,end_zone:ez,
+    status:zonesConfirmed?'confirmed':'proposed',
+    source:corrected?'human_correction':d.schematic.source,
+    evidence:zonesConfirmed
+     ?'Zone schematizzate DataVolley confermate: entrano nel DVW; direzione reale osservata conservata nel progetto.'
+     :'Zone schematizzate DataVolley da confermare o ignote: non entrano nel DVW; direzione reale osservata conservata nel progetto.'}};})()};
  if(state==='confirmed'){
   if(!SKILLS[next.action])throw Error('Per confermare scegli prima un’azione: la proposta automatica resta sconosciuta.');
   next.contact_status='confirmed';next.action_status='confirmed';
@@ -122,10 +133,15 @@ export function contactsToCSV(rows,{sourceStart=0}={}){
  const evidence=rows.map(r=>({id:r.id,t:r.t,start:r.start,end:r.end,team:r.team||'',jersey:r.jersey??null,
   action:ACTIONS[r.action]?r.action:'contact',outcome:'',contact_status:r.contact_status,action_status:r.action_status,
   visual_evidence:r.evidence?.text||'',audio_clue:'Traccia audio assente',
-  review_reason:`Stato revisione: ${REVIEW_STATES[r.review_state]||r.review_state}; fonte: ${r.source}; punteggio indizi: ${r.score??'manuale'}.${r.direction?' '+r.direction.evidence:''}${r.evaluation_proposal?' '+r.evaluation_proposal.evidence:''}`,
+  review_reason:`Stato revisione: ${REVIEW_STATES[r.review_state]||r.review_state}; fonte: ${r.source}; punteggio indizi: ${r.score??'manuale'}.${r.direction?' '+normalizeDirection(r.direction).evidence:''}${r.evaluation_proposal?' '+r.evaluation_proposal.evidence:''}`,
   evaluation:r.evaluation_status==='confirmed'?r.evaluation||'':'',
-  start_zone:r.direction?.status==='confirmed'&&r.direction.start_zone?String(r.direction.start_zone):'',
-  end_zone:r.direction?.status==='confirmed'&&r.direction.end_zone?String(r.direction.end_zone):'',
+  // start/end_zone are the schematic DataVolley pair, confirmed only;
+  // the real observed direction travels in direction_real_observed_json.
+  start_zone:normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.start_zone?String(normalizeDirection(r.direction).schematic.start_zone):'',
+  end_zone:normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.end_zone?String(normalizeDirection(r.direction).schematic.end_zone):'',
+  direction_real_observed_json:r.direction?JSON.stringify(normalizeDirection(r.direction).real):'',
+  direction_schematic_status:r.direction?normalizeDirection(r.direction).schematic.status:'',
+  direction_schematic_source:r.direction?normalizeDirection(r.direction).schematic.source:'',
   model_ref:r.athlete_id||null}));
  return toCSV(evidence,{sourceStart});
 }
@@ -133,16 +149,18 @@ export function contactsToCSV(rows,{sourceStart=0}={}){
 export function contactsToEvidence(rows){
  return rows.map(r=>({id:r.id,t:r.t,start:r.start,end:r.end,team:r.team||'',jersey:r.jersey??null,
   action:ACTIONS[r.action]?r.action:'contact',outcome:'',contact_status:r.contact_status,action_status:r.action_status,
-  visual_evidence:[r.evidence?.text||'',r.direction?.evidence||'',r.evaluation_proposal?.evidence||''].filter(Boolean).join(' '),
+  visual_evidence:[r.evidence?.text||'',r.direction?normalizeDirection(r.direction).evidence:'',r.evaluation_proposal?.evidence||''].filter(Boolean).join(' '),
   audio_clue:'Traccia audio assente',
   review_reason:`Stato revisione: ${REVIEW_STATES[r.review_state]||r.review_state}; valutazione ${r.evaluation_status==='confirmed'?'confermata':'non confermata, ignota nel DVW'}.`,
   evaluation:r.evaluation_status==='confirmed'?r.evaluation||'':'',
-  start_zone:r.direction?.status==='confirmed'&&r.direction.start_zone?String(r.direction.start_zone):'',
-  end_zone:r.direction?.status==='confirmed'&&r.direction.end_zone?String(r.direction.end_zone):'',
+  start_zone:normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.start_zone?String(normalizeDirection(r.direction).schematic.start_zone):'',
+  end_zone:normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.end_zone?String(normalizeDirection(r.direction).schematic.end_zone):'',
   model_ref:r.athlete_id||null}));
 }
-// DVW rating/zones come only from human-confirmed values; proposals stay
-// unknown (~ / empty) in the exported file.
+// DVW rating and schematic zones come only from human-confirmed values;
+// proposals stay unknown (~ / empty) in the exported file. The real
+// observed direction is not schematized into the DVW: it stays in the
+// project (rally_review) and in the CSV direction_real_observed_json.
 export function contactsToDVW(rows,meta,settings){
  return exportEvidenceToDVW(contactsToEvidence(rows),meta,settings);
 }

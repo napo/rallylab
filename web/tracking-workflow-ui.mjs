@@ -9,7 +9,7 @@ import {proposeCourt,netPosts,courtLines,netGeometry,detectNet,clipSegment,netDr
 import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments,ballProgress,ballResumePlan} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
 import {proposeContacts,mergeContactProposals,manualContact,reviewContact,contactsToCSV,contactsToDVW,CONTACT_ACTIONS,REVIEW_STATES} from './contact-proposals.mjs';
-import {enrichContacts} from './touch-direction.mjs';
+import {enrichContacts,normalizeDirection} from './touch-direction.mjs';
 import {ACTIONS,RATINGS} from './evidence.mjs';
 import {makeTimeReference} from './time-reference.mjs';
 import {describeVideoError,verifiedDecodeFailure,createProxyAttemptTracker,isBlankImageData} from './video-open.mjs';
@@ -634,9 +634,10 @@ function renderContacts(){
   const zoneSel=(value,label)=>{const sel=document.createElement('select');sel.setAttribute('aria-label',label);
    for(const z of ['',1,2,3,4,5,6,7,8,9]){const o=document.createElement('option');o.value=z;o.textContent=z||'?';sel.append(o);}
    sel.value=value??'';return sel;};
-  const startZone=zoneSel(row.direction?.start_zone,'Zona partenza'),endZone=zoneSel(row.direction?.end_zone,'Zona arrivo');
-  dir.append(document.createTextNode(row.direction?`Zona `:'Direzione: conferma attacco/battuta '),startZone,document.createTextNode(' → '),endZone,
-   document.createTextNode(row.direction?` · ${row.direction.observed_points} punti osservati, ${row.direction.floor_distance_m??'—'} m proiezione pavimento (${row.direction.status==='confirmed'?'confermata':'da confermare'})`:''));tr.append(dir);
+  const direction=normalizeDirection(row.direction);
+  const startZone=zoneSel(direction?.schematic.start_zone,'Zona schematizzata DVW partenza'),endZone=zoneSel(direction?.schematic.end_zone,'Zona schematizzata DVW arrivo');
+  dir.append(document.createTextNode(direction?'Zone DVW schematizzate ':'Direzione: conferma attacco/battuta '),startZone,document.createTextNode(' → '),endZone,
+   document.createTextNode(direction?` (${direction.schematic.status==='confirmed'?'confermate, entrano nel DVW':'da confermare'}) · direzione reale: ${direction.real.observed_count??direction.real.observed_points.length} punti osservati conservati nel progetto, ${direction.real.floor_distance_m??'—'} m proiezione pavimento`:''));tr.append(dir);
   const val=document.createElement('td'),ratingSel=document.createElement('select');ratingSel.setAttribute('aria-label','Valutazione tocco');
   for(const [v,label] of [['','Ignota'],...RATINGS.map(r=>[r,r])]){const o=document.createElement('option');o.value=v;o.textContent=label;ratingSel.append(o);}
   ratingSel.value=row.evaluation_status==='confirmed'?row.evaluation||'':row.evaluation_proposal?.value||'';
@@ -674,7 +675,7 @@ $('wfContactsDVW').onclick=()=>{const rally=rallyReview();try{
  const out=contactsToDVW(rally.contacts,{source:analysis.video_name||'video',sourceStart:0,sourceEnd:rally.end,duration:Math.max(rally.end,analysis.end||rally.end),hasAudio:false},
   {homeHalf:$('wfDvwHome').value,setNumber:Number($('wfDvwSet').value)});
  const url=URL.createObjectURL(new Blob([out.text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='rallylab-scambio.dvw';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
- $('wfContactStatus').textContent='DVW esportato: valutazioni e zone solo se confermate, altrimenti ignote.';
+ $('wfContactStatus').textContent='DVW esportato: valutazioni e zone schematizzate solo se confermate, altrimenti ignote. Direzioni reali osservate restano nel progetto e nel CSV.';
  }catch(e){$('wfContactStatus').textContent='DVW non esportato: '+e.message;}};
 $('wfContactsCSV').onclick=()=>{const rally=rallyReview(),url=URL.createObjectURL(new Blob([contactsToCSV(rally.contacts)],{type:'text/csv;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download='rallylab-contatti-scambio.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
@@ -1073,12 +1074,12 @@ $('wfTrackExclude').onclick=()=>action(()=>{
 
 function drawBall(ctx){const b=analysis?.ball;if(!b||!f_time())return;const t=f_time();
  // Confirmed/proposed serve-attack direction arrow (observed ball only).
- for(const row of analysis.rally_review?.contacts??[]){const d=row.direction;if(!d||Math.abs(row.t-t)>1.5)continue;
-  const [x1,y1]=imagePixel(d.image_start),[x2,y2]=imagePixel(d.image_end),ang=Math.atan2(y2-y1,x2-x1);
-  ctx.strokeStyle=d.status==='confirmed'?'#5ff1cd':'#ffcf5c';ctx.lineWidth=4;ctx.setLineDash(d.status==='confirmed'?[]:[8,6]);
+ for(const row of analysis.rally_review?.contacts??[]){const d=normalizeDirection(row.direction);if(!d||Math.abs(row.t-t)>1.5)continue;
+  const [x1,y1]=imagePixel(d.real.image_start),[x2,y2]=imagePixel(d.real.image_end),ang=Math.atan2(y2-y1,x2-x1);
+  ctx.strokeStyle=d.schematic.status==='confirmed'?'#5ff1cd':'#ffcf5c';ctx.lineWidth=4;ctx.setLineDash(d.schematic.status==='confirmed'?[]:[8,6]);
   ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
   ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-16*Math.cos(ang-.45),y2-16*Math.sin(ang-.45));ctx.lineTo(x2-16*Math.cos(ang+.45),y2-16*Math.sin(ang+.45));ctx.closePath();ctx.fillStyle=ctx.strokeStyle;ctx.fill();
-  ctx.font='bold 14px system-ui';ctx.fillText(`zona ${d.start_zone??'?'}→${d.end_zone??'?'}`,x2+8,y2-8);}for(const p of ballTrail(b,t)){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.fill();}const p=ballAt(b,t);if(p){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.strokeStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.lineWidth=3;ctx.setLineDash(p.net_touch?[5,4]:[]);ctx.stroke();ctx.setLineDash([]);$('wfBallInfo').textContent=ballLabel(p);}else if(b)$('wfBallInfo').textContent='Palla non rilevata in questo istante.';}
+  ctx.font='bold 14px system-ui';ctx.fillText(`reale · zona DVW ${d.schematic.start_zone??'?'}→${d.schematic.end_zone??'?'}`,x2+8,y2-8);}for(const p of ballTrail(b,t)){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.fill();}const p=ballAt(b,t);if(p){const [x,y]=imagePixel([p.x,p.y]);ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.strokeStyle=p.net_touch?'#ff5f57':p.estimated?'#ffae52':'#5ff1cd';ctx.lineWidth=3;ctx.setLineDash(p.net_touch?[5,4]:[]);ctx.stroke();ctx.setLineDash([]);$('wfBallInfo').textContent=ballLabel(p);}else if(b)$('wfBallInfo').textContent='Palla non rilevata in questo istante.';}
 function f_time(){return currentFrame(analysis)?.t??null;}
 $('wfLineOpacity').oninput=e=>{$('wfLineOpacityOut').textContent=e.target.value+'%';drawPhoto();};
 $('wfNetEnabled').onchange=e=>{if(!analysis)return;const on=e.target.checked;w().net_enabled=on;syncNetToggle();

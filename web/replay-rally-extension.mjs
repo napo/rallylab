@@ -34,7 +34,7 @@ export function addRallyExtension(T,scene,data){
   const from=new T.Vector3(...c.direction_arrow.from),to=new T.Vector3(...c.direction_arrow.to);
   const dir=to.clone().sub(from),len=dir.length();if(len<.1)continue;
   const arrow=new T.ArrowHelper(dir.normalize(),from,len,'#5ff1cd',Math.min(.45,len*.25),.22);
-  arrow.name=`direction ${c.t.toFixed(2)} ${c.action} zone ${c.direction_arrow.start_zone??'?'}->${c.direction_arrow.end_zone??'?'}`;
+  arrow.name=`direction ${c.t.toFixed(2)} ${c.action} schematic zone ${c.direction_arrow.start_zone??'?'}->${c.direction_arrow.end_zone??'?'}`;
   group.add(arrow);
  }
  return group;

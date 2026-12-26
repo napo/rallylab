@@ -456,7 +456,7 @@ fn main() {
                             panels:['wfPanelParticipation','wfPanelIdentity','wfPanelPosition'].map(id=>!!document.getElementById(id)),
                             participationButtons:['wfPartAthlete','wfPartNon','wfPartUndetermined'].map(id=>document.getElementById(id)?.textContent||''),
                             progress:document.getElementById('wfPersonProgress')?.textContent||'',
-                            mapNames:document.getElementById('wfMapNames')?.textContent||''}};
+                            mapNames:document.getElementById('wfMapNames')?.textContent||'',mapRotation:document.getElementById('wfMap')?.dataset.mapRotation||'',mapWidthM:document.getElementById('wfMap')?.dataset.mapWidthM||'',mapHeightM:document.getElementById('wfMap')?.dataset.mapHeightM||'',mapCorners:document.getElementById('wfMap')?.dataset.mapCorners||''}};
                           personLayout.ok=personLayout.step==='person'&&photo&&map&&task&&actions&&surface&&displayed&&
                             photo.right<=map.x+1&&map.right<=task.x+1&&
                             photo.bottom<=innerHeight+1&&map.bottom<=innerHeight+1&&task.bottom<=innerHeight+1&&
@@ -464,7 +464,7 @@ fn main() {
                             personLayout.scrollHeight<=innerHeight+1&&
                             surface.height>=photo.height-60&&surface.width>=photo.width-2&&
                             displayed.width>=photo.width*0.92&&displayed.height>=surface.height*0.92&&
-                            overlaps===0&&personLayout.peopleButtons>0&&/Tutte le rilevazioni \(\d+\)/.test(personLayout.allDetections)&&personLayout.panels.every(Boolean)&&personLayout.participationButtons.join(' ').includes('Non partecipa al gioco');
+                            overlaps===0&&(orientationUi?.cameraView!=='side'||(personLayout.mapWidthM==='24'&&personLayout.mapHeightM==='15'&&map.width>map.height))&&personLayout.peopleButtons>0&&/Tutte le rilevazioni \(\d+\)/.test(personLayout.allDetections)&&personLayout.panels.every(Boolean)&&personLayout.participationButtons.join(' ').includes('Non partecipa al gioco');
                         }}
                       }}
                       // Unified person wizard interaction in the real

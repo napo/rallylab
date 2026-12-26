@@ -180,3 +180,47 @@ test('changing team A half keeps identity and world, only the half flips',()=>{
  assert.equal(halfForWorld(person.world,far),'B');
  assert.deepEqual(person,snapshot); // identity and world point unchanged
 });
+
+test('side view map is horizontal, corners where the photo puts them',()=>{
+ // Napo's side view: y18 end on the left of the photo, A initially left.
+ const orientation=resolveCourtOrientation(SIDE_Y18_LEFT,{teamAViewHalf:'left'});
+ const map=mapViewTransform(orientation);
+ assert.equal(map.widthM,24);assert.equal(map.heightM,15);
+ assert.equal(map.rotationDeg,90);
+ // Corner numbers 1-4 in the same relative places as the photo:
+ // 1 top-right, 2 bottom-right, 3 bottom-left, 4 top-left.
+ assert.deepEqual(map.toView([0,0]),[21,3]);
+ assert.deepEqual(map.toView([9,0]),[21,12]);
+ assert.deepEqual(map.toView([9,18]),[3,12]);
+ assert.deepEqual(map.toView([0,18]),[3,3]);
+ // Team A half (y18) on the left of the map, B (y0) on the right.
+ assert.ok(map.toView([4.5,13.5])[0]<12);
+ assert.ok(map.toView([4.5,4.5])[0]>12);
+ assert.equal(halfForWorld([4.5,13.5],orientation),'A');
+ // R1 physical world unchanged; only its map drawing moves.
+ const r1=[7.5,13.5];
+ assert.deepEqual(map.fromView(map.toView(r1)),r1);
+ assert.deepEqual(r1,[7.5,13.5]);
+ for(const world of [[-3,-3],[12,-3],[12,21],[-3,21],[0,0],[9,18],[4.5,9]])
+  assert.deepEqual(map.fromView(map.toView(world)),world);
+ // Margins fill the whole horizontal map.
+ assert.deepEqual(map.toView([-3,21]),[0,0]);
+ assert.deepEqual(map.toView([12,-3]),[24,15]);
+
+ // Opposite side view: y0 end left in photo, map rotated the other way,
+ // corners 1 bottom-left, 2 top-left, 3 top-right, 4 bottom-right.
+ const other=mapViewTransform(resolveCourtOrientation(SIDE_Y0_LEFT,{}));
+ assert.equal(other.widthM,24);assert.equal(other.heightM,15);
+ assert.equal(other.rotationDeg,270);
+ assert.deepEqual(other.toView([0,0]),[3,12]);
+ assert.deepEqual(other.toView([9,0]),[3,3]);
+ assert.deepEqual(other.toView([9,18]),[21,3]);
+ assert.deepEqual(other.toView([0,18]),[21,12]);
+ for(const world of [[-3,-3],[12,21],[0,0],[9,18]])
+  assert.deepEqual(other.fromView(other.toView(world)),world);
+
+ // Changing team A half never rotates the map or moves a world point.
+ const aRight=resolveCourtOrientation(SIDE_Y18_LEFT,{teamAViewHalf:'right'});
+ assert.deepEqual(mapViewTransform(aRight).toView(r1),map.toView(r1));
+ assert.equal(halfForWorld(r1,aRight),'B');
+});

@@ -100,16 +100,34 @@ export function resolveCourtOrientation(points,{cameraView,teamAViewHalf,source=
 }
 
 // Map view transform. This rotates only the drawing, never the stored
-// physical coordinates: the near end is always at the bottom of the map, so
-// the view is rotated 180 degrees when the near physical end is y18 and 0
-// degrees when it is y0 (a rotation, not a mirror: x flips together with y).
+// physical coordinates. The map is drawn as the camera sees the court:
+// - end view: vertical map (15x24 m), near end at the bottom (180-degree
+//   rotation when the near physical end is y18, else 0);
+// - side view: horizontal map (24x15 m), court length across the map with
+//   the end that is on the left of the photo on the left of the map and
+//   the camera-side sideline at the bottom, so corner numbers 1-4 sit in
+//   the same relative places as in the photo (90/270-degree rotation).
 // View coordinates are metres with the origin at the map's top-left corner,
 // x to the right and y downwards, so a pixel is origin + view * scale.
 // The map covers the court plus 3 m margins: world x in [-3,12] and world
-// y in [-3,21] map onto view x in [0,15] and view y in [0,24].
-// toView/fromView are exact inverses over the whole extent, margins
-// included, and neither mutates its input.
+// y in [-3,21]. toView/fromView are exact inverses over the whole extent,
+// margins included, and neither mutates its input. Every case is a proper
+// rotation (determinant +1), never a mirror.
 export function mapViewTransform(orientation){
+ const cameraView=orientationField(orientation,'camera_view','cameraView')??'end';
+ if(cameraView==='side'){
+  const left=checkEnd(orientationField(orientation,'left_physical_end','leftPhysicalEnd'),
+   'left_physical_end');
+  // y18 end on the left of the photo (napo's side view): 1=[0,0] top-right,
+  // 2=[9,0] bottom-right, 3=[9,18] bottom-left, 4=[0,18] top-left.
+  if(left==='y18')return {widthM:24,heightM:15,rotationDeg:90,
+   toView:world=>{const [x,y]=checkPoint(world,'world');return [21-y,x+3];},
+   fromView:view=>{const [x,y]=checkPoint(view,'view');return [y-3,21-x];}};
+  return {widthM:24,heightM:15,rotationDeg:270,
+   toView:world=>{const [x,y]=checkPoint(world,'world');return [y+3,12-x];},
+   fromView:view=>{const [x,y]=checkPoint(view,'view');return [12-y,x-3];}};
+ }
+ if(cameraView!=='end')throw Error("camera_view must be 'end' or 'side'.");
  const near=checkEnd(orientationField(orientation,'near_physical_end','nearPhysicalEnd'),
   'near_physical_end');
  const rotationDeg=near==='y18'?180:0;

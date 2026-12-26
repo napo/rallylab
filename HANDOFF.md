@@ -1,3 +1,18 @@
+> **26 dicembre 2026 — mappa ruotata come la foto (screenshot napo):**
+> con telecamera di lato la mappa restava verticale (fondo vicino in
+> basso) mentre in foto il campo è orizzontale: numeretti 1-4 e A/B
+> non corrispondevano a colpo d'occhio. Ora `mapViewTransform` ruota
+> la vista secondo telecamera e angoli segnati: vista laterale =
+> mappa orizzontale 24×15 m, fondo a sinistra in foto a sinistra in
+> mappa, laterale lato telecamera in basso, angoli 1 alto-destra /
+> 2 basso-destra / 3 basso-sinistra / 4 alto-sinistra nel caso di
+> napo (rotazione 90°, 270° nel caso opposto); vista dietro fondo =
+> verticale 15×24 come prima (0/180°). Solo disegno: coordinate
+> fisiche, identità A/B e annotazioni intatte, rotazioni proprie mai
+> specchi. Layout Persone usa l'aspect reale della mappa; wheel,
+> trascinamento e frecce tastiera seguono la rotazione. Suite JS
+> 214/214. Niente build installer/tag/release.
+>
 > **26 dicembre 2026 — pannelli persone e orientamento campo:**
 > revisione una persona alla volta con pannelli espandibili
 > riapribili (1 Partecipa al gioco? Atleta / Non partecipa al gioco /

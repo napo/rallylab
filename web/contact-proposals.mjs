@@ -6,7 +6,7 @@
 // evidence of a contact and cannot create a proposal by themselves.
 import {ACTIONS,SKILLS,RATINGS,toCSV} from './evidence.mjs';
 import {exportEvidenceToDVW} from './dvw-export.mjs';
-import {normalizeDirection} from './touch-direction.mjs';
+import {normalizeDirection,enrichContacts} from './touch-direction.mjs';
 
 export const CONTACT_ACTIONS=['contact','serve','pass','set','spike','block','dig','cover','freeball'];
 export const REVIEW_STATES={proposed:'Da rivedere',confirmed:'Confermato',excluded:'Escluso'};
@@ -125,6 +125,34 @@ export function reviewContact(row,{state,action,team,jersey,athlete_id,evaluatio
  }else if(state==='excluded'){next.contact_status='not_touch';next.action_status='uncertain';}
  else{next.contact_status='uncertain';next.action_status='uncertain';}
  return next;
+}
+
+// Confirmation handler used by the wizard table. reviewContact() runs
+// first (human state/action/zones), then enrichContacts() recomputes
+// direction and rating proposals: on the FIRST confirmation of a
+// serve/spike the direction only exists after enrich, so it must be
+// kept, never overwritten by the pre-enrich row (whose direction is
+// still null). Human-confirmed schematic zones win over the fresh
+// proposal; zones picked in the table before any direction existed are
+// applied onto the fresh schematic pair as a human correction.
+export function applyContactReview(rows,row,review,ball,calibrationMatrix,{outcome=null}={}){
+ const next=reviewContact(row,review);
+ const enriched=enrichContacts(rows.map(r=>r.id===row.id?next:r),ball,calibrationMatrix,{outcome});
+ return enriched.map(r=>{
+  if(r.id!==row.id)return r;
+  let direction=normalizeDirection(r.direction)??normalizeDirection(next.direction);
+  const picked=[review.start_zone,review.end_zone].some(z=>z!==undefined&&z!==null&&z!=='');
+  if(direction&&review.state==='confirmed'&&picked){
+   const sz=review.start_zone?Number(review.start_zone):direction.schematic.start_zone;
+   const ez=review.end_zone?Number(review.end_zone):direction.schematic.end_zone;
+   const corrected=sz!==direction.schematic.start_zone||ez!==direction.schematic.end_zone;
+   direction={...direction,schematic:{...direction.schematic,start_zone:sz,end_zone:ez,
+    status:(sz!==null||ez!==null)?'confirmed':'proposed',
+    source:corrected?'human_correction':direction.schematic.source,
+    evidence:'Zone schematizzate DataVolley confermate: entrano nel DVW; direzione reale osservata conservata nel progetto.'}};
+  }
+  return {...r,direction,evaluation:next.evaluation,evaluation_status:next.evaluation_status};
+ });
 }
 
 // Reuse the existing evidence CSV exporter. Automatic proposals stay

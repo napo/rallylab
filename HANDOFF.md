@@ -1,3 +1,16 @@
+> **26 dicembre 2026 — due regressioni corrette:** (1) CI Linux prepara
+> le risorse ONNX Runtime (`npm run desktop:prepare-ort`, archivio
+> pinnato SHA-256) prima dei test nativi Tauri, che su checkout pulito
+> validano le risorse bundle. (2) Prima conferma attacco/battuta:
+> `applyContactReview` (usato dal gestore tabella in
+> `tracking-workflow-ui.mjs`) conserva la direzione appena calcolata da
+> `enrichContacts` invece di sovrascriverla col null pre-enrich, e
+> mantiene le zone schematizzate confermate/scelte dall'utente.
+> Regressione in `tests/touch-direction.test.mjs` inclusa direzione nel
+> JSON esportato; suite JS 193/193. Storia ripulita già force-pushato da
+> napo: main `365a0ab`, branch review cancellati, clone `.git` 51 MB.
+> Lavoro salvato preservato. Niente build/tag/release.
+>
 > **26 dicembre 2026 — saved-work archiviato fuori da git:** i 1.134 file
 > di `saved-work/` (esperimenti 23–24 dicembre, ~693 MB) sono archiviati
 > fuori dal repository (`rallylab-saved-work-fdfc304.tar.gz`, SHA-256

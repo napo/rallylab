@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {courtZone,touchDirection,proposeEvaluation,enrichContacts,evaluationLabel,normalizeDirection} from '../web/touch-direction.mjs';
-import {reviewContact,contactsToCSV,contactsToDVW} from '../web/contact-proposals.mjs';
+import {reviewContact,applyContactReview,contactsToCSV,contactsToDVW} from '../web/contact-proposals.mjs';
+import {newManualVideo,exportTracking} from '../web/tracking-workflow.mjs';
 import {homography} from '../web/project.mjs';
 
 // Identity-ish calibration: image x 0..1 -> court x 0..9, y 0..1 -> 0..18
@@ -122,4 +123,40 @@ test('real direction kept, DVW schematic zones only after confirmation',()=>{
  assert.deepEqual(legacy.real.image_start,[.55,.4]);
  assert.equal(legacy.schematic.end_zone,5);
  assert.equal(legacy.schematic.status,'confirmed');
+});
+
+test('first serve/spike confirmation keeps freshly enriched direction, zones and exported JSON',()=>{
+ // Proposed contact: no direction yet, action still unknown. Confirming
+ // it as spike is when enrichContacts first computes the direction;
+ // the handler must not overwrite it with the pre-enrich null.
+ const proposed={...spike,action:'contact',action_status:'uncertain',contact_status:'uncertain',review_state:'proposed'};
+ const [confirmed]=applyContactReview([proposed],proposed,
+  {state:'confirmed',action:'spike',team:'near',jersey:null,evaluation:'',start_zone:'',end_zone:''},ball,matrix);
+ assert.equal(confirmed.review_state,'confirmed');
+ assert.ok(confirmed.direction,'direction computed at first confirmation is kept');
+ assert.equal(confirmed.direction.real.observed_count,4);
+ assert.ok(confirmed.direction.schematic.start_zone&&confirmed.direction.schematic.end_zone);
+ assert.equal(confirmed.direction.schematic.status,'proposed');
+ // Zones picked in the table before any direction existed survive as
+ // human-confirmed schematic zones on the fresh real direction.
+ const [zoned]=applyContactReview([proposed],proposed,
+  {state:'confirmed',action:'serve',team:'near',jersey:null,evaluation:'',start_zone:'4',end_zone:'5'},ball,matrix);
+ assert.ok(zoned.direction.real.observed_points.length);
+ assert.equal(zoned.direction.schematic.start_zone,4);
+ assert.equal(zoned.direction.schematic.end_zone,5);
+ assert.equal(zoned.direction.schematic.status,'confirmed');
+ assert.equal(zoned.direction.schematic.source,'human_correction');
+ // Re-confirming later keeps user zones while direction recomputes.
+ const [again]=applyContactReview([zoned],zoned,
+  {state:'confirmed',action:'serve',team:'near',jersey:null,evaluation:'+',start_zone:'4',end_zone:'5'},ball,matrix);
+ assert.equal(again.direction.schematic.status,'confirmed');
+ assert.equal(again.direction.schematic.start_zone,4);
+ assert.equal(again.evaluation,'+');assert.equal(again.evaluation_status,'confirmed');
+ // Direction is present in the exported project JSON, saved work intact.
+ const analysis=newManualVideo({name:'part-02.mp4',size:123},300,960,540);
+ analysis.rally_review={start:0,end:10,contacts:[confirmed]};
+ const exported=JSON.parse(JSON.stringify(exportTracking(analysis)));
+ assert.equal(exported.rally_review.contacts[0].direction.real.observed_count,4);
+ assert.ok(exported.rally_review.contacts[0].direction.schematic.start_zone);
+ assert.equal(exported.video_name,'part-02.mp4');
 });

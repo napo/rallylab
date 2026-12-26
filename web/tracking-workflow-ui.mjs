@@ -8,7 +8,7 @@ import {fieldOverlay,moveFieldCorner} from './court-setup.mjs';
 import {proposeCourt,netPosts,courtLines,netGeometry,detectNet,clipSegment,netDrawSegments} from './court-proposal.mjs';
 import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments,ballProgress,ballResumePlan} from './ball.mjs';
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
-import {proposeContacts,mergeContactProposals,manualContact,reviewContact,contactsToCSV,contactsToDVW,CONTACT_ACTIONS,REVIEW_STATES} from './contact-proposals.mjs';
+import {proposeContacts,mergeContactProposals,manualContact,applyContactReview,contactsToCSV,contactsToDVW,CONTACT_ACTIONS,REVIEW_STATES} from './contact-proposals.mjs';
 import {enrichContacts,normalizeDirection} from './touch-direction.mjs';
 import {ACTIONS,RATINGS} from './evidence.mjs';
 import {makeTimeReference} from './time-reference.mjs';
@@ -647,12 +647,14 @@ function renderContacts(){
   for(const [state,label] of [['confirmed','Conferma'],['proposed','Riapri'],['excluded','Escludi']]){
    const b=document.createElement('button');b.type='button';b.textContent=label;
    b.onclick=()=>{try{
-     const next=reviewContact(row,{state,action:actSel.value,team:teamSel.value,jersey:jersey.value===''?null:Number(jersey.value),
+     const review={state,action:actSel.value,team:teamSel.value,jersey:jersey.value===''?null:Number(jersey.value),
       evaluation:state==='confirmed'?ratingSel.value:'',start_zone:startZone.value,end_zone:endZone.value,
-      athlete_id:teamSel.value===row.team&&Number(jersey.value||0)===row.jersey?row.athlete_id:null});
-     rally.contacts=enrichContacts(rally.contacts.map(r=>r.id===row.id?next:r),analysis.ball,calibrationMatrix(),{outcome:rally.outcome??null});
-     // enrich recomputes proposals; restore human-confirmed direction/evaluation
-     rally.contacts=rally.contacts.map(r=>r.id===row.id?{...r,direction:next.direction,evaluation:next.evaluation,evaluation_status:next.evaluation_status}:r);
+      athlete_id:teamSel.value===row.team&&Number(jersey.value||0)===row.jersey?row.athlete_id:null};
+     // applyContactReview keeps the direction enrichContacts just
+     // computed on first serve/spike confirmation (next.direction is
+     // still null then) and preserves human-confirmed zones.
+     rally.contacts=applyContactReview(rally.contacts,row,review,analysis.ball,calibrationMatrix(),{outcome:rally.outcome??null});
+     const next=rally.contacts.find(r=>r.id===row.id);
      record(analysis,'contact_review',row,next);save();renderContacts();
      $('wfContactStatus').textContent=`Contatto a ${row.t.toFixed(2)} s: ${REVIEW_STATES[state]}. Salvato nel progetto.`;
     }catch(e){$('wfContactStatus').textContent=e.message;}};

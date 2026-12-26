@@ -6,7 +6,7 @@ import {workflow,chooseFrame,confirmCalibration,selectPerson,identify,exportTrac
 import {initializeReview} from '../web/tracking.mjs';
 import {compactLabels} from '../web/compact-labels.mjs';
 import {workflowDOM} from './support/workflow-dom.mjs';
-const saved=async()=>JSON.parse(await readFile(new URL('../saved-work/2026-12-23-formazioni/rallylab-tracking-formazioni-recuperate.json',import.meta.url)));
+const saved=async()=>JSON.parse(await readFile(new URL('./fixtures/formazioni-recuperate.json',import.meta.url)));
 const person=(a,i)=>workflow(a).frames.find(f=>f.source_frame===i).people.find(p=>p.track===4);
 function synthetic(){
  const box=[.1,.1,.2,.4],a=initializeReview({schema:'rallylab-detections/1',video_name:'synthetic',video_size:1,start:0,end:2,fps:3,frames:[0,1/3,2/3,1].map(t=>({t,detections:[{track_id:4,class_id:0,bbox:[...box]}]}))});

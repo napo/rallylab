@@ -1,3 +1,16 @@
+> **26 dicembre 2026 — saved-work archiviato fuori da git:** i 1.134 file
+> di `saved-work/` (esperimenti 23–24 dicembre, ~693 MB) sono archiviati
+> fuori dal repository (`rallylab-saved-work-fdfc304.tar.gz`, SHA-256
+> `b24bc717f6e8331e78abc3d0a59aca36b6844a2044770cf3a44cebffd0c185b1`,
+> manifest per-file e README nell'archivio). L'unico file usato dai test,
+> il JSON formazioni recuperate, vive ora in
+> `tests/fixtures/formazioni-recuperate.json` (stesso SHA-256
+> `3bfc6709…ce13`). `saved-work/` è in `.gitignore`: gli script probe lo
+> ricreano solo in locale. Rimozione dallo storico preparata con
+> `git filter-repo --path saved-work --invert-paths` in un clone di prova;
+> force-push NON eseguito, in attesa di approvazione esplicita di napo
+> (cambia gli hash, clone da riallineare).
+>
 > **26 dicembre 2026 — direzioni reali vs zone schematizzate DVW:**
 > `direction` schema `rallylab-direction/2`: `real` conserva la polilinea
 > dei punti palla osservati (immagine, proiezione pavimento se affidabile,
@@ -312,7 +325,7 @@
 > modelli RF-DETR/VballNet ancora da decidere.
 
 > **24 dicembre 2026 — nuovo incremento video e tracking:** ripartire da
-> [saved-work/2026-12-24-tracking/RIPRESA.md](saved-work/2026-12-24-tracking/RIPRESA.md).
+> `saved-work/2026-12-24-tracking/RIPRESA.md` (archivio esterno, vedi nota 26 dicembre).
 > Video principale, etichette compatte nascondibili, tracker IoU già esistente
 > collegato al nuovo workflow, coda conflitti/perse/ambigue prima delle proposte.
 > Clip: sei frame analizzati, cinque proposte #22; nessuna conferma automatica.
@@ -320,13 +333,13 @@
 > Prova visiva ancora bloccata dal browser CUA; verifiche DOM e HTTP disponibili.
 
 > **24 dicembre 2026 — ripresa verificata:** import/ripristino/export esatti del
-> JSON persistente; rapporto in `saved-work/2026-12-23-formazioni/verifica-ripresa-2026-12-24.json`.
+> JSON persistente; rapporto in `saved-work/2026-12-23-formazioni/verifica-ripresa-2026-12-24.json` (archivio esterno).
 > Prova visiva ancora bloccata dall'accesso browser CUA. Nessuna correzione alle
 > identità: T4/#22 resta confermata e il conflitto con #24 resta aperto.
 
 > **Ripresa più recente — 23 dicembre 2026:** leggere prima
-> [saved-work/2026-12-23-formazioni/RIPRESA.md](saved-work/2026-12-23-formazioni/RIPRESA.md).
-> Ripartire dal JSON recuperato in quella cartella. T4 → #22 resta confermata;
+> `saved-work/2026-12-23-formazioni/RIPRESA.md` (archivio esterno, vedi nota 26 dicembre).
+> Ripartire dal JSON recuperato, ora `tests/fixtures/formazioni-recuperate.json`. T4 → #22 resta confermata;
 > conflitto con il vecchio #24 aperto, nessuna vecchia associazione importata.
 > Dati e rapporti copiati da /tmp nel progetto e verificati con SHA-256.
 

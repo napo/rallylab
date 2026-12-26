@@ -19,3 +19,6 @@ src-tauri/gen/
 
 # Staged ONNX Runtime native library (scripts/prepare-ort.mjs)
 src-tauri/resources/ort/
+
+# Local experiment outputs (archived outside git; probe scripts recreate locally)
+saved-work/

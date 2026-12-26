@@ -46,6 +46,12 @@ jobs:
       - run: npm test
       - name: Test Rust engine
         run: cargo test --locked --manifest-path engine/Cargo.toml
+      # Linux bundle resources include the staged ONNX Runtime library;
+      # tauri-build validates them even for native tests on a clean
+      # checkout, so stage them first (pinned archive, SHA-256 checked).
+      - name: Prepare ONNX Runtime resources (Linux)
+        if: runner.os == 'Linux'
+        run: npm run desktop:prepare-ort
       - name: Test native commands
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml
       - run: npm run desktop:build -- -- --locked

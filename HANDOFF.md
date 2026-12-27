@@ -1,3 +1,15 @@
+> **27 dicembre 2026 — riproduzione tocchi nativeFrame/FFmpeg:** un unico
+> controller per video e anteprima nativa (`web/media-playback.mjs`):
+> stessa velocità 1×/0,5×/0,25× e stesso arresto al limite prima/dopo
+> il contatto; prima il timer nativo avanzava 0,25 s ogni 280 ms
+> ignorando `wfTouchRate` e `touchPlayUntil` era controllato solo in
+> `video.ontimeupdate`. Pausa, cambio momento e cambio schermata
+> invalidano token e timer: nessun caricamento tardivo riavvia la
+> riproduzione. Limite dichiarato in UI: anteprima FFmpeg a circa
+> 4 fotogrammi/s, non fluida come il video. Test: suite JS 229/229,
+> build e check-pages verdi; prova Tauri visiva di questo giro non
+> rieseguita (copertura unitaria velocità/arresto + UI pausa/cambi).
+>
 > **26 dicembre 2026 — schermate distinte persone → scambio → tocchi:**
 > conclusione persone con ambito esplicito (fotogramma, fotogrammi
 > scelti o intervallo; mai “tutto il video”), riepilogo, “Continua:

@@ -20,11 +20,12 @@ import {reviewReport} from './review-data.mjs';
 import {runBrowserBall,runBrowserPerson,cancelBrowserModels} from './browser-models.mjs';
 import {exportTracking} from './tracking-workflow.mjs';
 import {personReviewLayout} from './person-review-layout.mjs';
+import {nextPlaybackTime,playbackLimitReached,NATIVE_PLAY_TICK_MS} from './media-playback.mjs';
 import {courtOrientationProposal,resolveCourtOrientation,mapViewTransform,rotateMapRotation,mapTeamPositions} from './court-orientation.mjs';
 import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,restorePerson,markUnrecognizable,positionDraft,placeOnMap,placeOnPhoto,confirmPosition,savePersonReview,framePeopleReview,unprojectablePeople,mappedPeople,record,personCard,jerseySuggestions,adjacentPerson,associationCandidates,decidePersonLink,personQuestion,identityUsage,peopleReviewCompletion,nextPendingPersonAcrossFrames,personReviewed} from './tracking-workflow.mjs';
 
 const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],firstChild:null,parentElement:null,setAttribute(){},append(){},replaceChildren(){},insertBefore(){},addEventListener(){},removeEventListener(){},getBoundingClientRect:()=>({left:0,top:0,width:0,height:0})}:document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
-let trackingIssue=null,guidedStep=null,guidedKey=null,touchDecision=null,touchFormKey=null,touchPlayUntil=null;
+let trackingIssue=null,guidedStep=null,guidedKey=null,touchDecision=null,touchFormKey=null,touchPlayUntil=null,mediaRate=1,playToken=0,touchPlayTimer=null;
 let courtProposalFor=null,lastMedianImage=null,courtBackground=null;
 let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel=false,frameScanToken=0;
 let videoBroken=false,pendingNative=null,nativeFrame=null,nativeLoadToken=0,nativePlayTimer=null,nativeSeekTimer=null,frameCacheStatus=null;
@@ -86,12 +87,36 @@ function renderFrameCache(){
  el.textContent=st?`Cache fotogrammi desktop: ${formatBytes(st.bytes)} in ${st.files} JPEG (tetto ${formatBytes(st.limit_bytes)}). Nessuna copia intera del video.${st.legacy_proxy_bytes?` Vecchie copie intere da versioni precedenti: ${formatBytes(st.legacy_proxy_bytes)}.` : ''}`:'Cache fotogrammi desktop: solo JPEG su richiesta, tetto 64 MiB. Nessuna copia intera del video.';
 }
 async function refreshFrameCache(){if(!window.__TAURI__)return;try{frameCacheStatus=await window.__TAURI__.core.invoke('video_frame_cache_status');}catch{}renderFrameCache();}
-function pauseMedia(){if(nativeFrame){nativeFrame.paused=true;clearInterval(nativePlayTimer);nativePlayTimer=null;}else video.pause();}
-function playMedia(){
+// One playback controller for <video> and the native FFmpeg stills
+// preview: same rate, same stop limit (touchPlayUntil). Pause, moment
+// change and screen change bump playToken and clear every timer, so a
+// late timer or still load can never restart playback on its own.
+function stopPlayback(){
+ playToken++;touchPlayUntil=null;
+ clearInterval(nativePlayTimer);nativePlayTimer=null;
+ clearTimeout(touchPlayTimer);touchPlayTimer=null;
+ if(nativeFrame)nativeFrame.paused=true;else video.pause?.();
+}
+function pauseMedia(){stopPlayback();}
+function playMedia(rate=1){
+ mediaRate=Number.isFinite(rate)&&rate>0?rate:1;
+ video.playbackRate=mediaRate;
+ const token=++playToken;
  if(!nativeFrame){video.play?.();return;}
  nativeFrame.paused=false;clearInterval(nativePlayTimer);
- // Honest stills preview (about 4 fps), not a transcoded player.
- nativePlayTimer=setInterval(()=>{if(!nativeFrame||nativeFrame.paused)return;const next=mediaTime()+.25;if(next>=mediaDuration()){pauseMedia();syncVideoNav();return;}loadNativeFrame(next);},280);
+ // Honest stills preview (about 4 fps), not a transcoded player:
+ // each tick advances rate * tick of media time and stops exactly
+ // at the limit, like the video path checks in ontimeupdate.
+ nativePlayTimer=setInterval(()=>{
+  if(token!==playToken||!nativeFrame||nativeFrame.paused)return;
+  const step=nextPlaybackTime({time:mediaTime(),rate:mediaRate,limit:touchPlayUntil,duration:mediaDuration()});
+  loadNativeFrame(step.time);
+  if(step.stop){stopPlayback();syncVideoNav();}
+ },NATIVE_PLAY_TICK_MS);
+}
+function checkPlaybackLimit(){
+ if(playbackLimitReached(mediaTime(),touchPlayUntil)){stopPlayback();syncVideoNav();return true;}
+ return false;
 }
 const message=text=>{$('wfMessage').textContent=text;};
 const feedbackBar=createJobFeedback({root:$('wfJobFeedback'),title:$('wfJobTitle'),stage:$('wfJobStage'),bar:$('wfJobBar'),percent:$('wfJobPercent'),detail:$('wfJobDetail'),live:$('wfJobLive'),cancel:$('wfJobCancel')});
@@ -143,7 +168,7 @@ function action(fn){
  try{fn();workflow(analysis);if(JSON.stringify(before.corrections)!==JSON.stringify(analysis.corrections)){history.push(before);if(history.length>20)history.shift();}message('');render();return true;}
  catch(e){analysis=before;message(e.message);render();return false;}
 }
-function go(next){if(!analysis)return;if(next==='identity'&&['person','ball','review'].includes(phase()))focusPerson(currentPerson(analysis));w().phase=next;formKey=null;message('');
+function go(next){if(!analysis)return;stopPlayback();if(next==='identity'&&['person','ball','review'].includes(phase()))focusPerson(currentPerson(analysis));w().phase=next;formKey=null;message('');
  // Rally/touch screens never inherit the person zoom or old frame.
  if(['people_done','rally','touches','summary'].includes(next))w().camera={zoom:1,cx:.5,cy:.5};
  if(next==='calibrate'){calibrationDraft(analysis);w().camera={zoom:1,cx:.5,cy:.5};}
@@ -375,7 +400,7 @@ video.onloadeddata=()=>{
  if(!analysis&&file)localVideo();else{if(matched()&&w().phase==='video')w().phase='frame';render();}
 };
 video.onseeked=()=>{if(blackProbe){blackProbe.step();return;}render();};
-video.ontimeupdate=()=>{if(nativeFrame)return;if(analysis)renderCoverage();if(touchPlayUntil!==null&&mediaTime()>=touchPlayUntil){touchPlayUntil=null;pauseMedia();}if(['frame','rally','touches'].includes(phase())){$('wfSeekTime').value=mediaTime().toFixed(3);$('wfPhotoTime').textContent=`${mediaTime().toFixed(3)} s nella clip`;syncVideoNav();drawFrameOverlay();drawPhoto();updateFooter();}};
+video.ontimeupdate=()=>{if(nativeFrame)return;if(analysis)renderCoverage();checkPlaybackLimit();if(['frame','rally','touches'].includes(phase())){$('wfSeekTime').value=mediaTime().toFixed(3);$('wfPhotoTime').textContent=`${mediaTime().toFixed(3)} s nella clip`;syncVideoNav();drawFrameOverlay();drawPhoto();updateFooter();}};
 video.onseeking=()=>{if(!nativeFrame){drawFrameOverlay();drawPhoto();updateFooter();}};
 video.onplay=()=>{syncVideoNav();drawFrameOverlay();};video.onpause=()=>{syncVideoNav();drawFrameOverlay();};
 video.onerror=()=>{
@@ -958,7 +983,7 @@ $('wfMarkRallyEnd').onclick=()=>{const rally=rallyReview();rally.end=Number((med
 for(const id of ['wfRallyStart','wfRallyEnd'])$(id).oninput=()=>{const rally=rallyReview(),value=Number($(id).value);if(Number.isFinite(value))rally[id==='wfRallyStart'?'start':'end']=value;save();renderRally();};
 $('wfAnalyzeRally').onclick=()=>runRallyPeopleThenContacts();
 for(const [id,value] of [['wfTouchYes','yes'],['wfTouchNo','no'],['wfTouchUndetermined','undetermined']])$(id).onclick=()=>{const row=selectedContact();if(row&&touchFormKey!==row.id)renderTouch();touchDecision=value;renderTouch();};
-function openTouch(row){if(!row)return;rallyReview().selected_contact_id=row.id;touchFormKey=null;touchDecision=null;renderTouch();go('touches');}
+function openTouch(row){if(!row)return;stopPlayback();rallyReview().selected_contact_id=row.id;touchFormKey=null;touchDecision=null;renderTouch();go('touches');}
 $('wfTouchPrevious').onclick=()=>{const rows=touchCounts().rows,row=selectedContact(),i=rows.findIndex(r=>r.id===row?.id);if(i>0)openTouch(rows[i-1]);};
 $('wfTouchSkip').onclick=()=>{
  const rally=rallyReview(),rows=touchCounts().rows,row=selectedContact();if(!row)return;
@@ -999,10 +1024,16 @@ $('wfTouchAdd').onclick=()=>{
 };
 $('wfTouchPlay').onclick=()=>{
  const row=selectedContact();if(!row)return;
- const rate=Number($('wfTouchRate').value)||1;video.playbackRate=rate;
+ const rate=Number($('wfTouchRate').value)||1;
+ seek(Math.max(0,row.t-media.offset-.8)); // pauses and clears any old limit/timer
  touchPlayUntil=row.t-media.offset+.8;
- seek(Math.max(0,row.t-media.offset-.8));
- setTimeout(()=>playMedia(),80);
+ const token=playToken;
+ touchPlayTimer=setTimeout(()=>{touchPlayTimer=null;if(token===playToken)playMedia(rate);},80);
+};
+$('wfTouchRate').onchange=()=>{
+ const rate=Number($('wfTouchRate').value)||1;
+ if(!mediaPaused()){const limit=touchPlayUntil;playMedia(rate);touchPlayUntil=limit;}
+ else{mediaRate=rate;video.playbackRate=rate;}
 };
 $('wfTouchPrevFrame').onclick=()=>seek(Math.max(0,mediaTime()-1/30));
 $('wfTouchNextFrame').onclick=()=>seek(Math.min(Math.max(0,(mediaDuration()||0)-.05),mediaTime()+1/30));

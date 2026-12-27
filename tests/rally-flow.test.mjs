@@ -60,3 +60,31 @@ test('distinct rally touch summary screens preserve six proposals and decisions 
  }finally{ui.close();}
 });
 const stateZoom=ui=>ui.saved().analysis.review_wizard.workflow.camera.zoom;
+
+test('touch playback rate, limit, pause and moment/screen change never restart late',async()=>{
+ const ui=await workflowDOM();try{
+  const {$}=ui;
+  await $('wfDemo').click();$('wfVideo').onloadedmetadata();$('wfVideo').onloadeddata();
+  $('wfNext').click();await new Promise(r=>setTimeout(r,20));$('wfNext').click();
+  const saved=await ui.exported();
+  saved.review_wizard.workflow.phase='touches';
+  saved.rally_review={start:132,end:134,selected_contact_id:'c1',contacts:[132.1,132.4].map((t,i)=>({id:'c'+(i+1),t,start:t-.25,end:t+.25,team:'',jersey:null,athlete_id:null,action:'contact',action_status:'uncertain',contact_status:'uncertain',review_state:'proposed',source:'contact_proposal',score:.8,evidence:{ball:'observed',text:'Indizi.'}}))};
+  $('wfImport').files=[{text:async()=>JSON.stringify(saved)}];await $('wfImport').onchange();$('wfVideo').onseeked();
+  assert.equal(ui.phase(),'touches');
+  // 0.25x reaches the video element and playback stops at contact+0.8.
+  $('wfTouchRate').value='0.25';$('wfTouchPlay').click();
+  await new Promise(r=>setTimeout(r,140));
+  assert.equal($('wfVideo').playbackRate,.25);assert.equal($('wfVideo').paused,false);
+  $('wfVideo').currentTime=.95;$('wfVideo').ontimeupdate();
+  assert.equal($('wfVideo').paused,true);
+  // Changing moment before the delayed start cancels it.
+  $('wfTouchRate').value='0.5';$('wfTouchPlay').click();$('wfTouchSkip').click();
+  await new Promise(r=>setTimeout(r,160));
+  assert.equal($('wfVideo').paused,true);
+  // Changing screen before the delayed start cancels it too.
+  $('wfTouchPlay').click();$('wfTouchOpenSummary').click();
+  await new Promise(r=>setTimeout(r,160));
+  assert.equal(ui.phase(),'summary');assert.equal($('wfVideo').paused,true);
+  await new Promise(r=>setTimeout(r,700));
+ }finally{ui.close();}
+});

@@ -39,10 +39,10 @@ test('personal video works without inference; manual person, unknown position an
   assert.equal(ui.phase(),'frame');assert.equal($('workflowRoot').dataset.step,'frame');assert.match($('wfInstruction').textContent,/foto proposta.*barra sotto il video/);
   $('wfSeekTime').value='.4';$('wfSeek').click();$('wfVideo').onseeked();$('wfNext').click();assert.equal(ui.phase(),'calibrate');await settle();
   $('wfNext').click();ui.photoClick([.5,.7]);assert.equal(ui.phase(),'person');toIdentity($);assert.equal(person(ui).source,'human_point');
-  $('wfJersey').value='7';$('wfRole').value='libero';$('wfPositionUnknown').click();assert.equal(ui.phase(),'person');
+  $('wfJersey').value='7';$('wfRole').value='libero';$('wfPositionUnknown').click();assert.equal(ui.phase(),'people_done');assert.match($('wfPeopleDoneSummary').textContent,/fotogramma a 0,400 s|fotogramma a 0.400 s/);
   const out=await ui.exported();assert.deepEqual(out.raw_frames,[]);assert.deepEqual(out.frames,[]);assert.equal(person(ui).placement.world,null);assert.equal(state(ui).identities[0].role,'libero');
   const saved=structuredClone(out);await new Promise(resolve=>setTimeout(resolve,700));ui.close();ui=await workflowDOM(storage);$=ui.$;await $('wfRestore').click();assert.equal(ui.phase(),'video');assert.match($('wfMessage').textContent,/personal.mp4/);
-  $('wfVideoFile').files=[file];$('wfVideoFile').onchange();$('wfVideo').onloadedmetadata();$('wfVideo').onseeked();assert.equal(ui.phase(),'person');
+  $('wfVideoFile').files=[file];$('wfVideoFile').onchange();$('wfVideo').onloadedmetadata();$('wfVideo').onseeked();assert.equal(ui.phase(),'people_done');
   const restored=await ui.exported();assert.deepEqual(core(restored),core(saved));assert.equal(person(ui).placement.source,'human_unknown');
  await new Promise(resolve=>setTimeout(resolve,700));}finally{ui.close();}
 });
@@ -121,18 +121,16 @@ test('frame picker overlays same-frame people and labels, clears during seek and
   assert.equal(state(ui).frames.length,1);assert.equal(ui.saved().analysis.frames.length,6);
  await new Promise(resolve=>setTimeout(resolve,700));}finally{ui.close();}
 });
-test('after identifying players sequence review shows ordered annotated frames, supports correction and resumes',async()=>{
+test('after identifying players people completion scopes chosen frames, rally is distinct and corrections resume',async()=>{
  const storage=new Map();let ui=await workflowDOM(storage);try{
   let {$}=ui;await demo(ui);$('wfNext').click();await settle();$('wfNext').click();ui.photoClick([.5,.75]);toIdentity($);$('wfJersey').value='7';$('wfPositionUnknown').click();
   $('wfOtherFrame').click();$('wfSeekTime').value='.2';$('wfSeek').click();$('wfVideo').onseeked();$('wfNext').click();await settle();$('wfNext').click();ui.photoClick([.5,.7]);toIdentity($);$('wfJersey').value='8';$('wfSaveNextPerson').click();await settle();
-  $('wfNext').click();assert.equal(ui.phase(),'ball');$('wfNext').click();assert.equal(ui.phase(),'review');assert.equal($('wfReviewTime').textContent,'2 / 2');assert.match($('wfReviewSummary').textContent,/2 persone controllate/);assert.equal($('wfMapPanel').hidden,false);
-  $('wfReviewPrevious').click();$('wfVideo').onseeked();assert.equal(state(ui).time,132);assert.equal($('wfReviewTime').textContent,'1 / 2');assert.equal($('wfReviewPrevious').disabled,true);
-  const paints=$('wfPhoto').paintCalls;assert.ok(!paints.some(c=>c.method==='fillText'&&/#7/.test(c.args[0])),'toggle off: non-selected label hidden');assert.ok(paints.some(c=>c.method==='fillText'&&/#8/.test(c.args[0])),'toggle off: selected complete label shown');
-  const out=await ui.exported();assert.equal(out.review_wizard.workflow.phase,'review');
-  await new Promise(resolve=>setTimeout(resolve,700));ui.close();ui=await workflowDOM(storage);$=ui.$;await $('wfRestore').click();$('wfVideo').onseeked();assert.equal(ui.phase(),'review');assert.equal(state(ui).time,132);
-  $('wfReviewNext').click();$('wfVideo').onseeked();assert.equal(state(ui).time,132.2);assert.equal($('wfReviewNext').disabled,true);
-  ui.mapClick(state(ui).frames[1].people[0].placement.world);assert.equal(ui.phase(),'review','Controlla tutto: stessa scheda, nessuna interfaccia diversa');assert.equal(Number($('wfJersey').value),8);
-  $('wfNext').click();assert.equal(ui.phase(),'review','Salva e prossima persona resta in Controlla tutto');
+  assert.equal(ui.phase(),'person','altre rilevazioni nei fotogrammi scelti restano da revisionare');
+  $('wfNext').click();assert.equal(ui.phase(),'ball');$('wfNext').click();assert.equal(ui.phase(),'rally');assert.equal($('wfMapPanel').hidden,true);assert.equal(state(ui).camera.zoom,1);
+  $('wfBack').click();assert.equal(ui.phase(),'people_done');assert.match($('wfPeopleDoneSummary').textContent,/2 fotogrammi scelti/);assert.match($('wfPeopleDoneSummary').textContent,/Non ancora completato/);assert.equal($('wfPeopleDoneContinue').disabled,true);
+  const out=await ui.exported();assert.equal(out.review_wizard.workflow.phase,'people_done');
+  await new Promise(resolve=>setTimeout(resolve,700));ui.close();ui=await workflowDOM(storage);$=ui.$;await $('wfRestore').click();$('wfVideo').onseeked();assert.equal(ui.phase(),'people_done');
+  $('wfPeopleDoneCorrect').click();assert.equal(ui.phase(),'person');
  await new Promise(resolve=>setTimeout(resolve,700));}finally{ui.close();}
 });
 

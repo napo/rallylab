@@ -22,7 +22,7 @@ test('uncertain identity stays unassigned',()=>{
 });
 test('human review confirm correct exclude manual and CSV reuse',()=>{
  const [row]=proposeContacts(ball(),people,{start:0,end:1});
- assert.throws(()=>reviewContact(row,{state:'confirmed'}),/scegli prima/);
+ const unknownAction=reviewContact(row,{state:'confirmed'});assert.equal(unknownAction.contact_status,'confirmed');assert.equal(unknownAction.action_status,'uncertain');assert.equal(unknownAction.action,'contact');
  const confirmed=reviewContact(row,{state:'confirmed',action:'set',team:'far',jersey:4,athlete_id:null});
  assert.equal(confirmed.contact_status,'confirmed');assert.equal(confirmed.action,'set');
  const excluded=reviewContact(row,{state:'excluded'});assert.equal(excluded.contact_status,'not_touch');

@@ -7,12 +7,13 @@ import {reviewConflicts} from './review-data.mjs';
 import {resolveCourtOrientation,courtOrientationProposal} from './court-orientation.mjs';
 
 export const WORKFLOW_KEY='rallylab-tracking-workflow-v1';
-export const PHASES=['video','frame','calibrate','person','ball','identity','map','review'];
-// Six visible steps: person review includes identity and position.
-// Legacy identity/map phases reopen in the same Persone step.
-export const VISIBLE_STEPS=['Video','Fotogramma','Campo','Persone','Palla','Controlla'];
-export const visibleStep=phase=>({video:0,frame:1,calibrate:2,person:3,identity:3,map:3,ball:4,review:5}[phase]??0);
-export const TITLES=['Scegli il video','Scegli il fotogramma','Controlla il campo che ho rilevato','Rivedi le persone','Genera la traiettoria della palla','Rivedi le persone','Rivedi le persone','Controlla tutto'];
+export const PHASES=['video','frame','calibrate','person','people_done','ball','identity','map','review','rally','touches','summary'];
+// Distinct screens after person review: completion, rally choice, one
+// touch at a time, then summary/export. Legacy identity/map/review
+// phases reopen in their person-review screens.
+export const VISIBLE_STEPS=['Video','Fotogramma','Campo','Persone','Palla','Scambio','Tocchi','Riepilogo'];
+export const visibleStep=phase=>({video:0,frame:1,calibrate:2,person:3,people_done:3,identity:3,map:3,ball:4,review:5,rally:5,touches:6,summary:7}[phase]??0);
+export const TITLES=['Scegli il video','Scegli il fotogramma','Controlla il campo che ho rilevato','Rivedi le persone','Persone completate','Genera la traiettoria della palla','Rivedi le persone','Rivedi le persone','Controlla tutto','Scegli lo scambio','Rivedi i tocchi','Riepilogo ed esporta'];
 const pointOK=p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&n>=0&&n<=1);
 export function newManualVideo(file,duration,width,height){
  if(!Number.isFinite(duration)||duration<=0)throw Error('La durata del video non è disponibile.');
@@ -44,9 +45,9 @@ export function workflow(a){
   }
  }
  if(w.time!==null&&(!Number.isFinite(w.time)||!times.has(w.time)))throw Error('Fotogramma corrente non valido.');
- if(['calibrate','person','ball','identity','map','review'].includes(w.phase)&&w.time===null)throw Error('Scegli prima un fotogramma.');
+ if(['calibrate','person','people_done','ball','identity','map','review','rally','touches','summary'].includes(w.phase)&&w.time===null)throw Error('Scegli prima un fotogramma.');
  const active=w.frames.find(f=>f.t===w.time);
- if(['person','ball','identity','map'].includes(w.phase)&&!active?.calibration)throw Error('Conferma prima il campo.');
+ if(['person','people_done','ball','identity','map','rally','touches','summary'].includes(w.phase)&&!active?.calibration)throw Error('Conferma prima il campo.');
  if(['identity','map'].includes(w.phase)&&!active?.people.some(p=>p.id===w.selected))throw Error('Persona corrente non valida.');
  return w;
 }
@@ -106,6 +107,27 @@ export function frameProgress(f){
  const checked=f.people.filter(p=>!p.non_player&&(['human','human_legacy'].includes(p.identity_source)||p.unrecognizable)&&p.placement&&f.calibration&&JSON.stringify(p.placement.matrix)===JSON.stringify(f.calibration.matrix)).length;
  const reviewed=f.people.filter(p=>p.non_player||p.review_card&&!p.review_card.skipped).length;
  return {checked,excluded,reviewed,pending:f.people.length-excluded-checked,total:f.people.length};
+}
+// Completion is scoped to the chosen frames (or the explicitly saved
+// interval scope), never to the whole video. A person is reviewed when
+// excluded or when a non-skipped review card was saved.
+export function personReviewed(p){return !!p.non_player||!!(p.review_card&&!p.review_card.skipped);}
+export function peopleReviewCompletion(a){
+ const w=workflow(a),frames=[...w.frames].sort((x,y)=>x.t-y.t);
+ const total=frames.reduce((n,f)=>n+f.people.length,0);
+ const reviewed=frames.reduce((n,f)=>n+f.people.filter(personReviewed).length,0);
+ const scope=w.person_review_scope?.kind==='interval'&&Number.isFinite(w.person_review_scope.start)&&Number.isFinite(w.person_review_scope.end)
+  ?{kind:'interval',start:w.person_review_scope.start,end:w.person_review_scope.end}
+  :frames.length<=1?{kind:'frame',t:frames[0]?.t??w.time}:{kind:'frames',times:frames.map(f=>f.t)};
+ return {complete:total>0&&reviewed===total,total,reviewed,pending:total-reviewed,frames:frames.length,scope};
+}
+export function nextPendingPersonAcrossFrames(a){
+ const w=workflow(a);
+ for(const f of [...w.frames].sort((x,y)=>x.t-y.t)){
+  const p=f.people.find(q=>!personReviewed(q));
+  if(p)return {frame:f,person:p};
+ }
+ return null;
 }
 export function reviewFrame(a,time){
  const w=workflow(a),f=w.frames.find(f=>f.t===time);if(!f)throw Error('Fotogramma non presente nel lavoro.');

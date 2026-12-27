@@ -9,7 +9,7 @@ import {exportEvidenceToDVW} from './dvw-export.mjs';
 import {normalizeDirection,enrichContacts} from './touch-direction.mjs';
 
 export const CONTACT_ACTIONS=['contact','serve','pass','set','spike','block','dig','cover','freeball'];
-export const REVIEW_STATES={proposed:'Da rivedere',confirmed:'Confermato',excluded:'Escluso'};
+export const REVIEW_STATES={proposed:'Da rivedere',confirmed:'Confermato',excluded:'Escluso',undetermined:'Non determinabile'};
 
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const distToBox=(p,b)=>Math.hypot(Math.max(b[0]-p.x,0,p.x-b[2]),Math.max(b[1]-p.y,0,p.y-b[3]));
@@ -120,11 +120,24 @@ export function reviewContact(row,{state,action,team,jersey,athlete_id,evaluatio
      ?'Zone schematizzate DataVolley confermate: entrano nel DVW; direzione reale osservata conservata nel progetto.'
      :'Zone schematizzate DataVolley da confermare o ignote: non entrano nel DVW; direzione reale osservata conservata nel progetto.'}};})()};
  if(state==='confirmed'){
-  if(!SKILLS[next.action])throw Error('Per confermare scegli prima un’azione: la proposta automatica resta sconosciuta.');
-  next.contact_status='confirmed';next.action_status='confirmed';
+  // The contact itself can be confirmed while team, athlete and action
+  // stay honestly unknown; only a chosen action becomes confirmed.
+  next.contact_status='confirmed';next.action_status=SKILLS[next.action]?'confirmed':'uncertain';
  }else if(state==='excluded'){next.contact_status='not_touch';next.action_status='uncertain';}
  else{next.contact_status='uncertain';next.action_status='uncertain';}
  return next;
+}
+
+// Human timestamp correction: identity and prior decisions survive;
+// direction/rating proposals computed for the old instant are dropped
+// instead of being silently carried to the new one.
+export function retimeContact(row,t,rally){
+ if(!Number.isFinite(t)||t<rally.start||t>rally.end)throw Error('Il momento deve stare dentro lo scambio scelto.');
+ if(Math.abs(t-row.t)<1e-9)return row;
+ return {...row,t,start:Math.max(rally.start,t-.25),end:Math.min(rally.end,t+.25),
+  direction:null,evaluation_proposal:null,
+  evidence:{...(row.evidence||{}),ball:row.evidence?.ball||'manual',
+   text:`Timestamp corretto manualmente da ${row.t.toFixed(2)} s a ${t.toFixed(2)} s. ${row.evidence?.text||''}`.trim()}};
 }
 
 // Confirmation handler used by the wizard table. reviewContact() runs

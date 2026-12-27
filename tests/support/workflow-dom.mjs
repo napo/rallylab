@@ -26,7 +26,7 @@ export async function workflowDOM(storage=new Map()){
  }
  const html=await readFile(new URL('../../web/tracking.html',import.meta.url),'utf8');for(const m of html.matchAll(/<([\w]+)[^>]*\bid="([^"]+)"[^>]*>/g)){const el=new Element(m[1],m[2]);for(const prop of ['width','height']){const value=m[0].match(new RegExp(prop+'="(\\d+)"'));if(value)el[prop]=Number(value[1]);}elements.set(m[2],el);}
  const prior={document:globalThis.document,window:globalThis.window,ResizeObserver:globalThis.ResizeObserver,fetch:globalThis.fetch},nativeFetch=prior.fetch;
- globalThis.document={getElementById:id=>{if(!elements.has(id))throw Error('Missing element '+id);return elements.get(id);},createElement:tag=>new Element(tag)};
+ globalThis.document={getElementById:id=>{if(!elements.has(id))throw Error('Missing element '+id);return elements.get(id);},createElement:tag=>new Element(tag),createTextNode:text=>({textContent:String(text),children:[]})};
  globalThis.window={localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)}};globalThis.ResizeObserver=class{observe(){}};
  globalThis.fetch=async url=>typeof url==='string'&&url.startsWith('examples/')?new Response(await readFile(new URL('../../web/'+url,import.meta.url))):nativeFetch(url);
  await import(`../../web/tracking-workflow-ui.mjs?workflow-test-${counter++}`);

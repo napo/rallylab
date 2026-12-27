@@ -375,3 +375,39 @@ body:has(#workflowRoot[data-step=ball])>.app-header{flex-shrink:0;padding:8px 20
 .person-nav{grid-template-columns:1fr 1fr 1fr}
 .person-nav-secondary{grid-template-columns:1fr}
 #wfNextCase{font-size:16px;padding:10px 14px}
+
+/* Distinct rally/touch/summary screens: video gets the freed map space,
+   the summary table gets the whole width, controls never cover fields. */
+#workflowRoot[data-step=people_done],#workflowRoot[data-step=rally],#workflowRoot[data-step=touches],#workflowRoot[data-step=summary]{width:100%;margin:0;box-sizing:border-box}
+body:has(#workflowRoot[data-step=people_done]),body:has(#workflowRoot[data-step=rally]),body:has(#workflowRoot[data-step=touches]),body:has(#workflowRoot[data-step=summary]){height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body:has(#workflowRoot[data-step=people_done])>.app-header,body:has(#workflowRoot[data-step=rally])>.app-header,body:has(#workflowRoot[data-step=touches])>.app-header,body:has(#workflowRoot[data-step=summary])>.app-header{flex-shrink:0;padding:8px 20px}
+#workflowRoot[data-step=people_done],#workflowRoot[data-step=rally],#workflowRoot[data-step=touches],#workflowRoot[data-step=summary]{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 16px 6px;max-width:none}
+#workflowRoot[data-step=people_done] .phases,#workflowRoot[data-step=rally] .phases,#workflowRoot[data-step=touches] .phases,#workflowRoot[data-step=summary] .phases{margin-bottom:6px;flex-shrink:0}
+#workflowRoot[data-step=people_done] .step-heading,#workflowRoot[data-step=rally] .step-heading,#workflowRoot[data-step=touches] .step-heading,#workflowRoot[data-step=summary] .step-heading{margin-bottom:6px;flex-shrink:0}
+#workflowRoot[data-step=people_done] h1,#workflowRoot[data-step=rally] h1,#workflowRoot[data-step=touches] h1,#workflowRoot[data-step=summary] h1{font-size:21px}
+#workflowRoot[data-step=people_done] #wfAdvanced,#workflowRoot[data-step=rally] #wfAdvanced,#workflowRoot[data-step=touches] #wfAdvanced,#workflowRoot[data-step=summary] #wfAdvanced,
+#workflowRoot[data-step=people_done] .technical,#workflowRoot[data-step=rally] .technical,#workflowRoot[data-step=touches] .technical,#workflowRoot[data-step=summary] .technical{display:none}
+#workflowRoot[data-step=people_done] .workspace,#workflowRoot[data-step=rally] .workspace,#workflowRoot[data-step=touches] .workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,390px);gap:12px;overflow:hidden;width:100%}
+#workflowRoot[data-step=summary] .workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;overflow:hidden;width:100%}
+#workflowRoot[data-step=people_done] .workspace,#workflowRoot[data-step=rally] .workspace,#workflowRoot[data-step=touches] .workspace,#workflowRoot[data-step=summary] .workspace{grid-template-rows:minmax(0,1fr)}
+#workflowRoot[data-step=people_done] .task-panel,#workflowRoot[data-step=rally] .task-panel,#workflowRoot[data-step=touches] .task-panel,#workflowRoot[data-step=summary] .task-panel{height:100%;max-height:100%;min-height:0;overflow-y:auto;overflow-x:hidden}
+#workflowRoot[data-step=people_done] .photo-panel,#workflowRoot[data-step=rally] .photo-panel,#workflowRoot[data-step=touches] .photo-panel{min-height:0}
+.rally-times{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.touch-playback{display:grid;grid-template-columns:1fr 92px 1fr 1fr;gap:6px;align-items:end;margin:8px 0}
+.touch-playback button{font-size:12px;padding:8px 5px}
+.touch-decisions{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:7px;margin:10px 0}
+.touch-decisions button[aria-pressed=true]{background:var(--accent);color:#082e27;font-weight:800;border-color:var(--accent)}
+#wfTouchTask label{display:block;margin:8px 0}
+#wfSummaryTask .contact-table-wrap{overflow:auto;max-height:46dvh}
+#wfSummaryTask .contact-table{min-width:980px}
+.export-box{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+#workflowRoot[data-step=touches] .task-panel{padding:10px 12px}
+#wfTouchTask h2{font-size:18px;margin:2px 0}
+#wfTouchTask p{margin:4px 0}
+#wfTouchTask label{margin:5px 0}
+#wfTouchTask input,#wfTouchTask select{padding:7px 8px}
+#wfTouchTask button{padding:7px 9px}
+#wfTouchEvidence{max-height:96px;overflow-y:auto;padding-right:4px}
+#wfTouchTask .person-save-next{margin-top:8px}
+#wfTouchTask .quiet{margin-top:7px}
+@media(max-width:849px){#workflowRoot[data-step=people_done] .workspace,#workflowRoot[data-step=rally] .workspace,#workflowRoot[data-step=touches] .workspace{grid-template-columns:minmax(0,1fr) minmax(230px,320px);gap:7px}.touch-playback{grid-template-columns:1fr 1fr}}

@@ -9,14 +9,14 @@ test('entry is the clean wizard, demo 3D on top, never four corners from zero',a
  assert.match(index,/Demo 3D/);
  assert.match(index,/Inizia il wizard/);
  assert.doesNotMatch(index,/Indica i quattro angoli|Indica gli angoli sul video/);
- for(const step of ['Video','Fotogramma','Campo','Persone','Palla','Controlla'])
+ for(const step of ['Video','Fotogramma','Campo','Persone','Palla','Scambio','Tocchi','Riepilogo'])
   assert.ok(index.includes(step),step);
  assert.match(index,/<details class="advanced">/);
 });
 
-test('tracking page: six visible steps, people includes identity and position, court proposal and ball are own steps, advanced closed',async()=>{
+test('tracking page: eight visible steps, people includes identity and position, court proposal and ball are own steps, advanced closed',async()=>{
  const html=await read('tracking.html');
- for(const step of ['1 Video','2 Fotogramma','3 Campo','4 Persone','5 Palla','6 Controlla'])
+ for(const step of ['1 Video','2 Fotogramma','3 Campo','4 Persone','5 Palla','6 Scambio','7 Tocchi','8 Riepilogo'])
   assert.ok(html.includes(step),step);
  assert.match(html,/class="demo3d" href="replay\.html"/);
  assert.match(html,/id="wfCourtTask"/);
@@ -191,5 +191,5 @@ test('next player moves and zooms photo onto them',async()=>{
  assert.match(ui,/focusPerson\(currentPerson\(analysis\)\)/);
  for(const id of ['wfSaveNextPerson','wfPrevPerson','wfSkipPerson','wfPositionUnknown'])
   assert.ok(ui.includes(id),id);
- assert.ok((ui.match(/advanceAndFocus\(/g)||[]).length>=6);
+ assert.ok((ui.match(/advanceAndFocus\(/g)||[]).length>=3);
 });

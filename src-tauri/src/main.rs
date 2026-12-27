@@ -525,36 +525,73 @@ fn main() {
                         const mapSurfaceRect=document.getElementById('wfMapSurface')?.getBoundingClientRect();
                         const rotateOutsideCourt=!!mapRotateRect&&!!mapSurfaceRect&&mapRotateRect.bottom<=mapSurfaceRect.y+1;
                         const actionsRect=document.getElementById('wfSaveNextPerson')?.getBoundingClientRect();
-                        // Palla -> Controlla tutto: same scheda there.
-                        document.getElementById('wfNext')?.click();await sleep(600);
-                        const ballStep=document.getElementById('workflowRoot')?.dataset.step;
-                        const ballPhoto=document.getElementById('wfPhotoPanel')?.getBoundingClientRect();
-                        const ballMapHidden=document.getElementById('wfMapPanel')?.hidden;
-                        const ballLayout={{photoWidth:ballPhoto?.width,photoHeight:ballPhoto?.height,mapHidden:ballMapHidden,innerWidth}};
-                        document.getElementById('wfNext')?.click();await sleep(800);
-                        const reviewStep=document.getElementById('workflowRoot')?.dataset.step;
-                        const reviewScheda=!document.getElementById('wfIdentityTask')?.hidden&&!!document.getElementById('wfPersonCrops');
-                        // Next case: one concrete question brought
-                        // into view, extras closed, no scroll hunt.
-                        document.getElementById('wfNextCase')?.click();await sleep(600);
-                        const guidedQ=document.getElementById('wfGuidedQuestion');
-                        const guidedRect=guidedQ?.getBoundingClientRect();
-                        const openPanels=['wfPanelParticipation','wfPanelIdentity','wfPanelPosition','wfPanelComparison'].filter(id=>document.getElementById(id)?.open);
-                        const guided={{text:guidedQ?.textContent||'',top:guidedRect?.top,bottom:guidedRect?.bottom,openPanels,
-                          allCasesOpen:document.getElementById('wfAllCases')?.open,techOpen:document.getElementById('wfTrackingTech')?.open,
-                          summaryOpen:document.getElementById('wfReviewSummaryDetails')?.open,
-                          nav:['wfGuidedBack','wfSkipPerson','wfGuidedNext'].map(id=>document.getElementById(id)?.textContent||''),
-                          selected:document.getElementById('wfSelectedPerson')?.textContent||''}};
+                        // Distinct screens: finish every person in
+                        // the chosen frame, completion summary, rally
+                        // choice on the whole video, interval-only
+                        // analysis, one touch at a time, summary.
+                        for(let i=0;i<40;i++){{
+                          if(document.getElementById('workflowRoot')?.dataset.step==='people_done')break;
+                          const saveBtn=document.getElementById('wfSaveNextPerson');
+                          if(saveBtn&&!saveBtn.disabled)saveBtn.click();
+                          else document.getElementById('wfSkipPerson')?.click();
+                          await sleep(350);
+                        }}
+                        const peopleDoneStep=document.getElementById('workflowRoot')?.dataset.step;
+                        const peopleDoneSummary=document.getElementById('wfPeopleDoneSummary')?.textContent||'';
+                        document.getElementById('wfPeopleDoneContinue')?.click();await sleep(700);
+                        const rallyStep=document.getElementById('workflowRoot')?.dataset.step;
+                        const rallyZoom=document.getElementById('wfZoom')?.textContent||'';
+                        const rallyMapHidden=document.getElementById('wfMapPanel')?.hidden;
+                        const startInput=document.getElementById('wfRallyStart'),endInput=document.getElementById('wfRallyEnd');
+                        if(startInput){{startInput.value='60';startInput.dispatchEvent(new Event('input',{{bubbles:true}}));}}
+                        if(endInput){{endInput.value='75';endInput.dispatchEvent(new Event('input',{{bubbles:true}}));}}
+                        await sleep(300);
+                        const rallyReadiness=(document.getElementById('wfRallyReadiness')?.textContent||'')+' | '+(document.getElementById('wfMessage')?.textContent||'');
+                        document.getElementById('wfAnalyzeRally')?.click();
+                        let touchesStep='';
+                        for(let i=0;i<360;i++){{await sleep(500);
+                          touchesStep=document.getElementById('workflowRoot')?.dataset.step||'';
+                          if(touchesStep==='touches')break;
+                        }}
+                        await sleep(800);
+                        const touchTitle=(document.getElementById('wfTouchTitle')?.textContent||'')+' | contact='+(document.getElementById('wfContactStatus')?.textContent||'')+' | job='+(document.getElementById('wfJobStage')?.textContent||'')+' '+(document.getElementById('wfJobDetail')?.textContent||'')+' | msg='+(document.getElementById('wfMessage')?.textContent||'');
+                        const touchQuestion=document.getElementById('wfTouchQuestion')?.textContent||'';
+                        const touchEvidence=document.getElementById('wfTouchEvidence')?.textContent||'';
+                        const touchPhotoTime=document.getElementById('wfPhotoTime')?.textContent||'';
+                        const touchRect=document.getElementById('wfTouchTask')?.getBoundingClientRect();
+                        const touchPhotoRect=document.getElementById('wfPhotoPanel')?.getBoundingClientRect();
+                        const decisions=[];
+                        for(const id of ['wfTouchYes','wfTouchNo','wfTouchUndetermined']){{
+                          if(document.getElementById('workflowRoot')?.dataset.step!=='touches')break;
+                          document.getElementById(id)?.click();await sleep(250);
+                          document.getElementById('wfTouchSaveNext')?.click();await sleep(700);
+                          decisions.push(document.getElementById('workflowRoot')?.dataset.step||'');
+                        }}
+                        if(document.getElementById('workflowRoot')?.dataset.step==='touches'){{
+                          document.getElementById('wfTouchOpenSummary')?.click();await sleep(700);
+                        }}
+                        const summaryStep=document.getElementById('workflowRoot')?.dataset.step;
+                        const summaryRows=document.querySelectorAll('#wfContactRows tr').length;
+                        const summaryStatus=document.getElementById('wfSummaryStatus')?.textContent||'';
+                        const exportStatus=document.getElementById('wfExportStatus')?.textContent||'';
+                        let savedContacts=0,savedDecisions=[];
+                        try{{const saved=JSON.parse(localStorage.getItem('rallylab-tracking-workflow-v1')||'{{}}');
+                          savedContacts=saved.analysis?.rally_review?.contacts?.length||0;
+                          savedDecisions=(saved.analysis?.rally_review?.contacts||[]).slice(0,3).map(r=>r.review_state);
+                        }}catch(e){{}}
+                        const rallyFlow={{peopleDoneStep,peopleDoneSummary,rallyStep,rallyZoom,rallyMapHidden,rallyReadiness,touchesStep,touchTitle,touchQuestion,touchEvidence,touchPhotoTime,
+                          touchTaskBottom:touchRect?.bottom,touchPhotoBottom:touchPhotoRect?.bottom,decisions,summaryStep,summaryRows,summaryStatus,exportStatus,savedContacts,savedDecisions,innerHeight}};
+                        rallyFlow.ok=peopleDoneStep==='people_done'&&/Completato/.test(peopleDoneSummary)&&rallyStep==='rally'&&rallyMapHidden===true&&touchesStep==='touches'&&/momenti da verificare/.test(touchTitle)&&/contatto con la palla/.test(touchQuestion)&&/Osservato/.test(touchEvidence)&&summaryStep==='summary'&&summaryRows>0&&savedContacts===summaryRows&&savedDecisions.join(',')==='confirmed,excluded,undetermined'&&touchRect.bottom<=innerHeight+1&&touchPhotoRect.bottom<=innerHeight+1;
                         const oldTrackInterface=!!document.getElementById('wfTrackConfirm');
                         personWizard={{zoomAfterSave,selectedAfterSave,rotations,rotationCw,rotationReset,legendRotated,legendReset,photoLegend,footerCoversAnswers,rotateOutsideCourt,footerTop:footerRect?.top,scrollBottom:scrollRect?.bottom,detectionsPanel,selectedBefore,saveMessage,backTo,noteBack,cropChildren:crops?.children.length??0,cropStatus,linkButtons,
                           actionsVisible:!!actionsRect&&actionsRect.bottom<=innerHeight+1&&actionsRect.y>=0,
-                          scrollHeight:document.documentElement.scrollHeight,innerHeight,ballStep,ballLayout,reviewStep,reviewScheda,oldTrackInterface,
-                          guided,photoTime:document.getElementById('wfPhotoTime')?.textContent||''}};
+                          scrollHeight:document.documentElement.scrollHeight,innerHeight,rallyFlow,oldTrackInterface,
+                          photoTime:document.getElementById('wfPhotoTime')?.textContent||''}};
                         personWizard.ok=detectionsPanel.hidden===false&&detectionsPanel.width>=420&&detectionsPanel.firstButtonHeight>=36&&/Scheda salvata/.test(saveMessage)&&noteBack==='smoke: nota rilevazione'&&
                           linkButtons.join(' ').includes('Stessa persona')&&linkButtons.join(' ').includes('Persona diversa')&&
-                          personWizard.actionsVisible&&reviewStep==='review'&&reviewScheda&&!oldTrackInterface&&rotations.length===5&&rotations[0]===rotations[4]&&new Set(rotations.slice(0,4)).size===4&&rotationReset===rotations[0]&&/proposta telecamera/.test(legendReset)&&/A ·/.test(photoLegend)&&!footerCoversAnswers&&rotateOutsideCourt&&ballLayout.mapHidden===true&&ballLayout.photoWidth>personLayout.photo.width*1.4&&parseFloat(zoomAfterSave)>1&&selectedAfterSave!==selectedBefore&&/a [\d,]+ s:/.test(guided.text)&&guided.openPanels.length===1&&!guided.allCasesOpen&&!guided.techOpen&&!guided.summaryOpen&&guided.bottom<=innerHeight+1&&guided.top>=0;
+                          personWizard.actionsVisible&&rallyFlow.ok&&!oldTrackInterface&&rotations.length===5&&rotations[0]===rotations[4]&&new Set(rotations.slice(0,4)).size===4&&rotationReset===rotations[0]&&/proposta telecamera/.test(legendReset)&&/A ·/.test(photoLegend)&&!footerCoversAnswers&&rotateOutsideCourt&&parseFloat(zoomAfterSave)>1&&selectedAfterSave!==selectedBefore;
                       }}catch(e){{personWizard={{ok:false,error:String(e&&e.stack||e)}};}} }}
-                      const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true&&personWizard?.ok===true&&orientationUi?.phases?.length===6&&!orientationUi.phases.join(' ').includes('Identità')&&!!orientationUi.cameraView&&!!orientationUi.teamAHalf;
+                      const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true&&personWizard?.ok===true&&orientationUi?.phases?.length===8&&!orientationUi.phases.join(' ').includes('Identità')&&!!orientationUi.cameraView&&!!orientationUi.teamAHalf;
                       await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError,orientationUi,personLayout,personWizard}})}});
                       }}catch(e){{await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok:false,error:String(e&&e.stack||e),step:document.getElementById('workflowRoot')?.dataset.step,message:document.getElementById('wfMessage')?.textContent||''}})}});}}
                     }})()"#);

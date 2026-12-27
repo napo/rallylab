@@ -1,3 +1,35 @@
+> **26 dicembre 2026 — schermate distinte persone → scambio → tocchi:**
+> conclusione persone con ambito esplicito (fotogramma, fotogrammi
+> scelti o intervallo; mai “tutto il video”), riepilogo, “Continua:
+> scegli lo scambio” e correzioni; ultima persona senza “Salva e
+> prossima”. Scelta scambio su video intero senza zoom persona/mappa,
+> inizio/fine da riproduzione o tempi modificabili, readiness che
+> dichiara cosa manca; “Analizza questo scambio” riusa persone, palla
+> e annotazioni e calcola solo l’intervallo scelto (mai analisi
+> automatica dell’intero video), preservando frame persone e punti
+> palla fuori intervallo e contatti già revisionati/manuali.
+> Revisione tocchi dedicata, un momento alla volta: video/fotogramma
+> sincronizzato, riproduzione prima/dopo, rallentamento, passi
+> fotogramma, “Qui avviene un contatto con la palla?” Sì/No/Non
+> determinabile, squadra/atleta/azione correggibili anche sconosciuti,
+> timestamp correggibile, contatto mancante aggiungibile, evidenza
+> osservato/stimato separata (stimato mai prova), Salva e prossimo /
+> precedente / salta. Tabella completa solo nel riepilogo in area
+> ampia; CSV/DVW/JSON da riepilogo, export parziale con incerti
+> dichiarati, proposte mai confermate automaticamente. Correzioni
+> trovate dalla prova reale: tempi scambio digitati non più azzerati
+> dal render, decisione tocco non più persa se cliccata prima che il
+> fotogramma nativo finisca di caricare, pannello tocchi entro la
+> finestra. Test automatici separati: suite JS 226/226, build e
+> check-pages da riverificare a ogni push. Prova visiva reale separata:
+> smoke Tauri Linux Xvfb 1440×1000 part-02 ok:true — 11/11 persone
+> nel fotogramma a 6 s, scambio 60–75 s analizzato solo in intervallo,
+> 4 momenti, decisioni confermato/escluso/non determinabile salvate,
+> riepilogo 4 righe, export parziale dichiarato, pannello tocchi
+> bottom 979/1000 e foto 933/1000. Limiti: accuratezza tocchi non
+> misurata contro annotazioni napo; calibrazione automatica resta
+> proposta da confermare. Niente build installer/tag/release.
+>
 > **26 dicembre 2026 — navigazione guidata completata:** `applyGuided`
 > rispetta lo step di `personQuestion`: selezionando una persona già
 > identificata si apre la domanda aperta (posizione o confronto), mai

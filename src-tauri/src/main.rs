@@ -642,6 +642,120 @@ fn main() {
                 });
                 return Ok(());
             }
+
+            if args.first().map(|a|a.as_str())==Some("--json-rally-smoke") {
+                // Saved-work proof: reopen a work JSON, reselect the
+                // same video, choose a rally and analyse to the first
+                // touch to review, checking annotations are preserved.
+                // Usage: --json-rally-smoke VIDEO WORK.json OUT.json [START END]
+                let (Some(video),Some(work),Some(out))=(args.get(1).cloned(),args.get(2).cloned(),args.get(3).cloned()) else {
+                    eprintln!("Usage: rallylab --json-rally-smoke VIDEO WORK.json OUT.json [START END]"); std::process::exit(2);
+                };
+                let start=args.get(4).cloned().unwrap_or_else(||"60".into());
+                let end=args.get(5).cloned().unwrap_or_else(||"75".into());
+                if let Err(e)=init_bundled_runtime(app.handle()) { eprintln!("json rally smoke ONNX Runtime: {e}"); std::process::exit(1); }
+                std::env::set_var("RALLYLAB_WIZARD_SMOKE_OUT",&out);
+                let handle=app.handle().clone();
+                std::thread::spawn(move||{
+                    let video=std::path::PathBuf::from(video);
+                    let source=match video_source(&handle,&video){Ok(s)=>s,Err(e)=>{eprintln!("json rally smoke probe failed: {e}");std::process::exit(1);}};
+                    if let Ok(mut slot)=handle.state::<JobState>().video.lock(){*slot=Some(video);}
+                    let work_text=match std::fs::read_to_string(&work){Ok(t)=>t,Err(e)=>{eprintln!("json rally smoke work read failed: {e}");std::process::exit(1);}};
+                    let source_json=serde_json::to_string(&source).unwrap();
+                    let work_json=serde_json::to_string(&work_text).unwrap();
+                    std::thread::sleep(std::time::Duration::from_millis(1500));
+                    let Some(window)=handle.get_webview_window("main") else { eprintln!("json rally smoke: no main window"); std::process::exit(1); };
+                    let js=r##"(async()=>{
+                      if(!location.pathname.endsWith('tracking.html')){location.href='tracking.html';return;}
+                      if(window.__jsonRallySmokeStarted)return; window.__jsonRallySmokeStarted=true;
+                      const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+                      window.__smokeErrors=[];window.addEventListener('error',e=>window.__smokeErrors.push(String(e.message||e.error?.stack||e)));window.addEventListener('unhandledrejection',e=>window.__smokeErrors.push('rejection:'+String(e.reason?.stack||e.reason)));
+                      const source=__SOURCE__, workText=__WORK__, rallyStart=__START__, rallyEnd=__END__;
+                      const step=()=>document.getElementById('workflowRoot')?.dataset.step||'';
+                      const text=id=>document.getElementById(id)?.textContent||'';
+                      const saved=()=>{try{return JSON.parse(localStorage.getItem('rallylab-tracking-workflow-v1')||'{}').analysis||null;}catch(e){return null;}};
+                      const snapshot=a=>{if(!a)return null;const w=a.review_wizard?.workflow||{};const f=(w.frames||[]).find(x=>x.t===0)||(w.frames||[])[0];
+                        return {phase:w.phase,time:w.time,selected:w.selected,frames:(w.frames||[]).map(x=>({t:x.t,people:x.people.length,nonPlayers:x.people.filter(p=>p.non_player).map(p=>p.id),calibration:!!x.calibration,calibrationPoints:x.calibration?.points||null})),
+                        ballPoints:a.ball?.points?.length||0,ballObserved:a.ball?.observed,ballEstimated:a.ball?.estimated,ballComplete:!!a.ball?.complete,
+                        corrections:(a.corrections||[]).length,correctionActions:(a.corrections||[]).map(c=>c.action),
+                        personProposalFrames:a.person_proposals?.frames?.length||0,
+                        contacts:(a.rally_review?.contacts||[]).map(c=>({t:c.t,state:c.review_state,team:c.team||'',jersey:c.jersey??null,action:c.action}))};};
+                      const report={ok:false,errors:window.__smokeErrors,transitions:[]};
+                      const note=label=>{report.transitions.push({label,step:step(),message:text('wfMessage'),rallyStatus:text('wfRallyJobStatus'),rallyState:document.getElementById('wfRallyJobStatus')?.dataset.state||'',jobStage:text('wfJobStage'),jobDetail:text('wfJobDetail'),nextDisabled:document.getElementById('wfNext')?.disabled,nextText:text('wfNext'),title:text('wfTitle'),photoTime:text('wfPhotoTime'),rallyTaskHidden:document.getElementById('wfRallyTask')?.hidden,ballTaskHidden:document.getElementById('wfBallTask')?.hidden});};
+                      try{
+                        report.home={step:step(),choices:['wfHomeNew','wfHomeOpen','wfHomeContinue'].map(id=>text(id))};
+                        try{localStorage.clear();}catch(e){}
+                        // 1. Open the saved work JSON (no video yet).
+                        const file=new File([workText],'rallylab-detections-reviewed.json',{type:'application/json'});
+                        const transfer=new DataTransfer();transfer.items.add(file);
+                        const input=document.getElementById('wfImport');input.files=transfer.files;
+                        input.dispatchEvent(new Event('change',{bubbles:true}));
+                        await sleep(1500);note('after-import');
+                        report.afterImport={step:step(),message:text('wfMessage'),snapshot:snapshot(saved())};
+                        // 2. Reselect the same video (same source the
+                        // native dialog returns).
+                        window.dispatchEvent(new CustomEvent('rallylab:open-desktop-video',{detail:source}));
+                        for(let i=0;i<120;i++){await sleep(500);
+                          if(step()==='ball'&&/già complete|Traiettorie già|Fatto/.test(text('wfBallInfo')+text('wfBallStatus')+text('wfJobStage')))break;
+                          if(/non aperto|errore/i.test(text('wfMessage')))break;
+                        }
+                        note('after-video');
+                        report.afterVideo={step:step(),message:text('wfMessage'),ballInfo:text('wfBallInfo'),ballStatus:text('wfBallStatus'),snapshot:snapshot(saved())};
+                        // 3. Continue to rally choice, set interval.
+                        // Continua enables when the still is ready:
+                        // wait for it like a user would.
+                        for(let i=0;i<120;i++){await sleep(500);if(!document.getElementById('wfNext')?.disabled)break;}
+                        note('before-continue');
+                        document.getElementById('wfNext')?.click();await sleep(800);note('rally-choice');
+                        report.rallyChoice={step:step(),readiness:text('wfRallyReadiness')};
+                        const si=document.getElementById('wfRallyStart'),ei=document.getElementById('wfRallyEnd');
+                        si.value=String(rallyStart);si.dispatchEvent(new Event('input',{bubbles:true}));
+                        ei.value=String(rallyEnd);ei.dispatchEvent(new Event('input',{bubbles:true}));
+                        await sleep(400);
+                        report.rallyChoice.readinessAfterTimes=text('wfRallyReadiness');
+                        report.rallyChoice.start=si.value;report.rallyChoice.end=ei.value;
+                        // 4. Analyse this rally only.
+                        document.getElementById('wfAnalyzeRally')?.click();
+                        let lastStatus='';
+                        for(let i=0;i<720;i++){await sleep(500);
+                          const st=(document.getElementById('wfRallyJobStatus')?.dataset.state||'')+' '+text('wfRallyJobStatus');
+                          if(st!==lastStatus){lastStatus=st;note('analyse-poll');}
+                          if(step()==='touches')break;
+                          if(['error','cancelled'].includes(document.getElementById('wfRallyJobStatus')?.dataset.state))break;
+                        }
+                        await sleep(1000);note('after-analyse');
+                        const a=saved();
+                        report.afterAnalyse={step:step(),rallyStatus:text('wfRallyJobStatus'),rallyState:document.getElementById('wfRallyJobStatus')?.dataset.state||'',
+                          touchTitle:text('wfTouchTitle'),touchProgress:text('wfTouchProgress'),touchQuestion:text('wfTouchQuestion'),
+                          touchEvidence:text('wfTouchEvidence'),photoTime:text('wfPhotoTime'),message:text('wfMessage'),snapshot:snapshot(a)};
+                        const before=JSON.parse(workText);
+                        const bf=before.review_wizard.workflow.frames[0];
+                        const af=a?.review_wizard?.workflow?.frames?.find(x=>x.t===0);
+                        report.annotationsPreserved={
+                          calibrationPointsEqual:JSON.stringify(af?.calibration?.points)===JSON.stringify(bf.calibration.points),
+                          peopleEqual:JSON.stringify(af?.people)===JSON.stringify(bf.people),
+                          ballPointsBefore:before.ball.points.length,ballPointsAfter:a?.ball?.points?.length||0,
+                          ballObservedBefore:before.ball.observed,ballObservedAfter:a?.ball?.observed,
+                          correctionsBefore:before.corrections.length,correctionsAfter:a?.corrections?.length||0,
+                          originalCorrectionsKept:JSON.stringify((a?.corrections||[]).slice(0,before.corrections.length))===JSON.stringify(before.corrections)};
+                        report.ok=report.home.step==='home'&&report.afterVideo.step==='ball'&&report.rallyChoice.step==='rally'&&
+                          report.afterAnalyse.step==='touches'&&/momenti da verificare/.test(report.afterAnalyse.touchTitle)&&
+                          /contatto con la palla/.test(report.afterAnalyse.touchQuestion)&&
+                          report.annotationsPreserved.calibrationPointsEqual&&report.annotationsPreserved.peopleEqual&&
+                          report.annotationsPreserved.ballPointsAfter===report.annotationsPreserved.ballPointsBefore&&
+                          report.annotationsPreserved.originalCorrectionsKept&&report.errors.length===0;
+                      }catch(e){report.error=String(e&&e.stack||e);report.step=step();report.message=text('wfMessage');}
+                      await window.__TAURI__.core.invoke('wizard_smoke_result',{result:JSON.stringify(report)});
+                    })()"##.replace("__SOURCE__",&source_json).replace("__WORK__",&work_json).replace("__START__",&start).replace("__END__",&end);
+                    for attempt in 0..1500 {
+                        if attempt%10==0 { let _=window.eval(&js); }
+                        std::thread::sleep(std::time::Duration::from_millis(500));
+                        if std::path::Path::new(&out).exists() { return; }
+                    }
+                    eprintln!("json rally smoke timed out");std::process::exit(1);
+                });
+                return Ok(());
+            }
             if args.first().map(|a|a.as_str())==Some("--still-canvas-smoke") {
                 // Real WebView proof (Linux WebKitGTK): native stills as
                 // data URLs must stay readable on canvas. Extracts the

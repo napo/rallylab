@@ -88,3 +88,14 @@ test('touch playback rate, limit, pause and moment/screen change never restart l
   await new Promise(r=>setTimeout(r,700));
  }finally{ui.close();}
 });
+
+test('rally and touches screens render before the async native still seek',async()=>{
+ // Desktop nativeFrame seeks load an FFmpeg still asynchronously and
+ // only render when it arrives; go() must switch the visible screen
+ // first, or the previous screen stays up with the phase already
+ // changed (reproduced reopening a saved ball-phase work in Tauri).
+ const {readFile}=await import('node:fs/promises');
+ const ui=await readFile(new URL('../web/tracking-workflow-ui.mjs',import.meta.url),'utf8');
+ assert.match(ui,/if\(next==='rally'\)\{render\(\);seek\(/);
+ assert.match(ui,/if\(next==='touches'\)\{const row=selectedContact\(\);render\(\);seek\(/);
+});

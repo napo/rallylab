@@ -1,3 +1,19 @@
+> **1 gennaio 2027 — verifica sul JSON esportato da napo:** riaperto
+> `rallylab-detections-reviewed.json` (part-02, fase Palla, 9 persone
+> a 0 s con R1/R2 non giocatori, palla completa 2397 punti) in Tauri
+> 673ca53: import chiede lo stesso video, riselezione conserva
+> calibrazione/persone/esclusioni/palla/corrections originali,
+> Continua → scelta scambio 60–75 s (readiness: solo proposte persone
+> nell'intervallo, palla riusata) → analisi persone intervallo →
+> 4 momenti proposti, primo tocco a 70,50 s da revisionare, nessuno
+> confermato automaticamente. Trovato e corretto: `go('rally'/'touches')`
+> renderizza subito prima del seek asincrono dello still FFmpeg, così
+> la schermata precedente non resta visibile con la fase già cambiata.
+> Nuova modalità prova `--json-rally-smoke VIDEO WORK.json OUT.json
+> [START END]`; esito ok:true in
+> `your_files/rallylab-json-rally/json-rally-smoke.json`. Test
+> automatici separati sotto. Niente build installer/tag/release.
+>
 > **1 gennaio 2027 — schermata iniziale e analisi scambio in coda:**
 > prima del wizard tre scelte (Nuova analisi da video / Apri lavoro
 > JSON / Continua l'ultimo lavoro con video, ultimo salvataggio e

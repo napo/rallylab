@@ -255,8 +255,12 @@ function go(next){if(!analysis)return;stopPlayback();if(next==='identity'&&['per
  // Rally/touch screens never inherit the person zoom or old frame.
  if(['people_done','rally','touches','summary'].includes(next))w().camera={zoom:1,cx:.5,cy:.5};
  if(next==='calibrate'){calibrationDraft(analysis);w().camera={zoom:1,cx:.5,cy:.5};}
- if(next==='rally'){seek(Math.max(0,rallyReview().start-media.offset));return;}
- if(next==='touches'){const row=selectedContact();seek(Math.max(0,(row?.t??rallyReview().start)-media.offset));return;}
+ // Switch screens immediately: on desktop the FFmpeg still for the
+ // seek loads asynchronously, and the previous screen must not stay
+ // visible (with the phase already changed) while it loads or if a
+ // newer load supersedes it. The still render follows when ready.
+ if(next==='rally'){render();seek(Math.max(0,rallyReview().start-media.offset));return;}
+ if(next==='touches'){const row=selectedContact();render();seek(Math.max(0,(row?.t??rallyReview().start)-media.offset));return;}
  if(next!=='frame'&&w().time!==null)seek(w().time-media.offset);else render();}
 function seek(time){
  if(!Number.isFinite(time)||time<0){message('Indica un tempo valido nella clip.');return;}

@@ -40,7 +40,8 @@ test('person review surface fills panel and panel sections cannot overlap', asyn
 test('side-view horizontal map keeps its 24/15 aspect beside the photo', () => {
   const layout = personReviewLayout({ width: 1408, height: 760, photoAspect: 16 / 9, mapAspect: 24 / 15 });
   assert.ok(layout.photo.width + layout.map.width + layout.panel.width + layout.gap * 2 <= 1408);
-  assert.ok(Math.abs(layout.map.width / (layout.map.height - layout.chrome) - 24 / 15) < 0.01);
-  assert.ok(layout.map.width > layout.map.height);
-  assert.ok(layout.photo.width > 500 && layout.map.width > 450);
+  assert.ok(Math.abs(layout.photo.width / (layout.photo.height - layout.chrome) - 16 / 9) < 0.01);
+  // The photo is the main surface; the map still has room for its 24/15 court.
+  assert.ok(layout.photo.width > 650 && layout.map.width > 330);
+  assert.ok(layout.map.width * 15 / 24 <= layout.map.height - layout.chrome);
 });

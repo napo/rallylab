@@ -209,7 +209,7 @@ export async function runBrowserBall({ sourceVideo, start, end, offset = 0, net 
       await runWindow(frames, total - tail, tail);
     }
     onProgress({ stage: 'filtering', frames: total, total, fraction: 0.95,
-      detail: 'Filtro traiettoria e ponti balistici…' });
+      detail: 'Ripulisco la traiettoria e stimo i tratti nascosti…' });
     const result = ballGridJson({
       raw, start, end, offset, fps, net,
       inferenceSeconds: (performance.now() - started) / 1000,
@@ -237,7 +237,7 @@ export async function runBrowserPerson({ sourceVideo, projectTime, offset = 0,
     await seek(video, projectTime - offset + 0.001, signal);
     const rgb = rgbFrame(video, element, ctx);
     onProgress({ stage: 'inference', frames: 0, total: 1, fraction: 0.65,
-      detail: 'Inferenza RF-DETR in locale…' });
+      detail: 'Cerco le persone…' });
     const people = await callWorker('person-frame',
       { modelBytes: bytes, rgb: rgb.buffer }, [rgb.buffer]);
     return {

@@ -26,9 +26,9 @@ test('model feedback names preparation, download, SHA and terminal states', () =
 });
 
 test('job feedback covers decode, inference, filtering, done, error and cancel', () => {
-  assert.match(jobFeedback({ job: 'person', stage: 'decoding' }).stage, /Decodifica/);
+  assert.match(jobFeedback({ job: 'person', stage: 'decoding' }).stage, /Leggo il video/);
   assert.match(jobFeedback({ job: 'person', stage: 'inference', frames: 1, total: 3 }).detail, /1 di 3/);
-  assert.match(jobFeedback({ job: 'ball', stage: 'filtering' }).stage, /ponti balistici/);
+  assert.match(jobFeedback({ job: 'ball', stage: 'filtering' }).stage, /tratti nascosti/);
   assert.match(jobFeedback({ job: 'yolo', stage: 'inference' }).title, /YOLO/);
   assert.equal(jobFeedback({ job: 'ball', stage: 'done' }).state, 'done');
   assert.equal(jobFeedback({ job: 'ball', stage: 'error' }).state, 'error');
@@ -37,9 +37,9 @@ test('job feedback covers decode, inference, filtering, done, error and cancel',
 
 test('court feedback reports sampling, median, fitting and correction', () => {
   assert.equal(courtFeedback('sampling', 3, 9).fraction, 1 / 3);
-  assert.match(courtFeedback('median').stage, /fondo mediano/);
+  assert.match(courtFeedback('median').stage, /campo senza persone/);
   assert.match(courtFeedback('fitting').detail, /18×9|0 · 6 · 9 · 12 · 18/);
-  assert.match(courtFeedback('done').stage, /correggila con zoom/);
+  assert.match(courtFeedback('done').stage, /controllala e conferma/);
 });
 
 function fakeElement() {

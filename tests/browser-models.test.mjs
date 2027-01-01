@@ -108,7 +108,7 @@ test('browser person and ball results carry project time reference at offsets 0 
 test('Persona step starts RF-DETR automatically with explicit feedback', async () => {
   const ui = await readFile(new URL('../web/tracking-workflow-ui.mjs', import.meta.url), 'utf8');
   assert.match(ui, /includes\(p\)\)maybeRunPerson\(\);/);
-  assert.match(ui, /Genero automaticamente le proposte RF-DETR per questo fotogramma/);
+  assert.match(ui, /Cerco automaticamente le persone in questo fotogramma/);
   assert.match(ui, /Non sto ancora calcolando le persone/);
   assert.match(ui, /personAutoKey===key/);
 });

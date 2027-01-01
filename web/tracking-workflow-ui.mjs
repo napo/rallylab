@@ -170,12 +170,16 @@ function renderHome(){
   (last.open&&matched()?'':' Se serve, ti chiedo di riselezionare lo stesso video: tutte le annotazioni restano.');
  button.disabled=false;
 }
-$('wfHome').onclick=()=>{
+const goHome=event=>{
  // Non-destructive: work, video, annotations and any running job stay
- // exactly as they are; Continue returns to the same step.
+ // exactly as they are; Continue returns to the same step. The logo
+ // is the same command, never a reload to another landing page.
+ event?.preventDefault?.();
  stopPlayback();if(analysis)save();
  homeVisible=true;message('');render();
 };
+$('wfHome').onclick=goHome;
+const brand=$('wfBrand');if(brand)brand.onclick=goHome;
 $('wfHomeNew').onclick=()=>{leaveHome();render();$('wfVideoFile').click();};
 $('wfHomeOpen').onclick=()=>{leaveHome();render();$('wfImport').click();};
 $('wfHomeDemo').onclick=()=>$('wfDemo').click();

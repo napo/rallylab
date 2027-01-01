@@ -81,7 +81,7 @@ test('bar is monotonic, accessible, cancellable and announces milestones only', 
 });
 
 test('wizard has one feedback bar moved into the current step', async () => {
-  const html = await readFile(new URL('../web/tracking.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../web/index.html', import.meta.url), 'utf8');
   const ui = await readFile(new URL('../web/tracking-workflow-ui.mjs', import.meta.url), 'utf8');
   assert.equal((html.match(/id="wfJobFeedback"/g) || []).length, 1);
   assert.match(html, /id="wfJobBar"[^>]*aria-label/);
@@ -114,7 +114,7 @@ test('ETA is honest: null until measured, then from measured frame rate', () => 
 });
 
 test('hourglass animates only while running and respects reduced motion; details closed', async () => {
-  const html = await readFile(new URL('../web/tracking.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../web/index.html', import.meta.url), 'utf8');
   const css = await readFile(new URL('../web/tracking-workflow.css', import.meta.url), 'utf8');
   assert.match(html, /class="hourglass"[^>]*aria-hidden="true"/);
   assert.doesNotMatch(html, /\.gif/);
@@ -126,7 +126,7 @@ test('hourglass animates only while running and respects reduced motion; details
 });
 
 test('ball pause/resume wiring: pause button, Riprendi, persistent progress', async () => {
-  const html = await readFile(new URL('../web/tracking.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../web/index.html', import.meta.url), 'utf8');
   const ui = await readFile(new URL('../web/tracking-workflow-ui.mjs', import.meta.url), 'utf8');
   assert.match(html, /id="wfPauseBall"[^>]*>⏸ Pausa/);
   assert.match(html, /id="wfRestartBall"/);

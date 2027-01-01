@@ -1,3 +1,23 @@
+> **1 gennaio 2027 — Home ingresso unico alla radice:** la Home
+> (Nuova analisi da video / Apri lavoro JSON / Continua l'ultimo
+> lavoro) è ora `web/index.html`, cioè la radice servita da Tauri e
+> da GitHub Pages sotto `/rallylab/`; la vecchia landing "Inizia il
+> wizard" è rimossa e `web/tracking.html` rinvia soltanto a `./`
+> (query/hash conservati), senza essere un secondo ingresso. Logo e
+> comando ⌂ Home sono lo stesso comando non distruttivo: lavoro,
+> video e annotazioni restano, Continua torna allo stesso passo.
+> Al primo paint compare solo la Home (fasi/pannelli nascosti in
+> HTML). `check-pages` verifica l'ingresso reale dalla radice
+> `/rallylab/` (tre scelte, niente vecchia landing, tracking solo
+> rinvio) e i percorsi relativi sotto `/rallylab/`. Test automatici
+> separati: suite JS 235/235, build e check-pages verdi (entry
+> root-home, 66 risorse, 43 moduli). Prova Tauri reale separata:
+> smoke Linux Xvfb 1440×1000 part-02 partendo dalla radice `/`
+> (non da tracking.html) ok:true — Home con tre scelte subito,
+> percorso completo, Home → Continua con video/salvataggio/passo;
+> esito in `your_files/rallylab-home-entry/wizard-smoke-part02.json`.
+> Niente build installer/tag/release.
+>
 > **1 gennaio 2027 — verifica sul JSON esportato da napo:** riaperto
 > `rallylab-detections-reviewed.json` (part-02, fase Palla, 9 persone
 > a 0 s con R1/R2 non giocatori, palla completa 2397 punti) in Tauri

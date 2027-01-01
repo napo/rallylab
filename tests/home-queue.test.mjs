@@ -76,7 +76,7 @@ const rallyReady=saved=>{
 };
 
 test('home screen first, continue shows video/save/step, Home is non-destructive, rally completes to first touch',async()=>{
- const html=await readFile(new URL('../web/tracking.html',import.meta.url),'utf8');
+ const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  for(const label of ['Nuova analisi da video','Apri lavoro JSON','Continua l’ultimo lavoro','⌂ Home'])
   assert.ok(html.includes(label),label);
  const uiSource=await readFile(new URL('../web/tracking-workflow-ui.mjs',import.meta.url),'utf8');

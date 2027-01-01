@@ -16,7 +16,7 @@ test('person review fits default and minimum Tauri windows side by side without 
 });
 
 test('person review markup keeps map beside photo, actions grouped and imports advanced', async () => {
-  const html = await readFile(new URL('../web/tracking.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../web/index.html', import.meta.url), 'utf8');
   assert.ok(html.indexOf('id="wfPhotoPanel"') < html.indexOf('id="wfMapPanel"'));
   assert.ok(html.indexOf('id="wfMapPanel"') < html.indexOf('id="wfTask"'));
   assert.match(html, /class="person-actions"[\s\S]*id="wfSaveNextPerson"[\s\S]*id="wfNonPlayer"[\s\S]*id="wfRestorePerson"/);

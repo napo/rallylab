@@ -379,13 +379,13 @@ fn main() {
                     std::thread::sleep(std::time::Duration::from_millis(1500));
                     let Some(window)=handle.get_webview_window("main") else { eprintln!("wizard smoke: no main window"); std::process::exit(1); };
                     let js=format!(r#"(async()=>{{
-                      if(!location.pathname.endsWith('tracking.html')){{location.href='tracking.html';return;}}
+                      if(location.pathname.endsWith('tracking.html')){{location.replace('./');return;}}
                       if(window.__wizardSmokeStarted)return; window.__wizardSmokeStarted=true;
                       const sleep=ms=>new Promise(r=>setTimeout(r,ms));window.__smokeErrors=[];window.addEventListener('error',e=>window.__smokeErrors.push(String(e.message||e.error?.stack||e)));window.addEventListener('unhandledrejection',e=>window.__smokeErrors.push('rejection:'+String(e.reason?.stack||e.reason)));
                       const source={source_json};
                       // Home screen first: three choices, wizard hidden,
                       // no job feedback (no elaboration before choice).
-                      const homeScreen={{step:document.getElementById('workflowRoot')?.dataset.step,
+                      const homeScreen={{entry:location.pathname,step:document.getElementById('workflowRoot')?.dataset.step,
                         screenHidden:document.getElementById('wfHomeScreen')?.hidden,
                         sourceHidden:document.getElementById('wfSource')?.hidden,
                         workspaceHidden:document.getElementById('wfWorkspace')?.hidden,
@@ -666,7 +666,7 @@ fn main() {
                     std::thread::sleep(std::time::Duration::from_millis(1500));
                     let Some(window)=handle.get_webview_window("main") else { eprintln!("json rally smoke: no main window"); std::process::exit(1); };
                     let js=r##"(async()=>{
-                      if(!location.pathname.endsWith('tracking.html')){location.href='tracking.html';return;}
+                      if(location.pathname.endsWith('tracking.html')){location.replace('./');return;}
                       if(window.__jsonRallySmokeStarted)return; window.__jsonRallySmokeStarted=true;
                       const sleep=ms=>new Promise(r=>setTimeout(r,ms));
                       window.__smokeErrors=[];window.addEventListener('error',e=>window.__smokeErrors.push(String(e.message||e.error?.stack||e)));window.addEventListener('unhandledrejection',e=>window.__smokeErrors.push('rejection:'+String(e.reason?.stack||e.reason)));
@@ -683,7 +683,7 @@ fn main() {
                       const report={ok:false,errors:window.__smokeErrors,transitions:[]};
                       const note=label=>{report.transitions.push({label,step:step(),message:text('wfMessage'),rallyStatus:text('wfRallyJobStatus'),rallyState:document.getElementById('wfRallyJobStatus')?.dataset.state||'',jobStage:text('wfJobStage'),jobDetail:text('wfJobDetail'),nextDisabled:document.getElementById('wfNext')?.disabled,nextText:text('wfNext'),title:text('wfTitle'),photoTime:text('wfPhotoTime'),rallyTaskHidden:document.getElementById('wfRallyTask')?.hidden,ballTaskHidden:document.getElementById('wfBallTask')?.hidden});};
                       try{
-                        report.home={step:step(),choices:['wfHomeNew','wfHomeOpen','wfHomeContinue'].map(id=>text(id))};
+                        report.home={entry:location.pathname,step:step(),choices:['wfHomeNew','wfHomeOpen','wfHomeContinue'].map(id=>text(id))};
                         try{localStorage.clear();}catch(e){}
                         // 1. Open the saved work JSON (no video yet).
                         const file=new File([workText],'rallylab-detections-reviewed.json',{type:'application/json'});

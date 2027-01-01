@@ -25,8 +25,8 @@ npm run dev
 
 Aprire http://127.0.0.1:1420/ . Le viste rimangono separate:
 
-- `index.html`: ingresso wizard, una azione principale, demo 3D in alto;
-- `tracking.html`: wizard **Video, Fotogramma, Campo, Persona, Palla, Identità, Controlla**;
+- `index.html` (radice dell'app, desktop e GitHub Pages): Home con **Nuova analisi da video / Apri lavoro JSON / Continua l'ultimo lavoro**, poi wizard **Video, Fotogramma, Campo, Persone, Palla, Scambio, Tocchi, Riepilogo**; logo e comando Home tornano alla Home senza distruggere lavoro e annotazioni;
+- `tracking.html`: vecchio indirizzo, rinvia soltanto alla radice `./`;
 - `prepare.html`: preparazione progetto precedente, sotto Avanzate;
 - `replay.html`: demo 3D manuale per 8,5 secondi, indipendente dal motore.
 

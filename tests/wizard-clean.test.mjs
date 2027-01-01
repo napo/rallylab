@@ -4,18 +4,27 @@ import {readFile} from 'node:fs/promises';
 
 const read=name=>readFile(new URL('../web/'+name,import.meta.url),'utf8');
 
-test('entry is the clean wizard, demo 3D on top, never four corners from zero',async()=>{
+test('root entry is the Home screen itself, demo 3D on top, no old landing',async()=>{
  const index=await read('index.html');
  assert.match(index,/Demo 3D/);
- assert.match(index,/Inizia il wizard/);
+ assert.doesNotMatch(index,/Inizia il wizard/);
+ for(const label of ['Nuova analisi da video','Apri lavoro JSON','Continua l’ultimo lavoro','⌂ Home'])
+  assert.ok(index.includes(label),label);
+ assert.match(index,/id="wfBrand" class="brand" href="\.\/"/);
+ assert.match(index,/<section id="wfSource" class="source-panel" hidden/); // Home only at first paint
  assert.doesNotMatch(index,/Indica i quattro angoli|Indica gli angoli sul video/);
  for(const step of ['Video','Fotogramma','Campo','Persone','Palla','Scambio','Tocchi','Riepilogo'])
   assert.ok(index.includes(step),step);
- assert.match(index,/<details class="advanced">/);
+ const tracking=await read('tracking.html');
+ assert.match(tracking,/location\.replace\('\.\/'\+location\.search\+location\.hash\)/);
+ assert.doesNotMatch(tracking,/wfHomeScreen|Inizia il wizard/);
+ const ui=await read('tracking-workflow-ui.mjs');
+ assert.match(ui,/\$\('wfHome'\)\.onclick=goHome/);
+ assert.match(ui,/brand\.onclick=goHome/);
 });
 
 test('tracking page: eight visible steps, people includes identity and position, court proposal and ball are own steps, advanced closed',async()=>{
- const html=await read('tracking.html');
+ const html=await read('index.html');
  for(const step of ['1 Video','2 Fotogramma','3 Campo','4 Persone','5 Palla','6 Scambio','7 Tocchi','8 Riepilogo'])
   assert.ok(html.includes(step),step);
  assert.match(html,/class="demo3d" href="replay\.html"/);
@@ -23,12 +32,12 @@ test('tracking page: eight visible steps, people includes identity and position,
  assert.match(html,/Trascina solo ciò che è fuori posto/);
  assert.match(html,/Ripristina proposta rilevata/);
  assert.match(html,/id="wfBallTask"/);
- assert.match(html,/<details id="wfAdvanced" class="advanced">/);
+ assert.match(html,/<details id="wfAdvanced" class="advanced" hidden>/);
  assert.doesNotMatch(html,/Indica i quattro angoli/);
 });
 
 test('net tape drawn at confirmed height; ball status is persistent and immediate',async()=>{
- const html=await readFile(new URL('../web/tracking.html',import.meta.url),'utf8');
+ const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
  const ui=await readFile(new URL('../web/tracking-workflow-ui.mjs',import.meta.url),'utf8');
  assert.match(html,/facoltativa e spenta di default/);
  assert.match(html,/id="wfNetEnabled" type="checkbox"/);
@@ -45,7 +54,7 @@ test('net tape drawn at confirmed height; ball status is persistent and immediat
 });
 
 test('court legend is minimal and weak net is not presented as good',async()=>{
- const html=await read('tracking.html');const ui=await read('tracking-workflow-ui.mjs');
+ const html=await read('index.html');const ui=await read('tracking-workflow-ui.mjs');
  assert.match(html,/court-legend/);
  for(const t of ['Nastro rete','Fondo telo','Linea centrale del campo','Linee dei 3 m','Laterali e fondi','Antenne'])assert.ok(html.includes(t),t);
  assert.match(ui,/netDrawSegments/);
@@ -54,7 +63,7 @@ test('court legend is minimal and weak net is not presented as good',async()=>{
 });
 
 test('net optional off by default: no auto detection/drawing, bridges declared unconstrained',async()=>{
- const html=await read('tracking.html');const ui=await read('tracking-workflow-ui.mjs');
+ const html=await read('index.html');const ui=await read('tracking-workflow-ui.mjs');
  const wf=await read('tracking-workflow.mjs');
  assert.match(html,/Attiva rilevamento e disegno della rete \(facoltativo\)/);
  assert.match(html,/ponti balistici sono calcolati senza vincolo rete/);
@@ -68,7 +77,7 @@ test('net optional off by default: no auto detection/drawing, bridges declared u
 
 test('desktop video: original first, FFmpeg stills on demand, no whole copy',async()=>{
  const ui=await readFile(new URL('../web/tracking-workflow-ui.mjs',import.meta.url),'utf8');
- const html=await read('tracking.html');
+ const html=await read('index.html');
  const rust=await readFile(new URL('../src-tauri/src/main.rs',import.meta.url),'utf8');
  const conf=await readFile(new URL('../src-tauri/tauri.conf.json',import.meta.url),'utf8');
  assert.match(ui,/Scegli il video nella finestra di sistema/);
@@ -136,7 +145,7 @@ test('desktop frame suggestions use FFmpeg stills with detailed failure',async()
 });
 
 test('person panels: expandable answers, Non partecipa al gioco, wide detections, camera and team A half',async()=>{
- const html=await read('tracking.html');
+ const html=await read('index.html');
  const css=await read('tracking-workflow.css');
  for(const id of ['wfPanelParticipation','wfPanelIdentity','wfPanelPosition','wfAllDetections','wfDetectionsPanel','wfCameraView','wfTeamAHalf','wfPersonProgress'])
   assert.ok(html.includes(`id="${id}"`),id);
@@ -152,7 +161,7 @@ test('person panels: expandable answers, Non partecipa al gioco, wide detections
 });
 
 test('manual map rotation controls, external team legends, reserved person footer',async()=>{
- const html=await read('tracking.html');
+ const html=await read('index.html');
  const css=await read('tracking-workflow.css');
  const ui=await read('tracking-workflow-ui.mjs');
  for(const id of ['wfMapRotate','wfMapRotateCcw','wfMapRotateCw','wfMapRotateReset','wfPhotoNames','wfMapNames'])

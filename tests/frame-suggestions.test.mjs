@@ -74,7 +74,7 @@ test('feedback names criteria, progress and user choice', () => {
 });
 
 test('wizard puts navigation under the video and suggestions in Fotogramma', async () => {
-  const html = await readFile(new URL('../web/tracking.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../web/index.html', import.meta.url), 'utf8');
   const ui = await readFile(new URL('../web/tracking-workflow-ui.mjs', import.meta.url), 'utf8');
   assert.match(html, /id="wfVideoNav"[^>]*aria-label="Navigazione video"/);
   assert.match(html, /id="wfFrameScrub" type="range"/);

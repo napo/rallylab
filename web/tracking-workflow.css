@@ -474,3 +474,34 @@ body:has(#workflowRoot[data-step=people_done])>.app-header,body:has(#workflowRoo
 #wfTouchReplayInfo{font-size:12px;margin:0}
 @media(max-width:850px){#wfTouchMedia.with-replay{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:849px){.photo-toolbar{flex-wrap:wrap}.photo-toolbar .photo-panel-toggle{margin-left:0}}
+
+/* Touch playback: labels fit their buttons; answers stay above it. */
+.touch-playback{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.touch-playback>*{grid-column:span 2}
+#wfTouchPlay{grid-column:1/-1}
+#wfTouchPrevFrame,#wfTouchNextFrame{grid-column:span 3}
+#wfTouchHighlight{grid-column:1/-1}
+.touch-playback label:has(#wfTouchLoop),.touch-playback label:has(#wfTouchRate){grid-column:span 3}
+.touch-playback label:has(#wfTouchBefore),.touch-playback label:has(#wfTouchAfter){grid-column:span 3}
+@media(max-height:820px){
+ #wfTouchTask .touch-head{padding:8px 14px 6px}
+ #wfTouchTask .touch-head .eyebrow{display:none}
+ #wfTouchTask .touch-decisions button{padding:8px 6px;font-size:14px}
+ #wfTouchTask .guided-question{font-size:16px;margin:2px 0 6px}
+}
+
+/* Phones: one column and normal page scroll. Side-by-side columns left
+   photo and map as unreadable strips. Footer commands stay reachable. */
+@media(max-width:600px){
+ body:has(#workflowRoot:is([data-step=person],[data-step=identity],[data-step=map],[data-step=review],[data-step=ball],[data-step=people_done],[data-step=rally],[data-step=touches],[data-step=summary])){height:auto;min-height:100dvh;overflow:visible}
+ #workflowRoot:is([data-step=person],[data-step=identity],[data-step=map],[data-step=review],[data-step=ball],[data-step=people_done],[data-step=rally],[data-step=touches],[data-step=summary]) .workspace{display:flex;flex-direction:column;align-items:stretch;flex:none;min-height:0;overflow:visible;gap:10px}
+ #workflowRoot:is([data-step=person],[data-step=identity],[data-step=map],[data-step=review],[data-step=ball],[data-step=people_done],[data-step=rally],[data-step=touches]) .photo-panel{width:100%;height:auto;max-height:none;min-height:0;flex:none}
+ #workflowRoot:is([data-step=person],[data-step=identity],[data-step=map],[data-step=review],[data-step=ball],[data-step=people_done],[data-step=rally],[data-step=touches]) .photo-surface{width:100%;height:auto;min-height:0;flex:none;aspect-ratio:16/9}
+ #workflowRoot:is([data-step=person],[data-step=identity],[data-step=map],[data-step=review],[data-step=ball],[data-step=people_done],[data-step=rally],[data-step=touches],[data-step=summary]) .task-panel{width:100%;height:auto;max-height:none;flex:none;overflow:visible}
+ #workflowRoot:is([data-step=person],[data-step=identity],[data-step=map],[data-step=review]) .map-panel{order:3;width:100%;height:auto;max-height:none;flex:none}
+ #workflowRoot:is([data-step=person],[data-step=identity],[data-step=map],[data-step=review]) .map-surface{flex:none;height:300px}
+ #wfTouchTask,.touch-scroll{height:auto;overflow:visible}
+ #wfTouchMedia.with-replay{display:flex;flex-direction:column}
+ #wfTouchMedia.with-replay .photo-surface{height:auto}
+ #workflowRoot .workflow-footer{position:sticky;bottom:0;z-index:5;background:#0b141f;padding:8px 0}
+}

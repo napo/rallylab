@@ -15,6 +15,7 @@ import {canReplayTouch,touchReplayAt,paintTouchReplay} from './touch-replay.mjs'
 import {ACTIONS,RATINGS,SKILLS} from './evidence.mjs';
 import {evaluationOptions,evaluationInfo,ZONE_SEMANTICS,contextWindow,rallyRows} from './scouting-profile.mjs';
 import {makeTimeReference} from './time-reference.mjs';
+import {defaultRallyRange,clampRallyRange} from './rally-range.mjs';
 import {describeVideoError,verifiedDecodeFailure,createProxyAttemptTracker,isBlankImageData} from './video-open.mjs';
 import {createJobIsolation,createJobUiState} from './job-isolation.mjs';
 import {createJobFeedback,modelFeedback,jobFeedback,courtFeedback,createEtaTracker,MODEL_NAMES} from './job-feedback.mjs';
@@ -906,7 +907,7 @@ function renderReview(){
 }
 
 function rallyReview(){
- analysis.rally_review??={start:Math.max(0,(currentFrame(analysis)?.t??media.offset)-5),end:(currentFrame(analysis)?.t??media.offset)+10,contacts:[]};
+ analysis.rally_review??={...defaultRallyRange({time:currentFrame(analysis)?.t,offset:media.offset,duration:mediaDuration()}),contacts:[]};
  return analysis.rally_review;
 }
 function contactPeople(){
@@ -979,10 +980,15 @@ function runRallyBallThenPeople(start,end){
  .then(outcome=>{if(outcome!=='done')rallyOutcome(outcome,'elaborazione della palla');});
 }
 function runRallyPeopleThenContacts({skipBall=false,internal=false}={}){
- const rally=rallyReview(),start=Number($('wfRallyStart').value),end=Number($('wfRallyEnd').value);
+ const rally=rallyReview();let start=Number($('wfRallyStart').value),end=Number($('wfRallyEnd').value);
  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>120){
   finishRally('error','Scegli uno scambio valido, massimo 120 secondi.');return;
  }
+ // Works saved with an interval beyond the video are cut to it; the
+ // engines refuse times outside the file.
+ const inside=clampRallyRange({start,end,offset:media.offset,duration:mediaDuration()});
+ if(!inside){finishRally('error','Lo scambio scelto è fuori dal video aperto. Segna inizio e fine dalla riproduzione.');return;}
+ ({start,end}=inside);$('wfRallyStart').value=start;$('wfRallyEnd').value=end;
  rally.start=start;rally.end=end;
  // Existing reviewed/manual contacts in this interval are preserved;
  // re-analysing never regenerates them away.
@@ -1506,7 +1512,8 @@ $('wfCropFullFrame').onclick=()=>{if(!selectedCrop)return;const ref=selectedCrop
 // recomputed from the workspace box on render and on resize.
 function applyPersonReviewLayout(){
  const workspace=$('wfWorkspace');if(!workspace?.getBoundingClientRect)return;
- if(!['person','identity','map','review'].includes(phase())){
+ // Phones stack photo, card and map in CSS: no inline sizes there.
+ if(!['person','identity','map','review'].includes(phase())||globalThis.matchMedia?.('(max-width:600px)')?.matches){
   // Leaving person review (e.g. Palla, where the map column is gone):
   // clear the inline photo/map/panel sizes so the frame reclaims the
   // whole workspace width instead of keeping the person-step size.

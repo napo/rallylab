@@ -4,7 +4,7 @@ let counter=0;
 export async function workflowDOM(storage=new Map()){
  const elements=new Map();let exported;
  class Element{
-  constructor(tag='div',id=''){Object.assign(this,{tagName:tag,id,children:[],style:{},dataset:{},value:'',checked:false,files:[],clientWidth:960,clientHeight:540,videoWidth:960,videoHeight:540,duration:2,_currentTime:0,readyState:2,seeking:false,width:960,height:540,drawCalls:[],paintCalls:[],paused:true,listeners:new Map()});}
+  constructor(tag='div',id=''){Object.assign(this,{tagName:tag,id,children:[],style:{},dataset:{},value:'',checked:false,files:[],clientWidth:960,clientHeight:540,videoWidth:960,videoHeight:540,duration:2,_currentTime:0,readyState:2,seeking:false,width:960,height:540,drawCalls:[],paintCalls:[],paused:true,listeners:new Map(),_classes:new Set()});this.classList={toggle:(name,force)=>{const on=force===undefined?!this._classes.has(name):!!force;on?this._classes.add(name):this._classes.delete(name);return on;},contains:name=>this._classes.has(name),add:name=>this._classes.add(name),remove:name=>this._classes.delete(name)};}
   append(...children){for(const c of children){c.parentElement?.children.splice(c.parentElement.children.indexOf(c),1);c.parentElement=this;this.children.push(c);if(c.id)elements.set(c.id,c);}if(this.tagName==='select'&&this.value===''&&this.children.length)this.value=this.children[0].value;}
   insertBefore(child,before){child.parentElement?.children.splice(child.parentElement.children.indexOf(child),1);child.parentElement=this;const at=before?this.children.indexOf(before):-1;if(at<0)this.children.push(child);else this.children.splice(at,0,child);if(child.id)elements.set(child.id,child);return child;}
   get currentTime(){return this._currentTime;}

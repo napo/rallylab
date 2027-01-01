@@ -683,6 +683,7 @@ fn main() {
                       const report={ok:false,errors:window.__smokeErrors,transitions:[]};
                       const note=label=>{report.transitions.push({label,step:step(),message:text('wfMessage'),rallyStatus:text('wfRallyJobStatus'),rallyState:document.getElementById('wfRallyJobStatus')?.dataset.state||'',jobStage:text('wfJobStage'),jobDetail:text('wfJobDetail'),nextDisabled:document.getElementById('wfNext')?.disabled,nextText:text('wfNext'),title:text('wfTitle'),photoTime:text('wfPhotoTime'),rallyTaskHidden:document.getElementById('wfRallyTask')?.hidden,ballTaskHidden:document.getElementById('wfBallTask')?.hidden});};
                       try{
+                        for(let i=0;i<120;i++){if(typeof document.getElementById('wfImport')?.onchange==='function'&&step()==='home')break;await sleep(250);}
                         report.home={entry:location.pathname,step:step(),choices:['wfHomeNew','wfHomeOpen','wfHomeContinue'].map(id=>text(id))};
                         try{localStorage.clear();}catch(e){}
                         // 1. Open the saved work JSON (no video yet).
@@ -690,7 +691,8 @@ fn main() {
                         const transfer=new DataTransfer();transfer.items.add(file);
                         const input=document.getElementById('wfImport');input.files=transfer.files;
                         input.dispatchEvent(new Event('change',{bubbles:true}));
-                        await sleep(1500);note('after-import');
+                        for(let i=0;i<120;i++){await sleep(500);if(step()!=='home'&&saved())break;}
+                        note('after-import');
                         report.afterImport={step:step(),message:text('wfMessage'),snapshot:snapshot(saved())};
                         // 2. Reselect the same video (same source the
                         // native dialog returns).
@@ -728,6 +730,64 @@ fn main() {
                         report.afterAnalyse={step:step(),rallyStatus:text('wfRallyJobStatus'),rallyState:document.getElementById('wfRallyJobStatus')?.dataset.state||'',
                           touchTitle:text('wfTouchTitle'),touchProgress:text('wfTouchProgress'),touchQuestion:text('wfTouchQuestion'),
                           touchEvidence:text('wfTouchEvidence'),photoTime:text('wfPhotoTime'),message:text('wfMessage'),snapshot:snapshot(a)};
+                        // Touch layout + zoom proof at the real window
+                        // size: reserved head/scroll/footer, zoom bar
+                        // outside the photo, zoom kept across frames and
+                        // moments, each answer selectable and saved.
+                        const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
+                        const cam=()=>saved()?.review_wizard?.workflow?.camera||{};
+                        const head=document.querySelector('.touch-head').getBoundingClientRect();
+                        const scroll=document.querySelector('.touch-scroll').getBoundingClientRect();
+                        const footer=document.querySelector('.touch-footer').getBoundingClientRect();
+                        const decisions=rect('wfTouchYes'),tools=rect('wfPhotoTools'),surface=rect('wfPhotoSurface');
+                        const geometry={viewport:[innerWidth,innerHeight],
+                          headAboveScroll:head.bottom<=scroll.top+1,scrollAboveFooter:scroll.bottom<=footer.top+1,
+                          footerInViewport:footer.bottom<=innerHeight+1&&footer.top>=0,
+                          decisionsVisible:decisions.top>=scroll.top-1&&decisions.bottom<=scroll.bottom+1&&decisions.bottom<=footer.top,
+                          zoomBarOutsidePhoto:tools.bottom<=surface.top+1,
+                          footerButtonsReachable:['wfTouchPrevious','wfTouchSkip','wfTouchSaveNext'].every(id=>{const r=rect(id);return r.top>=footer.top-1&&r.bottom<=innerHeight+1&&r.left>=0&&r.right<=innerWidth+1;})};
+                        document.getElementById('wfZoomIn').click();document.getElementById('wfZoomIn').click();document.getElementById('wfZoomIn').click();
+                        await sleep(300);
+                        const zoomAfterButtons={...cam(),label:text('wfZoom')};
+                        const photo=document.getElementById('wfPhoto'),pr=photo.getBoundingClientRect();
+                        photo.dispatchEvent(new WheelEvent('wheel',{clientX:pr.left+pr.width/2,clientY:pr.top+pr.height/2,deltaY:-120,bubbles:true,cancelable:true}));
+                        await sleep(400);
+                        const zoomAfterWheel={...cam()};
+                        const cx0=pr.left+pr.width/2,cy0=pr.top+pr.height/2;
+                        for(const [type,x] of [['pointerdown',cx0],['pointermove',cx0-80],['pointerup',cx0-80]])
+                          photo.dispatchEvent(new PointerEvent(type,{clientX:x,clientY:cy0,pointerId:7,button:0,bubbles:true,cancelable:true}));
+                        await sleep(300);
+                        const camAfterDrag={...cam()};
+                        const timeBefore=text('wfPhotoTime');
+                        document.getElementById('wfTouchNextFrame').click();
+                        for(let i=0;i<40;i++){await sleep(250);if(text('wfPhotoTime')!==timeBefore)break;}
+                        const timeAfterNext=text('wfPhotoTime'),camAfterNext={...cam()};
+                        document.getElementById('wfTouchPrevFrame').click();
+                        for(let i=0;i<40;i++){await sleep(250);if(text('wfPhotoTime')===timeBefore)break;}
+                        const camAfterPrev={...cam()};
+                        document.getElementById('wfToggleTouchPanel').click();await sleep(300);
+                        const collapsed={taskDisplay:getComputedStyle(document.getElementById('wfTask')).display,toggleText:text('wfToggleTouchPanel'),photoWidth:rect('wfPhotoPanel').width};
+                        document.getElementById('wfToggleTouchPanel').click();await sleep(300);
+                        const reopened={taskDisplay:getComputedStyle(document.getElementById('wfTask')).display,toggleText:text('wfToggleTouchPanel')};
+                        document.getElementById('wfFit').click();await sleep(200);
+                        const zoomAfterFit={...cam()};
+                        document.getElementById('wfZoomIn').click();document.getElementById('wfZoomIn').click();await sleep(200);
+                        const answers=[];
+                        for(const id of ['wfTouchYes','wfTouchNo','wfTouchUndetermined']){
+                          const q=text('wfTouchQuestion');
+                          document.getElementById(id).click();await sleep(200);
+                          answers.push({id,pressed:document.getElementById(id).getAttribute('aria-pressed'),question:q,zoom:cam().zoom});
+                          document.getElementById('wfTouchSaveNext').click();await sleep(1200);
+                        }
+                        const statesAfterAnswers=(saved()?.rally_review?.contacts||[]).map(c=>c.review_state);
+                        report.touchLayout={geometry,zoomAfterButtons,zoomAfterWheel,camAfterDrag,timeBefore,timeAfterNext,camAfterNext,camAfterPrev,collapsed,reopened,zoomAfterFit,answers,statesAfterAnswers,
+                          questionAfterAnswers:text('wfTouchQuestion'),
+                          ok:Object.values(geometry).every(v=>v===true||Array.isArray(v))&&zoomAfterButtons.zoom===2.5&&/250%/.test(zoomAfterButtons.label)&&
+                            zoomAfterWheel.zoom===3&&camAfterDrag.zoom===3&&camAfterDrag.cx!==zoomAfterWheel.cx&&
+                            timeAfterNext!==timeBefore&&JSON.stringify(camAfterNext)===JSON.stringify(camAfterDrag)&&JSON.stringify(camAfterPrev)===JSON.stringify(camAfterDrag)&&
+                            collapsed.taskDisplay==='none'&&reopened.taskDisplay!=='none'&&zoomAfterFit.zoom===1&&
+                            answers.every(a=>a.pressed==='true'&&a.zoom===2)&&statesAfterAnswers.slice(0,3).join(',')==='confirmed,excluded,undetermined'};
+                        note('touch-layout-zoom');
                         const before=JSON.parse(workText);
                         const bf=before.review_wizard.workflow.frames[0];
                         const af=a?.review_wizard?.workflow?.frames?.find(x=>x.t===0);
@@ -743,7 +803,7 @@ fn main() {
                           /contatto con la palla/.test(report.afterAnalyse.touchQuestion)&&
                           report.annotationsPreserved.calibrationPointsEqual&&report.annotationsPreserved.peopleEqual&&
                           report.annotationsPreserved.ballPointsAfter===report.annotationsPreserved.ballPointsBefore&&
-                          report.annotationsPreserved.originalCorrectionsKept&&report.errors.length===0;
+                          report.annotationsPreserved.originalCorrectionsKept&&report.touchLayout?.ok===true&&report.errors.length===0;
                       }catch(e){report.error=String(e&&e.stack||e);report.step=step();report.message=text('wfMessage');}
                       await window.__TAURI__.core.invoke('wizard_smoke_result',{result:JSON.stringify(report)});
                     })()"##.replace("__SOURCE__",&source_json).replace("__WORK__",&work_json).replace("__START__",&start).replace("__END__",&end);

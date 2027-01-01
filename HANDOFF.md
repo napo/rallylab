@@ -1,3 +1,35 @@
+> **1 gennaio 2027 — Tocchi: pannelli separati e zoom:** la schermata
+> Tocchi è divisa strutturalmente in intestazione/progresso, contenuto
+> scorrevole (domanda e Sì/No/Non determinabile sempre visibili,
+> campi, evidenza e dettagli tecnici in pannello espandibile) e piede
+> riservato con precedente/salta/salva: nessun comando sticky o
+> absolute copre risposte, campi o evidenze, testi e pulsanti a
+> dimensione normale. Il pannello laterale si richiude dalla barra
+> foto per dare spazio al fotogramma e si riapre dallo stesso comando.
+> Zoom Tocchi con comandi − / + / Adatta fotogramma e fattore con
+> percentuale in una barra fuori dalla foto; rotellina centrata sul
+> cursore, trascinamento per esplorare, zoom e zona mantenuti tra
+> fotogramma precedente/successivo e tra momenti, ripristino esplicito
+> alla vista completa. Lo zoom non cambia timestamp, calibrazione o
+> annotazioni; palla, riquadri ed etichette seguono la stessa finestra
+> di preview e lo still FFmpeg desktop è estratto a risoluzione
+> originale (dettaglio reale, niente ingrandimenti generativi).
+> Corretto anche il gate rotellina/trascinamento, che in Tocchi era
+> bloccato dal controllo sul tempo del fotogramma persone. Test
+> automatici separati: suite JS 236/236, build e check-pages verdi,
+> regressioni su struttura riservata, ancora rotellina, trascinamento,
+> conservazione zoom e crop overlay. Prova Tauri reale separata:
+> `--json-rally-smoke` Xvfb 1440×1000 sul JSON di napo, ok:true —
+> geometria testa/scroll/piede senza sovrapposizioni, risposte
+> visibili, barra zoom fuori dalla foto, zoom 2,5×→3× rotellina,
+> trascinamento, fotogramma avanti/indietro a zoom invariato,
+> pannello richiudi/riapri, Adatta, salvataggio Sì/No/Non
+> determinabile su tre momenti con zoom mantenuto, annotazioni
+> originali preservate; esito in
+> `your_files/rallylab-touch-zoom/json-rally-smoke.json`. Lo smoke
+> ora attende handler e import prima di proseguire (corsa all'avvio).
+> Niente build installer/tag/release.
+>
 > **1 gennaio 2027 — Home ingresso unico alla radice:** la Home
 > (Nuova analisi da video / Apri lavoro JSON / Continua l'ultimo
 > lavoro) è ora `web/index.html`, cioè la radice servita da Tauri e

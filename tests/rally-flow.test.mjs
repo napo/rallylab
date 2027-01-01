@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {workflowDOM} from './support/workflow-dom.mjs';
 import {peopleReviewCompletion} from '../web/tracking-workflow.mjs';
 import {retimeContact,reviewContact,mergeContactProposals} from '../web/contact-proposals.mjs';
+import {previewWindow,zoomPreview} from '../web/review-wizard.mjs';
+import {readFile} from 'node:fs/promises';
 
 test('people completion is scoped and undetermined/retime preserve proposals',()=>{
  const a={review_wizard:{workflow:{frames:[{t:10,people:[{id:'R1',review_card:{skipped:false}}]}]}},athletes:{players:[]},frames:[],corrections:[]};
@@ -35,8 +37,41 @@ test('distinct rally touch summary screens preserve six proposals and decisions 
   assert.match($('wfTouchQuestion').textContent,/132,10 s|132.10 s/);
   assert.match($('wfTouchEvidence').textContent,/Osservato/);assert.match($('wfTouchEvidence').textContent,/Stimato/);
   assert.equal(stateZoom(ui),1);
+  // Zoom commands live outside the photo and are reachable in touches.
+  assert.equal($('wfPhotoTools').hidden,false);assert.equal($('wfToggleTouchPanel').hidden,false);
+  const contactsBefore=JSON.stringify(ui.saved().analysis.rally_review.contacts);
+  const calibrationBefore=JSON.stringify(ui.saved().analysis.review_wizard.workflow.frames.map(f=>f.calibration??null));
+  $('wfZoomIn').click();$('wfZoomIn').click();
+  assert.equal(stateZoom(ui),2);assert.match($('wfZoom').textContent,/200%/);
+  // Wheel zoom anchors on the cursor: the image point under it stays put.
+  const camBefore={...ui.saved().analysis.review_wizard.workflow.camera};
+  const winBefore=previewWindow(camBefore),anchorPoint=[winBefore.x+.25*winBefore.width,winBefore.y+.25*winBefore.height];
+  $('wfPhoto').onwheel({clientX:240,clientY:135,deltaY:-100,preventDefault(){}});await new Promise(r=>setTimeout(r,220)); // wheel save is debounced
+  const camWheel=ui.saved().analysis.review_wizard.workflow.camera,winWheel=previewWindow(camWheel);
+  assert.equal(camWheel.zoom,2.5);
+  assert.ok(Math.abs(winWheel.x+.25*winWheel.width-anchorPoint[0])<1e-9);
+  assert.ok(Math.abs(winWheel.y+.25*winWheel.height-anchorPoint[1])<1e-9);
+  // Drag pans the framed zone; overlay crop follows the same window.
+  $('wfPhoto').onpointerdown({clientX:480,clientY:270,pointerId:1,button:0,preventDefault(){},stopPropagation(){}});
+  $('wfPhoto').onpointermove({clientX:384,clientY:270,pointerId:1,preventDefault(){},stopPropagation(){}});
+  $('wfPhoto').onpointerup({clientX:384,clientY:270,pointerId:1,preventDefault(){},stopPropagation(){}});
+  const camDrag={...ui.saved().analysis.review_wizard.workflow.camera};
+  assert.ok(camDrag.cx>camWheel.cx);
+  const crop=$('wfPhoto').drawCalls.at(-1);
+  assert.ok(Math.abs(crop[3]-960/camDrag.zoom)<1e-6,`overlay crop width ${crop[3]} follows zoom window`);
+  // Frame steps of the same moment and the next moment keep zoom/zone;
+  // timestamp, calibration and proposals are untouched by zooming.
+  $('wfTouchNextFrame').click();$('wfTouchPrevFrame').click();
+  assert.deepEqual(ui.saved().analysis.review_wizard.workflow.camera,camDrag);
+  assert.equal(JSON.stringify(ui.saved().analysis.rally_review.contacts),contactsBefore);
+  assert.equal(JSON.stringify(ui.saved().analysis.review_wizard.workflow.frames.map(f=>f.calibration??null)),calibrationBefore);
+  // Panel collapses for photo space and reopens from the toolbar.
+  $('wfToggleTouchPanel').click();assert.equal($('wfWorkspace').classList.contains('touch-panel-collapsed'),true);
+  $('wfToggleTouchPanel').click();assert.equal($('wfWorkspace').classList.contains('touch-panel-collapsed'),false);
   $('wfTouchYes').click();$('wfTouchTeam').value='';$('wfTouchJersey').value='';$('wfTouchAction').value='contact';
   $('wfTouchSaveNext').click();assert.match($('wfTouchQuestion').textContent,/132,40 s|132.40 s/);
+  assert.equal(stateZoom(ui),2.5,'zoom survives moving to the next moment');
+  $('wfFit').click();assert.equal(stateZoom(ui),1);
   $('wfTouchNo').click();$('wfTouchSaveNext').click();
   $('wfTouchUndetermined').click();$('wfTouchSaveNext').click();
   $('wfTouchSkip').click();
@@ -98,4 +133,25 @@ test('rally and touches screens render before the async native still seek',async
  const ui=await readFile(new URL('../web/tracking-workflow-ui.mjs',import.meta.url),'utf8');
  assert.match(ui,/if\(next==='rally'\)\{render\(\);seek\(/);
  assert.match(ui,/if\(next==='touches'\)\{const row=selectedContact\(\);render\(\);seek\(/);
+});
+
+test('touch screen structure reserves header, scroll content and footer; zoom bar outside photo',async()=>{
+ const html=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
+ const css=await readFile(new URL('../web/tracking-workflow.css',import.meta.url),'utf8');
+ const touch=html.slice(html.indexOf('id="wfTouchTask"'),html.indexOf('id="wfSummaryTask"'));
+ assert.ok(touch.indexOf('touch-head')<touch.indexOf('touch-scroll'));
+ assert.ok(touch.indexOf('touch-scroll')<touch.indexOf('touch-footer'));
+ for(const id of ['wfTouchPrevious','wfTouchSkip','wfTouchSaveNext'])assert.ok(touch.indexOf(id)>touch.indexOf('touch-footer'),id+' in reserved footer');
+ for(const id of ['wfTouchYes','wfTouchNo','wfTouchUndetermined','wfTouchTeam','wfTouchEvidence'])assert.ok(touch.indexOf(id)>touch.indexOf('touch-scroll')&&touch.indexOf(id)<touch.indexOf('touch-footer'),id+' in scrollable content');
+ assert.match(touch,/touch-evidence-details/);
+ assert.ok(html.indexOf('photo-toolbar')<html.indexOf('wfPhotoSurface'),'zoom bar before/outside photo surface');
+ assert.match(html,/Adatta fotogramma/);
+ assert.match(css,/\.touch-scroll\{flex:1 1 auto;min-height:0;overflow-y:auto/);
+ assert.match(css,/\.touch-footer\{flex:0 0 auto/);
+ assert.match(css,/\.touch-footer \.touch-nav\{position:static/);
+ assert.match(css,/#workflowRoot\[data-step=touches\] \.task-panel\{overflow:hidden/);
+ assert.doesNotMatch(css,/\.touch-(?:footer|nav|decisions)[^{]*\{[^}]*(?:position:\s*(?:sticky|absolute))/);
+ // Overlay transform: ball/box/label pixels use the same preview window.
+ const win=zoomPreview({zoom:1,cx:.5,cy:.5},2,[.25,.25]);
+ assert.ok(Math.abs(win.x+.25*win.width-.25)<1e-9&&Math.abs(win.y+.25*win.height-.25)<1e-9);
 });

@@ -432,3 +432,31 @@ body:has(#workflowRoot[data-step=people_done])>.app-header,body:has(#workflowRoo
 @media(max-width:849px){.home-cards{grid-template-columns:1fr}.home-screen{margin:16px 0}}
 #workflowRoot[data-step=touches] .job-feedback{padding:8px 10px;margin:0 0 8px}
 #workflowRoot[data-step=touches] .job-feedback-detail{font-size:11px;min-height:0}
+
+/* Touch review: reserved header / scrollable content / reserved
+   footer, zoom commands in their own bar outside the photo. No
+   sticky or absolute command may cover question, answers or fields. */
+.photo-toolbar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:6px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0b1824}
+.photo-toolbar-label{font-size:12px;color:var(--muted)}
+.photo-toolbar .photo-tools{position:static;display:flex;align-items:center;gap:4px;background:transparent;border:0;padding:0}
+.photo-toolbar .photo-tools button{border:1px solid #526c7c;background:#20394b;width:36px;height:36px;font-size:20px;padding:0}
+.photo-toolbar .photo-tools .photo-fit{width:auto;height:36px;font-size:13px;padding:0 12px}
+.photo-toolbar .photo-tools output{min-width:82px;text-align:center;font-size:13px}
+.photo-toolbar .photo-panel-toggle{width:auto;margin:0 0 0 auto;padding:8px 12px;font-size:13px}
+#workflowRoot[data-step=touches] .task-panel{overflow:hidden;padding:0}
+#wfTouchTask{display:flex;flex-direction:column;height:100%;min-height:0}
+.touch-head{flex:0 0 auto;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.touch-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 14px 14px;scrollbar-width:thin}
+.touch-footer{flex:0 0 auto;padding:8px 14px 12px;border-top:1px solid var(--line);background:var(--panel)}
+.touch-footer #wfTouchStatus{margin:0 0 6px;min-height:0}
+.touch-footer #wfTouchStatus:empty{display:none}
+.touch-footer .touch-nav{position:static;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0;padding:0;background:transparent}
+.touch-footer .person-save-next{position:static;width:100%;margin-top:8px}
+#wfTouchTask button,#wfTouchTask input,#wfTouchTask select{font-size:15px}
+#wfTouchTask .touch-decisions button{padding:12px 8px}
+#wfTouchTask .touch-evidence-details{margin:12px 0;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+#wfTouchTask .touch-evidence-details summary{cursor:pointer;font-weight:600}
+#wfTouchEvidence{max-height:none;overflow:visible}
+#workflowRoot[data-step=touches] .workspace.touch-panel-collapsed{grid-template-columns:minmax(0,1fr)}
+#workflowRoot[data-step=touches] .workspace.touch-panel-collapsed .task-panel{display:none}
+@media(max-width:849px){.photo-toolbar{flex-wrap:wrap}.photo-toolbar .photo-panel-toggle{margin-left:0}}

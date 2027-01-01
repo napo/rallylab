@@ -39,7 +39,7 @@ let explicitPersonSelection=false;
 let ballAutoKey=null,ballAutoAttempted=null,ballCancelRequested=false,ballPauseRequested=false,ballRetryTimer=null,browserAbort=null;
 let personAutoKey=null,personRetryTimer=null,personAutoToken=0;
 let lineupCandidate=null,selectedCrop=null,cropToken=0;const cropImageCache=new Map();
-let analysis=null,media=null,file=null,objectURL=null,storage=null,history=[],saveBlocked=false,drag=null,formKey=null,team='near',participation='undetermined',restorable=null,restorableSavedAt=null,wheelTimer=null,mapDrag=null,suppressMapClick=false;
+let analysis=null,media=null,file=null,objectURL=null,storage=null,history=[],saveBlocked=false,drag=null,formKey=null,team='near',participation='undetermined',restorable=null,restorableSavedAt=null,wheelTimer=null,touchPanelCollapsed=false,mapDrag=null,suppressMapClick=false;
 // Home screen first: no elaboration (models included) starts before
 // the user chooses new video / open JSON / continue last work.
 let homeVisible=true,modelsStarted=false,rallyRunning=false,rallyStage=null;
@@ -82,6 +82,11 @@ function readCanvasPixels(ctx,width,height,phase,source){
 }
 const decoded=()=>nativeFrame?!!nativeFrame.image&&!nativeFrame.loading:!videoBroken&&!video.error&&video.readyState>=2&&mediaWidth()>0&&!mediaSeeking();
 const ready=()=>matched()&&decoded()&&currentFrame(analysis)&&Math.abs(mediaTime()+media.offset-w().time)<.075;
+// Zoom/pan readiness: in rally/touches the media sits at the rally or
+// contact time, not at the person-frame time ready() checks, so wheel
+// and drag must not be gated on that frame. Matched+decoded is enough;
+// zooming never changes timestamp, calibration or annotations.
+const photoReady=()=>matched()&&decoded()&&(['rally','touches'].includes(phase())||ready());
 const formatBytes=n=>!Number.isFinite(n)?'—':n<1024?`${n} B`:n<1024**2?`${(n/1024).toFixed(0)} KiB`:`${(n/1024**2).toFixed(1).replace('.',',')} MiB`;
 function renderFrameCache(){
  const el=$('wfFrameCache'),button=$('wfClearFrameCache');if(!el)return;
@@ -255,9 +260,12 @@ function action(fn){
  try{fn();workflow(analysis);if(JSON.stringify(before.corrections)!==JSON.stringify(analysis.corrections)){history.push(before);if(history.length>20)history.shift();}message('');render();return true;}
  catch(e){analysis=before;message(e.message);render();return false;}
 }
-function go(next){if(!analysis)return;stopPlayback();if(next==='identity'&&['person','ball','review'].includes(phase()))focusPerson(currentPerson(analysis));w().phase=next;formKey=null;message('');
+function go(next){if(!analysis)return;const beforePhase=phase();stopPlayback();if(next==='identity'&&['person','ball','review'].includes(phase()))focusPerson(currentPerson(analysis));w().phase=next;formKey=null;message('');
  // Rally/touch screens never inherit the person zoom or old frame.
- if(['people_done','rally','touches','summary'].includes(next))w().camera={zoom:1,cx:.5,cy:.5};
+ // Entering touches from another screen must not inherit the person
+ // zoom; moving between touch moments (or frames of one moment, which
+ // never calls go) keeps the zoom and framed zone the user chose.
+ if(['people_done','rally','summary'].includes(next)||next==='touches'&&beforePhase!=='touches')w().camera={zoom:1,cx:.5,cy:.5};
  if(next==='calibrate'){calibrationDraft(analysis);w().camera={zoom:1,cx:.5,cy:.5};}
  // Switch screens immediately: on desktop the FFmpeg still for the
  // seek loads asynchronously, and the previous screen must not stay
@@ -390,7 +398,7 @@ async function loadNativeFrame(time){
  await new Promise(resolve=>{clearTimeout(nativeSeekTimer);nativeSeekTimer=setTimeout(resolve,nativeFrame.paused?120:0);});
  if(token!==nativeLoadToken||!nativeFrame)return false;
  try{
-  const [frame]=await extractNativeFrames([nativeFrame.time],1280);
+  const [frame]=await extractNativeFrames([nativeFrame.time],Math.max(1280,nativeFrame.width||0)); // original-resolution still: zoom shows real detail, never generated
   const image=await loadNativeStill(frame);
   if(token!==nativeLoadToken||!nativeFrame)return false;
   nativeFrame.image=image;nativeFrame.loading=false;videoBroken=false;
@@ -764,10 +772,10 @@ function render(){
  $('wfSource').hidden=p!=='video';$('wfWorkspace').hidden=p==='video';$('wfExport').disabled=!analysis;
  $('wfNewVideo').hidden=!analysis||!file||matched();
  try{$('wfRestorePrevious').hidden=!storage?.getItem(WORKFLOW_KEY+'.previous');}catch{$('wfRestorePrevious').hidden=true;}
- $('wfVideo').hidden=p!=='frame'||!!nativeFrame;$('wfVideoNav').hidden=!['frame','rally','touches'].includes(p);$('wfPhoto').hidden=p==='frame'&&!nativeFrame;frameOverlay.hidden=p!=='frame';$('wfPhotoTools').hidden=['frame','rally','touches','summary'].includes(p);$('wfPhotoHint').hidden=['frame','rally','touches','summary'].includes(p);$('wfPhotoPanel').hidden=p==='summary';
+ $('wfVideo').hidden=p!=='frame'||!!nativeFrame;$('wfVideoNav').hidden=!['frame','rally','touches'].includes(p);$('wfPhoto').hidden=p==='frame'&&!nativeFrame;frameOverlay.hidden=p!=='frame';$('wfPhotoTools').hidden=['frame','rally','summary'].includes(p);$('wfPhotoHint').hidden=['frame','rally','summary'].includes(p);$('wfToggleTouchPanel').hidden=p!=='touches';$('wfWorkspace').classList.toggle('touch-panel-collapsed',p==='touches'&&touchPanelCollapsed);$('wfToggleTouchPanel').textContent=touchPanelCollapsed?'Mostra pannello revisione':'Richiudi pannello revisione';$('wfToggleTouchPanel').setAttribute('aria-expanded',String(!touchPanelCollapsed));$('wfPhotoPanel').hidden=p==='summary';
  for(const [id,which] of [['wfCourtTask','calibrate'],['wfFrameTask','frame'],['wfBallTask','ball'],['wfReviewTask','review'],['wfPeopleDoneTask','people_done'],['wfRallyTask','rally'],['wfTouchTask','touches'],['wfSummaryTask','summary']])$(id).hidden=p!==which;$('wfPersonTask').hidden=!['person','identity','map','review'].includes(p);$('wfIdentityTask').hidden=!['person','identity','map','review'].includes(p);$('wfMapTask').hidden=true;syncNetToggle();
  $('wfTask').hidden=false;const personReview=['person','identity','map','review'].includes(p);$('wfMapTools').hidden=!personReview;$('wfMapRotate').hidden=!personReview;$('wfMapActions').hidden=!personReview;$('wfMapLegend').hidden=personReview;
- $('wfPhotoHint').textContent=personReview?'Stesso ID in foto e mappa: clicca una rilevazione per selezionarla, clicca fuori per correggere i piedi.':'Usa +/− o la rotellina per ingrandire; trascina lo sfondo per spostare la foto.';$('wfMapPanel').hidden=!['person','identity','map','review'].includes(p)||p==='review'&&!currentFrame(analysis)?.calibration;
+ $('wfPhotoHint').textContent=personReview?'Stesso ID in foto e mappa: clicca una rilevazione per selezionarla, clicca fuori per correggere i piedi.':p==='touches'?'Zoom: +/−, rotellina sul cursore o trascinamento per esplorare. Zoom e zona restano tra fotogrammi e momenti; Adatta fotogramma ripristina la vista completa.':'Usa +/− o la rotellina per ingrandire; trascina lo sfondo per spostare la foto.';$('wfMapPanel').hidden=!['person','identity','map','review'].includes(p)||p==='review'&&!currentFrame(analysis)?.calibration;
  for(let i=0;i<4;i++)$('wfCorner'+i).hidden=p!=='calibrate'||!ready();
  if(p!=='calibrate')for(let i=0;i<2;i++){$('wfPost'+i).hidden=true;const nh=$('wfNet'+i);if(nh)nh.hidden=true;}
  if(p==='calibrate'){try{syncOrientationControls();}catch(e){console.error('[rallylab orientation]',e?.stack||e);$('wfOrientationProposal').textContent='Orientamento da controllare: '+e.message;}maybeProposeCourt();}
@@ -1419,7 +1427,7 @@ function drawPhoto(){
  if(!ready()&&!['rally','touches','people_done'].includes(phase())){ctx.fillStyle='#b8cbd7';ctx.font='16px system-ui';ctx.fillText('Attendo il fotogramma corrispondente…',20,35);return;}
  const c=previewWindow(w().camera);w().camera={zoom:c.zoom,cx:c.cx,cy:c.cy};photo.style.cursor=['person','review'].includes(phase())?'crosshair':c.zoom>1?'grab':'default';
  const bgSource=phase()==='calibrate'&&courtBackground?.time===currentFrame(analysis)?.t?courtBackground.source:mediaSource();const bgW=bgSource?.naturalWidth||bgSource?.videoWidth||mediaWidth(),bgH=bgSource?.naturalHeight||bgSource?.videoHeight||mediaHeight();ctx.drawImage(bgSource,c.x*bgW,c.y*bgH,c.width*bgW,c.height*bgH,0,0,photo.width,photo.height);
- $('wfZoom').textContent=c.zoom.toFixed(c.zoom%1?1:0)+'×';$('wfZoomOut').disabled=c.zoom<=1;$('wfZoomIn').disabled=c.zoom>=6;
+ $('wfZoom').textContent=c.zoom.toFixed(c.zoom%1?1:0).replace('.',',')+'× · '+Math.round(c.zoom*100)+'%';$('wfZoomOut').disabled=c.zoom<=1;$('wfZoomIn').disabled=c.zoom>=6;
  if(phase()==='calibrate'&&(courtBackground?.time!==currentFrame(analysis)?.t||sourceLooksBlack(courtBackground.source))){
   for(let i=0;i<4;i++)$('wfCorner'+i).hidden=true;
   ctx.fillStyle='rgba(11,20,31,.92)';ctx.fillRect(0,0,photo.width,photo.height);
@@ -1528,11 +1536,12 @@ function camera(next){w().camera={zoom:next.zoom,cx:next.cx,cy:next.cy};drawPhot
 $('wfZoomIn').onclick=()=>camera(zoomPreview(w().camera,previewWindow(w().camera).zoom+.5));
 $('wfZoomOut').onclick=()=>camera(zoomPreview(w().camera,previewWindow(w().camera).zoom-.5));
 $('wfFit').onclick=()=>camera({zoom:1,cx:.5,cy:.5});
+$('wfToggleTouchPanel').onclick=()=>{touchPanelCollapsed=!touchPanelCollapsed;render();drawPhoto();};
 photo.onwheel=e=>{
- if(!analysis||!ready())return;const r=contentRect(photo),anchor=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];if(anchor.some(n=>n<0||n>1))return;
+ if(!analysis||!photoReady())return;const r=contentRect(photo),anchor=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];if(anchor.some(n=>n<0||n>1))return;
  e.preventDefault();w().camera=zoomPreview(w().camera,previewWindow(w().camera).zoom+(e.deltaY<0?.5:-.5),anchor);drawPhoto();clearTimeout(wheelTimer);wheelTimer=setTimeout(save,150);
 };
-photo.onpointerdown=e=>{if(!ready()||e.button!==undefined&&e.button!==0)return;drag={x:e.clientX,y:e.clientY,camera:previewWindow(w().camera),rect:contentRect(photo)};photo.setPointerCapture(e.pointerId);};
+photo.onpointerdown=e=>{if(!photoReady()||e.button!==undefined&&e.button!==0)return;drag={x:e.clientX,y:e.clientY,camera:previewWindow(w().camera),rect:contentRect(photo)};try{photo.setPointerCapture(e.pointerId);}catch{}};
 photo.onpointermove=e=>{if(!drag||drag.camera.zoom<=1)return;const c=drag.camera;w().camera=previewWindow({...c,cx:c.cx-(e.clientX-drag.x)/drag.rect.width*c.width,cy:c.cy-(e.clientY-drag.y)/drag.rect.height*c.height});drawPhoto();};
 photo.onpointerup=e=>{
  if(!drag)return;const moved=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5;drag=null;if(moved){save();return;}if(!ready())return;

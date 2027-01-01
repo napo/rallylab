@@ -50,7 +50,7 @@ test('personal video works without inference; manual person, unknown position an
 test('zoom, pan and seek readiness preserve selected frame geometry; selecting another frame requires calibration',async()=>{
  const ui=await workflowDOM();try{
   const {$}=ui;await demo(ui);$('wfNext').click();await settle();const draft=structuredClone(state(ui).fieldDraft.points);
-  $('wfZoomIn').click();assert.equal($('wfZoom').textContent,'1.5×');
+  $('wfZoomIn').click();assert.equal($('wfZoom').textContent,'1,5× · 150%');
   const e={clientX:480,clientY:270,pointerId:1,button:0};$('wfPhoto').onpointerdown(e);$('wfPhoto').onpointermove({...e,clientX:520});$('wfPhoto').onpointerup({...e,clientX:520});
   assert.deepEqual(state(ui).fieldDraft.points,draft);assert.equal(frame(ui).calibration,undefined);
   $('wfVideo').seeking=true;$('wfVideo').onseeked();assert.equal($('wfNext').disabled,true);assert.equal($('wfCorner0').hidden,true);

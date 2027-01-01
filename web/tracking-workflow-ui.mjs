@@ -10,7 +10,8 @@ import {parseBall,ballAt,ballTrail,ballLabel,ballChunks,mergeBall,ballSegments,b
 import {parsePersonProposals,proposalsAt,applyPersonProposals} from './person-proposals.mjs';
 import {proposeContacts,mergeContactProposals,manualContact,applyContactReview,retimeContact,contactsToCSV,contactsToDVW,CONTACT_ACTIONS,REVIEW_STATES} from './contact-proposals.mjs';
 import {enrichContacts,normalizeDirection} from './touch-direction.mjs';
-import {ACTIONS,RATINGS} from './evidence.mjs';
+import {proposeTouchSkills} from './touch-skills.mjs';
+import {ACTIONS,RATINGS,SKILLS} from './evidence.mjs';
 import {evaluationOptions,evaluationInfo,ZONE_SEMANTICS,contextWindow,rallyRows} from './scouting-profile.mjs';
 import {makeTimeReference} from './time-reference.mjs';
 import {describeVideoError,verifiedDecodeFailure,createProxyAttemptTracker,isBlankImageData} from './video-open.mjs';
@@ -28,6 +29,7 @@ import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFr
 
 const $=id=>typeof document==='undefined'?{textContent:'',hidden:true,disabled:false,dataset:{},style:{},children:[],firstChild:null,parentElement:null,setAttribute(){},append(){},replaceChildren(){},insertBefore(){},addEventListener(){},removeEventListener(){},getBoundingClientRect:()=>({left:0,top:0,width:0,height:0})}:document.getElementById(id),video=$('wfVideo'),photo=$('wfPhoto'),map=$('wfMap'),frameOverlay=$('wfFrameOverlay');
 let trackingIssue=null,guidedStep=null,guidedKey=null,touchDecision=null,touchFormKey=null,touchPlayUntil=null,mediaRate=1,playToken=0,touchPlayTimer=null,touchContextStart=null,touchHighlight=false,touchHighlightTimer=null;
+let touchSkillsCache=null,touchDraftFromProposal=false;
 let courtProposalFor=null,lastMedianImage=null,courtBackground=null;
 let frameSuggestions=[],frameScanFor=null,frameScanRunning=false,frameScanCancel=false,frameScanToken=0;
 let videoBroken=false,pendingNative=null,nativeFrame=null,nativeLoadToken=0,nativePlayTimer=null,nativeSeekTimer=null,frameCacheStatus=null;
@@ -895,7 +897,8 @@ function contactPeople(){
  }
  return people;
 }
-function calibrationMatrix(){return currentFrame(analysis)?.calibration?.matrix??w().frames.find(f=>f.calibration)?.calibration.matrix??null;}
+function contactCalibration(){return currentFrame(analysis)?.calibration??w().frames.find(f=>f.calibration)?.calibration??null;}
+function calibrationMatrix(){return contactCalibration()?.matrix??null;}
 function generateContacts({openTouches=false}={}){
  const rally=rallyReview();
  if(!analysis.ball?.points?.length){finishRally('error','Manca la traiettoria della palla in questo intervallo: analisi scambio non completata.');return false;}
@@ -1048,6 +1051,7 @@ function renderRally(){
   :missing.length?`Da elaborare solo in questo intervallo: ${missing.join('; ')}. Persone, palla e annotazioni già disponibili saranno riusate.`
   :`Pronto: palla e persone disponibili in questo intervallo${existing?` · ${existing} momenti già presenti, conservati`:''}.`;
  $('wfAnalyzeRally').disabled=!valid||rallyRunning||rallyStatus.state==='waiting';
+ $('wfReviewExistingTouches').hidden=!existing;
  syncRallyJobStatus();syncVideoNav();
 }
 function touchEvidenceText(row){
@@ -1079,6 +1083,27 @@ function fillTouchZones(action,row){
  const sem=ZONE_SEMANTICS[action];
  $('wfTouchZoneInfo').textContent=sem?`${sem.start.description} ${sem.end.description} Zone ignote restano ignote: nessun valore inventato.`:'Scegli prima il fondamentale per la semantica delle zone.';
 }
+function renderTouchSkill(rally,row){
+ const calibration=contactCalibration(),state=w();
+ const inputs=[rally.start,rally.end,rally.contacts,analysis.ball,analysis.person_proposals,calibration,state.frames,analysis.corrections.at(-1)];
+ if(!touchSkillsCache||inputs.some((input,i)=>input!==touchSkillsCache.inputs[i])){
+  const frames=[...(analysis.person_proposals?.frames??[]),...state.frames];
+  touchSkillsCache={inputs,proposals:proposeTouchSkills(rally,{ball:analysis.ball,frames,
+   matrix:calibration?.matrix,orientation:calibration?.court_orientation})};
+ }
+ const proposal=touchSkillsCache.proposals.get(row.id),choices=$('wfTouchSkillChoices');
+ choices.replaceChildren();
+ $('wfTouchSkillReason').textContent=proposal?(proposal.actions.length?'Proposta da verificare. ':'Fondamentale da scegliere. ')+proposal.reason:'';
+ for(const action of proposal?.actions??[]){
+  const button=document.createElement('button');button.type='button';button.className='quiet';
+  button.textContent=`Usa ${SKILLS[action]} · ${ACTIONS[action]}`;
+  button.onclick=()=>{
+   if(touchDecision!=='yes'||selectedContact()!==row)return;
+   const field=$('wfTouchAction');field.value=action;field.onchange();touchDraftFromProposal=true;field.focus();
+  };
+  choices.append(button);
+ }
+}
 function renderTouch(){
  const rally=rallyReview(),counts=touchCounts(),row=selectedContact();
  $('wfTouchTitle').textContent=counts.total?`${counts.total} momenti da verificare`:'Nessun momento proposto';
@@ -1088,8 +1113,8 @@ function renderTouch(){
  const ctx=rally.context??{before:3,after:3};
  if(document.activeElement!==$('wfTouchBefore'))$('wfTouchBefore').value=ctx.before??3;
  if(document.activeElement!==$('wfTouchAfter'))$('wfTouchAfter').value=ctx.after??3;
- if(row&&touchFormKey!==row.id){
-  touchFormKey=row.id;
+ if(row&&touchFormKey!==row){
+  touchFormKey=row;touchDraftFromProposal=false;
   touchDecision=row.review_state==='confirmed'?(row.observable==='no_contact'?'no_contact':'yes'):row.review_state==='excluded'?'no':row.review_state==='undetermined'?'undetermined':null;
   $('wfTouchTeam').value=row.team||'';$('wfTouchJersey').value=row.jersey??'';$('wfTouchTime').value=row.t.toFixed(2);
   const act=$('wfTouchAction');act.replaceChildren();
@@ -1099,9 +1124,12 @@ function renderTouch(){
   fillTouchZones(act.value,row);
   const list=$('wfTouchAthletes');list.replaceChildren();
   for(const idn of identityList(analysis)){const o=document.createElement('option');o.value=idn.jersey;o.label=`${w().team_names[idn.team]} #${idn.jersey}${idn.nickname?' '+idn.nickname:''}`;list.append(o);}
+  renderTouchSkill(rally,row);
  }
  for(const [id,value] of [['wfTouchYes','yes'],['wfTouchNoContact','no_contact'],['wfTouchNo','no'],['wfTouchUndetermined','undetermined']])$(id).setAttribute('aria-pressed',String(touchDecision===value));
  $('wfTouchFields').hidden=!['yes','no_contact'].includes(touchDecision);
+ $('wfTouchSkill').hidden=!row||!$('wfTouchSkillReason').textContent||['no_contact','no','undetermined'].includes(touchDecision);
+ for(const button of $('wfTouchSkillChoices').children)button.disabled=touchDecision!=='yes';
  $('wfTouchEvidence').textContent=row?touchEvidenceText(row):'';
  $('wfTouchPrevious').disabled=index<=0;$('wfTouchSkip').disabled=!row;$('wfTouchSaveNext').disabled=!row||!touchDecision;
  $('wfTouchSaveNext').textContent=counts.proposed<=1&&row?.review_state==='proposed'?'Salva e vai al riepilogo':'Salva e prossimo momento';
@@ -1176,11 +1204,16 @@ $('wfMarkRallyStart').onclick=()=>{const rally=rallyReview();rally.start=Number(
 $('wfMarkRallyEnd').onclick=()=>{const rally=rallyReview();rally.end=Number((mediaTime()+media.offset).toFixed(2));$('wfRallyEnd').value=rally.end;save();renderRally();};
 for(const id of ['wfRallyStart','wfRallyEnd'])$(id).oninput=()=>{const rally=rallyReview(),value=Number($(id).value);if(Number.isFinite(value))rally[id==='wfRallyStart'?'start':'end']=value;save();renderRally();};
 $('wfAnalyzeRally').onclick=()=>runRallyPeopleThenContacts();
-for(const [id,value] of [['wfTouchYes','yes'],['wfTouchNoContact','no_contact'],['wfTouchNo','no'],['wfTouchUndetermined','undetermined']])$(id).onclick=()=>{const row=selectedContact();if(row&&touchFormKey!==row.id)renderTouch();touchDecision=value;
+$('wfReviewExistingTouches').onclick=()=>{
+ const rally=rallyReview(),rows=rallyRows(rally.contacts,rally);
+ openTouch(rows.find(row=>row.review_state==='proposed')??rows[0]);
+};
+for(const [id,value] of [['wfTouchYes','yes'],['wfTouchNoContact','no_contact'],['wfTouchNo','no'],['wfTouchUndetermined','undetermined']])$(id).onclick=()=>{const row=selectedContact();if(row&&touchFormKey!==row)renderTouch();touchDecision=value;
+ if(value!=='yes'&&touchDraftFromProposal){$('wfTouchAction').value='contact';$('wfTouchAction').onchange();}
  if(value==='no_contact'&&$('wfTouchAction').value==='contact'){$('wfTouchAction').value='pass';fillTouchEvaluation('pass','=');fillTouchZones('pass',row);}
  renderTouch();};
 $('wfTouchAction').onchange=()=>{const row=selectedContact(),action=$('wfTouchAction').value;
- fillTouchEvaluation(action,touchDecision==='no_contact'&&action==='pass'?'=':'');fillTouchZones(action,row);};
+ touchDraftFromProposal=false;fillTouchEvaluation(action,touchDecision==='no_contact'&&action==='pass'?'=':'');fillTouchZones(action,row);};
 $('wfTouchEvaluation').onchange=()=>fillTouchEvaluation($('wfTouchAction').value,$('wfTouchEvaluation').value);
 for(const id of ['wfTouchBefore','wfTouchAfter'])$(id).oninput=()=>{const rally=rallyReview();rally.context={before:Math.max(0,Math.min(30,Number($('wfTouchBefore').value)||0)),after:Math.max(0,Math.min(30,Number($('wfTouchAfter').value)||0))};save();};
 $('wfTouchHighlight').onclick=()=>{touchHighlight=!touchHighlight;clearTimeout(touchHighlightTimer);
@@ -1198,7 +1231,8 @@ $('wfTouchSkip').onclick=()=>{
 $('wfTouchSaveNext').onclick=()=>{
  const rally=rallyReview(),row=selectedContact();if(!row||!touchDecision)return;
  try{
-  const t=Number($('wfTouchTime').value);
+  const enteredTime=Number($('wfTouchTime').value);
+  const t=enteredTime===Number(row.t.toFixed(2))?row.t:enteredTime;
   let rows=rally.contacts.map(r=>r.id===row.id?retimeContact(r,t,rally):r);
   const current=rows.find(r=>r.id===row.id);
   const state=['yes','no_contact'].includes(touchDecision)?'confirmed':touchDecision==='no'?'excluded':'undetermined';

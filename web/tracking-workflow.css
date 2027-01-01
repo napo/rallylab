@@ -397,6 +397,8 @@ body:has(#workflowRoot[data-step=people_done])>.app-header,body:has(#workflowRoo
 .touch-playback button{font-size:12px;padding:8px 5px}
 .touch-decisions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
 .touch-decisions button[aria-pressed=true]{background:var(--accent);color:#082e27;font-weight:800;border-color:var(--accent)}
+.touch-skill-choices{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.touch-skill-choices:empty{display:none}
 #wfTouchTask label{display:block;margin:8px 0}
 #wfSummaryTask .contact-table-wrap{overflow:auto;max-height:46dvh}
 #wfSummaryTask .contact-table{min-width:980px}

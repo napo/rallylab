@@ -147,7 +147,8 @@ export function reviewContact(row,{state,action,team,jersey,athlete_id,evaluatio
 export function retimeContact(row,t,rally){
  if(!Number.isFinite(t)||t<rally.start||t>rally.end)throw Error('Il momento deve stare dentro lo scambio scelto.');
  if(Math.abs(t-row.t)<1e-9)return row;
- return {...row,t,start:Math.max(rally.start,t-.25),end:Math.min(rally.end,t+.25),
+ const {position,position_basis,direction_arrow,...contact}=row;
+ return {...contact,t,start:Math.max(rally.start,t-.25),end:Math.min(rally.end,t+.25),
   direction:null,evaluation_proposal:null,
   evidence:{...(row.evidence||{}),ball:row.evidence?.ball||'manual',
    text:`Timestamp corretto manualmente da ${row.t.toFixed(2)} s a ${t.toFixed(2)} s. ${row.evidence?.text||''}`.trim()}};

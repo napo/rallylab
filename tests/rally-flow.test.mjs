@@ -96,6 +96,39 @@ test('distinct rally touch summary screens preserve six proposals and decisions 
 });
 const stateZoom=ui=>ui.saved().analysis.review_wizard.workflow.camera.zoom;
 
+test('existing touches offer a skill without rerunning detection, and acceptance waits for save',async()=>{
+ const ui=await workflowDOM();
+ try{
+  const {$}=ui;
+  await $('wfDemo').click();$('wfVideo').onloadedmetadata();$('wfVideo').onloadeddata();
+  $('wfNext').click();await new Promise(r=>setTimeout(r,20));$('wfNext').click();
+  const saved=await ui.exported();
+  saved.review_wizard.workflow.phase='rally';
+  const time=132.4051;
+  saved.rally_review={start:132,end:134,contacts:[
+   {id:'attack',t:132.1,start:132,end:132.3,team:'far',jersey:null,action:'spike',review_state:'confirmed',contact_status:'confirmed',action_status:'confirmed'},
+   {id:'pending',t:time,start:132.2,end:132.6,team:'near',jersey:null,action:'contact',review_state:'proposed',contact_status:'uncertain',action_status:'uncertain'},
+  ]};
+  $('wfImport').files=[{text:async()=>JSON.stringify(saved)}];await $('wfImport').onchange();$('wfVideo').onseeked();
+  assert.equal($('wfReviewExistingTouches').hidden,false);
+  $('wfReviewExistingTouches').click();
+  assert.equal(ui.phase(),'touches');
+  assert.equal(Number($('wfTouchBefore').value),3);assert.equal(Number($('wfTouchAfter').value),3);
+  let choice=$('wfTouchSkillChoices').children[0];
+  assert.match(choice.textContent,/D · Difesa/);assert.equal(choice.disabled,true);
+  $('wfTouchYes').click();assert.equal(choice.disabled,false);choice.click();
+  assert.equal($('wfTouchAction').value,'dig');assert.equal($('wfTouchEvaluation').value,'');
+  let rows=ui.saved().analysis.rally_review.contacts;
+  assert.equal(rows[1].action,'contact');assert.equal(rows[1].review_state,'proposed');
+  $('wfTouchSaveNext').click();
+  rows=ui.saved().analysis.rally_review.contacts;
+  assert.equal(rows[0].action,'spike');assert.equal(rows[0].action_status,'confirmed');
+  assert.equal(rows[1].action,'dig');assert.equal(rows[1].action_status,'confirmed');
+  assert.equal(rows[1].t,time);assert.equal(rows[1].evaluation_status,'unknown');
+  await new Promise(r=>setTimeout(r,700));
+ }finally{ui.close();}
+});
+
 test('touch playback rate, limit, pause and moment/screen change never restart late',async()=>{
  const ui=await workflowDOM();try{
   const {$}=ui;

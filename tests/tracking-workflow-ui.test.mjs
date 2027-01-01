@@ -13,7 +13,7 @@ const toIdentity=$=>{assert.equal($('workflowRoot').dataset.step,'person');asser
 
 test('ordered demo journey: frame, proposed field, unified person review, matching map point, undo and export',async()=>{
  const ui=await workflowDOM();try{
-  const {$}=ui;assert.equal(ui.phase(),'video');await demo(ui);assert.equal(ui.phase(),'frame');
+  const {$}=ui;assert.equal(ui.phase(),'home');assert.equal($('wfHomeScreen').hidden,false);await demo(ui);assert.equal(ui.phase(),'frame');
   assert.equal($('wfVideo').src,'examples/clip-132-134.mp4');assert.equal($('wfVideo').currentTime,0);
   const original=ui.saved().analysis,raw=structuredClone(original.raw_frames),refs=structuredClone(original.athletes.references);
   $('wfNext').click();assert.equal(ui.phase(),'calibrate');await settle();assert.equal(frame(ui).t,132);assert.equal($('wfTask').hidden,false);assert.equal($('wfCourtTask').hidden,false);

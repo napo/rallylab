@@ -1,3 +1,32 @@
+> **1 gennaio 2027 — schermata iniziale e analisi scambio in coda:**
+> prima del wizard tre scelte (Nuova analisi da video / Apri lavoro
+> JSON / Continua l'ultimo lavoro con video, ultimo salvataggio e
+> passo raggiunto; riselezione dello stesso video mantenendo le
+> annotazioni); nessuna elaborazione prima della scelta, preparazione
+> modelli inclusa (parte solo dopo la scelta). Comando Home sempre
+> accessibile e non distruttivo: lavoro, video e annotazioni restano,
+> Continua torna allo stesso passo. Analisi scambio: i rami
+> `activeFeedbackJob` in `runRallyPeopleThenContacts` non promettono
+> più “Aspetto…” senza accodare — la richiesta è accodata davvero
+> (`web/rally-queue.mjs`) e parte da sola quando l'operazione attiva
+> finisce, viene annullata o va in errore (tutti i `finally`
+> rilasciano lo stato occupato); stato sempre comprensibile e distinto
+> (in attesa di [operazione] / elaborazione persone o palla /
+> completato / annullato / errore), annullamento dell'attesa, niente
+> avvii doppi. Test automatici separati: suite JS 234/234 (nuovi
+> `tests/home-queue.test.mjs`: decisione, accodamento con
+> completamento/annullamento/errore, Home/Continua, riapertura JSON
+> con stesso video fino al primo tocco), build e check-pages verdi
+> (44 moduli). Prova Tauri reale separata: smoke Linux Xvfb
+> 1440×1000 part-02 ok:true — Home con tre scelte e nessuna
+> elaborazione, percorso completo fino a riepilogo, Home →
+> Continua (part-02.mp4, ultimo salvataggio, Riepilogo) → riapertura
+> JSON esportato con stesso video → scelta scambio → analisi →
+> primo tocco (4 momenti, stato completato). Limite: accodamento con
+> operazione attiva provato nei test automatici, non forzato nello
+> smoke Tauri; pannello tocchi bottom 1001/1000. Niente build
+> installer/tag/release.
+>
 > **27 dicembre 2026 — riproduzione tocchi nativeFrame/FFmpeg:** un unico
 > controller per video e anteprima nativa (`web/media-playback.mjs`):
 > stessa velocità 1×/0,5×/0,25× e stesso arresto al limite prima/dopo

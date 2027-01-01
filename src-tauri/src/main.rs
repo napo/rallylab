@@ -383,6 +383,14 @@ fn main() {
                       if(window.__wizardSmokeStarted)return; window.__wizardSmokeStarted=true;
                       const sleep=ms=>new Promise(r=>setTimeout(r,ms));window.__smokeErrors=[];window.addEventListener('error',e=>window.__smokeErrors.push(String(e.message||e.error?.stack||e)));window.addEventListener('unhandledrejection',e=>window.__smokeErrors.push('rejection:'+String(e.reason?.stack||e.reason)));
                       const source={source_json};
+                      // Home screen first: three choices, wizard hidden,
+                      // no job feedback (no elaboration before choice).
+                      const homeScreen={{step:document.getElementById('workflowRoot')?.dataset.step,
+                        screenHidden:document.getElementById('wfHomeScreen')?.hidden,
+                        sourceHidden:document.getElementById('wfSource')?.hidden,
+                        workspaceHidden:document.getElementById('wfWorkspace')?.hidden,
+                        feedbackHidden:document.getElementById('wfJobFeedback')?.hidden,
+                        choices:['wfHomeNew','wfHomeOpen','wfHomeContinue'].map(id=>document.getElementById(id)?.textContent||'')}};
                       try{{localStorage.clear();}}catch(e){{}}
                       try{{
                       window.dispatchEvent(new CustomEvent('rallylab:open-desktop-video',{{detail:source}}));
@@ -579,9 +587,39 @@ fn main() {
                           savedContacts=saved.analysis?.rally_review?.contacts?.length||0;
                           savedDecisions=(saved.analysis?.rally_review?.contacts||[]).slice(0,3).map(r=>r.review_state);
                         }}catch(e){{}}
-                        const rallyFlow={{peopleDoneStep,peopleDoneSummary,rallyStep,rallyZoom,rallyMapHidden,rallyReadiness,touchesStep,touchTitle,touchQuestion,touchEvidence,touchPhotoTime,
+                        // Home is non-destructive: Continue names the
+                        // video, last save and step, and returns here.
+                        document.getElementById('wfHome')?.click();await sleep(500);
+                        const homeStep=document.getElementById('workflowRoot')?.dataset.step;
+                        const homeContinueInfo=document.getElementById('wfHomeContinueInfo')?.textContent||'';
+                        document.getElementById('wfHomeContinue')?.click();await sleep(600);
+                        const backStep=document.getElementById('workflowRoot')?.dataset.step;
+                        // Reopen the exported JSON (same video still
+                        // selected), choose the rally again and analyse
+                        // to the first touch to review.
+                        let reopenStep='',reopenTouchesStep='',reopenTouchTitle='',reopenStatus='';
+                        try{{
+                          const savedWork=JSON.parse(localStorage.getItem('rallylab-tracking-workflow-v1')||'{{}}');
+                          const exported=savedWork.analysis;
+                          exported.review_wizard.workflow.phase='rally';
+                          const jsonFile=new File([JSON.stringify(exported)],'rallylab-tracking.json',{{type:'application/json'}});
+                          const transfer=new DataTransfer();transfer.items.add(jsonFile);
+                          const importInput=document.getElementById('wfImport');
+                          importInput.files=transfer.files;
+                          importInput.dispatchEvent(new Event('change',{{bubbles:true}}));
+                          await sleep(1000);
+                          reopenStep=document.getElementById('workflowRoot')?.dataset.step||'';
+                          document.getElementById('wfAnalyzeRally')?.click();
+                          for(let i=0;i<120;i++){{await sleep(500);
+                            reopenTouchesStep=document.getElementById('workflowRoot')?.dataset.step||'';
+                            if(reopenTouchesStep==='touches')break;
+                          }}
+                          reopenTouchTitle=document.getElementById('wfTouchTitle')?.textContent||'';
+                          reopenStatus=(document.getElementById('wfRallyJobStatus')?.dataset.state||'')+' '+(document.getElementById('wfRallyJobStatus')?.textContent||'');
+                        }}catch(e){{reopenStatus='error '+String(e&&e.stack||e);}}
+                        const rallyFlow={{peopleDoneStep,peopleDoneSummary,rallyStep,rallyZoom,rallyMapHidden,rallyReadiness,touchesStep,touchTitle,touchQuestion,touchEvidence,touchPhotoTime,homeStep,homeContinueInfo,backStep,reopenStep,reopenTouchesStep,reopenTouchTitle,reopenStatus,
                           touchTaskBottom:touchRect?.bottom,touchPhotoBottom:touchPhotoRect?.bottom,decisions,summaryStep,summaryRows,summaryStatus,exportStatus,savedContacts,savedDecisions,innerHeight}};
-                        rallyFlow.ok=peopleDoneStep==='people_done'&&/Completato/.test(peopleDoneSummary)&&rallyStep==='rally'&&rallyMapHidden===true&&touchesStep==='touches'&&/momenti da verificare/.test(touchTitle)&&/contatto con la palla/.test(touchQuestion)&&/Osservato/.test(touchEvidence)&&summaryStep==='summary'&&summaryRows>0&&savedContacts===summaryRows&&savedDecisions.join(',')==='confirmed,excluded,undetermined'&&touchRect.bottom<=innerHeight+1&&touchPhotoRect.bottom<=innerHeight+1;
+                        rallyFlow.ok=homeStep==='home'&&/ultimo salvataggio/.test(homeContinueInfo)&&/Riepilogo/.test(homeContinueInfo)&&backStep==='summary'&&reopenStep==='rally'&&reopenTouchesStep==='touches'&&/momenti da verificare/.test(reopenTouchTitle)&&/done/.test(reopenStatus)&&peopleDoneStep==='people_done'&&/Completato/.test(peopleDoneSummary)&&rallyStep==='rally'&&rallyMapHidden===true&&touchesStep==='touches'&&/momenti da verificare/.test(touchTitle)&&/contatto con la palla/.test(touchQuestion)&&/Osservato/.test(touchEvidence)&&summaryStep==='summary'&&summaryRows>0&&savedContacts===summaryRows&&savedDecisions.join(',')==='confirmed,excluded,undetermined'&&touchRect.bottom<=innerHeight+1&&touchPhotoRect.bottom<=innerHeight+1;
                         const oldTrackInterface=!!document.getElementById('wfTrackConfirm');
                         personWizard={{zoomAfterSave,selectedAfterSave,rotations,rotationCw,rotationReset,legendRotated,legendReset,photoLegend,footerCoversAnswers,rotateOutsideCourt,footerTop:footerRect?.top,scrollBottom:scrollRect?.bottom,detectionsPanel,selectedBefore,saveMessage,backTo,noteBack,cropChildren:crops?.children.length??0,cropStatus,linkButtons,
                           actionsVisible:!!actionsRect&&actionsRect.bottom<=innerHeight+1&&actionsRect.y>=0,
@@ -591,8 +629,8 @@ fn main() {
                           linkButtons.join(' ').includes('Stessa persona')&&linkButtons.join(' ').includes('Persona diversa')&&
                           personWizard.actionsVisible&&rallyFlow.ok&&!oldTrackInterface&&rotations.length===5&&rotations[0]===rotations[4]&&new Set(rotations.slice(0,4)).size===4&&rotationReset===rotations[0]&&/proposta telecamera/.test(legendReset)&&/A ·/.test(photoLegend)&&!footerCoversAnswers&&rotateOutsideCourt&&parseFloat(zoomAfterSave)>1&&selectedAfterSave!==selectedBefore;
                       }}catch(e){{personWizard={{ok:false,error:String(e&&e.stack||e)}};}} }}
-                      const ok=suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true&&personWizard?.ok===true&&orientationUi?.phases?.length===8&&!orientationUi.phases.join(' ').includes('Identità')&&!!orientationUi.cameraView&&!!orientationUi.teamAHalf;
-                      await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError,orientationUi,personLayout,personWizard}})}});
+                      const ok=homeScreen.step==='home'&&homeScreen.screenHidden===false&&homeScreen.sourceHidden===true&&homeScreen.workspaceHidden===true&&homeScreen.feedbackHidden===true&&homeScreen.choices.join(' ').includes('Nuova analisi da video')&&homeScreen.choices.join(' ').includes('Apri lavoro JSON')&&homeScreen.choices.join(' ').includes('Continua')&&suggestions>0&&/Campo rilevato/.test(court)&&photoReadable&&photoNonBlack>100&&personLayout?.ok===true&&personWizard?.ok===true&&orientationUi?.phases?.length===8&&!orientationUi.phases.join(' ').includes('Identità')&&!!orientationUi.cameraView&&!!orientationUi.teamAHalf;
+                      await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok,homeScreen,video:source.name,suggestions,frameStatus,jobDetail,court,nextDisabled,photoReadable,photoNonBlack,photoError,orientationUi,personLayout,personWizard}})}});
                       }}catch(e){{await window.__TAURI__.core.invoke('wizard_smoke_result',{{result:JSON.stringify({{ok:false,error:String(e&&e.stack||e),step:document.getElementById('workflowRoot')?.dataset.step,message:document.getElementById('wfMessage')?.textContent||''}})}});}}
                     }})()"#);
                     for attempt in 0..900 {

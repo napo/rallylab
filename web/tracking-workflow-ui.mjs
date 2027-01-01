@@ -21,6 +21,7 @@ import {runBrowserBall,runBrowserPerson,cancelBrowserModels} from './browser-mod
 import {exportTracking} from './tracking-workflow.mjs';
 import {personReviewLayout} from './person-review-layout.mjs';
 import {nextPlaybackTime,playbackLimitReached,NATIVE_PLAY_TICK_MS} from './media-playback.mjs';
+import {createRallyQueue,rallyRequestDecision,jobLabel} from './rally-queue.mjs';
 import {courtOrientationProposal,resolveCourtOrientation,mapViewTransform,rotateMapRotation,mapTeamPositions} from './court-orientation.mjs';
 import {WORKFLOW_KEY,PHASES,TITLES,visibleStep,newManualVideo,workflow,currentFrame,currentPerson,currentIdentity,identityList,framePreview,frameProgress,reviewFrame,chooseFrame,calibrationDraft,confirmCalibration,selectPerson,identify,markNonPlayer,restorePerson,markUnrecognizable,positionDraft,placeOnMap,placeOnPhoto,confirmPosition,savePersonReview,framePeopleReview,unprojectablePeople,mappedPeople,record,personCard,jerseySuggestions,adjacentPerson,associationCandidates,decidePersonLink,personQuestion,identityUsage,peopleReviewCompletion,nextPendingPersonAcrossFrames,personReviewed} from './tracking-workflow.mjs';
 
@@ -38,7 +39,10 @@ let explicitPersonSelection=false;
 let ballAutoKey=null,ballAutoAttempted=null,ballCancelRequested=false,ballPauseRequested=false,ballRetryTimer=null,browserAbort=null;
 let personAutoKey=null,personRetryTimer=null,personAutoToken=0;
 let lineupCandidate=null,selectedCrop=null,cropToken=0;const cropImageCache=new Map();
-let analysis=null,media=null,file=null,objectURL=null,storage=null,history=[],saveBlocked=false,drag=null,formKey=null,team='near',participation='undetermined',restorable=null,wheelTimer=null,mapDrag=null,suppressMapClick=false;
+let analysis=null,media=null,file=null,objectURL=null,storage=null,history=[],saveBlocked=false,drag=null,formKey=null,team='near',participation='undetermined',restorable=null,restorableSavedAt=null,wheelTimer=null,mapDrag=null,suppressMapClick=false;
+// Home screen first: no elaboration (models included) starts before
+// the user chooses new video / open JSON / continue last work.
+let homeVisible=true,modelsStarted=false,rallyRunning=false,rallyStage=null;
 try{storage=window.localStorage;}catch{}
 const w=()=>analysis?workflow(analysis):null;
 // Net is optional and OFF by default: only an explicit toggle enables
@@ -139,7 +143,86 @@ const jobUi=createJobUiState({
   if(kind==='person')$('wfPersonInfo').textContent='';
  }
 });
+
+// --- Home screen + rally queue -------------------------------------
+const STEP_LABELS={video:'Video',frame:'Fotogramma',calibrate:'Campo',person:'Persone',identity:'Persone',map:'Persone',ball:'Palla',people_done:'Persone completate',rally:'Scelta scambio',touches:'Tocci da verificare',summary:'Riepilogo ed esporta',review:'Controlla tutto'};
+function ensureModelsStarted(){
+ if(modelsStarted)return;modelsStarted=true;
+ // Model preparation is an elaboration: it starts only after the
+ // user has chosen from the home screen, never before.
+ refreshModels();
+}
+function leaveHome(){
+ if(!homeVisible)return;
+ homeVisible=false;ensureModelsStarted();
+}
+function lastWork(){
+ if(analysis)return{work:analysis,savedAt:restorableSavedAt,open:true};
+ if(restorable)return{work:restorable,savedAt:restorableSavedAt,open:false};
+ return null;
+}
+function renderHome(){
+ const last=lastWork(),info=$('wfHomeContinueInfo'),button=$('wfHomeContinue');
+ if(!last){info.textContent='Nessun lavoro salvato su questo dispositivo.';button.disabled=true;return;}
+ let step='Video';try{step=STEP_LABELS[workflow(last.work).phase]??'Video';}catch{}
+ const when=last.savedAt?new Date(last.savedAt).toLocaleString('it-IT'):'data non registrata';
+ info.textContent=`Video: ${last.work.video_name||'senza nome'} · ultimo salvataggio: ${when} · passo raggiunto: ${step}.`+
+  (last.open&&matched()?'':' Se serve, ti chiedo di riselezionare lo stesso video: tutte le annotazioni restano.');
+ button.disabled=false;
+}
+$('wfHome').onclick=()=>{
+ // Non-destructive: work, video, annotations and any running job stay
+ // exactly as they are; Continue returns to the same step.
+ stopPlayback();if(analysis)save();
+ homeVisible=true;message('');render();
+};
+$('wfHomeNew').onclick=()=>{leaveHome();render();$('wfVideoFile').click();};
+$('wfHomeOpen').onclick=()=>{leaveHome();render();$('wfImport').click();};
+$('wfHomeDemo').onclick=()=>$('wfDemo').click();
+$('wfHomeContinue').onclick=async()=>{
+ const last=lastWork();if(!last)return;
+ if(last.open){
+  leaveHome();
+  message(matched()?'':`Riseleziona lo stesso video (${analysis.video_name}) per continuare: tutte le annotazioni sono conservate.`);
+  render();return;
+ }
+ try{activate(restorable,await isDemo(restorable)?{kind:'demo',offset:132}:{kind:'local',offset:0},{restore:true});
+  if(!matched())message(`Riseleziona lo stesso video (${analysis.video_name}) per continuare: tutte le annotazioni sono conservate.`);
+ }catch(e){message(e.message);}
+};
+// Rally job status: waiting (queued, nothing computing for the rally
+// yet) is always distinct from running people/ball, done, cancelled
+// and error. The busy state is released by every job finally, so a
+// queued request starts after completion, cancellation or error.
+let rallyStatus={state:'idle',text:''};
+function setRallyStatus(state,text){
+ rallyStatus={state,text};syncRallyJobStatus();
+}
+function syncRallyJobStatus(){
+ const el=$('wfRallyJobStatus');if(!el)return;
+ el.textContent=rallyStatus.text;el.dataset.state=rallyStatus.state;
+ const cancel=$('wfRallyQueueCancel');if(cancel)cancel.hidden=rallyStatus.state!=='waiting';
+ const analyze=$('wfAnalyzeRally');
+ if(analyze){const start=Number($('wfRallyStart')?.value),end=Number($('wfRallyEnd')?.value);analyze.disabled=rallyRunning||rallyStatus.state==='waiting'||!(Number.isFinite(start)&&Number.isFinite(end)&&end>start);}
+}
+const rallyQueue=createRallyQueue({
+ isBusy:()=>activeFeedbackJob,
+ run:request=>{
+  if(analysis!==request.owner){setRallyStatus('cancelled','Analisi scambio in attesa annullata: il lavoro è cambiato.');return;}
+  $('wfRallyStart').value=request.start;$('wfRallyEnd').value=request.end;
+  runRallyPeopleThenContacts({skipBall:request.skipBall,queued:true});
+ },
+ onStatus:(state,request)=>{
+  if(state==='waiting')setRallyStatus('waiting',
+   `In attesa di ${jobLabel(request.waitingFor)}: l’analisi dello scambio ${request.start}–${request.end} s è in coda e partirà da sola appena finisce. Non sta ancora calcolando persone o palla dello scambio.`);
+  else if(state==='cancelled')setRallyStatus('cancelled','Analisi dello scambio in attesa annullata da te: nessuna elaborazione avviata.');
+  else if(state==='dropped')setRallyStatus('cancelled','Analisi dello scambio in attesa annullata: il lavoro è cambiato.');
+ },
+});
+$('wfRallyQueueCancel').onclick=()=>rallyQueue.cancel();
+
 function invalidateJobs(){
+ rallyQueue.drop();rallyRunning=false;rallyStage=null;syncRallyJobStatus();
  jobIsolation.invalidate();clearTimeout(personRetryTimer);clearTimeout(ballRetryTimer);
  personAutoToken++;ballCancelRequested=true;
  const invalidated=jobUi.invalidate();
@@ -149,7 +232,7 @@ function invalidateJobs(){
  if(invalidated)browserAbort=null;
 }
 function placeJobFeedback(p){
- const parent={video:$('wfSource'),frame:$('wfFrameTask'),calibrate:$('wfCourtTask'),person:$('wfPersonTask'),ball:$('wfBallTask'),identity:$('wfIdentityTask'),map:$('wfMapTask'),review:$('wfReviewTask'),people_done:$('wfPeopleDoneTask'),rally:$('wfRallyTask'),touches:$('wfTouchTask'),summary:$('wfSummaryTask')}[p];
+ const parent={home:$('wfHomeScreen'),video:$('wfSource'),frame:$('wfFrameTask'),calibrate:$('wfCourtTask'),person:$('wfPersonTask'),ball:$('wfBallTask'),identity:$('wfIdentityTask'),map:$('wfMapTask'),review:$('wfReviewTask'),people_done:$('wfPeopleDoneTask'),rally:$('wfRallyTask'),touches:$('wfTouchTask'),summary:$('wfSummaryTask')}[p];
  const root=$('wfJobFeedback');
  if(parent&&root.parentElement!==parent)parent.insertBefore(root,parent.firstChild??null);
 }
@@ -159,7 +242,7 @@ function save(){
  if(!analysis)return;clearTimeout(wheelTimer);wheelTimer=null;
  try{
   if(!storage||saveBlocked)throw Error('Esporta il JSON per conservare questo lavoro.');
-  w().media={...media};storage.setItem(WORKFLOW_KEY,JSON.stringify({schema:'rallylab-workflow-save/1',analysis,saved_at:new Date().toISOString()}));
+  w().media={...media};restorableSavedAt=new Date().toISOString();restorable=analysis;storage.setItem(WORKFLOW_KEY,JSON.stringify({schema:'rallylab-workflow-save/1',analysis,saved_at:restorableSavedAt}));
   $('wfSaveStatus').textContent='Salvato su questo dispositivo';$('wfSaveStatus').dataset.error='false';
  }catch{$('wfSaveStatus').textContent='Salvataggio locale non riuscito: esporta il lavoro';$('wfSaveStatus').dataset.error='true';}
 }
@@ -183,6 +266,7 @@ function seek(time){
 }
 function setMediaTime(time){if(nativeFrame)loadNativeFrame(time);else video.currentTime=time;}
 function activate(input,nextMedia,{restore=false}={}){
+ leaveHome();
  const next=structuredClone(input);initializeReview(next);ensureAthletes(next);workflow(next);
  let blocked=false;
  if(!restore&&storage)try{const old=storage.getItem(WORKFLOW_KEY);if(old&&JSON.stringify(JSON.parse(old).analysis)!==JSON.stringify(next))storage.setItem(WORKFLOW_KEY+'.previous',old);}catch{blocked=true;}
@@ -213,7 +297,7 @@ function localVideo(){
  const a=newManualVideo(file,mediaDuration(),mediaWidth(),mediaHeight());workflow(a).phase='frame';activate(a,{kind:'local',offset:0});
 }
 $('wfVideoFile').onchange=()=>{
- const chosen=$('wfVideoFile').files[0];if(!chosen)return;invalidateJobs();file=chosen;media={kind:'local',offset:0};videoBroken=false;pendingNative=null;nativeFrame=null;frameScanFor=null;
+ const chosen=$('wfVideoFile').files[0];if(!chosen)return;leaveHome();invalidateJobs();file=chosen;media={kind:'local',offset:0};videoBroken=false;pendingNative=null;nativeFrame=null;frameScanFor=null;
  if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(file);video.src=objectURL;
  $('wfVideoName').textContent=file.name;$('wfFfmpegOpen').hidden=true;message('Carico il video…');render();
 };
@@ -350,6 +434,7 @@ function probeBlackFrames(){
  blackProbe.step=step;if(Math.abs(video.currentTime-(times[0]??0))<.01)step();else video.currentTime=times[0]??0;
 }
 function openDesktopVideoSource(out){
+  leaveHome();
   invalidateJobs();videoJobToken++;blackProbe=null;pendingNative=out;nativeFrame=null;videoBroken=false;frameScanFor=null;
   frameCacheStatus={bytes:out.frame_cache_bytes,files:out.frame_cache_files,limit_bytes:out.frame_cache_limit_bytes,legacy_proxy_bytes:frameCacheStatus?.legacy_proxy_bytes??0};renderFrameCache();
   const same=analysis&&analysis.video_name===out.name&&analysis.video_size===out.size;
@@ -529,7 +614,7 @@ function maybeRunFrameScan(){if(phase()==='frame'&&matched()&&decoded()&&mediaDu
 
 try{
  const own=storage?.getItem(WORKFLOW_KEY),legacy=storage?.getItem('rallylab-athlete-review-v1');
- if(own){const saved=JSON.parse(own);if(saved.schema!=='rallylab-workflow-save/1')throw Error('Salvataggio non supportato.');workflow(saved.analysis);restorable=saved.analysis;}
+ if(own){const saved=JSON.parse(own);if(saved.schema!=='rallylab-workflow-save/1')throw Error('Salvataggio non supportato.');workflow(saved.analysis);restorable=saved.analysis;restorableSavedAt=saved.saved_at??null;}
  else if(legacy){const saved=JSON.parse(legacy);workflow(saved.analysis);restorable=saved.analysis;}
  $('wfRestore').hidden=!restorable;$('wfRestorePrevious').hidden=!storage?.getItem(WORKFLOW_KEY+'.previous');
 }catch(e){message('Salvataggio locale non disponibile: '+e.message);}
@@ -656,6 +741,15 @@ function closeReviewExtras(){
 }
 function render(){
  if(typeof document==='undefined')return;
+ if(homeVisible){
+  $('workflowRoot').dataset.step='home';placeJobFeedback('home');
+  $('wfHomeScreen').hidden=false;$('wfPhases').hidden=true;$('wfStepHeading').hidden=true;
+  $('wfAdvanced').hidden=true;$('wfSource').hidden=true;$('wfWorkspace').hidden=true;
+  $('wfFooter').hidden=true;$('wfTechnical').hidden=true;$('wfExport').disabled=!analysis;
+  renderHome();return;
+ }
+ $('wfHomeScreen').hidden=true;$('wfPhases').hidden=false;$('wfStepHeading').hidden=false;
+ $('wfAdvanced').hidden=false;$('wfFooter').hidden=false;$('wfTechnical').hidden=false;
  const p=phase(),index=visibleStep(p);$('workflowRoot').dataset.step=p;placeJobFeedback(p);
  $('wfTitle').textContent=TITLES[PHASES.indexOf(p)];$('wfStepCount').textContent=`Passo ${index+1} di 8`;$('wfInstruction').textContent=instructions[p];
  for(let i=0;i<8;i++)$('wfPhase'+i).setAttribute('aria-current',i===index?'step':'false');
@@ -778,7 +872,7 @@ function contactPeople(){
 function calibrationMatrix(){return currentFrame(analysis)?.calibration?.matrix??w().frames.find(f=>f.calibration)?.calibration.matrix??null;}
 function generateContacts({openTouches=false}={}){
  const rally=rallyReview();
- if(!analysis.ball?.points?.length){$('wfContactStatus').textContent='Manca la traiettoria della palla in questo intervallo.';return false;}
+ if(!analysis.ball?.points?.length){finishRally('error','Manca la traiettoria della palla in questo intervallo: analisi scambio non completata.');return false;}
  try{
   const proposals=proposeContacts(analysis.ball,contactPeople(),rally);
   rally.contacts=enrichContacts(mergeContactProposals(rally.contacts,proposals,rally),analysis.ball,calibrationMatrix(),{outcome:rally.outcome??null});
@@ -786,10 +880,10 @@ function generateContacts({openTouches=false}={}){
   const first=rally.contacts.find(r=>r.review_state==='proposed'&&r.t>=rally.start&&r.t<=rally.end)??rally.contacts[0];
   if(first)rally.selected_contact_id=first.id;
   save();
-  $('wfContactStatus').textContent=`${rally.contacts.filter(r=>r.t>=rally.start&&r.t<=rally.end).length} momenti da verificare nello scambio. Sono indizi da palla osservata e persone: tocco, atleta e azione non sono confermati.`;
+  finishRally('done',`Analisi scambio completata: ${rally.contacts.filter(r=>r.t>=rally.start&&r.t<=rally.end).length} momenti da verificare nello scambio. Tocco, atleta e azione non sono confermati.`);
   if(openTouches)go('touches');else render();
   return true;
- }catch(e){$('wfContactStatus').textContent='Proposte non generate: '+e.message;return false;}
+ }catch(e){finishRally('error','Proposte non generate: '+e.message);return false;}
 }
 function ballCovers(start,end){
  const b=analysis.ball;if(!b?.points?.length)return false;
@@ -800,8 +894,27 @@ function peopleCover(start,end){
  const covered=(analysis.person_proposals?.frames??[]).filter(f=>f.t>=start&&f.t<=end).length;
  return covered>=Math.max(2,(end-start)*1.5);
 }
+function finishRally(state,text){
+ rallyRunning=false;rallyStage=null;
+ setRallyStatus(state,text);
+ if(text)$('wfContactStatus').textContent=text;
+}
+function rallyOutcome(outcome,stageLabel){
+ // Cancelled/error release the busy state (runJob finally) and the
+ // rally state here, so a new start is always possible afterwards.
+ if(outcome==='cancelled')finishRally('cancelled',`Analisi scambio annullata durante ${stageLabel}: nessun risultato applicato. Puoi avviarla di nuovo.`);
+ else if(outcome==='error'||outcome==='unavailable')finishRally('error',`Analisi scambio non riuscita durante ${stageLabel}. Puoi avviarla di nuovo.`);
+ else if(outcome==='busy'){
+  // Another job grabbed the slot first: queue for real, do not drop.
+  rallyRunning=false;rallyStage=null;
+  const rally=rallyReview();
+  rallyQueue.request({owner:analysis,start:rally.start,end:rally.end,skipBall:stageLabel!=='elaborazione della palla',waitingFor:activeFeedbackJob});
+ }
+}
 function runRallyBallThenPeople(start,end){
  const ref=makeTimeReference(media.offset);
+ rallyStage='ball';
+ setRallyStatus('running',`Elaborazione palla in corso, solo nello scambio ${start}–${end} s (non tutto il video)…`);
  $('wfContactStatus').textContent='Manca la palla in questo intervallo: calcolo solo la traiettoria dello scambio scelto, non tutto il video…';
  runJob('run_ball_trajectory',{...ref.jobArgs(start,end),netX:null,netTopY:null,videoName:analysis.video_name,videoSize:analysis.video_size},out=>{
   const fresh=parseBall(ref.checkResult(out,start,end),{allowEmpty:true});
@@ -810,24 +923,52 @@ function runRallyBallThenPeople(start,end){
    Math.min(start,analysis.ball?.start??start),Math.max(end,analysis.ball?.end??end));
   merged.complete=!!analysis.ball?.complete;
   analysis.ball=merged;record(analysis,'rally_ball_interval',null,{start,end,points:fresh.points.length});save();
-  setTimeout(()=>runRallyPeopleThenContacts({skipBall:true}),0);
- },'wfContactStatus','ball',({onProgress,signal})=>runBrowserBall({sourceVideo:video,start,end,offset:media.offset,onProgress,signal}));
+  setTimeout(()=>runRallyPeopleThenContacts({skipBall:true,internal:true}),0);
+ },'wfContactStatus','ball',({onProgress,signal})=>runBrowserBall({sourceVideo:video,start,end,offset:media.offset,onProgress,signal}))
+ .then(outcome=>{if(outcome!=='done')rallyOutcome(outcome,'elaborazione della palla');});
 }
-function runRallyPeopleThenContacts({skipBall=false}={}){
+function runRallyPeopleThenContacts({skipBall=false,internal=false}={}){
  const rally=rallyReview(),start=Number($('wfRallyStart').value),end=Number($('wfRallyEnd').value);
- if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>120){$('wfContactStatus').textContent='Scegli uno scambio valido, massimo 120 secondi.';return;}
+ if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>120){
+  finishRally('error','Scegli uno scambio valido, massimo 120 secondi.');return;
+ }
  rally.start=start;rally.end=end;
  // Existing reviewed/manual contacts in this interval are preserved;
  // re-analysing never regenerates them away.
  const existing=rally.contacts.filter(r=>r.t>=start&&r.t<=end);
  save();
- if(!skipBall&&!ballCovers(start,end)){
-  if(existing.length&&analysis.ball?.points?.some(p=>p.t>=start&&p.t<=end)){rally.selected_contact_id=existing.find(r=>r.review_state==='proposed')?.id??existing[0].id;go('touches');return;}
-  if(activeFeedbackJob){$('wfContactStatus').textContent='Aspetto la fine dell’elaborazione in corso, poi analizzo solo questo scambio.';return;}
-  runRallyBallThenPeople(start,end);return;
+ if(!internal&&rallyRunning){
+  setRallyStatus('running',`Analisi dello scambio già in corso (${rallyStage==='ball'?'elaborazione della palla':'elaborazione delle persone'}): non avvio un doppione.`);
+  return;
  }
- if(peopleCover(start,end)){generateContacts({openTouches:true});return;}
- if(activeFeedbackJob){$('wfContactStatus').textContent='Aspetto la fine dell’elaborazione in corso, poi genero persone e proposte solo nello scambio.';return;}
+ if(!internal&&rallyQueue.pending()){
+  const q=rallyQueue.pending();
+  setRallyStatus('waiting',`In attesa di ${jobLabel(q.waitingFor)}: l’analisi dello scambio ${q.start}–${q.end} s è già in coda e partirà da sola. Non avvio un doppione.`);
+  return;
+ }
+ const needsBall=!skipBall&&!ballCovers(start,end);
+ if(needsBall&&existing.length&&analysis.ball?.points?.some(p=>p.t>=start&&p.t<=end)){
+  rally.selected_contact_id=existing.find(r=>r.review_state==='proposed')?.id??existing[0].id;
+  finishRally('done',`${existing.length} momenti già presenti nello scambio, conservati.`);go('touches');return;
+ }
+ const needsPeople=!(needsBall||peopleCover(start,end));
+ if(!needsBall&&!needsPeople){
+  rallyRunning=true;rallyStage='people';
+  generateContacts({openTouches:true});return;
+ }
+ // An elaboration is needed. If another job is active the request is
+ // really queued and starts by itself when that job finishes, is
+ // cancelled or errors: no false "Aspetto…" promise.
+ const decision=rallyRequestDecision({activeJob:activeFeedbackJob,queued:!!rallyQueue.pending(),rallyRunning:false});
+ if(decision==='queue'||decision==='already-queued'){
+  rallyRunning=false;rallyStage=null;
+  rallyQueue.request({owner:analysis,start,end,skipBall,waitingFor:activeFeedbackJob});
+  return;
+ }
+ rallyRunning=true;
+ if(needsBall){runRallyBallThenPeople(start,end);return;}
+ rallyStage='people';
+ setRallyStatus('running',`Elaborazione persone in corso, solo nello scambio ${start}–${end} s…`);
  const ref=makeTimeReference(media.offset);
  $('wfContactStatus').textContent='Mancano le persone nello scambio: genero le proposte solo in questo intervallo, poi i momenti da verificare…';
  runJob('run_person_proposals',{...ref.jobArgs(start,end),step:.5,videoName:analysis.video_name,videoSize:analysis.video_size},out=>{
@@ -844,7 +985,7 @@ function runRallyPeopleThenContacts({skipBall=false}={}){
   }
   return {schema:'rallylab-person-proposals/1',model_id:frames.length?'rfdetr-nano-quantized':null,step_seconds:.5,
    time_reference:{clock:'project',project_offset_seconds:media.offset,project_start:start,project_end:end,file_start:start-media.offset,file_end:end-media.offset},frames};
- });
+ }).then(outcome=>{if(outcome!=='done')rallyOutcome(outcome,'elaborazione delle persone');});
 }
 function selectedContact(){
  const rally=analysis?.rally_review;if(!rally?.contacts?.length)return null;
@@ -879,8 +1020,8 @@ function renderRally(){
  $('wfRallyReadiness').textContent=!valid?'Segna inizio e fine validi dello scambio.'
   :missing.length?`Da elaborare solo in questo intervallo: ${missing.join('; ')}. Persone, palla e annotazioni già disponibili saranno riusate.`
   :`Pronto: palla e persone disponibili in questo intervallo${existing?` · ${existing} momenti già presenti, conservati`:''}.`;
- $('wfAnalyzeRally').disabled=!valid;
- syncVideoNav();
+ $('wfAnalyzeRally').disabled=!valid||rallyRunning||rallyStatus.state==='waiting';
+ syncRallyJobStatus();syncVideoNav();
 }
 function touchEvidenceText(row){
  const d=normalizeDirection(row.direction),ev=row.evidence||{};
@@ -1678,18 +1819,19 @@ async function refreshModels(){
   $('wfModelRetry').hidden=false;
  }finally{if(activeFeedbackJob==='models')activeFeedbackJob=null;}
 }
-$('wfModelRetry').onclick=refreshModels;
+$('wfModelRetry').onclick=()=>{modelsStarted=true;refreshModels();};
 for(const [id,model] of [['wfModelLocalRf','rfdetr-nano-quantized'],['wfModelLocalBall','vballnet-gridv3']])
  $(id).onclick=async()=>{activeFeedbackJob='models';feedbackBar.start({title:'Installazione modello locale',stage:`Seleziona il file ${MODEL_NAMES[model]}…`,fraction:null,detail:'Verifico SHA-256 prima di accettarlo.'});
   try{const installed=await window.__TAURI__.core.invoke('install_model_file',{modelId:model});
    if(installed)await refreshModels();else feedbackBar.finish({title:'Installazione annullata',stage:'Nessun file selezionato.',fraction:null,detail:'',state:'cancelled'});
   }catch(e){$('wfModelStatus').textContent='Installazione locale rifiutata: '+e;feedbackBar.finish({title:'Installazione rifiutata',stage:String(e),fraction:null,detail:'Il file non è stato accettato.',state:'error'});}
   finally{if(activeFeedbackJob==='models')activeFeedbackJob=null;}};
-refreshModels();
+// refreshModels() is deliberately not called here: model preparation
+// starts from ensureModelsStarted() after a home-screen choice.
 async function runJob(command,args,apply,infoEl,kind,browserRun=null){
- if(!window.__TAURI__&&!browserRun){message('Generazione non disponibile per questo lavoro nel browser.');return;}
- if(!analysis)return;
- if(activeFeedbackJob){message('Un’altra elaborazione è in corso: aspetta che finisca o annullala, poi riprova.');return;}
+ if(!window.__TAURI__&&!browserRun){message('Generazione non disponibile per questo lavoro nel browser.');return 'unavailable';}
+ if(!analysis)return 'stale';
+ if(activeFeedbackJob){message(`Un’altra elaborazione è in corso (${jobLabel(activeFeedbackJob)}): aspetta che finisca o annullala, poi riprova.`);return 'busy';}
  activeFeedbackJob=kind;const job=jobUi.begin(jobIsolation.begin(kind,analysis,currentVideo()));
  browserAbort=new AbortController();
  feedbackBar.start(jobFeedback({job:kind,stage:'selecting',fraction:0}),cancelNativeJob);
@@ -1713,20 +1855,23 @@ async function runJob(command,args,apply,infoEl,kind,browserRun=null){
    out=await browserRun({onProgress:showProgress,signal:browserAbort.signal});
   }
   if(out){
-   if(!jobCurrent(job))return; // late result from another project/video: ignore
+   if(!jobCurrent(job))return 'stale'; // late result from another project/video: ignore
    feedbackBar.update(jobFeedback({job:kind,stage:'applying',fraction:0.98}));
    await new Promise(resolve=>setTimeout(resolve,0));
-   if(!jobIsolation.apply(job,analysis,currentVideo(),()=>apply(out)))return;
+   if(!jobIsolation.apply(job,analysis,currentVideo(),()=>apply(out)))return 'stale';
    feedbackBar.finish({...jobFeedback({job:kind,stage:'done',fraction:1}),detail:$(infoEl).textContent});
+   return 'done';
   }else{
    message('Operazione annullata.');
    feedbackBar.finish(jobFeedback({job:kind,stage:'cancelled',fraction:null}));
+   return 'cancelled';
   }
  }catch(e){
-  if(!jobCurrent(job))return;
+  if(!jobCurrent(job))return 'stale';
   const cancelled=/cancel/i.test(String(e));
   message(cancelled?'Operazione annullata.':'Generazione non riuscita: '+e);
   feedbackBar.finish({...jobFeedback({job:kind,stage:cancelled?'cancelled':'error',fraction:null}),detail:cancelled?'Nessun risultato è stato applicato.':String(e)});
+  return cancelled?'cancelled':'error';
  }
  finally{unlisten?.();jobIsolation.finish(job);if(jobUi.finish(job)){browserAbort=null;if(activeFeedbackJob===kind)activeFeedbackJob=null;}}
 }

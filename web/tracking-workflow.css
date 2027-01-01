@@ -411,3 +411,24 @@ body:has(#workflowRoot[data-step=people_done])>.app-header,body:has(#workflowRoo
 #wfTouchTask .person-save-next{margin-top:8px}
 #wfTouchTask .quiet{margin-top:7px}
 @media(max-width:849px){#workflowRoot[data-step=people_done] .workspace,#workflowRoot[data-step=rally] .workspace,#workflowRoot[data-step=touches] .workspace{grid-template-columns:minmax(0,1fr) minmax(230px,320px);gap:7px}.touch-playback{grid-template-columns:1fr 1fr}}
+
+/* Home screen: three choices before the wizard, nothing runs yet. */
+.home-screen{max-width:1180px;margin:34px auto}
+.home-screen h1{font-size:clamp(28px,4vw,42px)}
+.home-lead{color:var(--muted);font-size:16px;margin:10px 0 24px}
+.home-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.home-cards .source-card{display:flex;flex-direction:column}
+.home-cards .source-card p{flex:1}
+.home-cards .source-card button{width:100%;padding:13px}
+.home-screen .demo-button{width:100%;margin-top:20px;padding:13px}
+#wfHomeContinueInfo{color:var(--text);font-size:14px;overflow-wrap:anywhere}
+.rally-job-status{border:1px solid #35506a;border-radius:10px;padding:.6rem .8rem;font-weight:600}
+.rally-job-status:empty{display:none}
+.rally-job-status[data-state="waiting"]{border-color:#e8c547;color:#ffe89a}
+.rally-job-status[data-state="running"]{border-color:#ffae52;color:#ffd9a8}
+.rally-job-status[data-state="done"]{border-color:#2fbf71;color:#9ff0c3}
+.rally-job-status[data-state="cancelled"]{border-color:#e8c547;color:#ffe89a}
+.rally-job-status[data-state="error"]{border-color:#ff5f57;color:#ffb3ae}
+@media(max-width:849px){.home-cards{grid-template-columns:1fr}.home-screen{margin:16px 0}}
+#workflowRoot[data-step=touches] .job-feedback{padding:8px 10px;margin:0 0 8px}
+#workflowRoot[data-step=touches] .job-feedback-detail{font-size:11px;min-height:0}

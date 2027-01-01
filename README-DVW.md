@@ -25,7 +25,8 @@ Sono esportati solo gli eventi confermati (contatto oppure mancato intervento/es
 - Maglia ignota: `$$`. Gli ID del modello non diventano numeri di maglia.
 - Valutazione ignota: `~`, senza attribuire una valutazione neutra inventata.
 - Zone, formazioni, punteggi, set vinti e orario reale sconosciuti: vuoti.
-- `videoTime`: secondi del file originale, con il suo offset di inizio, non del ritaglio.
+- Nell’app, `[3VIDEO]` associa il nome del file aperto a `Camera0`. Tieni il DVW accanto a quel video o associalo nel lettore.
+- `videoTime`: secondi dall’inizio del video associato. Per un ritaglio viene sottratto l’offset salvato nel lavoro. Le voci fuori dal video associato restano in JSON/CSV e sono segnalate nell’export. Gli export storici da terminale, privi di associazione esplicita, usano il tempo del video originale.
 - Copertura confermata: difesa `D` con sottotipo `C`, secondo la convenzione OVS.
 - Campo custom `RL000001`: collega ogni riga al manifest delle evidenze.
 - Il manifest JSON conserva tutte le evidenze esportate, esclusioni e diagnostica. CSV e JSON conservano anche i casi dubbi e gli eventi senza tocco.
@@ -33,6 +34,12 @@ Sono esportati solo gli eventi confermati (contatto oppure mancato intervento/es
 La compatibilità è verificata con il parser reale OVS, non con il programma proprietario DataVolley desktop. Sono attesi avvisi del parser per valori mancanti come valutazioni e orari reali: sono intenzionalmente sconosciuti. Alcuni importatori possono aggiungere autonomamente azioni composte dalle valutazioni; RallyLab non le aggiunge e segnala questo rischio nel manifest.
 
 Un DVW parziale non descrive una partita completa. Non contiene arbitrarie formazioni, rotazioni o righe punto per farlo sembrare completo.
+
+## Replay 3D dopo la valutazione
+
+La schermata Tocchi lascia tutto lo spazio al video durante la revisione. Dopo aver salvato contatto, fondamentale e valutazione, **Mostra 3D** apre il campo accanto al video. Nel riepilogo, il pulsante **3D** riapre direttamente un tocco già valutato. Il replay segue il video e **Vai al tocco** riporta entrambi al momento salvato. Una proiezione della palla sul pavimento e una posizione 3D stimata sono indicate come tali. Il replay non richiede WebGL.
+
+La prova automatica usa i tocchi esistenti di `part-02`. Per l’attacco a 72,667 s, confronta il tempo del replay con il DVW del video intero e con il DVW di un ritaglio, applicando una sola volta l’offset. `node --test tests/touch-replay.test.mjs` verifica anche che il 3D resti chiuso fino alla conferma del voto.
 
 ## Uso da terminale
 

@@ -109,7 +109,7 @@ test('home screen first, continue shows video/save/step, Home is non-destructive
   assert.equal(ui.phase(),'touches');
   assert.equal($('wfRallyJobStatus').dataset.state,'done');
   assert.match($('wfRallyJobStatus').textContent,/completata/);
-  assert.match($('wfTouchQuestion').textContent,/contatto con la palla/);
+  assert.match($('wfTouchQuestion').textContent,/che cosa è osservabile/i);
   await new Promise(r=>setTimeout(r,700));
  }finally{ui.close();}
 });

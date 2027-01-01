@@ -106,8 +106,11 @@ test('touch playback rate, limit, pause and moment/screen change never restart l
   saved.rally_review={start:132,end:134,selected_contact_id:'c1',contacts:[132.1,132.4].map((t,i)=>({id:'c'+(i+1),t,start:t-.25,end:t+.25,team:'',jersey:null,athlete_id:null,action:'contact',action_status:'uncertain',contact_status:'uncertain',review_state:'proposed',source:'contact_proposal',score:.8,evidence:{ball:'observed',text:'Indizi.'}}))};
   $('wfImport').files=[{text:async()=>JSON.stringify(saved)}];await $('wfImport').onchange();$('wfVideo').onseeked();
   assert.equal(ui.phase(),'touches');
-  // 0.25x reaches the video element and playback stops at contact+0.8.
+  // Editable context: 0.8 s before/after here (default 3+3), 0.25x
+  // reaches the video and playback stops at the context end.
+  $('wfTouchBefore').value='0.8';$('wfTouchAfter').value='0.8';
   $('wfTouchRate').value='0.25';$('wfTouchPlay').click();
+  assert.match($('wfTouchStatus').textContent,/Contesto .*0\.8 s prima, 0\.8 s dopo/);
   await new Promise(r=>setTimeout(r,140));
   assert.equal($('wfVideo').playbackRate,.25);assert.equal($('wfVideo').paused,false);
   $('wfVideo').currentTime=.95;$('wfVideo').ontimeupdate();

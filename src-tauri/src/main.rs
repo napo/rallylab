@@ -619,7 +619,7 @@ fn main() {
                         }}catch(e){{reopenStatus='error '+String(e&&e.stack||e);}}
                         const rallyFlow={{peopleDoneStep,peopleDoneSummary,rallyStep,rallyZoom,rallyMapHidden,rallyReadiness,touchesStep,touchTitle,touchQuestion,touchEvidence,touchPhotoTime,homeStep,homeContinueInfo,backStep,reopenStep,reopenTouchesStep,reopenTouchTitle,reopenStatus,
                           touchTaskBottom:touchRect?.bottom,touchPhotoBottom:touchPhotoRect?.bottom,decisions,summaryStep,summaryRows,summaryStatus,exportStatus,savedContacts,savedDecisions,innerHeight}};
-                        rallyFlow.ok=homeStep==='home'&&/ultimo salvataggio/.test(homeContinueInfo)&&/Riepilogo/.test(homeContinueInfo)&&backStep==='summary'&&reopenStep==='rally'&&reopenTouchesStep==='touches'&&/momenti da verificare/.test(reopenTouchTitle)&&/done/.test(reopenStatus)&&peopleDoneStep==='people_done'&&/Completato/.test(peopleDoneSummary)&&rallyStep==='rally'&&rallyMapHidden===true&&touchesStep==='touches'&&/momenti da verificare/.test(touchTitle)&&/contatto con la palla/.test(touchQuestion)&&/Osservato/.test(touchEvidence)&&summaryStep==='summary'&&summaryRows>0&&savedContacts===summaryRows&&savedDecisions.join(',')==='confirmed,excluded,undetermined'&&touchRect.bottom<=innerHeight+1&&touchPhotoRect.bottom<=innerHeight+1;
+                        rallyFlow.ok=homeStep==='home'&&/ultimo salvataggio/.test(homeContinueInfo)&&/Riepilogo/.test(homeContinueInfo)&&backStep==='summary'&&reopenStep==='rally'&&reopenTouchesStep==='touches'&&/momenti da verificare/.test(reopenTouchTitle)&&/done/.test(reopenStatus)&&peopleDoneStep==='people_done'&&/Completato/.test(peopleDoneSummary)&&rallyStep==='rally'&&rallyMapHidden===true&&touchesStep==='touches'&&/momenti da verificare/.test(touchTitle)&&/che cosa è osservabile/i.test(touchQuestion)&&/Osservato/.test(touchEvidence)&&summaryStep==='summary'&&summaryRows>0&&savedContacts===summaryRows&&savedDecisions.join(',')==='confirmed,excluded,undetermined'&&touchRect.bottom<=innerHeight+1&&touchPhotoRect.bottom<=innerHeight+1;
                         const oldTrackInterface=!!document.getElementById('wfTrackConfirm');
                         personWizard={{zoomAfterSave,selectedAfterSave,rotations,rotationCw,rotationReset,legendRotated,legendReset,photoLegend,footerCoversAnswers,rotateOutsideCourt,footerTop:footerRect?.top,scrollBottom:scrollRect?.bottom,detectionsPanel,selectedBefore,saveMessage,backTo,noteBack,cropChildren:crops?.children.length??0,cropStatus,linkButtons,
                           actionsVisible:!!actionsRect&&actionsRect.bottom<=innerHeight+1&&actionsRect.y>=0,
@@ -772,6 +772,15 @@ fn main() {
                         document.getElementById('wfFit').click();await sleep(200);
                         const zoomAfterFit={...cam()};
                         document.getElementById('wfZoomIn').click();document.getElementById('wfZoomIn').click();await sleep(200);
+                        // Editable context before/after, beyond the rally:
+                        const beforeInput=document.getElementById('wfTouchBefore'),afterInput=document.getElementById('wfTouchAfter');
+                        const contextDefault=[beforeInput.value,afterInput.value];
+                        beforeInput.value='5';beforeInput.dispatchEvent(new Event('input',{bubbles:true}));
+                        afterInput.value='1';afterInput.dispatchEvent(new Event('input',{bubbles:true}));
+                        document.getElementById('wfTouchPlay').click();await sleep(600);
+                        const contextStatus=text('wfTouchStatus');
+                        const contextSaved=saved()?.rally_review?.context||null;
+                        document.getElementById('wfPlayPause').click();await sleep(300);
                         const answers=[];
                         for(const id of ['wfTouchYes','wfTouchNo','wfTouchUndetermined']){
                           const q=text('wfTouchQuestion');
@@ -780,13 +789,13 @@ fn main() {
                           document.getElementById('wfTouchSaveNext').click();await sleep(1200);
                         }
                         const statesAfterAnswers=(saved()?.rally_review?.contacts||[]).map(c=>c.review_state);
-                        report.touchLayout={geometry,zoomAfterButtons,zoomAfterWheel,camAfterDrag,timeBefore,timeAfterNext,camAfterNext,camAfterPrev,collapsed,reopened,zoomAfterFit,answers,statesAfterAnswers,
+                        report.touchLayout={geometry,contextDefault,contextStatus,contextSaved,zoomAfterButtons,zoomAfterWheel,camAfterDrag,timeBefore,timeAfterNext,camAfterNext,camAfterPrev,collapsed,reopened,zoomAfterFit,answers,statesAfterAnswers,
                           questionAfterAnswers:text('wfTouchQuestion'),
                           ok:Object.values(geometry).every(v=>v===true||Array.isArray(v))&&zoomAfterButtons.zoom===2.5&&/250%/.test(zoomAfterButtons.label)&&
                             zoomAfterWheel.zoom===3&&camAfterDrag.zoom===3&&camAfterDrag.cx!==zoomAfterWheel.cx&&
                             timeAfterNext!==timeBefore&&JSON.stringify(camAfterNext)===JSON.stringify(camAfterDrag)&&JSON.stringify(camAfterPrev)===JSON.stringify(camAfterDrag)&&
                             collapsed.taskDisplay==='none'&&reopened.taskDisplay!=='none'&&zoomAfterFit.zoom===1&&
-                            answers.every(a=>a.pressed==='true'&&a.zoom===2)&&statesAfterAnswers.slice(0,3).join(',')==='confirmed,excluded,undetermined'};
+                            answers.every(a=>a.pressed==='true'&&a.zoom===2)&&statesAfterAnswers.slice(0,3).join(',')==='confirmed,excluded,undetermined'&&contextDefault.join(',')==='3,3'&&/5 s prima, 1 s dopo/.test(contextStatus)&&contextSaved?.before===5&&contextSaved?.after===1};
                         note('touch-layout-zoom');
                         const before=JSON.parse(workText);
                         const bf=before.review_wizard.workflow.frames[0];
@@ -800,7 +809,7 @@ fn main() {
                           originalCorrectionsKept:JSON.stringify((a?.corrections||[]).slice(0,before.corrections.length))===JSON.stringify(before.corrections)};
                         report.ok=report.home.step==='home'&&report.afterVideo.step==='ball'&&report.rallyChoice.step==='rally'&&
                           report.afterAnalyse.step==='touches'&&/momenti da verificare/.test(report.afterAnalyse.touchTitle)&&
-                          /contatto con la palla/.test(report.afterAnalyse.touchQuestion)&&
+                          /che cosa è osservabile/i.test(report.afterAnalyse.touchQuestion)&&
                           report.annotationsPreserved.calibrationPointsEqual&&report.annotationsPreserved.peopleEqual&&
                           report.annotationsPreserved.ballPointsAfter===report.annotationsPreserved.ballPointsBefore&&
                           report.annotationsPreserved.originalCorrectionsKept&&report.touchLayout?.ok===true&&report.errors.length===0;

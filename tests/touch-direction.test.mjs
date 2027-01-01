@@ -39,7 +39,7 @@ test('evaluation proposed, DVW unknown until human confirms',()=>{
  assert.match(noOutcome.evaluation_proposal.evidence,/ignota/);
  const [row]=enrichContacts([spike],ball,matrix,{outcome:{status:'confirmed',winner:'near'}});
  assert.equal(row.evaluation_proposal.value,'#');
- assert.equal(row.evaluation_proposal.label,'winning_attack');
+ assert.equal(row.evaluation_proposal.label,'Punto'); // Italian profile label, manual p.55
  const meta={source:'test',sourceStart:0,sourceEnd:10,duration:10,hasAudio:false};
  const unknown=contactsToDVW([row],meta,{homeHalf:'near',setNumber:1});
  assert.match(unknown.text,/\*\$\$A~~/); // rating ~, zones empty
@@ -73,12 +73,13 @@ test('vote only when confirmed outcome or chain supports it, else unknown',()=>{
  const [weak]=enrichContacts([set,opp],null,null);
  assert.equal(weak.evaluation_proposal.value,null);
  assert.match(weak.evaluation_proposal.evidence,/tocco mancante/);
- // reception quality: confirmed pass -> set -> attack chain supports '+'
+ // Manual pp.54-56: pass -> set -> winning attack does NOT prove a
+ // perfect/positive reception or set. No chain inference.
  const pass=mk('p',1,'near','pass'),setter=mk('e',1.8,'near','set'),att=mk('a',2.6,'near','spike');
- const rows=enrichContacts([pass,setter,att],null,null);
- assert.equal(rows[0].evaluation_proposal.value,'+');
- assert.equal(rows[0].evaluation_proposal.label,'positive_attack');
- assert.equal(rows[1].evaluation_proposal.value,'+');
+ const rows=enrichContacts([pass,setter,att],null,null,{outcome:{status:'confirmed',winner:'near'}});
+ assert.equal(rows[0].evaluation_proposal.value,null);
+ assert.match(rows[0].evaluation_proposal.evidence,/non prova ricezione\/alzata perfetta/);
+ assert.equal(rows[1].evaluation_proposal.value,null);
  // pass alone with only a set after it: no vote
  assert.equal(enrichContacts([pass,setter],null,null)[0].evaluation_proposal.value,null);
  // terminal error: serve out, opponent point confirmed
@@ -140,17 +141,17 @@ test('first serve/spike confirmation keeps freshly enriched direction, zones and
  // Zones picked in the table before any direction existed survive as
  // human-confirmed schematic zones on the fresh real direction.
  const [zoned]=applyContactReview([proposed],proposed,
-  {state:'confirmed',action:'serve',team:'near',jersey:null,evaluation:'',start_zone:'4',end_zone:'5'},ball,matrix);
+  {state:'confirmed',action:'serve',team:'near',jersey:null,evaluation:'',start_zone:'6',end_zone:'5'},ball,matrix);
  assert.ok(zoned.direction.real.observed_points.length);
- assert.equal(zoned.direction.schematic.start_zone,4);
+ assert.equal(zoned.direction.schematic.start_zone,6);
  assert.equal(zoned.direction.schematic.end_zone,5);
  assert.equal(zoned.direction.schematic.status,'confirmed');
  assert.equal(zoned.direction.schematic.source,'human_correction');
  // Re-confirming later keeps user zones while direction recomputes.
  const [again]=applyContactReview([zoned],zoned,
-  {state:'confirmed',action:'serve',team:'near',jersey:null,evaluation:'+',start_zone:'4',end_zone:'5'},ball,matrix);
+  {state:'confirmed',action:'serve',team:'near',jersey:null,evaluation:'+',start_zone:'6',end_zone:'5'},ball,matrix);
  assert.equal(again.direction.schematic.status,'confirmed');
- assert.equal(again.direction.schematic.start_zone,4);
+ assert.equal(again.direction.schematic.start_zone,6);
  assert.equal(again.evaluation,'+');assert.equal(again.evaluation_status,'confirmed');
  // Direction is present in the exported project JSON, saved work intact.
  const analysis=newManualVideo({name:'part-02.mp4',size:123},300,960,540);

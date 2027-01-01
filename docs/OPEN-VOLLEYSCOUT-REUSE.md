@@ -21,14 +21,16 @@ confirmation, using OVS semantics so values mean the same in both tools:
   `positive_no_attack`.
 - Zones use the DataVolley layout per half (`courtZone`), written by the
   serializer at the fixed start/end positions the parser reads back.
-- Rating rule: a vote is proposed only when a human-confirmed rally
-  outcome (point/error, winner side) or a confirmed touch chain
-  (reception → set → attack, set → attack, serve mirrored from a
-  confirmed reception rating, attack mirrored from a confirmed dig
-  rating) supports it. Otherwise the rating is explicitly unknown with
-  the reason, and stays `~` in the DVW until a human confirms or
-  corrects it. The next recorded touch alone never supports a vote: a
-  gap over 1.6 s is treated as a probably missing touch.
+- Rating rule (profile `datavolley-standard-4.03.13`, see
+  `docs/SCOUTING-PROFILE.md`): no perfect/positive reception or set
+  is inferred from a later set/attack or a winning attack (manual
+  pp.54-56 define those qualities by ball arrival and opposing
+  block). A vote is proposed only from a human-confirmed rally
+  outcome, a serve mirrored from a human-confirmed reception rating,
+  an attack mirrored from a human-confirmed dig rating, or a declared
+  missed intervention; proposals carry evidence/reason and stay `~`
+  in the DVW until a human confirms or corrects them. Evaluation is
+  optional and separate from contact confirmation.
 - Direction of confirmed serves/attacks comes from observed ball points
   only; estimated/bridge points are context, never evidence. Zones are
   floor projections of an airborne ball and stay unknown when the

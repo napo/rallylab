@@ -7,6 +7,7 @@
 import {ACTIONS,SKILLS,RATINGS,toCSV} from './evidence.mjs';
 import {exportEvidenceToDVW} from './dvw-export.mjs';
 import {normalizeDirection,enrichContacts} from './touch-direction.mjs';
+import {OBSERVABLE,zoneError,rallyRows,evaluationInfo} from './scouting-profile.mjs';
 
 export const CONTACT_ACTIONS=['contact','serve','pass','set','spike','block','dig','cover','freeball'];
 export const REVIEW_STATES={proposed:'Da rivedere',confirmed:'Confermato',excluded:'Escluso',undetermined:'Non determinabile'};
@@ -94,14 +95,20 @@ export function manualContact(t,rally){
   evidence:{ball:'manual',text:'Aggiunto manualmente: tocco, atleta e classificazione da confermare.'}};
 }
 
-export function reviewContact(row,{state,action,team,jersey,athlete_id,evaluation,start_zone,end_zone}={}){
+export function reviewContact(row,{state,action,team,jersey,athlete_id,evaluation,start_zone,end_zone,observable}={}){
  if(!Object.hasOwn(REVIEW_STATES,state))throw Error('Stato di revisione non valido.');
  if(action!==undefined&&!CONTACT_ACTIONS.includes(action))throw Error('Azione non valida.');
  if(team!==undefined&&!['near','far',''].includes(team))throw Error('Squadra non valida.');
  if(jersey!==undefined&&jersey!==null&&(!Number.isInteger(jersey)||jersey<1||jersey>99))throw Error('Maglia da 1 a 99 oppure sconosciuta.');
  if(evaluation!==undefined&&evaluation!==''&&!RATINGS.includes(evaluation))throw Error('Valutazione non valida.');
- for(const z of [start_zone,end_zone])if(z!==undefined&&z!==null&&z!==''&&!/^[1-9]$/.test(String(z)))throw Error('Zona da 1 a 9 oppure sconosciuta.');
- const next={...row,review_state:state,
+ if(observable!==undefined&&!Object.hasOwn(OBSERVABLE,observable))throw Error('Osservabile non valido.');
+ const nextAction=action??row.action;
+ for(const [which,z] of [['start',start_zone],['end',end_zone]]){
+  if(z===undefined||z===null||z==='')continue;
+  if(!/^[1-9]$/.test(String(z)))throw Error('Zona da 1 a 9 oppure sconosciuta.');
+  const err=zoneError(nextAction,which,z);if(err)throw Error(err);
+ }
+ const next={...row,review_state:state,start_zone:start_zone===undefined?(row.start_zone??''):start_zone,end_zone:end_zone===undefined?(row.end_zone??''):end_zone,observable:observable??row.observable??(state==='confirmed'?'contact':state==='excluded'?'none':'undetermined'),
   action:action??row.action,team:team??row.team,jersey:jersey===undefined?row.jersey:jersey,
   athlete_id:athlete_id===undefined?row.athlete_id:athlete_id,
   evaluation:evaluation===undefined?(row.evaluation||''):evaluation,
@@ -119,11 +126,17 @@ export function reviewContact(row,{state,action,team,jersey,athlete_id,evaluatio
     evidence:zonesConfirmed
      ?'Zone schematizzate DataVolley confermate: entrano nel DVW; direzione reale osservata conservata nel progetto.'
      :'Zone schematizzate DataVolley da confermare o ignote: non entrano nel DVW; direzione reale osservata conservata nel progetto.'}};})()};
- if(state==='confirmed'){
+ if(state==='confirmed'&&next.observable==='no_contact'){
+  // Missed intervention / outcome without physical contact (e.g.
+  // reception error): a confirmed scouting event, not a fabricated
+  // touch. Team/athlete may stay unknown; evaluation stays separate.
+  next.contact_status='not_touch';next.action_status=SKILLS[next.action]?'confirmed':'uncertain';
+ }else if(state==='confirmed'){
   // The contact itself can be confirmed while team, athlete and action
   // stay honestly unknown; only a chosen action becomes confirmed.
+  // Confirming the contact does not confirm any evaluation.
   next.contact_status='confirmed';next.action_status=SKILLS[next.action]?'confirmed':'uncertain';
- }else if(state==='excluded'){next.contact_status='not_touch';next.action_status='uncertain';}
+ }else if(state==='excluded'){next.contact_status='not_touch';next.action_status='uncertain';next.observable='none';}
  else{next.contact_status='uncertain';next.action_status='uncertain';}
  return next;
 }
@@ -148,9 +161,9 @@ export function retimeContact(row,t,rally){
 // still null). Human-confirmed schematic zones win over the fresh
 // proposal; zones picked in the table before any direction existed are
 // applied onto the fresh schematic pair as a human correction.
-export function applyContactReview(rows,row,review,ball,calibrationMatrix,{outcome=null}={}){
+export function applyContactReview(rows,row,review,ball,calibrationMatrix,{outcome=null,rally=null}={}){
  const next=reviewContact(row,review);
- const enriched=enrichContacts(rows.map(r=>r.id===row.id?next:r),ball,calibrationMatrix,{outcome});
+ const enriched=enrichContacts(rows.map(r=>r.id===row.id?next:r),ball,calibrationMatrix,{outcome,rally});
  return enriched.map(r=>{
   if(r.id!==row.id)return r;
   let direction=normalizeDirection(r.direction)??normalizeDirection(next.direction);
@@ -170,16 +183,16 @@ export function applyContactReview(rows,row,review,ball,calibrationMatrix,{outco
 
 // Reuse the existing evidence CSV exporter. Automatic proposals stay
 // uncertain; only an explicit human confirmation becomes confirmed.
-export function contactsToCSV(rows,{sourceStart=0}={}){
- const evidence=rows.map(r=>({id:r.id,t:r.t,start:r.start,end:r.end,team:r.team||'',jersey:r.jersey??null,
-  action:ACTIONS[r.action]?r.action:'contact',outcome:'',contact_status:r.contact_status,action_status:r.action_status,
+export function contactsToCSV(rows,{sourceStart=0,rally=null}={}){
+ const evidence=rallyRows(rows,rally??{start:-Infinity,end:Infinity}).map(r=>({id:r.id,t:r.t,start:r.start,end:r.end,team:r.team||'',jersey:r.jersey??null,
+  action:ACTIONS[r.action]?r.action:'contact',outcome:'',contact_status:r.contact_status,action_status:r.action_status,observable:r.observable||(r.contact_status==='confirmed'?'contact':'undetermined'),
   visual_evidence:r.evidence?.text||'',audio_clue:'Traccia audio assente',
   review_reason:`Stato revisione: ${REVIEW_STATES[r.review_state]||r.review_state}; fonte: ${r.source}; punteggio indizi: ${r.score??'manuale'}.${r.direction?' '+normalizeDirection(r.direction).evidence:''}${r.evaluation_proposal?' '+r.evaluation_proposal.evidence:''}`,
   evaluation:r.evaluation_status==='confirmed'?r.evaluation||'':'',
   // start/end_zone are the schematic DataVolley pair, confirmed only;
   // the real observed direction travels in direction_real_observed_json.
-  start_zone:normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.start_zone?String(normalizeDirection(r.direction).schematic.start_zone):'',
-  end_zone:normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.end_zone?String(normalizeDirection(r.direction).schematic.end_zone):'',
+  start_zone:r.start_zone?String(r.start_zone):normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.start_zone?String(normalizeDirection(r.direction).schematic.start_zone):'',
+  end_zone:r.end_zone?String(r.end_zone):normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.end_zone?String(normalizeDirection(r.direction).schematic.end_zone):'',
   direction_real_observed_json:r.direction?JSON.stringify(normalizeDirection(r.direction).real):'',
   direction_schematic_status:r.direction?normalizeDirection(r.direction).schematic.status:'',
   direction_schematic_source:r.direction?normalizeDirection(r.direction).schematic.source:'',
@@ -187,15 +200,15 @@ export function contactsToCSV(rows,{sourceStart=0}={}){
  return toCSV(evidence,{sourceStart});
 }
 
-export function contactsToEvidence(rows){
- return rows.map(r=>({id:r.id,t:r.t,start:r.start,end:r.end,team:r.team||'',jersey:r.jersey??null,
-  action:ACTIONS[r.action]?r.action:'contact',outcome:'',contact_status:r.contact_status,action_status:r.action_status,
-  visual_evidence:[r.evidence?.text||'',r.direction?normalizeDirection(r.direction).evidence:'',r.evaluation_proposal?.evidence||''].filter(Boolean).join(' '),
+export function contactsToEvidence(rows,{rally=null}={}){
+ return rallyRows(rows,rally??{start:-Infinity,end:Infinity}).map(r=>({id:r.id,t:r.t,start:r.start,end:r.end,team:r.team||'',jersey:r.jersey??null,
+  action:ACTIONS[r.action]?r.action:'contact',outcome:'',contact_status:r.contact_status,action_status:r.action_status,observable:r.observable||(r.contact_status==='confirmed'?'contact':'undetermined'),
+  visual_evidence:[r.evidence?.text||'',r.observable==='no_contact'?'Mancato intervento/esito senza contatto fisico: nessun tocco inventato, atleta non attribuito automaticamente.':'',r.direction?normalizeDirection(r.direction).evidence:'',r.evaluation_proposal?.evidence||''].filter(Boolean).join(' '),
   audio_clue:'Traccia audio assente',
   review_reason:`Stato revisione: ${REVIEW_STATES[r.review_state]||r.review_state}; valutazione ${r.evaluation_status==='confirmed'?'confermata':'non confermata, ignota nel DVW'}.`,
   evaluation:r.evaluation_status==='confirmed'?r.evaluation||'':'',
-  start_zone:normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.start_zone?String(normalizeDirection(r.direction).schematic.start_zone):'',
-  end_zone:normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.end_zone?String(normalizeDirection(r.direction).schematic.end_zone):'',
+  start_zone:r.start_zone?String(r.start_zone):normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.start_zone?String(normalizeDirection(r.direction).schematic.start_zone):'',
+  end_zone:r.end_zone?String(r.end_zone):normalizeDirection(r.direction)?.schematic.status==='confirmed'&&normalizeDirection(r.direction).schematic.end_zone?String(normalizeDirection(r.direction).schematic.end_zone):'',
   model_ref:r.athlete_id||null}));
 }
 // DVW rating and schematic zones come only from human-confirmed values;
@@ -203,5 +216,6 @@ export function contactsToEvidence(rows){
 // observed direction is not schematized into the DVW: it stays in the
 // project (rally_review) and in the CSV direction_real_observed_json.
 export function contactsToDVW(rows,meta,settings){
- return exportEvidenceToDVW(contactsToEvidence(rows),meta,settings);
+ const rally=settings?.rally??null;
+ return exportEvidenceToDVW(contactsToEvidence(rows,{rally}),meta,settings);
 }

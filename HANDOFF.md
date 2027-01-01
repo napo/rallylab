@@ -1,3 +1,45 @@
+
+> **1 gennaio 2027 — profilo scouting Data Volley standard 4.03.13:**
+> manuale fornito da napo (pagine 16, 50–60, 68) come riferimento
+> esplicito: nuovo `web/scouting-profile.mjs`
+> (`datavolley-standard-4.03.13`) con fondamentali S/R/A/B/D/E/F,
+> tabelle valutazione pp.54–56 con descrizioni in italiano,
+> semantica zone per fondamentale pp.57–58 (ricezione: partenza =
+> provenienza battuta avversaria; battuta: partenza zone di fondo;
+> muro: zone a rete), differenze dalle etichette parser
+> OpenVolleyScout documentate in `docs/SCOUTING-PROFILE.md`.
+> Contesto video Tocchi: default 3 s prima + 3 s dopo, modificabili
+> separatamente, oltre lo scambio entro i limiti del video,
+> ripetizione, rallentamento, zoom, passi fotogramma; etichette
+> nascoste di default anche in Tocchi, evidenziazione persona
+> temporanea solo contorno. Revisione separata: osservabile
+> (contatto / mancato intervento-esito / nessun evento / non
+> determinabile), fondamentale, squadra/atleta anche sconosciuta,
+> valutazione facoltativa con descrizione italiana; nessun voto
+> obbligatorio, contatto confermato ≠ valutazione confermata.
+> Errore ricezione senza contatto fisico registrabile ed
+> esportabile senza attribuirlo alla persona più vicina. Rimossa
+> l'inferenza ricezione/alzata perfetta o positiva dalla catena
+> successiva o dall'attacco vincente; sequenza battuta/ricezione/
+> alzata/attacco solo aiuto contestuale (muro, copertura, difesa,
+> free ball, secondo tocco, clip a scambio avviato come osservati,
+> nessun evento mancante aggiunto come confermato). Proposte
+> residue con evidenza/motivo, correggibili, mai voti confermati da
+> sole. A/B identità stabili distinte da casa/ospite `*`/`a`
+> scelto in export. Corretto fuori intervallo: tabella, conteggi,
+> catene valutazione e CSV/DVW dello scambio usano lo stesso
+> filtro intervallo (riga 6,60 s fuori dal riepilogo 60–75 s),
+> eventi fuori conservati nel JSON. Ignoti mai sostituiti:
+> valutazione `~`, maglia `$$`, zone vuote; eventi non esportabili
+> DVW segnalati con motivo e conservati in JSON/CSV. Test
+> automatici separati: suite JS 245/245, build e check-pages verdi,
+> regressioni profilo/valutazioni/senza contatto/zone ricezione/
+> filtro intervallo/conservazione, export → rilettura parser
+> OpenVolleyScout con confronto eventi. Data Volley Reader non
+> disponibile qui: apertura non verificata, eventi con `~`
+> elencati in diagnostica/status export. Prova Tauri separata:
+> `--json-rally-smoke` Xvfb 1440×1000 sul JSON di napo ok:true — contesto default 3+3, modificato 5 s prima/1 s dopo (65,50–71,50 s) salvato, decisioni visibili senza sovrapposizioni, zoom/risposte come prima, annotazioni originali preservate; esito in `your_files/rallylab-scouting-profile/json-rally-smoke.json`. Nessun training o modifica modelli, niente build
+> installer/tag/release.
 > **1 gennaio 2027 — Tocchi: pannelli separati e zoom:** la schermata
 > Tocchi è divisa strutturalmente in intestazione/progresso, contenuto
 > scorrevole (domanda e Sì/No/Non determinabile sempre visibili,

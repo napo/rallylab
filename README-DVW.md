@@ -20,7 +20,7 @@ Le revisioni e il relativo storico sono salvati sul dispositivo ed esportabili i
 
 Il file usa sezioni `[3DATAVOLLEYSCOUT]`, `[3MATCH]`, `[3TEAMS]`, `[3SET]`, `[3PLAYERS-H]`, `[3PLAYERS-V]` e `[3SCOUT]`, terminatori CRLF e righe scout di 26 colonne con punto e virgola finale.
 
-Sono esportati solo i contatti confermati con classificazione dell’azione verificata e squadra attribuita. La corrispondenza Casa/Trasferta e il numero reale del set devono essere indicati esplicitamente: non sono dedotti dalla camera.
+Sono esportati solo gli eventi confermati (contatto oppure mancato intervento/esito senza contatto, es. errore di ricezione) con fondamentale verificato e squadra attribuita, riferiti all’intervallo dello scambio selezionato; gli eventi fuori intervallo restano nel JSON. Profilo di codifica: Data Volley standard 4.03.13 (`docs/SCOUTING-PROFILE.md`); Squadra A/B sono identità stabili, casa/ospite (`*`/`a`) si sceglie in export. La corrispondenza Casa/Trasferta e il numero reale del set devono essere indicati esplicitamente: non sono dedotti dalla camera.
 
 - Maglia ignota: `$$`. Gli ID del modello non diventano numeri di maglia.
 - Valutazione ignota: `~`, senza attribuire una valutazione neutra inventata.

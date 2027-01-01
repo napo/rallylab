@@ -13,6 +13,7 @@
 // Confirming/correcting zones never overwrites the real direction.
 import {project} from './project.mjs';
 import {RATINGS,SKILLS} from './evidence.mjs';
+import {evaluationInfo,inRally} from './scouting-profile.mjs';
 
 export const DIRECTION_ACTIONS=['serve','spike'];
 const round=(n,d=3)=>Number(n.toFixed(d));
@@ -144,11 +145,20 @@ export function proposeEvaluation(row,{direction=null,next=null,chain=null,outco
  const lost=outcomeConfirmed&&outcome.winner!==row.team;
  const terminal=!nxt;
  const propose=(value,why)=>RATINGS.includes(value)?{status:'proposed',value,
-  label:evaluationLabel(row.action,value),
-  evidence:`Valutazione proposta ${value} (${evaluationLabel(row.action,value)}): ${why}. Confermala o correggila; senza conferma resta ignota nel DVW.`}
+  label:evaluationInfo(row.action,value)?.label??evaluationLabel(row.action,value),
+  evidence:`Valutazione proposta ${value} (${evaluationInfo(row.action,value)?.label??evaluationLabel(row.action,value)}): ${why}. È una proposta con evidenza e motivo: confermala o correggila; senza conferma resta ignota nel DVW.`}
   :unknown('valore fuori scala DataVolley');
  const sameTeam=r=>r&&row.team&&r.team===row.team;
  const oppTeam=r=>r&&row.team&&r.team&&r.team!==row.team;
+ // Missed intervention declared by the reviewer (e.g. reception error
+ // with no physical contact): propose '=' for that skill without
+ // inventing a touch or attributing it to the nearest person. Team and
+ // athlete may stay unknown; the human still confirms the evaluation.
+ if(row.observable==='no_contact'){
+  if(row.action==='pass')return propose('=','mancato intervento in ricezione dichiarato in revisione, senza contatto fisico inventato');
+  if(['dig','cover','freeball'].includes(row.action))return propose('=','mancato intervento dichiarato in revisione, senza contatto fisico inventato');
+  return unknown('esito senza contatto: valutazione da scegliere a mano per questo fondamentale');
+ }
  // Terminal touch: only the confirmed point/error outcome supports a vote.
  if(terminal){
   if(!outcomeConfirmed)return unknown('ultimo tocco registrato senza esito punto/errore confermato');
@@ -172,7 +182,7 @@ export function proposeEvaluation(row,{direction=null,next=null,chain=null,outco
   // (OVS labels); an unrated reception supports no serve vote.
   if(nxt.evaluation_status!=='confirmed'||!nxt.evaluation)
    return unknown('ricezione avversaria registrata ma non valutata: qualità battuta non sostenuta');
-  const mirror={'#':'-','!':'!','-':'+','/':'/'}[nxt.evaluation];
+  const mirror={'=':'#','/':'/','-':'+','!':'!','+':'-','#':'-'}[nxt.evaluation]; // manual pp.54: serve mirrors confirmed reception
   return mirror?propose(mirror,`ricezione avversaria confermata ${nxt.evaluation} (${evaluationLabel('pass',nxt.evaluation)})`)
    :unknown('valutazione ricezione non specchiabile sulla battuta');
  }
@@ -183,24 +193,16 @@ export function proposeEvaluation(row,{direction=null,next=null,chain=null,outco
   if(nxt.evaluation==='-')return propose('+','difesa avversaria confermata -: attacco positivo');
   return unknown('valutazione difesa non sostiene un voto attacco');
  }
- if(['pass','dig','cover','freeball'].includes(row.action)){
-  // Reception/dig quality (OVS: '+' = positive_attack / good_dig) needs
-  // the confirmed consequence: same-team set then same-team attack.
-  const setter=sameTeam(nxt)&&nxt.action==='set'?nxt:null;
-  const attack=setter?after.slice(1).find(r=>sameTeam(r)&&r.action==='spike'&&r.t-setter.t<=1.4):null;
-  if(setter&&attack){
-   const attackTerminal=after.at(-1)===attack;
-   if(attackTerminal&&won)return propose('#','catena confermata ricezione/difesa, alzata e attacco vincente con punto confermato');
-   return propose('+','catena confermata: alzata della stessa squadra e attacco successivo, palla giocabile in sistema');
-  }
-  return unknown('nessuna catena confermata alzata+attacco della stessa squadra: qualità ricezione/difesa non sostenuta dal solo tocco successivo');
- }
- if(row.action==='set'){
-  if(sameTeam(nxt)&&nxt.action==='spike'&&gap<=1.2){
-   if(after.length===1&&won)return propose('#','alzata seguita da attacco confermato e punto confermato alla squadra');
-   return propose('+','alzata seguita entro 1,2 s da attacco confermato della stessa squadra');
-  }
-  return unknown('nessun attacco confermato della stessa squadra entro 1,2 s dall’alzata');
+ if(['pass','dig','cover','freeball','set'].includes(row.action)){
+  // Manual pp.54-56: reception/free-ball quality depends on where the
+  // ball arrives (inside/outside 3 m, combinations still possible),
+  // set quality on the opposing block (none/1 vs 2/3). A later set,
+  // attack or even a winning attack does NOT prove a perfect/positive
+  // reception or set, so no vote is inferred from the chain alone.
+  // The sequence serve/reception/set/attack is contextual help, not a
+  // mandatory chain: block, cover, dig, free ball, second-touch
+  // attack and mid-rally clips are reviewed as observed.
+  return unknown('qualità da osservare nel contesto (arrivo palla, combinazioni possibili, muro avversario): la sequenza successiva, anche con attacco vincente, non prova ricezione/alzata perfetta o positiva');
  }
  return unknown('esito o catena confermata non sostengono un voto per questa azione');
 }
@@ -218,9 +220,14 @@ export function enrichTouch(row,ball,calibrationMatrix,{next=null,chain=null,out
   evaluation_proposal:proposeEvaluation(row,{direction,next:after[0]??null,chain:after,outcome})};
 }
 
-export function enrichContacts(rows,ball,calibrationMatrix,{outcome=null}={}){
+export function enrichContacts(rows,ball,calibrationMatrix,{outcome=null,rally=null}={}){
  const sorted=[...(rows||[])].sort((a,b)=>a.t-b.t);
- const confirmed=sorted.filter(r=>r.review_state==='confirmed');
- return sorted.map(row=>enrichTouch(row,ball,calibrationMatrix,
+ // With a rally interval, only rows inside it are enriched and only
+ // confirmed rows inside it form evaluation chains. Rows outside
+ // (e.g. an old 6.60 s contact while reviewing 60-75 s) are preserved
+ // untouched and never support a vote inside the interval.
+ const scoped=rally?sorted.filter(r=>inRally(r,rally)):sorted;
+ const confirmed=scoped.filter(r=>r.review_state==='confirmed');
+ return sorted.map(row=>rally&&!inRally(row,rally)?row:enrichTouch(row,ball,calibrationMatrix,
   {chain:confirmed.filter(r=>r.t>row.t),outcome}));
 }

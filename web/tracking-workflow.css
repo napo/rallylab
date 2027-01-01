@@ -393,9 +393,9 @@ body:has(#workflowRoot[data-step=people_done])>.app-header,body:has(#workflowRoo
 #workflowRoot[data-step=people_done] .task-panel,#workflowRoot[data-step=rally] .task-panel,#workflowRoot[data-step=touches] .task-panel,#workflowRoot[data-step=summary] .task-panel{height:100%;max-height:100%;min-height:0;overflow-y:auto;overflow-x:hidden}
 #workflowRoot[data-step=people_done] .photo-panel,#workflowRoot[data-step=rally] .photo-panel,#workflowRoot[data-step=touches] .photo-panel{min-height:0}
 .rally-times{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
-.touch-playback{display:grid;grid-template-columns:1fr 92px 1fr 1fr;gap:6px;align-items:end;margin:8px 0}
+.touch-playback{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:end;margin:6px 0}.touch-playback label{font-size:11px}.touch-playback input,.touch-playback select{width:100%;min-width:0;padding:5px}
 .touch-playback button{font-size:12px;padding:8px 5px}
-.touch-decisions{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:7px;margin:10px 0}
+.touch-decisions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
 .touch-decisions button[aria-pressed=true]{background:var(--accent);color:#082e27;font-weight:800;border-color:var(--accent)}
 #wfTouchTask label{display:block;margin:8px 0}
 #wfSummaryTask .contact-table-wrap{overflow:auto;max-height:46dvh}

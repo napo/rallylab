@@ -89,8 +89,8 @@ export function createEtaTracker({ windowMs = 30000, minDone = 60, minElapsedMs 
 
 export function jobFeedback(payload) {
   const job = payload?.job;
-  const title = job === 'person' ? 'RF-DETR · persone'
-    : job === 'ball' ? 'VballNet · palla'
+  const title = job === 'person' ? 'Ricerca delle persone'
+    : job === 'ball' ? 'Traiettoria della palla'
       : job === 'yolo' ? 'YOLO · analisi video'
         : 'Elaborazione modello';
   const frames = Number(payload?.frames);
@@ -100,11 +100,11 @@ export function jobFeedback(payload) {
   const stages = {
     preparing: 'Preparazione del modello…',
     selecting: 'Preparo il video già scelto…',
-    decoding: 'Decodifica del video…',
-    inference: job === 'ball' ? 'Decodifica e inferenza sui fotogrammi…'
-      : job === 'person' ? 'Inferenza sulle persone…'
-        : 'Inferenza sui fotogrammi…',
-    filtering: job === 'ball' ? 'Filtro traiettoria e ponti balistici…'
+    decoding: 'Leggo il video…',
+    inference: job === 'ball' ? 'Cerco la palla nei fotogrammi…'
+      : job === 'person' ? 'Cerco le persone…'
+        : 'Analizzo i fotogrammi…',
+    filtering: job === 'ball' ? 'Ripulisco la traiettoria e stimo i tratti nascosti…'
       : 'Filtro e ordinamento dei risultati…',
     applying: 'Inserisco i risultati nel passo corrente…',
     done: 'Fatto.',
@@ -127,16 +127,16 @@ export function courtFeedback(stage, done = 0, total = 0) {
   const stages = {
     preparing: ['Preparazione del rilievo…', null, ''],
     sampling: [`Campiono il video per togliere le atlete…`, fraction, total ? `${done} di ${total} fotogrammi` : ''],
-    median: ['Costruisco il fondo mediano…', 0.78, 'Le persone in movimento spariscono dal pavimento.'],
+    median: ['Ricostruisco il campo senza persone…', 0.78, 'Le persone in movimento spariscono dal pavimento.'],
     fitting: ['Adatto il campo 18×9 m alle righe…', 0.88, 'Trasversali 0 · 6 · 9 · 12 · 18 m, parallele.'],
     net: ['Rilevo il rettangolo della rete…', 0.95, 'Nastro all’altezza confermata, fondo telo 1 m sotto.'],
-    done: ['Proposta pronta: correggila con zoom e conferma.', 1, 'Non è una calibrazione silenziosa.'],
+    done: ['Proposta pronta: controllala e conferma.', 1, 'Resta una bozza finché non confermi.'],
     cancelled: ['Rilievo annullato.', fraction, 'La proposta precedente resta modificabile.'],
     error: ['Rilievo automatico non riuscito.', fraction, 'Puoi correggere la proposta generica con zoom.'],
   };
   const [text, value, detail] = stages[stage] || stages.preparing;
   return {
-    title: 'Rilievo campo',
+    title: 'Ricerca del campo',
     stage: text,
     fraction: value,
     detail,

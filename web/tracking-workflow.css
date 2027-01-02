@@ -572,3 +572,13 @@ body:has(#workflowRoot[data-step=people_done])>.app-header,body:has(#workflowRoo
 @media(max-width:600px){
  #workflowRoot:is([data-step=person],[data-step=identity],[data-step=map],[data-step=review],[data-step=ball]) .phases{display:flex}
 }
+/* "Mostra 3D" shares the video command row without squeezing it. */
+#workflowRoot[data-step=touches] .photo-toolbar>button{width:auto;min-width:0;flex:0 0 auto;margin:0;padding:8px 12px;font-size:13px}
+@media(min-width:601px){
+ #workflowRoot[data-step=touches] .photo-toolbar button{white-space:nowrap}
+ #workflowRoot[data-step=touches] .photo-toolbar,#workflowRoot[data-step=touches] .photo-tools{flex-wrap:nowrap;flex-shrink:0}
+}
+/* Narrow windows: no room for both rows side by side, so stack them. */
+@media(min-width:601px) and (max-width:1240px){
+ #workflowRoot[data-step=touches] .photo-panel:not([hidden]){display:flex!important;flex-direction:column}
+}
